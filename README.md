@@ -5,7 +5,7 @@ Kho lưu trữ (repository) các **prototype dạng trang HTML** của dự án 
 
 ## 🌐 Netlify hoạt động thế nào ở repo này
 
-👉 **Trang xem: https://cdp-prototype.netlify.app/cdp_demo_cdp_001_009_v2.8.html**
+👉 **Trang xem: https://cdp-prototype.netlify.app**
 
 - Trang chủ hiện **danh sách tất cả prototype** trong `prototypes/`; bấm vào bản nào để xem bản đó.
 - Danh sách **tự cập nhật** mỗi khi có prototype mới được push/merge vào `main` — bạn không cần khai báo gì thêm.
