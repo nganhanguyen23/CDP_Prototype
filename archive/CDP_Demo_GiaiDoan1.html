@@ -650,6 +650,7 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 .csstrip b{font-size:15px;display:inline-flex;align-items:center;gap:6px}
 .csstrip .sep{width:1px;height:18px;background:var(--line)}
 .csstrip .st{margin:0}
+.sgw1{max-width:1100px}
 </style></head>
 <body><div id="root"></div>
 <script>
@@ -7388,14 +7389,9 @@ const PgSegments = {
     const info = card('Thông tin tập khách', `<div class="g2">${F.field('Tên tập khách', F.text('seg', 'name', d.name, { bad: bad.has('name'), ph: 'Ví dụ: Trả trước nạp đều 30 ngày' }), { req: true })}${F.field('Mã tập khách', F.text('seg', 'code', d.code, { mono: true, bad: bad.has('code'), ph: 'SEG_…', disabled: !!s }), { req: true, help: s ? 'Không đổi được mã.' : 'Viết hoa, không dấu, bắt đầu bằng SEG_.' })}</div>`
       + F.field('Mô tả', F.area('seg', 'desc', d.desc, { rows: 2, ph: 'Mục đích sử dụng tập khách' })));
     const why = Object.entries(R.why).sort((a, b) => b[1] - a[1]);
-    const prev = card('Xem trước', `<div class="row mb8"><span class="grow small muted">Tính trên ${fmtNum(DB.all('profiles').filter(p => p.status === 'active').length)} hồ sơ đang hoạt động</span>${btn('Cập nhật xem trước', { sm: true, kind: 'link', icon: 'refresh', act: 'seg.pv' })}</div><div class="sgp"><div><span>Số khách thỏa điều kiện</span><b>${fmtNum(L.length)}</b></div><div><span>Nhận được App push</span><b class="ok">${fmtNum(R.ok)}</b></div></div>`
-      + F.field('Tính khả năng nhận theo mục đích', F.select('seg', 'purpose', d.purpose, DB.all('cPurposes').filter(x => x.status === 'on' && x.channels.includes('App push')).map(x => x.name), { rerender: true }))
-      + (why.length ? `<div class="small muted mb8">Không nhận được App push</div><table class="mini">${why.map(([r, n]) => `<tr><td>${esc(r)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table>` : '')
-      + (L.length ? `<div class="small muted mt12 mb8">Khách mẫu</div><table class="mini">${L.slice(0, 5).map(x => `<tr><td class="mono">${Mask.msisdn(x.msisdn)}</td><td>${esc(pval(x, 'loai_thue_bao') || '—')}</td><td class="right">${P3.reach(x, d.purpose, 'App push').ok ? '<span class="rc ok">✓ App push</span>' : '<span class="rc no">✗ App push</span>'}</td></tr>`).join('')}</table>` : '')
-      + (nOk < d.conds.length ? `<div class="mt12">${note('warn', `${d.conds.length - nOk} điều kiện chưa đủ thông tin, chưa được tính.`)}</div>` : ''));
     return pageHead(s ? 'Sửa tập khách' : 'Tạo tập khách', s ? `${esc(s.name)} · lưu sẽ chạy lại điều kiện và chốt danh sách mới` : 'Chọn điều kiện, xem trước số khách rồi đặt tên và lưu', '', '', { crumb: [['Phân khúc', '/segments'], s ? s.name : 'Tạo tập khách'] })
       + (e ? `<div class="mb16">${note('err', `<span class="code">${e.code}</span>${esc(e.msg)}`)}</div>` : '')
-      + `<div class="sgw"><div>${conds}${info}<div class="row" style="gap:8px;justify-content:flex-end">${btn('Hủy', { go: s ? '/segments/' + s.id : '/segments' })}${btn(s ? 'Lưu và cập nhật danh sách' : 'Lưu tập khách', { kind: 'pri', icon: 'save', act: 'seg.save' })}</div></div><div class="sgside">${prev}</div></div>`;
+      + `<div class="sgw1"><div>${conds}${info}<div class="row" style="gap:8px;justify-content:flex-end">${btn('Hủy', { go: s ? '/segments/' + s.id : '/segments' })}${btn(s ? 'Lưu và cập nhật danh sách' : 'Lưu tập khách', { kind: 'pri', icon: 'save', act: 'seg.save' })}</div></div></div>`;
   }
 };
 
