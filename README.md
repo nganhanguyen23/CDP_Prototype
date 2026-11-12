@@ -39,7 +39,6 @@ Thư mục `prototypes/` chỉ là quy ước cho gọn. File `.html` đặt ở
 | File có đuôi `.html`, đặt ở thư mục nào cũng được | Tự hiện trong gallery |
 | File nằm trong thư mục `archive` | Thuộc mục **Lưu trữ** |
 | File ở nơi khác | Thuộc mục **Hiện hành** |
-| Tên file kết thúc bằng `_v2.10` | Hiện nhãn phiên bản **v2.10** |
 | Tên file còn lại (bỏ phần phiên bản, dấu `_` thành khoảng trắng) | Làm **tiêu đề** của thẻ |
 
 Ví dụ: `CDP_Demo_CDP_001_009_v2.10.html` hiện với tiêu đề **CDP Demo CDP 001 009** và nhãn **v2.10**.
