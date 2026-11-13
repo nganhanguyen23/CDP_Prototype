@@ -8159,9 +8159,9 @@ const deeplinkBlock = (ns, d, bad, label) => {
   const scr = pushScr(d.screen); const custom = d.screen === 'custom';
   const sel = F.select(ns, 'screen', d.screen, PUSH_SCREENS.map(s => [s[0], s[1]])).replace('data-bind', `data-change="dl.scr" data-ns="${ns}" data-bind`);
   const p2f = custom ? '<div></div>' : scr[3] ? F.field(scr[3], F.select(ns, 'param', d.param, PKG_OPTS, { ph: 'Chọn gói', rerender: true, bad: bad.has('param') }), { req: true }) : '<div></div>';
-  return `<div class="g2">${F.field(label || 'Gắn deeplink · màn mở khi bấm', sel, { req: true, help: custom ? '' : 'Chọn màn có sẵn trong App hoặc “Deeplink tùy chỉnh”.' })}${p2f}</div>`
+  return `<div class="g2">${F.field(label || 'Gắn deeplink · màn mở khi bấm', sel, { req: true })}${p2f}</div>`
     + (custom ? F.field('Deeplink', F.text(ns, 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true, help: 'Bắt đầu bằng <span class="kbd">mymobifone://</span>, không có khoảng trắng; App cần hỗ trợ đường dẫn này.' })
-      : `<div class="small muted">Đường dẫn: <span class="kbd">${esc(pushLink({ screen: d.screen, param: d.param }))}</span></div>`);
+      : '');
 };
 act('dl.scr', el => { const d = UI.drafts[el.dataset.ns]; if (!d) return; try { if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); } catch (e) {} const isLink = /^mymobifone:\/\//i.test(d.param || ''); if ((d.screen === 'custom' && !isLink) || (d.screen !== 'custom' && isLink)) d.param = ''; App.render(); });
 const pushTarget = p => p.target.kind === 'seg' ? (DB.get('segments', p.target.segId) || { name: '(đã xóa)' }).name : `Danh sách số thử · ${p.target.list.length} số`;
@@ -8206,7 +8206,7 @@ const Push = {
 const CMP_HELP = {
   title: 'Chiến dịch', intro: 'Tạo chiến dịch gửi <b>App push</b> tới <b>tập khách</b> (Phân khúc) hoặc <b>danh sách số thử</b>, dùng <b>mẫu nội dung</b> có sẵn; khi khách bấm, App mở đúng màn đã chọn (deep link).',
   items: [
-    ['Tạo chiến dịch', ['Bốn phần như form của portal: Mục tiêu · Đối tượng · Nội dung & ưu đãi · Lịch gửi, điều phối & đo lường.', 'Chọn <b>Loại chiến dịch</b> là Triggered (theo sự kiện) thì chọn luôn <b>sự kiện kích hoạt</b> ngay bên cạnh.', 'Chọn <b>Template nội dung</b> để điền sẵn tiêu đề, nội dung, màn mở khi bấm; có thể chỉnh lại cho riêng chiến dịch.', 'Trường gắn nhãn <b>Giai đoạn sau</b> hiển thị để thấy hướng phát triển, chưa nhập được.']],
+    ['Tạo chiến dịch', ['Bốn phần như form của portal: Mục tiêu · Đối tượng · Nội dung & ưu đãi · Lịch gửi (gửi ngay, hẹn giờ, lặp lại, theo sự kiện).', 'Chọn <b>Loại chiến dịch</b> là Triggered (theo sự kiện) thì chọn luôn <b>sự kiện kích hoạt</b> ngay bên cạnh.', 'Chọn <b>Template nội dung</b> để điền sẵn tiêu đề, nội dung, màn mở khi bấm; có thể chỉnh lại cho riêng chiến dịch.', 'Trường gắn nhãn <b>Giai đoạn sau</b> hiển thị để thấy hướng phát triển, chưa nhập được.']],
     ['Trước khi gửi', ['Khi bấm Gửi, hệ thống kiểm tra từng khách: đã dùng App, có mã nhận thông báo, cho phép thông báo, <b>đồng ý nhận tin</b> theo mục đích của chiến dịch (Consent & Quyền riêng tư).', 'Khách không đạt được <b>bỏ qua</b> (cột Chặn) và ghi rõ lý do; số lặp chỉ gửi 1 lần.']],
     ['Sau khi gửi', ['Mỗi số có trạng thái <b>Đã gửi</b>, <b>Lỗi</b> (kèm mã lỗi từ cổng thông báo) hoặc <b>Bỏ qua</b>.', '<b>Gửi lại cho số lỗi</b> chỉ gửi các số đang lỗi, không gửi lại số đã gửi thành công.']]
   ]
@@ -8261,29 +8261,27 @@ const PgCampaigns = {
       + F.field('Mô tả', F.area('cmp', 'desc', d.desc, { rows: 2, ph: 'Mục đích, thông điệp chính của chiến dịch' }))
       + `<div class="g2">${F.field('Mục tiêu', F.select('cmp', 'goal', d.goal, CMP_GOALS, { rerender: true }), { req: true })}${F.field('Nhóm (category)', F.select('cmp', 'cat', d.cat, CMP_CATS, { ph: 'Chọn nhóm' }))}</div>`
       + (() => {
-        const typeF = F.field('Loại chiến dịch', F.select('cmp', 'type', d.type, CMP_TYPES, { rerender: true }), { req: true, help: d.type === 'broadcast' ? 'Gửi một lần cho tập khách, ngay hoặc theo giờ hẹn.' : d.type === 'recurring' ? 'Gửi lặp lại theo lịch; mỗi lần chạy lấy danh sách tập khách tại thời điểm đó.' : 'Gửi tự động cho từng khách ngay khi khách phát sinh sự kiện đã chọn.' });
+        const typeF = F.field('Loại chiến dịch', F.select('cmp', 'type', d.type, CMP_TYPES, { rerender: true }), { req: true });
         const ownF = F.field('Người phụ trách (owner)', F.text('cmp', 'owner', d.owner, { ph: 'marketing@mobifone.vn' }));
-        const evF = F.field('Sự kiện kích hoạt', F.select('cmp', 'ev', d.ev, SEG_EVS().map(e => [e.key, e.label]), { ph: 'Chọn sự kiện', bad: bad.has('ev') }), { req: true, help: 'Chiến dịch tự gửi khi khách phát sinh sự kiện này (từ danh mục Sự kiện).' });
+        const evF = F.field('Sự kiện kích hoạt', F.select('cmp', 'ev', d.ev, SEG_EVS().map(e => [e.key, e.label]), { ph: 'Chọn sự kiện', bad: bad.has('ev') }), { req: true });
         return d.type === 'triggered' ? `<div class="g2">${typeF}${evF}</div><div class="g2">${ownF}<div></div></div>` : `<div class="g2">${typeF}${ownF}</div>`;
       })());
     const s2 = card('2. Đối tượng (audience)', F.field('', F.seg('cmp', 'tk', d.tk, [['seg', 'Phân khúc đích'], ['test', 'Danh sách số thử']], { rerender: true }))
-      + (d.tk === 'seg' ? F.field('Phân khúc đích', F.select('cmp', 'segId', d.segId, segs.map(s => [s.id, `${s.name} · ${fmtNum(s.members.length)} khách`]), { ph: 'Chọn tập khách', rerender: true, bad: bad.has('segId') }), { req: true, help: d.segId ? `Danh sách cập nhật lúc ${fmtDT(DB.get('segments', d.segId).refreshedAt)} · <a data-go="/segments/${d.segId}">Xem tập khách</a>` : 'Tập khách tạo ở màn Phân khúc.' })
+      + (d.tk === 'seg' ? F.field('Phân khúc đích', F.select('cmp', 'segId', d.segId, segs.map(s => [s.id, `${s.name} · ${fmtNum(s.members.length)} khách`]), { ph: 'Chọn tập khách', rerender: true, bad: bad.has('segId') }), { req: true, help: d.segId ? `Danh sách cập nhật lúc ${fmtDT(DB.get('segments', d.segId).refreshedAt)} · <a data-go="/segments/${d.segId}">Xem tập khách</a>` : '' })
         : F.field('Danh sách số thử', `<textarea class="in ${bad.has('list') ? 'bad' : ''}" rows="4" data-bind="cmp:list" placeholder="Mỗi dòng một số, ví dụ 0901234567">${esc(d.list)}</textarea><div class="mt8">${btn('Kiểm tra danh sách', { sm: true, icon: 'shield', act: 'cmp.chk' })}</div>`, { req: true, help: `Tối đa ${PUSH_MAX_TEST} số; số lặp chỉ gửi 1 lần.` + (tgt.err ? ` <span class="late">${esc(tgt.err)}</span>` : tgt.list && tgt.list.length ? ` <span class="ok-ink"><b>✓ ${new Set(tgt.list).size} số hợp lệ</b></span>` : '') }))
-      + `<div class="g2">${F.field('Kiểm tra đồng ý nhận tin theo mục đích', F.select('cmp', 'purpose', d.purpose, DB.all('cPurposes').filter(c => c.status === 'on' && c.channels.includes('App push')).map(c => c.name), { rerender: true }), { req: true, help: 'Tự chọn theo mục tiêu; đổi được nếu cần.' })}${disF('Holdout / control group (%)', disIn('0'), 'Nhóm đối chứng không nhận tin để đo hiệu quả.')}</div>`);
+      + `<div class="g2">${F.field('Kiểm tra đồng ý nhận tin theo mục đích', F.select('cmp', 'purpose', d.purpose, DB.all('cPurposes').filter(c => c.status === 'on' && c.channels.includes('App push')).map(c => c.name), { rerender: true }), { req: true })}${disF('Holdout / control group (%)', disIn('0'), 'Nhóm đối chứng không nhận tin để đo hiệu quả.')}</div>`);
     const s3 = card('3. Nội dung & ưu đãi', F.field('Kênh', `<div class="chips">${CMP_CH.map(([c, on]) => on ? `<span class="chip on">${ic('send', 13)} ${c}</span>` : `<span class="chip dis" title="Giai đoạn sau">${c}</span>`).join('')}</div>`, { req: true, help: 'SMS, ZNS, Email, In-app thuộc giai đoạn sau.' })
       + F.field('Template nội dung', F.select('cmp', 'tplId', d.tplId, tpls.map(t => [t.id, `${t.name} · ${t.code}`]), { ph: 'Chọn mẫu nội dung', bad: bad.has('tplId') }).replace('data-bind', 'data-change="cmp.tpl" data-bind'), { req: true, help: `Mẫu quản lý ở <a data-go="/templates">Mẫu nội dung</a>.${tpl ? ` Đang dùng ${esc(tpl.code)} v${tpl.ver}${edited ? ' · <b>đã chỉnh cho chiến dịch này</b> ' + `<a data-act="cmp.tplreset">Khôi phục theo mẫu</a>` : ''}.` : ''}` })
       + (tpl ? `<div class="cmpc">${F.field(`Tiêu đề <span class="cnt ${d.title.length > PUSH_T ? 'late' : ''}" id="pv_ct">${d.title.length}/${PUSH_T}</span>`, F.text('cmp', 'title', d.title, { bad: bad.has('title') }).replace('data-bind', 'data-pv data-bind'), { req: true })}`
         + F.field(`Nội dung <span class="cnt ${d.body.length > PUSH_B ? 'late' : ''}" id="pv_cb">${d.body.length}/${PUSH_B}</span>`, `<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="3" data-pv data-bind="cmp:body">${esc(d.body)}</textarea>`, { req: true })
-        + deeplinkBlock('cmp', d, bad, 'Màn mở khi bấm (deep link)') + `</div>` : '<div class="muted small mb12">Chọn mẫu để điền tiêu đề, nội dung và màn mở khi bấm.</div>')
+        + deeplinkBlock('cmp', d, bad, 'Màn mở khi bấm (deep link)') + `</div>` : '')
       + `<div class="g2 mt12">${disF('Ưu đãi (offer catalog)', disSel('Chọn ưu đãi'))}${disF('Cách chọn offer', disSel('Cố định'))}</div>`);
     const sched = d.type === 'recurring'
       ? `<div class="g2">${F.field('Tần suất lặp', F.select('cmp', 'freq', d.freq, CMP_FREQ, { rerender: true }), { req: true })}${d.freq === 'week' ? F.field('Thứ', F.select('cmp', 'dow', d.dow, CMP_DOW), { req: true }) : d.freq === 'month' ? F.field('Ngày trong tháng', F.select('cmp', 'dom', d.dom, Array.from({ length: 28 }, (_, i) => String(i + 1))), { req: true }) : '<div></div>'}${F.field('Giờ gửi', F.text('cmp', 'time', d.time, { type: 'time', bad: bad.has('time') }), { req: true })}<div></div>${F.field('Ngày bắt đầu', F.text('cmp', 'start', d.start, { type: 'date', bad: bad.has('start') }), { req: true })}${F.field('Ngày kết thúc', F.text('cmp', 'end', d.end, { type: 'date', bad: bad.has('end') }), { help: 'Để trống nếu chạy đến khi tạm dừng.' })}</div>`
       : d.type === 'triggered'
         ? `<div class="g2">${F.field('Gửi sau sự kiện (phút)', F.text('cmp', 'delay', d.delay, { type: 'number', min: 0, bad: bad.has('delay') }), { req: true, help: '0 = gửi ngay.' })}${F.field('Mỗi khách nhận tối đa', F.select('cmp', 'cap', d.cap, [['once', '1 lần trong cả chiến dịch'], ['daily', '1 lần mỗi ngày']]), { req: true })}${F.field('Hiệu lực từ', F.text('cmp', 'start', d.start, { type: 'date', bad: bad.has('start') }), { req: true })}${F.field('Hiệu lực đến', F.text('cmp', 'end', d.end, { type: 'date', bad: bad.has('end') }), { help: 'Để trống nếu chạy đến khi tạm dừng.' })}</div>`
         : F.field('Thời điểm gửi', `${F.seg('cmp', 'mode', d.mode, [['now', 'Gửi ngay'], ['later', 'Hẹn giờ']], { rerender: true })}${d.mode === 'later' ? `<div class="mt8" style="max-width:260px">${F.text('cmp', 'at', d.at, { type: 'datetime-local', bad: bad.has('at') })}</div>` : ''}`, { req: true });
-    const s4 = card('4. Lịch gửi, điều phối & đo lường', sched
-      + `<div class="g2">${disF('Ngân sách (VND)', disIn('0'))}${disF('Ưu tiên (thấp = cao)', disIn('5'))}${disF('Trần tần suất / người / ngày', disIn('Không giới hạn'))}${disF('Attribution window (giờ)', disIn('72'))}</div>`
-      + disF('Sự kiện chuyển đổi', disSel('Chọn sự kiện'), 'Đo chuyển đổi đầy đủ thuộc ANA_010, giai đoạn sau.'));
+    const s4 = card('4. Lịch gửi', sched);
     return pageHead(ex ? 'Sửa chiến dịch' : 'Tạo chiến dịch', 'Chọn mục tiêu, đối tượng, mẫu nội dung và thời điểm gửi App push', '', '', { crumb: [['Chiến dịch', '/campaigns'], ex ? ex.name : 'Tạo chiến dịch'] })
       + (e ? `<div class="mb16">${note('err', `<span class="code">${e.code}</span>${esc(e.msg)}`)}</div>` : '')
       + `<div class="sgw1"><div>${s1}${s2}${s3}${s4}<div class="row" style="gap:8px;justify-content:flex-end">${btn('Hủy', { go: ex ? '/campaigns/' + ex.id : '/campaigns' })}${btn('Lưu nháp', { icon: 'save', act: 'cmp.save', data: { m: 'draft' } })}${btn(d.type !== 'broadcast' ? 'Kích hoạt' : d.mode === 'later' ? 'Lên lịch gửi' : 'Gửi', { kind: 'pri', icon: d.type !== 'broadcast' ? 'play' : 'send', act: 'cmp.save', data: { m: 'send' } })}</div></div></div>`;
@@ -8319,7 +8317,7 @@ function cmpDrawer(p, q) {
   else body = `<div class="pdw1"><div>${sec('1. Mục tiêu', kv([['Mã', `<span class="mono">${esc(p.code)}</span>`], ['Mục tiêu', esc(p.goal)], ['Nhóm', esc(p.category || '—')], ['Loại', esc(cmpTypeL(p.type))], ['Người phụ trách', esc(p.owner || '—')], ['Mô tả', esc(p.desc || '—')]]))}
       ${sec('2. Đối tượng', kv([['Phân khúc đích', esc(pushTarget(p)) + (p.target.kind === 'seg' ? ` · <a data-go="/segments/${p.target.segId}">Xem tập khách</a>` : '')], ['Mục đích đồng ý nhận tin', esc(p.purpose)], ['Holdout', PHASE2]]))}
       ${sec('3. Nội dung', kv([['Kênh', 'Push'], ['Template', tpl ? `<a data-go="/templates/${tpl.id}">${esc(tpl.name)}</a> · ${esc(tpl.code)}` : '—'], ['Tiêu đề', esc(p.title)], ['Nội dung', esc(p.body)], ['Deep link', `<span class="kbd">${esc(pushLink(p.link))}</span>`], ['Ưu đãi', PHASE2]]))}
-      ${sec('4. Lịch gửi & đo lường', kv([[p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Kích hoạt' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · ${p.trg.cap === 'daily' ? 'mỗi khách tối đa 1 lần/ngày' : 'mỗi khách tối đa 1 lần'} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.status === 'scheduled' ? 'Hẹn ' + fmtDT(p.sendAt) : '—'], ['Ngân sách, ưu tiên, trần tần suất, đo chuyển đổi', PHASE2], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`]]))}</div></div>`;
+      ${sec('4. Lịch gửi & đo lường', kv([[p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Kích hoạt' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · ${p.trg.cap === 'daily' ? 'mỗi khách tối đa 1 lần/ngày' : 'mỗi khách tối đa 1 lần'} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.status === 'scheduled' ? 'Hẹn ' + fmtDT(p.sendAt) : '—'], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`]]))}</div></div>`;
   const T = [['res', 'Kết quả'], ['rcp', 'Người nhận', R.length], ['cfg', 'Cấu hình'], ['hist', 'Lịch sử']];
   let foot = '';
   if (p.status === 'draft') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } });
@@ -8429,7 +8427,7 @@ const tplSt = t => t.status === 'on' ? st('Đang dùng', 'ok') : st('Ngừng dù
 const TPL_HELP = {
   title: 'Mẫu nội dung', intro: 'Mẫu thông báo App push dùng lại cho nhiều chiến dịch: tiêu đề, nội dung và màn mở khi khách bấm (deep link).',
   items: [
-    ['Tạo mẫu', ['Nhập tên, mục tiêu, tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự) và <b>gắn deeplink</b>: chọn màn có sẵn trong App hoặc <b>Deeplink tùy chỉnh</b> (dạng mymobifone://…).', 'Số ký tự hiện ngay cạnh tiêu đề, nội dung khi gõ.']],
+    ['Tạo mẫu', ['Nhập tên, mục tiêu, tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự) và <b>deeplink</b>: nhập đường dẫn màn mở khi khách bấm (dạng mymobifone://…).', 'Số ký tự hiện ngay cạnh tiêu đề, nội dung khi gõ.']],
     ['Dùng mẫu', ['Khi tạo chiến dịch, chọn mẫu ở phần <b>Nội dung & ưu đãi</b>; nội dung được điền sẵn và có thể chỉnh riêng cho chiến dịch.', 'Sửa mẫu không làm thay đổi chiến dịch đã gửi. Mẫu ngừng dùng không chọn được khi tạo chiến dịch mới.']],
     ['Kênh khác', ['Mẫu SMS, ZNS, Email, In-app thuộc giai đoạn sau.']]
   ]
@@ -8468,7 +8466,7 @@ function tplDrawer(t, q) {
     foot: btn('Sửa', { icon: 'edit', act: 'tpl.edit', data: { id: t.id }, kind: 'pri' }) });
 }
 function openTpl(t) {
-  UI.drafts.tpl = t ? { _id: t.id, code: t.code, name: t.name, goal: t.goal, title: t.title, body: t.body, screen: t.link.screen, param: t.link.param || '' } : { _id: null, code: '', name: '', goal: 'Bán gói data', title: '', body: '', screen: 'home', param: '' };
+  UI.drafts.tpl = t ? { _id: t.id, code: t.code, name: t.name, goal: t.goal, title: t.title, body: t.body, screen: 'custom', param: pushLink(t.link) } : { _id: null, code: '', name: '', goal: 'Bán gói data', title: '', body: '', screen: 'custom', param: '' };
   UI.errs.tpl = null;
   Modal.open({ size: 'md', sticky: true, render: () => {
     const d = UI.drafts.tpl; const e = UI.errs.tpl; const bad = new Set(e ? e.f : []); const scr = pushScr(d.screen);
@@ -8478,7 +8476,7 @@ function openTpl(t) {
       + `<div class="g2">${F.field('Kênh', `<div class="chips">${CMP_CH.map(([c, on]) => on ? `<span class="chip on">${c}</span>` : `<span class="chip dis" title="Giai đoạn sau">${c}</span>`).join('')}</div>`, { req: true })}${F.field('Mục tiêu', F.select('tpl', 'goal', d.goal, CMP_GOALS))}</div>`
       + F.field(`Tiêu đề <span class="cnt ${d.title.length > PUSH_T ? 'late' : ''}" id="pv_ct">${d.title.length}/${PUSH_T}</span>`, F.text('tpl', 'title', d.title, { bad: bad.has('title'), ph: 'Ví dụ: Data 46GB chỉ 90.000 đ/tháng' }).replace('data-bind', 'data-pv data-bind'), { req: true })
       + F.field(`Nội dung <span class="cnt ${d.body.length > PUSH_B ? 'late' : ''}" id="pv_cb">${d.body.length}/${PUSH_B}</span>`, `<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="3" data-pv data-bind="tpl:body" placeholder="Nội dung ngắn gọn, nêu lợi ích cho khách">${esc(d.body)}</textarea>`, { req: true })
-      + `<div class="dlk">${deeplinkBlock('tpl', d, bad, 'Gắn deeplink · màn mở khi bấm')}</div>`
+      + `<div class="dlk">${F.field('Deeplink · màn mở khi bấm', F.text('tpl', 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true })}</div>`
       + `</div></div>`,
       foot: btn('Hủy', { act: 'modal.close' }) + btn(t ? 'Lưu mẫu' : 'Tạo mẫu', { kind: 'pri', icon: 'save', act: 'tpl.save' }) };
   } });
