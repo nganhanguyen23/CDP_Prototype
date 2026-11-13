@@ -4589,6 +4589,7 @@ const Jobs = {
       else { e.status = 'retrying'; e.nextAt = addMin(nowISO(), s ? s.cfg.retryGap : 10); }
     });
     ch = Calc.daily() || ch;
+    ch = this.segSla() || ch;
     if (ch) { DB.save(); if (Auth.user && !Modal.cur && !UI.wiz) App.render(); else if (Auth.user) App.renderTop(); }
   },
   sla() {
@@ -7775,6 +7776,7 @@ const Sim = {
       ${sec('Thời gian thực, từ điển sự kiện, consent', `${row(btn(DB.cfg().rt.slowSrc ? 'Luồng Web: chậm → bình thường' : 'Làm luồng Web mua SIM chậm (RT-01)', { act: 'sim.rtSlow', sm: true }) + btn(DB.cfg().rt.spike ? 'Lưu lượng: đột biến → bình thường' : 'Tạo đột biến lưu lượng (RT-02)', { act: 'sim.rtSpike', sm: true }))}
         ${row(btn('Lỗi tham số tăng cao (SK-10)', { act: 'sim.sk10', sm: true }))}
         <div class="mt12 small muted">Khách đổi đồng ý trên App (gửi sự kiện consent_thay_doi)</div><div class="row mt8 wrap" style="gap:6px">${F.select('sim', 'csP', d.csP || '', DB.all('profiles').filter(p => p.status === 'active' && p.vals.da_dung_app).slice(0, 20).map(p => [p.id, Mask.msisdn(p.msisdn)]), { sm: true })}${F.select('sim', 'csPu', d.csPu || 'Quảng cáo', DB.all('cPurposes').map(x => x.name), { sm: true })}${F.select('sim', 'csCh', d.csCh || 'SMS', ENUMS.kenh_tin, { sm: true })}${F.select('sim', 'csSt', d.csSt || 'Từ chối', ENUMS.dong_y, { sm: true })}${btn('Gửi', { act: 'sim.cs', sm: true, kind: 'pri' })}</div>`)}
+      ${sec('Phân khúc tự cập nhật theo SLA', `<div class="small muted">Tập khách tạo theo điều kiện tự chạy lại khi đến chu kỳ SLA. Tập nhập từ Excel không tự cập nhật.</div><div class="row mt8" style="gap:6px">${F.select('sim', 'segSla', String(d.segSla || segSlaMin()), SEG_SLA_OPTS.map(o => [String(o[0]), o[1]]), { sm: true })}${btn('Áp dụng SLA', { act: 'sim.segsla', sm: true })}</div>${row(btn('Chạy cập nhật theo SLA ngay', { act: 'sim.segrun', sm: true, icon: 'refresh' }))}`)}
       ${sec('Dữ liệu trình diễn', `<div class="small muted">Đưa toàn bộ dữ liệu về trạng thái ban đầu trước mỗi buổi demo.</div>${row(btn('Khôi phục dữ liệu mẫu', { act: 'sim.reset', sm: true, kind: 'danger', icon: 'undo' }))}`)}
     </div>`;
     if (keep) $('.db', el).scrollTop = keep;
@@ -7796,6 +7798,8 @@ act('sim.conn', () => { const s = srcOf(UI.drafts.sim.src); s.connReady = s.conn
 act('sim.errRate', () => { const s = srcOf(UI.drafts.sim.src); s.simErr = s.simErr > 5 ? 0.9 : 12.4; Sim.done(s.simErr > 5 ? 'Lần chạy thử tới sẽ có tỷ lệ lỗi cao (NG-06).' : 'Tỷ lệ lỗi chạy thử về mức bình thường.'); });
 act('sim.fixed', () => { const id = UI.drafts.sim.src; let n = 0; DB.all('errors').filter(e => e.srcId === id && e.kind === 'data').forEach(e => { e.fixed = true; n++; }); Sim.done(n ? `Đã đánh dấu ${n} bản ghi lỗi dữ liệu được sửa tại nguồn; có thể Chạy lại.` : 'Nguồn không có bản ghi lỗi dữ liệu.'); });
 act('sim.temp', () => { const s = srcOf(UI.drafts.sim.src); DB.add('errors', { id: uid('er'), srcId: s.id, at: nowISO(), kind: 'temp', code: s.conn === 'SDK' ? 'SDK-04' : 'KF-05', field: '', reason: 'Mất kết nối khi ghi dữ liệu', record: sampleRecord(s, ''), attempts: 0, nextAt: addMin(nowISO(), s.cfg.retryGap), status: 'waiting', fixed: false, forceFail: s.connReady === false }); Sim.done('Đã phát sinh một bản ghi lỗi tạm thời; hệ thống sẽ tự gửi lại.'); });
+act('sim.segsla', () => { const v = +UI.drafts.sim.segSla; if (v > 0) DB.cfg().segSla = v; Sim.done('Đã đặt SLA cập nhật phân khúc: ' + segSlaLabel().toLowerCase() + '.'); });
+act('sim.segrun', () => { const ch = Jobs.segSla(true); Sim.done(ch ? 'Đã chạy lại điều kiện cho các tập khách đang dùng.' : 'Không có tập khách nào cần cập nhật.'); });
 act('sim.sla', () => { Jobs.sla(); Sim.done('Đã đối chiếu SLA cho các nguồn đang kích hoạt.'); });
 act('sim.retry', () => { DB.all('errors').filter(e => e.kind === 'temp' && e.status !== 'failed').forEach(e => { e.nextAt = nowISO(); e.forceFail = srcOf(e.srcId) && srcOf(e.srcId).connReady === false; }); Jobs.tick(); Sim.done('Đã chạy một vòng gửi lại.'); });
 act('sim.oe', () => { const d = UI.drafts.sim; const r = OwnerEv.process({ type: d.oeType, msisdn: d.oeMsisdn, newSub: d.oeSub.trim() || null }); Sim.done(r.err ? 'Sự kiện sai định dạng (DH-01), đã đưa vào hàng chờ lỗi.' : `Đã xử lý ${OE_T[d.oeType].toLowerCase()} cho số ${Mask.msisdn(r.msisdn)} (${r.result === 'ok' ? r.note : 'DH-02: ' + r.note}).`, r.err || r.result !== 'ok' ? 'warn' : 'ok'); });
@@ -7831,7 +7835,7 @@ act('sim.reset', () => { Modal.confirm({ title: 'Khôi phục dữ liệu mẫu?
 document.addEventListener('DOMContentLoaded', () => App.start());
 
 /* =========================================================
-   Phân khúc – tập khách tĩnh (CDP_010, đợt đầu)
+   Phân khúc – tạo theo điều kiện, nhập Excel, tự cập nhật theo SLA (CDP_010, đợt đầu)
    ========================================================= */
 const SEG_DAY = 86400000;
 const SEG_OPS = {
@@ -7900,11 +7904,11 @@ const Seg = {
 };
 
 const SEG_HELP = {
-  title: 'Phân khúc', intro: 'Tạo <b>tập khách tĩnh</b> theo điều kiện thuộc tính và sự kiện, đặt tên và lưu lại. Tập khách được dùng làm đối tượng gửi App push.',
+  title: 'Phân khúc', intro: 'Tạo tập khách theo điều kiện thuộc tính và sự kiện, đặt tên và lưu lại. Tập khách tự cập nhật theo SLA và được dùng làm đối tượng gửi App push.',
   items: [
     ['Tạo tập khách', ['Nhấn <b>Tạo tập khách</b>, thêm điều kiện theo thuộc tính (ví dụ Loại thuê bao là Trả trước) hoặc theo sự kiện (ví dụ đã nạp tiền ít nhất 1 lần trong 30 ngày).', 'Chọn <b>Tất cả điều kiện</b> (khách phải thỏa mọi điều kiện) hoặc <b>Một trong các điều kiện</b>.', 'Khung <b>Xem trước</b> cập nhật ngay: số khách thỏa điều kiện và số khách nhận được App push (đã dùng App, có mã nhận thông báo, đồng ý nhận tin theo mục đích).']],
-    ['Tập khách tĩnh', ['Danh sách khách được chốt tại thời điểm lưu. Khách mới thỏa điều kiện không tự vào tập; nhấn <b>Cập nhật danh sách</b> để chạy lại điều kiện.', 'Tập khách tự cập nhật (động) và dùng cho Loyalty/Quà tặng thuộc giai đoạn sau.']],
-    ['Nhập từ Excel', ['Nhấn <b>Tải template</b> để lấy file mẫu chuẩn (mã phân khúc, tên, mô tả, số thuê bao), điền danh sách khách rồi nhấn <b>Nhập từ Excel</b>.', 'Mỗi mã phân khúc tạo thành một tập khách; nhiều dòng cùng mã là nhiều thuê bao của tập đó. Số thuê bao phải đã có hồ sơ trên CDP.', 'Hệ thống kiểm tra từng dòng, báo lỗi rõ và cho tải file lỗi. Tập nhập từ file không có điều kiện nên không sửa điều kiện hoặc cập nhật tự động; muốn đổi danh sách thì nhập lại với mã mới.']],
+    ['Tự cập nhật theo SLA', ['Với tập khách tạo theo điều kiện, hệ thống tự chạy lại điều kiện theo chu kỳ SLA: khách mới thỏa điều kiện được thêm vào, khách không còn thỏa được loại ra. Mỗi lần cập nhật được ghi vào <b>Lịch sử</b>.', 'Muốn cập nhật sớm hơn chu kỳ SLA, nhấn <b>Cập nhật danh sách</b> để chạy lại điều kiện ngay.', 'Tập khách nhập từ Excel là danh sách cố định, không tự cập nhật.']],
+    ['Nhập từ Excel', ['Nhấn <b>Tải template</b> để lấy file mẫu chuẩn (mã phân khúc, tên, mô tả, số thuê bao), điền danh sách khách rồi nhấn <b>Nhập từ Excel</b>.', 'Mỗi mã phân khúc tạo thành một tập khách; nhiều dòng cùng mã là nhiều thuê bao của tập đó. Số thuê bao phải đã có hồ sơ trên CDP.', 'Hệ thống kiểm tra từng dòng, báo lỗi rõ và cho tải file lỗi. Tập nhập từ file không có điều kiện nên không sửa điều kiện và không tự cập nhật; muốn đổi danh sách thì nhập lại với mã mới.']],
     ['Dùng tập khách', ['Từ chi tiết tập khách, nhấn <b>Tạo chiến dịch</b> để gửi App push cho tập khách này.']]
   ]
 };
@@ -7981,7 +7985,7 @@ function segDrawer(s, q) {
   const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
   const pushes = DB.all('campaigns').filter(p => p.target.kind === 'seg' && p.target.segId === s.id);
   let body;
-  if (tab === 'members') body = `<div class="small muted mb12">Danh sách chốt lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che.</div>` + dtable('segm_' + s.id, {
+  if (tab === 'members') body = `<div class="small muted mb12">Danh sách cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che.</div>` + dtable('segm_' + s.id, {
     rows: M, pageSize: 10, rowGo: x => '/profiles/' + x.id, chev: false,
     filters: [{ k: 'lt', label: 'Loại thuê bao', opts: ENUMS.loai_tb, fn: (x, v) => pval(x, 'loai_thue_bao') === v }, { k: 'rc', label: 'App push', opts: [['y', 'Nhận được'], ['n', 'Không nhận được']], fn: (x, v) => P3.reach(x, 'Quảng cáo', 'App push').ok === (v === 'y') }],
     cols: [{ h: 'Số thuê bao', r: x => `<span class="mono">${Mask.msisdn(x.msisdn)}</span>` }, { h: 'Loại thuê bao', f: 'lt', r: x => esc(pval(x, 'loai_thue_bao') || '—') }, { h: 'App push', f: 'rc', r: x => { const r = P3.reach(x, 'Quảng cáo', 'App push'); return r.ok ? '<span class="rc ok">✓ Nhận được</span>' : '<span class="rc no">✗ Không nhận được</span>'; } }]
@@ -7989,11 +7993,11 @@ function segDrawer(s, q) {
   else if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else body = (s.imported ? segImpSec(s) : sec('Điều kiện', `<div class="small muted mb8">Lấy khách đáp ứng ${s.logic === 'or' ? '<b>ít nhất một</b>' : '<b>tất cả</b>'} điều kiện</div><div class="sgl ro">${s.conds.map((c, i) => (i ? `<div class="sgj">${s.logic === 'or' ? 'HOẶC' : 'VÀ'}</div>` : '') + `<div class="sgc"><span class="sgk ${c.k === 'ev' ? 'ev' : c.k === 'list' ? 'ls' : ''}">${ic(c.k === 'ev' ? 'n_bolt' : c.k === 'list' ? 'cols_f' : 'n_tag', 13)}${c.k === 'ev' ? 'Sự kiện' : c.k === 'list' ? 'Cấu trúc' : 'Thuộc tính'}</span><span>${Seg.text(c)}</span></div>`).join('')}</div>`))
     + sec('Số khách', mstats([['Số khách trong tập', fmtNum(M.length)]]))
-    + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Tập khách tĩnh · nhập từ file Excel' : 'Tập khách tĩnh · chốt danh sách khi lưu hoặc khi cập nhật'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : ['Phiên bản điều kiện', 'v' + s.ver]]))
+    + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], s.imported ? null : ['Phiên bản điều kiện', 'v' + s.ver]]))
 ;
   const on = s.status === 'Đang hoạt động';
   return drawer({
-    icon: 'n_seg', iconCls: 'purple', title: esc(s.name), sub: `<span class="mono">${esc(s.code)}</span>`, tags: segSt(s) + tag('Tĩnh') + (s.imported ? tag('Nhập từ Excel', 'blue') : ''), closeTo: '/segments', base, tab, w: 760,
+    icon: 'n_seg', iconCls: 'purple', title: esc(s.name), sub: `<span class="mono">${esc(s.code)}</span>`, tags: segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : tag('Tự cập nhật', 'blue')), closeTo: '/segments', base, tab, w: 760,
     tabs: [['info', 'Tổng quan'], ['members', 'Danh sách khách', M.length], ['hist', 'Lịch sử', s.hist.length]], body,
     footLeft: btn(on ? 'Ngừng dùng' : 'Dùng lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' }),
     foot: (s.imported ? '' : btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } })) + btn('Tạo chiến dịch', { kind: 'pri', icon: 'send', act: 'cmp.fromSeg', data: { id: s.id }, disabled: !on, title: on ? '' : 'Tập khách đang ngừng dùng' })
@@ -8001,6 +8005,21 @@ function segDrawer(s, q) {
 }
 
 const segSnapshot = s => { const L = Seg.run(s.conds, s.logic); s.members = L.map(x => x.id); s.reachN = Seg.reach(L, 'Quảng cáo').ok; s.refreshedAt = nowISO(); s.attrs = Seg.attrsOf(s.conds); };
+/* tự cập nhật theo SLA: chu kỳ (phút) lưu ở cấu hình, mặc định 24 giờ; giá trị chính thức do nghiệp vụ chốt */
+const SEG_SLA_OPTS = [[15, '15 phút'], [60, '1 giờ'], [360, '6 giờ'], [1440, '24 giờ']];
+const segSlaMin = () => { const v = +(DB.cfg().segSla || 0); return v > 0 ? v : 1440; };
+const segSlaLabel = () => { const m = segSlaMin(); const o = SEG_SLA_OPTS.find(x => x[0] === m); return 'Mỗi ' + (o ? o[1] : m + ' phút'); };
+Jobs.segSla = function (force) {
+  const sla = segSlaMin(); const now = Date.now(); let n = 0;
+  DB.all('segments').forEach(s => {
+    if (s.imported || s.status !== 'Đang hoạt động') return;
+    if (!force && (now - new Date(s.refreshedAt)) / 60000 < sla) return;
+    const n0 = s.members.length; segSnapshot(s);
+    s.hist.unshift({ at: s.refreshedAt, by: 'Hệ thống CDP', what: `Tự động cập nhật theo SLA · ${n0} → ${s.members.length} khách` });
+    Audit.log('Tự động cập nhật tập khách', s.name, `${n0} → ${s.members.length} khách`, { by: 'Hệ thống CDP' }); n++;
+  });
+  return n > 0;
+};
 act('seg.pv', () => App.render());
 act('seg.cadd', el => { const d = UI.drafts.seg; if (el.dataset.k === 'list') { const LS = SEG_LISTS(); d.conds.push(segListDef((LS.find(a => a.key === 'goi_dang_dung') || LS[0] || {}).key)); App.render(); return; } d.conds.push(el.dataset.k === 'ev' ? { k: 'ev', ev: 'nap_tien', op: 'has', n: 1, days: 30 } : { k: 'attr', a: 'trang_thai_tb', op: '=', v: 'Hoạt động' }); App.render(); });
 act('seg.cdel', el => { const d = UI.drafts.seg; d.conds.splice(+el.dataset.i, 1); App.render(); });
@@ -8248,7 +8267,7 @@ const PgCampaigns = {
         return d.type === 'triggered' ? `<div class="g2">${typeF}${evF}</div><div class="g2">${ownF}<div></div></div>` : `<div class="g2">${typeF}${ownF}</div>`;
       })());
     const s2 = card('2. Đối tượng (audience)', F.field('', F.seg('cmp', 'tk', d.tk, [['seg', 'Phân khúc đích'], ['test', 'Danh sách số thử']], { rerender: true }))
-      + (d.tk === 'seg' ? F.field('Phân khúc đích', F.select('cmp', 'segId', d.segId, segs.map(s => [s.id, `${s.name} · ${fmtNum(s.members.length)} khách`]), { ph: 'Chọn tập khách', rerender: true, bad: bad.has('segId') }), { req: true, help: d.segId ? `Danh sách chốt lúc ${fmtDT(DB.get('segments', d.segId).refreshedAt)} · <a data-go="/segments/${d.segId}">Xem tập khách</a>` : 'Tập khách tạo ở màn Phân khúc.' })
+      + (d.tk === 'seg' ? F.field('Phân khúc đích', F.select('cmp', 'segId', d.segId, segs.map(s => [s.id, `${s.name} · ${fmtNum(s.members.length)} khách`]), { ph: 'Chọn tập khách', rerender: true, bad: bad.has('segId') }), { req: true, help: d.segId ? `Danh sách cập nhật lúc ${fmtDT(DB.get('segments', d.segId).refreshedAt)} · <a data-go="/segments/${d.segId}">Xem tập khách</a>` : 'Tập khách tạo ở màn Phân khúc.' })
         : F.field('Danh sách số thử', `<textarea class="in ${bad.has('list') ? 'bad' : ''}" rows="4" data-bind="cmp:list" placeholder="Mỗi dòng một số, ví dụ 0901234567">${esc(d.list)}</textarea><div class="mt8">${btn('Kiểm tra danh sách', { sm: true, icon: 'shield', act: 'cmp.chk' })}</div>`, { req: true, help: `Tối đa ${PUSH_MAX_TEST} số; số lặp chỉ gửi 1 lần.` + (tgt.err ? ` <span class="late">${esc(tgt.err)}</span>` : tgt.list && tgt.list.length ? ` <span class="ok-ink"><b>✓ ${new Set(tgt.list).size} số hợp lệ</b></span>` : '') }))
       + `<div class="g2">${F.field('Kiểm tra đồng ý nhận tin theo mục đích', F.select('cmp', 'purpose', d.purpose, DB.all('cPurposes').filter(c => c.status === 'on' && c.channels.includes('App push')).map(c => c.name), { rerender: true }), { req: true, help: 'Tự chọn theo mục tiêu; đổi được nếu cần.' })}${disF('Holdout / control group (%)', disIn('0'), 'Nhóm đối chứng không nhận tin để đo hiệu quả.')}</div>`);
     const s3 = card('3. Nội dung & ưu đãi', F.field('Kênh', `<div class="chips">${CMP_CH.map(([c, on]) => on ? `<span class="chip on">${ic('send', 13)} ${c}</span>` : `<span class="chip dis" title="Giai đoạn sau">${c}</span>`).join('')}</div>`, { req: true, help: 'SMS, ZNS, Email, In-app thuộc giai đoạn sau.' })
@@ -9243,7 +9262,7 @@ Object.assign(ERRS, {
   'PK-10': { case: 'Số thuê bao không nhập được', msg: 'Số thuê bao <số> <chi tiết>.' }
 });
 
-const SEG_IMP_MAX = 5000;
+const SEG_IMP_MAX = 3000;
 const SEG_IMP_COLS = [['code', 'Mã phân khúc', 1], ['name', 'Tên phân khúc', 1], ['desc', 'Mô tả'], ['msisdn', 'Số thuê bao', 1]];
 
 /* hiển thị tập khách nhập từ file */
