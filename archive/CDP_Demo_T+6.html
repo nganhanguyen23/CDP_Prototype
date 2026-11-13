@@ -3587,7 +3587,7 @@ const ENUMS = {
 const TYPES = ['Văn bản', 'Số nguyên', 'Số thập phân', 'Đúng/Sai', 'Ngày', 'Ngày giờ', 'Danh mục'];
 const GROUPS = ['Định danh', 'Thông tin thuê bao', 'Thiết bị và App', 'Liên hệ', 'Loại trừ', 'Chuyển vùng quốc tế', 'Gói cước', 'Giá trị thuê bao', 'Mức sử dụng', 'Sử dụng App', 'Loyalty', 'Mua hàng', 'Đồng ý nhận tin', 'Chỉ số tính toán'];
 const SENS = { TT: 'Thông thường', NC: 'Nhạy cảm', NCC: 'Nhạy cảm cao' };
-const CONN = { SDK: 'SDK', API: 'API', KAFKA: 'Kafka', FILE: 'File theo lô' };
+const CONN = { SDK: 'SDK', API: 'API', FILE: 'File theo lô' };
 const SRC_ST = { active: ['Đã kích hoạt', 'ok'], inactive: ['Chưa kích hoạt', 'draft'], paused: ['Tạm dừng', 'warn'] };
 const ATTR_ST = { draft: ['Nháp', 'draft'], review: ['Chờ duyệt', 'warn'], rejected: ['Bị từ chối', 'err'], on: ['Đang dùng', 'ok'], off: ['Ngừng dùng', 'off'] };
 const KIND = { std: 'Thường', custom: 'Thường', calc: 'Tính toán', struct: 'Cấu trúc' };
@@ -4096,9 +4096,9 @@ function slaOver(src, now = new Date()) {
   return (now - last) / 86400000 > 32;
 }
 const srcStatus = s => { const [t, c] = SRC_ST[s.status]; return st(t, c); };
-const CONN_IC = { SDK: ['phone', ''], API: ['link', 'purple'], KAFKA: ['server', 'orange'], FILE: ['file', 'cyan'] };
-const CONN_D = { SDK: 'Sự kiện hành vi gửi từ App, Web qua bộ SDK của CDP', API: 'Hệ thống nguồn gọi API của CDP để gửi dữ liệu', KAFKA: 'Nguồn đẩy message vào topic Kafka, CDP đọc liên tục', FILE: 'Nguồn đặt file CSV theo lô lên SFTP theo lịch giao' };
-const connTag = c => tag(CONN[c], c === 'SDK' ? 'blue' : c === 'API' ? 'purple' : c === 'KAFKA' ? 'orange' : 'cyan');
+const CONN_IC = { SDK: ['phone', ''], API: ['link', 'purple'], FILE: ['file', 'cyan'] };
+const CONN_D = { SDK: 'Sự kiện hành vi gửi từ App, Web qua bộ SDK của CDP', API: 'Hệ thống nguồn gọi API của CDP để gửi dữ liệu', FILE: 'Nguồn đặt file CSV theo lô lên SFTP theo lịch giao' };
+const connTag = c => tag(CONN[c], c === 'SDK' ? 'blue' : c === 'API' ? 'purple' : 'cyan');
 
 /* ---------- đích ánh xạ ---------- */
 const SYS_T = { msisdn: ['Số thuê bao (MSISDN)', 'Văn bản'], sub_id: ['Mã thuê bao (sub_id)', 'Văn bản'], old_sub_id: ['sub_id cũ (đổi chủ)', 'Văn bản'], event_id: ['Mã sự kiện/giao dịch (chống trùng)', 'Văn bản'], occurred_at: ['Thời điểm phát sinh (+07:00)', 'Ngày giờ'], owner_event: ['Loại sự kiện đổi chủ, chuyển mạng', 'Danh mục'], catalog: ['Tên danh mục', 'Văn bản'], catalog_code: ['Mã trong danh mục', 'Văn bản'], catalog_name: ['Tên mã trong danh mục', 'Văn bản'] };
@@ -4625,7 +4625,6 @@ const TZ_L = { '+07:00': 'Giờ Việt Nam (UTC+07:00)', 'Z': 'UTC' };
 function cxDefault(conn, code) {
   const c = code || 'nguon';
   if (conn === 'FILE') return { folder: '/cdp/inbox/' + c, pattern: c.toUpperCase() + '_{YYYYMMDD}.csv', delim: ',', enc: 'UTF-8', header: true };
-  if (conn === 'KAFKA') return { topic: 'cdp.' + c.replace(/_/g, '.'), mfmt: 'JSON', root: '' };
   if (conn === 'SDK') return { android: true, ios: true, web: false };
   return { root: '' };
 }
@@ -4673,8 +4672,6 @@ function srcConnBox(d, s, bad) {
   let b = '';
   if (d.conn === 'FILE') b = `<div class="g2">${F.field('Thư mục trên SFTP', T('folder', { mono: true, ph: '/cdp/inbox/pne_hoa_don' }), { req: true, help: 'Nguồn đặt file vào thư mục này; CDP quét theo lịch giao.' })}${F.field('Mẫu tên file', T('pattern', { mono: true, ph: 'PNE_HOADON_{YYYYMMDD}.csv' }), { req: true, help: '{YYYYMMDD} là ngày dữ liệu; file không đúng mẫu bị bỏ qua và báo lỗi.' })}</div>
       <div class="g3 mt12">${F.field('Ký tự phân cách', F.select('src', 'cfg.cx.delim', cx.delim, DELIM), { req: true })}${F.field('Bảng mã', F.select('src', 'cfg.cx.enc', cx.enc, ENC), { req: true })}${F.field('Dòng tiêu đề', `<div class="row" style="min-height:38px">${F.check('src', 'cfg.cx.header', cx.header, 'Dòng đầu tiên là tên cột')}</div>`)}</div>`;
-  else if (d.conn === 'KAFKA') b = `<div class="g3">${F.field('Topic', T('topic', { mono: true, ph: 'mbf.flowone.package.txn' }), { req: true })}${F.field('Định dạng message', F.select('src', 'cfg.cx.mfmt', cx.mfmt, [['JSON', 'JSON'], ['Avro', 'Avro (có schema registry)']]), { req: true })}${F.field('Đường dẫn tới bản ghi', T('root', { mono: true, ph: 'payload' }), { help: 'Để trống nếu mỗi message là một bản ghi phẳng.' })}</div>
-      <div class="small muted mt8">Nhóm đọc (consumer group): <span class="mono">cdp-${esc(d.code || 'ma_nguon')}</span> · khóa phân vùng do nguồn đặt theo sub_id hoặc số thuê bao.</div>`;
   else if (d.conn === 'API') b = `${kv([['Địa chỉ nhận', `<span class="mono">POST ${SRC_HOST}/api/v1/ingest/${esc(d.code || '{ma_nguon}')}</span>`], ['Xác thực', 'Khóa API (header <span class="mono">x-api-key</span>) cấp sau khi lưu, gửi tới chủ sở hữu']], 'sm')}
       <div class="g2 mt12">${F.field('Đường dẫn tới danh sách bản ghi', T('root', { mono: true, ph: 'data.records' }), { help: 'Để trống nếu nguồn gửi từng bản ghi hoặc mảng ở gốc.' })}<div></div></div>`;
   else b = `${F.field('Nền tảng tích hợp SDK', `<div class="row ${bad.has('cx.plat') ? 'badbox' : ''}" style="gap:18px;min-height:38px">${F.check('src', 'cfg.cx.android', cx.android, 'Android')}${F.check('src', 'cfg.cx.ios', cx.ios, 'iOS')}${F.check('src', 'cfg.cx.web', cx.web, 'Web')}</div>`, { req: true })}
@@ -4690,7 +4687,6 @@ function validateConn(d, id, E, miss, out) {
   }
   const cx = d.cfg.cx || {};
   if (d.conn === 'FILE') { if (!String(cx.folder || '').trim()) { miss.push('Thư mục trên SFTP'); E.push({ field: 'cx.folder' }); } if (!String(cx.pattern || '').trim()) { miss.push('Mẫu tên file'); E.push({ field: 'cx.pattern' }); } }
-  if (d.conn === 'KAFKA' && !String(cx.topic || '').trim()) { miss.push('Topic'); E.push({ field: 'cx.topic' }); }
   if (d.conn === 'SDK' && !cx.android && !cx.ios && !cx.web) { miss.push('Nền tảng tích hợp SDK'); E.push({ field: 'cx.plat' }); }
 }
 
@@ -4769,10 +4765,9 @@ function connKv(s) {
   const cx = s.cfg.cx || {}; const key = '••••••••' + (s.code || 'x').split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 65536, 7).toString(16).padStart(4, '0');
   const rows = [['Mã nguồn', `<span class="mono">${esc(s.code)}</span>`]];
   if (s.conn === 'FILE') rows.push(['Thư mục SFTP', `<span class="mono">${esc(cx.folder)}</span>`], ['Mẫu tên file', `<span class="mono">${esc(cx.pattern)}</span>`], ['Đọc file', `${esc((DELIM.find(x => x[0] === cx.delim) || [, cx.delim])[1])} · ${esc(cx.enc)} · ${cx.header ? 'có dòng tiêu đề' : 'không có dòng tiêu đề'}`]);
-  if (s.conn === 'KAFKA') rows.push(['Topic', `<span class="mono">${esc(cx.topic)}</span>`], ['Định dạng message', esc(cx.mfmt)], ['Nhóm đọc', `<span class="mono">cdp-${esc(s.code)}</span>`]);
   if (s.conn === 'API') rows.push(['Địa chỉ nhận', `<span class="mono">POST ${SRC_HOST}/api/v1/ingest/${esc(s.code)}</span>`], ['Khóa API', `<span class="mono">${key}</span> <span class="small muted">· cấp ${fmtDT(s.createdAt)}</span>`]);
   if (s.conn === 'SDK') rows.push(['Nền tảng', ['android', 'ios', 'web'].filter(p => cx[p]).map(p => ({ android: 'Android', ios: 'iOS', web: 'Web' })[p]).join(', ')], ['Khóa SDK', `<span class="mono">${key}</span> <span class="small muted">· cấp ${fmtDT(s.createdAt)}</span>`]);
-  if ((s.conn === 'API' || s.conn === 'KAFKA') && cx.root) rows.push(['Đường dẫn tới bản ghi', `<span class="mono">${esc(cx.root)}</span>`]);
+  if (s.conn === 'API' && cx.root) rows.push(['Đường dẫn tới bản ghi', `<span class="mono">${esc(cx.root)}</span>`]);
   return kv(rows);
 }
 act('src.rekey', el => { const s = srcOf(el.dataset.id); Audit.log('Cấp lại khóa kết nối', s.name, ''); DB.save(); toast(`Đã cấp khóa mới và gửi email cho chủ sở hữu ${esc(owner(s.ownerId).name)}. Khóa cũ hết hiệu lực sau 24 giờ.`); });
@@ -5069,7 +5064,7 @@ function evWizard() {
       + `<div class="g2">${F.field('Tên hiển thị', F.text('ev', 'label', d.label, { ph: 'Ví dụ: Xem chi tiết gói cước', bad: bad.has('label'), rerender: true }), { req: true })}${F.field('Tên kỹ thuật', F.text('ev', 'key', d.key, { mono: true, ph: 'xem_chi_tiet_goi', bad: bad.has('key'), disabled: !!e && (e.status === 'on' || e.status === 'off') }), { req: true, help: e ? 'Không đổi được sau khi đã áp dụng.' : 'Tự tạo từ tên hiển thị; đây là tên App, Web, hệ thống nguồn dùng khi gửi.' })}</div>`
       + F.field('Phát sinh khi nào (định nghĩa)', F.area('ev', 'desc', d.desc, { rows: 2, ph: 'Ví dụ: Khách mở trang chi tiết một gói cước trên App (ghi khi trang hiển thị xong).', bad: bad.has('desc') }), { req: true, help: 'Mô tả chính xác thời điểm ghi sự kiện để mọi nguồn hiểu giống nhau.' })
       + `<div class="g2">${F.field('Đầu mối chịu trách nhiệm', F.select('ev', 'ownerId', d.ownerId, DB.all('owners').map(o => [o.id, `${o.name} – ${o.unit}`]), { ph: '— Chọn đầu mối —', bad: bad.has('ownerId') }), { req: true, help: 'Nhận cảnh báo khi sự kiện có tỷ lệ lỗi cao.' })}<div></div></div>`
-      + F.field(`Nguồn gửi <span class="small muted" style="font-weight:400">· đã chọn ${d.srcs.length}</span>`, `<div class="evsrc ${bad.has('srcs') ? 'bad' : ''}">${srcOpts.map(s => `<label class="chkl"><input type="checkbox" data-act="ev.src" data-id="${s.id}" ${d.srcs.includes(s.id) ? 'checked' : ''}><span>${esc(s.name)}</span>${connTag(s.conn)}${s.conn !== 'SDK' && d.srcs.includes(s.id) && !mapped.some(x => x.id === s.id) ? '<span class="small late" title="Nguồn chưa ánh xạ cột nào vào sự kiện này">chưa ánh xạ</span>' : ''}</label>`).join('')}</div>`, { req: true, help: 'Chỉ nguồn được chọn mới được gửi sự kiện này. Nguồn SDK gửi theo tên kỹ thuật; nguồn API, Kafka, File cần ánh xạ cột vào sự kiện ở Nguồn dữ liệu › Cấu hình nguồn.' })
+      + F.field(`Nguồn gửi <span class="small muted" style="font-weight:400">· đã chọn ${d.srcs.length}</span>`, `<div class="evsrc ${bad.has('srcs') ? 'bad' : ''}">${srcOpts.map(s => `<label class="chkl"><input type="checkbox" data-act="ev.src" data-id="${s.id}" ${d.srcs.includes(s.id) ? 'checked' : ''}><span>${esc(s.name)}</span>${connTag(s.conn)}${s.conn !== 'SDK' && d.srcs.includes(s.id) && !mapped.some(x => x.id === s.id) ? '<span class="small late" title="Nguồn chưa ánh xạ cột nào vào sự kiện này">chưa ánh xạ</span>' : ''}</label>`).join('')}</div>`, { req: true, help: 'Chỉ nguồn được chọn mới được gửi sự kiện này. Nguồn SDK gửi theo tên kỹ thuật; nguồn API, File cần ánh xạ cột vào sự kiện ở Nguồn dữ liệu › Cấu hình nguồn.' })
       + (lost.length ? note('warn', `Nguồn ${lost.map(s => `<b>${esc(s.name)}</b>`).join(', ')} đang ánh xạ cột vào sự kiện này. Bỏ chọn thì bản ghi sự kiện từ nguồn đó bị từ chối (SK-08).`) : '')
       + (nomap.length ? note('info', `Nguồn ${nomap.map(s => `<b>${esc(s.name)}</b>`).join(', ')} chưa ánh xạ cột nào vào sự kiện này. Sau khi áp dụng, vào Nguồn dữ liệu › Cấu hình nguồn để ánh xạ.`) : '')
       + simNote;
