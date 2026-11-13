@@ -766,6 +766,13 @@ body.is-login{min-width:0}
 .evsrc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-height:240px;overflow:auto;background:#fff}
 .evsrc.bad{border-color:#ff4d4f}
 .evsrc .chkl{padding:6px 0;font-size:13.5px}.evsrc .chkl span:first-of-type{flex:1;min-width:0}
+.lnk{color:var(--pri);cursor:pointer;text-decoration:none}.lnk:hover{text-decoration:underline}
+.badbox{outline:1px solid #e14f62;outline-offset:4px;border-radius:6px}
+.btn.link.late{color:#c5283d}
+tr.vmrow td{padding:10px 12px}
+.modal .mb>*{flex-shrink:0}
+.sfrow2.wsrc .g{grid-template-columns:minmax(140px,1fr) 130px 170px auto}
+.sfhead{padding:0 0 2px;border-bottom:0}
 </style></head>
 <body><div id="root"></div>
 <script>
@@ -777,7 +784,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANcAAABBCAIAAADNIKa8
    CDP – Nền tảng dữ liệu khách hàng · bản demo
    Lõi ứng dụng: tiện ích, kho dữ liệu, phân quyền, điều hướng
    ========================================================= */
-const APP = { key: 'cdp_mbf_data_v2', sessKey: 'cdp_mbf_session_v2', schema: 18, name: 'CDP', full: 'Nền tảng dữ liệu khách hàng' };
+const APP = { key: 'cdp_mbf_data_v2', sessKey: 'cdp_mbf_session_v2', schema: 19, name: 'CDP', full: 'Nền tảng dữ liệu khách hàng' };
 
 /* ---------- tiện ích ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3580,7 +3587,7 @@ const ENUMS = {
 const TYPES = ['Văn bản', 'Số nguyên', 'Số thập phân', 'Đúng/Sai', 'Ngày', 'Ngày giờ', 'Danh mục'];
 const GROUPS = ['Định danh', 'Thông tin thuê bao', 'Thiết bị và App', 'Liên hệ', 'Loại trừ', 'Chuyển vùng quốc tế', 'Gói cước', 'Giá trị thuê bao', 'Mức sử dụng', 'Sử dụng App', 'Loyalty', 'Mua hàng', 'Đồng ý nhận tin', 'Chỉ số tính toán'];
 const SENS = { TT: 'Thông thường', NC: 'Nhạy cảm', NCC: 'Nhạy cảm cao' };
-const CONN = { SDK: 'SDK', API: 'API', FILE: 'File theo lô' };
+const CONN = { SDK: 'SDK', API: 'API', KAFKA: 'Kafka', FILE: 'File theo lô' };
 const SRC_ST = { active: ['Đã kích hoạt', 'ok'], inactive: ['Chưa kích hoạt', 'draft'], paused: ['Tạm dừng', 'warn'] };
 const ATTR_ST = { draft: ['Nháp', 'draft'], review: ['Chờ duyệt', 'warn'], rejected: ['Bị từ chối', 'err'], on: ['Đang dùng', 'ok'], off: ['Ngừng dùng', 'off'] };
 const KIND = { std: 'Thường', custom: 'Thường', calc: 'Tính toán', struct: 'Cấu trúc' };
@@ -3733,11 +3740,11 @@ const Seed = {
     add('s_app', 'App My MobiFone – SDK', 'SDK', 'o_app', 'Hành vi trên App, consent, push token, thiết bị, gói và dung lượng còn lại khi đăng nhập (OCSGW).', RT, [M('event_id', 'Văn bản', 'sys:event_id'), M('anonymous_id', 'Văn bản', 'attr:ma_an_danh'), M('device_id', 'Văn bản', 'attr:ma_thiet_bi'), M('session_id', 'Văn bản', 'attr:ma_phien', false), M('msisdn', 'Văn bản', 'sys:msisdn', false), M('event_time', 'Ngày giờ', 'sys:occurred_at'), M('os', 'Danh mục', 'attr:he_dieu_hanh', false), M('app_version', 'Văn bản', 'attr:phien_ban_app', false), M('push_token', 'Văn bản', 'attr:push_token', false)], { lastRecvAt: minsAgo(0) });
     add('s_web', 'Web mua SIM – SDK', 'SDK', 'o_web', 'Các bước mua SIM: chọn số, thêm giỏ, thanh toán; đơn hàng và số liên hệ.', RT, [M('event_id', 'Văn bản', 'sys:event_id'), M('anonymous_id', 'Văn bản', 'attr:ma_an_danh'), M('event_time', 'Ngày giờ', 'sys:occurred_at'), M('step', 'Danh mục', 'evt:mua_sim.buoc'), M('cart_id', 'Văn bản', 'arr:don_hang_mua_sim.ma_gio_hang'), M('order_status', 'Danh mục', 'arr:don_hang_mua_sim.trang_thai_don', false), M('contact_phone', 'Văn bản', 'arr:don_hang_mua_sim.so_lien_he', false)], { lastRecvAt: minsAgo(2) });
     add('s_core', 'Core My MobiFone – thông tin thuê bao', 'SDK', 'o_app', 'Thông tin thuê bao lấy từ Consolidate khi khách đăng nhập App; chỉ có với thuê bao đã đăng nhập.', RT, [M('msisdn', 'Văn bản', 'sys:msisdn'), M('sub_id', 'Văn bản', 'sys:sub_id'), M('phone_type', 'Danh mục', 'attr:loai_thue_bao'), M('phone_status', 'Danh mục', 'attr:trang_thai_tb'), M('updated_date', 'Ngày', 'attr:ngay_doi_trang_thai', false), M('active_date', 'Ngày', 'attr:ngay_kich_hoat'), M('province_id', 'Danh mục', 'attr:tinh_thanh', false), M('district_id', 'Văn bản', 'attr:quan_huyen', false), M('age', 'Danh mục', 'attr:nhom_tuoi', false), M('sex', 'Danh mục', 'attr:gioi_tinh', false), M('id_number', 'Văn bản', 'attr:so_cccd', false), M('standardization_status', 'Danh mục', 'attr:trang_thai_chuan_hoa', false), M('main_balance', 'Số thập phân', 'attr:so_du_tk_chinh', false)], { lastRecvAt: minsAgo(1) });
-    add('s_flow_goi', 'FlowOne – gói đang dùng', 'FILE', 'o_flow', 'Danh sách gói đang dùng (gói nền và gói bổ sung) của toàn bộ thuê bao.', D('03:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('package_code', 'Văn bản', 'arr:goi_dang_dung.ma_goi'), M('package_name', 'Văn bản', 'arr:goi_dang_dung.ten_goi', false), M('package_type', 'Danh mục', 'arr:goi_dang_dung.loai_goi'), M('reg_date', 'Ngày', 'arr:goi_dang_dung.ngay_dang_ky'), M('expire_date', 'Ngày', 'arr:goi_dang_dung.ngay_het_han'), M('is_base', 'Đúng/Sai', 'attr:goi_nen', false)], { lastRecvAt: todayAt('02:12') });
+    add('s_flow_goi', 'FlowOne – gói đang dùng', 'FILE', 'o_flow', 'Danh sách gói đang dùng (gói nền và gói bổ sung) của toàn bộ thuê bao.', D('03:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('package_code', 'Văn bản', 'arr:goi_dang_dung.ma_goi'), M('package_name', 'Văn bản', 'arr:goi_dang_dung.ten_goi', false), M('package_type', 'Danh mục', 'arr:goi_dang_dung.loai_goi'), M('reg_date', 'Ngày', 'arr:goi_dang_dung.ngay_dang_ky'), M('expire_date', 'Ngày', 'arr:goi_dang_dung.ngay_het_han'), M('base_package_name', 'Văn bản', 'attr:goi_nen', false)], { lastRecvAt: todayAt('02:12') });
     add('s_flow_gd', 'FlowOne – giao dịch gói', 'FILE', 'o_flow', 'Giao dịch mua, gia hạn, mua thêm, hủy gói qua mọi kênh; giao dịch thất bại kèm lý do.', M5, [M('msisdn', 'Văn bản', 'sys:msisdn'), M('trans_id', 'Văn bản', 'evt:mua_goi.ma_giao_dich'), M('package_code', 'Văn bản', 'evt:mua_goi.ma_goi'), M('action', 'Danh mục', 'evt:mua_goi.loai'), M('channel', 'Danh mục', 'evt:mua_goi.kenh'), M('price', 'Số thập phân', 'evt:mua_goi.gia'), M('result', 'Danh mục', 'evt:mua_goi.ket_qua'), M('trans_time', 'Ngày giờ', 'sys:occurred_at')], { lastRecvAt: minsAgo(3) });
     add('s_pay', 'PaymentGW – giao dịch nạp tiền', 'FILE', 'o_pay', 'Giao dịch nạp tiền, hủy/hoàn tiền gần tức thời.', M5, [M('msisdn', 'Văn bản', 'sys:msisdn'), M('trans_id', 'Văn bản', 'evt:nap_tien.ma_giao_dich'), M('amount', 'Số thập phân', 'evt:nap_tien.so_tien'), M('channel', 'Danh mục', 'evt:nap_tien.kenh'), M('result', 'Danh mục', 'evt:nap_tien.ket_qua'), M('trans_time', 'Ngày giờ', 'sys:occurred_at')], { lastRecvAt: minsAgo(4) });
     add('s_evc', 'Evoucher – lịch sử nạp tiền', 'FILE', 'o_pay', 'Lịch sử nạp tiền theo loại thẻ (vật lý, điện tử) hằng ngày.', D('04:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('trans_id', 'Văn bản', 'evt:nap_tien.ma_giao_dich'), M('amount', 'Số thập phân', 'evt:nap_tien.so_tien'), M('card_type', 'Danh mục', 'evt:nap_tien.loai_the'), M('payer_msisdn', 'Văn bản', 'evt:nap_tien.so_nap_ho', false), M('trans_time', 'Ngày giờ', 'sys:occurred_at')], { status: 'paused', lastRecvAt: minsAgo(60 * 50), pausedAt: minsAgo(60 * 48), pauseNote: 'Tạm dừng để Evoucher bổ sung cột kênh nạp' });
-    add('s_pne', 'PNE – hóa đơn, nợ cước', 'FILE', 'o_pne', 'Hóa đơn, nợ cước, hạn thanh toán và danh sách thanh toán của thuê bao trả sau.', D('05:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('bill_cycle', 'Văn bản', 'attr:han_thanh_toan', false), M('debt_amount', 'Số thập phân', 'attr:no_cuoc'), M('due_date', 'Ngày', 'attr:han_thanh_toan')], { lastRecvAt: todayAt('04:41') });
+    add('s_pne', 'PNE – hóa đơn, nợ cước', 'FILE', 'o_pne', 'Hóa đơn, nợ cước, hạn thanh toán và danh sách thanh toán của thuê bao trả sau.', D('05:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('debt_amount', 'Số thập phân', 'attr:no_cuoc'), M('due_date', 'Ngày', 'attr:han_thanh_toan')], { lastRecvAt: todayAt('04:41') });
     add('s_vas', 'Vasgate – dịch vụ GTGT', 'FILE', 'o_vas', 'Dịch vụ giá trị gia tăng đang dùng.', D('03:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('service_code', 'Văn bản', 'arr:dich_vu_gtgt.ma_dich_vu'), M('reg_date', 'Ngày', 'arr:dich_vu_gtgt.ngay_dang_ky'), M('cancel_date', 'Ngày', 'arr:dich_vu_gtgt.ngay_huy', false)], { lastRecvAt: minsAgo(60 * 52) });
     add('s_bd', 'BigData – ARPU', 'FILE', 'o_bd', 'ARPU 3 tháng, 6 tháng của thuê bao.', MO(5), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('arpu_3m', 'Số thập phân', 'attr:arpu_3t'), M('arpu_6m', 'Số thập phân', 'attr:arpu_6t')], { lastRecvAt: minsAgo(60 * 24 * 28) });
     add('s_tc', 'TCQLKH – đổi chủ, thu hồi, cấp lại, chuyển mạng', 'FILE', 'o_tc', 'Sự kiện đổi chủ, thu hồi, cấp lại, đổi SIM và chuyển mạng giữ số.', M5, [M('event_type', 'Danh mục', 'sys:owner_event'), M('msisdn', 'Văn bản', 'sys:msisdn'), M('old_sub_id', 'Văn bản', 'sys:old_sub_id', false), M('new_sub_id', 'Văn bản', 'sys:sub_id', false), M('effective_time', 'Ngày giờ', 'sys:occurred_at')], { lastRecvAt: minsAgo(3) });
@@ -3749,6 +3756,7 @@ const Seed = {
     add('s_loy', 'Loyalty – hạng, điểm, kết quả cấp quà', 'SDK', 'o_loy', 'Hạng hội viên, số điểm hiện có, kết quả cấp quà qua SDK.', RT, [M('msisdn', 'Văn bản', 'sys:msisdn'), M('tier', 'Danh mục', 'attr:hang_hoi_vien'), M('points', 'Số nguyên', 'attr:diem_hien_co'), M('event_time', 'Ngày giờ', 'sys:occurred_at')], { lastRecvAt: minsAgo(6) });
     add('s_loy_qua', 'Loyalty – trạng thái quà, danh mục quà', 'FILE', 'o_loy', 'Trạng thái quà (đã cấp, nhận, đổi, dùng); danh mục quà và số lượng còn.', M5, [M('msisdn', 'Văn bản', 'sys:msisdn'), M('gift_code', 'Văn bản', 'arr:qua_da_nhan.ma_qua'), M('gift_status', 'Danh mục', 'arr:qua_da_nhan.trang_thai'), M('update_time', 'Ngày giờ', 'arr:qua_da_nhan.thoi_diem')], { lastRecvAt: minsAgo(4) });
     add('s_loy_ls', 'Loyalty – lịch sử cộng/đổi điểm', 'FILE', 'o_loy', 'Lịch sử cộng/đổi điểm và quà đã nhận 12 tháng.', D('03:00'), [M('msisdn', 'Văn bản', 'sys:msisdn'), M('ma_giao_dich', 'Văn bản', 'evt:loyalty_point.ma_giao_dich'), M('so_diem', 'Số nguyên', 'evt:loyalty_point.so_diem'), M('loai', 'Danh mục', 'evt:loyalty_point.loai'), M('thoi_diem', 'Ngày giờ', 'sys:occurred_at')], { status: 'inactive', activatedAt: null, lastRecvAt: null, createdAt: minsAgo(60 * 3), simErr: 1.2 });
+    S.forEach(s => srcNorm(s));
     S.forEach(s => { s.versions = [{ v: 1, at: s.createdAt, by: s.createdBy, note: 'Khai báo nguồn', cfg: clone(s.cfg), schedule: clone(s.schedule) }]; });
     // lịch sử chạy thử
     S.filter(s => s.status !== 'inactive').forEach(s => { const n = 1000, bad = Math.round(n * s.simErr / 100); s.tests.push({ id: uid('ts'), at: addMin(s.createdAt, 40), by: 'Phạm Quốc Huy', ver: 1, sample: n, valid: n - bad, invalid: bad, matched: s.noMsisdn ? 0 : Math.round((n - bad) * 0.93), rate: bad / n * 100, pass: true, errs: sampleErrs(s, Math.min(bad, 5)) }); });
@@ -4088,9 +4096,9 @@ function slaOver(src, now = new Date()) {
   return (now - last) / 86400000 > 32;
 }
 const srcStatus = s => { const [t, c] = SRC_ST[s.status]; return st(t, c); };
-const CONN_IC = { SDK: ['phone', ''], API: ['link', 'purple'], FILE: ['file', 'cyan'] };
-const CONN_D = { SDK: 'Sự kiện hành vi gửi từ App, Web qua bộ SDK của CDP', API: 'Hệ thống nguồn gọi API của CDP để gửi dữ liệu', FILE: 'Nguồn đặt file CSV theo lô lên SFTP theo lịch giao' };
-const connTag = c => tag(CONN[c], c === 'SDK' ? 'blue' : c === 'API' ? 'purple' : 'cyan');
+const CONN_IC = { SDK: ['phone', ''], API: ['link', 'purple'], KAFKA: ['server', 'orange'], FILE: ['file', 'cyan'] };
+const CONN_D = { SDK: 'Sự kiện hành vi gửi từ App, Web qua bộ SDK của CDP', API: 'Hệ thống nguồn gọi API của CDP để gửi dữ liệu', KAFKA: 'Nguồn đẩy message vào topic Kafka, CDP đọc liên tục', FILE: 'Nguồn đặt file CSV theo lô lên SFTP theo lịch giao' };
+const connTag = c => tag(CONN[c], c === 'SDK' ? 'blue' : c === 'API' ? 'purple' : c === 'KAFKA' ? 'orange' : 'cyan');
 
 /* ---------- đích ánh xạ ---------- */
 const SYS_T = { msisdn: ['Số thuê bao (MSISDN)', 'Văn bản'], sub_id: ['Mã thuê bao (sub_id)', 'Văn bản'], old_sub_id: ['sub_id cũ (đổi chủ)', 'Văn bản'], event_id: ['Mã sự kiện/giao dịch (chống trùng)', 'Văn bản'], occurred_at: ['Thời điểm phát sinh (+07:00)', 'Ngày giờ'], owner_event: ['Loại sự kiện đổi chủ, chuyển mạng', 'Danh mục'], catalog: ['Tên danh mục', 'Văn bản'], catalog_code: ['Mã trong danh mục', 'Văn bản'], catalog_name: ['Tên mã trong danh mục', 'Văn bản'] };
@@ -4104,9 +4112,9 @@ function mapTargets() {
 }
 function targetInfo(t) { if (!t) return null; for (const [, list] of mapTargets()) { const x = list.find(o => o[0] === t); if (x) return { label: x[1], type: x[2] }; } return null; }
 function targetLabel(t) { const i = targetInfo(t); if (i) return i.label; const [k, r] = t.split(':'); if (k === 'attr') { const a = DB.all('attributes').find(x => x.key === r); return a ? a.label + ' (đã ngừng dùng)' : r; } return t; }
-const typeOk = (a, b) => a === b || (a === 'Số nguyên' && b === 'Số thập phân') || (a === 'Ngày' && b === 'Ngày giờ') || (a === 'Văn bản' && b === 'Danh mục') || (a === 'Danh mục' && b === 'Văn bản');
-const targetSelect = (dk, path, val, bad) => `<select class="in sm ${bad ? 'bad' : ''}" data-bind="${dk}:${path}" data-rerender><option value="">— Chọn trường trên CDP —</option>${mapTargets().map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([v, l]) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}${val && !targetInfo(val) ? `<option value="${esc(val)}" selected>${esc(targetLabel(val))}</option>` : ''}</select>`;
-const mapState = m => { if (!m.target) return st('Cần bạn chọn', 'warn'); const ti = targetInfo(m.target); if (!ti) return st('Không còn dùng', 'err'); if (!typeOk(m.type, ti.type)) return st('Lệch kiểu', 'err'); return st('Đã khớp', 'ok'); };
+const typeOk = (a, b) => a === b || (a === 'Văn bản' && b === 'Danh sách') || (a === 'Số nguyên' && b === 'Số thập phân') || (a === 'Ngày' && b === 'Ngày giờ') || (a === 'Văn bản' && b === 'Danh mục') || (a === 'Danh mục' && b === 'Văn bản');
+const targetSelect = (dk, path, val, bad) => `<select class="in sm ${bad ? 'bad' : ''}" data-bind="${dk}:${path}" data-rerender><option value="">— Chọn trường trên CDP —</option>${dk === 'src' && Auth.can('manage') ? `<option value="__newattr" ${val === '__newattr' ? 'selected' : ''}>＋ Tạo thuộc tính mới…</option>` : ''}${mapTargets().map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([v, l]) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</optgroup>`).join('')}${val && val !== '__newattr' && !targetInfo(val) ? `<option value="${esc(val)}" selected>${esc(targetLabel(val))}</option>` : ''}</select>`;
+const mapState = m => { if (!m.target) return st('Cần bạn chọn', 'warn'); if (m.target === '__newattr') return st('Đang tạo', 'warn'); const ti = targetInfo(m.target); if (!ti) return st('Không còn dùng', 'err'); if (!typeOk(m.type, ti.type)) return st('Lệch kiểu', 'err'); return st('Đã khớp', 'ok'); };
 
 /* =========================================================
    Trang Nguồn dữ liệu (gom 3 tab) + ngăn chi tiết nguồn
@@ -4226,11 +4234,13 @@ function srcDrawer(s, q) {
     const chart = B.length ? `<div style="display:flex;align-items:flex-end;gap:6px;height:96px">${B.map(b => `<div title="${fmtDT(b.at)} · ${fmtNum(b.rows)} bản ghi" style="flex:1;height:${Math.max(6, b.rows / mx * 96)}px;border-radius:3px 3px 0 0;background:${b.status === 'rejected' || b.status === 'late' ? '#e14f62' : b.status === 'partial' ? '#e9a23b' : '#2a6ddb'}"></div>`).join('')}</div><div class="row small muted mt8"><span>${fmtDT(B[0].at)}</span><span class="grow"></span><span>${fmtDT(B[B.length - 1].at)}</span></div>` : emptyBox('Chưa có lần tiếp nhận nào', 'inbox');
     body = (banners.length ? `<div class="notes" style="margin:0">${banners.join('')}</div>` : '')
       + sec('Thông tin chung', kv([['Loại kết nối', connTag(s.conn)], ['Chủ sở hữu', `${esc(own.name)}<div class="small muted" style="font-weight:400">${esc(own.unit)} · ${esc(own.email)}</div>`], ['Mô tả', esc(s.desc) || '—'], ['Phiên bản đang áp dụng', 'v' + s.ver], ['Khai báo', `${fmtDT(s.createdAt)} · ${esc(s.createdBy)}`], ['Kích hoạt', s.activatedAt ? fmtDT(s.activatedAt) : '—']]))
+      + sec('Kết nối', connKv(s), M && (s.conn === 'API' || s.conn === 'SDK') ? btn('Cấp lại khóa', { sm: true, icon: 'refresh', act: 'src.rekey', data: { id: s.id } }) : '')
       + sec('Cam kết cập nhật (SLA)', kv([['Lịch giao', schedShort(s.schedule)], ['Thời hạn SLA', esc(slaLabel(s.schedule))], ['Dữ liệu mới nhất', s.lastRecvAt ? `<span class="${slaOver(s) ? 'late' : ''}">${fmtDT(s.lastRecvAt)} (${fmtAgo(s.lastRecvAt)})</span>` : 'Chưa nhận']]))
       + sec('Số bản ghi các lần tiếp nhận gần đây', chart)
       + (s.pending ? sec(`Thay đổi ở phiên bản v${s.pending.ver} (chờ áp dụng)`, diffCfg(s, s.pending)) : '');
   } else if (tab === 'map') {
     body = sec(`Data mapping · phiên bản đang áp dụng v${s.ver}`, tbl(mapTable(s.cfg.mapping)), `${s.cfg.mapping.length} trường${s.noMsisdn ? ' · dữ liệu danh mục' : ''}`)
+      + sec('Định dạng và sự kiện', fmtKv(s))
       + (s.pending ? sec(`Data mapping · phiên bản v${s.pending.ver} chờ áp dụng`, tbl(mapTable(s.pending.cfg.mapping))) : '');
   } else if (tab === 'test') {
     body = s.tests.length ? s.tests.map(t => sec(`Lần chạy thử ${fmtDT(t.at)} · phiên bản v${t.ver}`, testResult(s, t, true), `${t.pass ? st('Đạt', 'ok') : st('Không đạt', 'err')} <span class="muted">${esc(t.by)}</span>`)).join('') : emptyBox('Chưa chạy thử lần nào', 'play');
@@ -4246,13 +4256,16 @@ function srcDrawer(s, q) {
   }
   return drawer({ closeTo: back, base, icon: CONN_IC[s.conn][0], iconCls: CONN_IC[s.conn][1], title: esc(s.name), sub: `${CONN[s.conn]} · ${schedShort(s.schedule)} · Chủ sở hữu: ${esc(own.name)}`, badge: `<div class="tags" style="margin-top:3px">${srcStatus(s)}${slaOver(s) ? st('Quá SLA', 'err') : ''}</div>`, tabs: T, tab, body, foot: acts, footLeft: s.pending ? `Có phiên bản v${s.pending.ver} chờ áp dụng` : `Phiên bản v${s.ver}` });
 }
-function mapTable(map) { return `<table class="mini"><tr><th>Trường của nguồn</th><th>Kiểu</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th></tr>${map.map(m => `<tr><td>${tag(m.f, 'cyan')}</td><td>${esc(m.type)}</td><td>${esc(targetLabel(m.target))}</td><td class="center">${m.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`; }
+function mapTable(map) { return `<table class="mini"><tr><th>Trường của nguồn</th><th>Kiểu</th><th>Định dạng / quy đổi</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th></tr>${map.map(m => `<tr><td>${tag(m.f, 'cyan')}</td><td>${esc(m.type)}</td><td class="small">${m.fmt ? esc(DATEF_L[m.fmt] || m.fmt) : m.vmap && m.vmap.length ? m.vmap.map(x => `<span class="mono">${esc(x.s)}</span>→${esc(x.c)}`).join(', ') : '<span class="muted">—</span>'}</td><td>${esc(targetLabel(m.target))}</td><td class="center">${m.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`; }
 function diffCfg(s, p) {
   const ch = [];
   const a = s.cfg, b = p.cfg;
   const fa = Object.fromEntries(a.mapping.map(m => [m.f, m])), fb = Object.fromEntries(b.mapping.map(m => [m.f, m]));
   Object.keys(fb).forEach(k => { if (!fa[k]) ch.push(`Thêm trường ${k} → ${targetLabel(fb[k].target)}`); else if (JSON.stringify(fa[k]) !== JSON.stringify(fb[k])) ch.push(`Sửa trường ${k}`); });
   Object.keys(fa).forEach(k => { if (!fb[k]) ch.push(`Bỏ trường ${k}`); });
+  if (JSON.stringify(a.cx) !== JSON.stringify(b.cx)) ch.push('Thông số kết nối');
+  if (JSON.stringify(a.fmt) !== JSON.stringify(b.fmt)) ch.push('Định dạng dữ liệu');
+  if (JSON.stringify(a.ev) !== JSON.stringify(b.ev)) ch.push('Cách xác định sự kiện, khóa chống trùng, thời điểm phát sinh');
   if (JSON.stringify(s.schedule) !== JSON.stringify(p.schedule)) ch.push(`Lịch giao/SLA: ${slaLabel(s.schedule)} → ${slaLabel(p.schedule)}`);
   [['errThreshold', 'Ngưỡng lỗi', '%'], ['sample', 'Bản ghi mẫu', ''], ['retries', 'Số lần gửi lại', ''], ['retryGap', 'Khoảng cách gửi lại', ' phút']].forEach(([k, l, u]) => { if (a[k] !== b[k]) ch.push(`${l}: ${a[k]}${u} → ${b[k]}${u}`); });
   return ch.length ? `<ul style="margin-left:18px">${ch.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<span class="muted">Không có thay đổi về cấu hình.</span>';
@@ -4272,11 +4285,12 @@ function srcDraft(id) {
   const k = 'src:' + (id || 'new');
   if (UI.drafts.src && UI.drafts.src._k === k) return UI.drafts.src;
   const c = DB.cfg();
-  if (!id) return UI.drafts.src = { _k: k, sysId: '', newSys: null, name: '', conn: 'FILE', ownerId: '', desc: '', noMsisdn: false, schedule: { kind: 'daily', at: '03:00', mins: '15', day: '5' }, cfg: { mapping: [{ f: 'msisdn', type: 'Văn bản', target: 'sys:msisdn', req: true }, { f: '', type: 'Văn bản', target: '', req: true }], errThreshold: String(c.errThreshold), sample: String(c.sample), retries: String(c.retries), retryGap: String(c.retryGap) } };
-  const s = srcOf(id); const base = s.pending || { cfg: s.cfg, schedule: s.schedule };
+  if (!id) return UI.drafts.src = { _k: k, sysId: '', newSys: null, name: '', code: '', _autoCode: '', conn: 'FILE', ownerId: '', desc: '', noMsisdn: false, schedule: { kind: 'daily', at: '03:00', mins: '15', day: '5' }, cfg: { mapping: [{ f: 'msisdn', type: 'Văn bản', target: 'sys:msisdn', req: true }, { f: 'sub_id', type: 'Văn bản', target: 'sys:sub_id', req: false }, { f: '', type: 'Văn bản', target: '', req: true }], cx: cxDefault('FILE', ''), fmt: fmtDefault(), ev: null, errThreshold: String(c.errThreshold), sample: String(c.sample), retries: String(c.retries), retryGap: String(c.retryGap) } };
+  const s = srcNorm(srcOf(id)); const base = s.pending || { cfg: s.cfg, schedule: s.schedule };
   const cf = clone(base.cfg); ['errThreshold', 'sample', 'retries', 'retryGap'].forEach(x => cf[x] = String(cf[x]));
   const sc = Object.assign({ at: '03:00', mins: '15', day: '5' }, clone(base.schedule)); sc.mins = String(sc.mins); sc.day = String(sc.day);
-  return UI.drafts.src = { _k: k, sysId: (DB.all('systems').find(x => x.srcId === id) || {}).id || '', newSys: null, name: s.name, conn: s.conn, ownerId: s.ownerId, desc: s.desc, noMsisdn: !!s.noMsisdn, schedule: sc, cfg: cf };
+  cf.cx = clone(cf.cx || cxDefault(s.conn, s.code)); cf.fmt = clone(cf.fmt || fmtDefault()); cf.ev = cf.ev ? clone(cf.ev) : null;
+  return UI.drafts.src = { _k: k, sysId: (DB.all('systems').find(x => x.srcId === id) || {}).id || '', newSys: null, name: s.name, code: s.code, conn: s.conn, ownerId: s.ownerId, desc: s.desc, noMsisdn: !!s.noMsisdn, schedule: sc, cfg: cf };
 }
 const SRC_STEPS = ['Thông tin chung', 'Cấu hình nguồn', 'Kiểm tra & lưu'];
 function openSrcWizard(id, step = 1) {
@@ -4310,14 +4324,19 @@ function srcWizard() {
       + `<div class="g2">${F.field('Hệ thống nguồn', sysSel, { req: true, help: s ? 'Không đổi được hệ thống nguồn của nguồn đã khai báo.' : 'Chọn từ danh mục hệ thống nguồn; tên nguồn, chủ sở hữu, loại kết nối được điền tự động.' })}${F.field('Tên nguồn', F.text('src', 'name', d.name, { ph: 'Điền tự động khi chọn hệ thống nguồn', bad: bad.has('name'), id: 'w_name' }), { req: true, help: 'Có thể sửa lại nếu cần.' })}</div>`
       + ownerBlock
       + F.field('Loại kết nối', `<div class="tiles">${Object.entries(CONN).map(([k, l]) => tile({ act: 'src.conn', data: { k }, on: d.conn === k, dis: !!s && d.conn !== k, disTitle: 'Không đổi được loại kết nối của nguồn đã khai báo', icon: CONN_IC[k][0], cls: CONN_IC[k][1], title: l, desc: CONN_D[k] })).join('')}</div>`, { req: true, help: s ? 'Không đổi được loại kết nối của nguồn đã khai báo.' : sys ? 'Gợi ý theo hệ thống nguồn; đổi được nếu nguồn gửi theo cách khác.' : '' })
-      + F.field('Mô tả', F.area('src', 'desc', d.desc, { rows: 2, ph: 'Dữ liệu nguồn cung cấp, ví dụ: giao dịch mua, gia hạn, hủy gói cước' }));
+      + F.field('Mô tả', F.area('src', 'desc', d.desc, { rows: 2, ph: 'Dữ liệu nguồn cung cấp, ví dụ: giao dịch mua, gia hạn, hủy gói cước' }))
+      + `<div class="g2 mt16">${F.field('Mã nguồn', F.text('src', 'code', d.code, { mono: true, ph: 'pne_hoa_don', disabled: !!s, bad: bad.has('code'), rerender: !s }), { req: true, help: s ? 'Không đổi được sau khi lưu; nguồn gửi dữ liệu kèm mã này.' : 'Tự gợi ý theo hệ thống nguồn. Chữ thường không dấu, chữ số, dấu gạch dưới; không đổi được sau khi lưu.' })}<div></div></div>`
+      + srcConnBox(d, s, bad);
   } else if (w.step === 2) {
     const M = d.cfg.mapping; const ok = M.filter(m => m.target && targetInfo(m.target) && typeOk(m.type, targetInfo(m.target).type)).length;
-    const rows = M.map((m, i) => `<tr class="${!m.target ? 'warnrow' : ''}"><td>${F.text('src', `cfg.mapping.${i}.f`, m.f, { sm: true, mono: true, ph: 'tên_cột', bad: bad.has('map.' + i + '.f') })}</td><td style="width:150px">${F.select('src', `cfg.mapping.${i}.type`, m.type, TYPES, { sm: true, rerender: true, bad: bad.has('map.' + i + '.type') })}</td><td>${targetSelect('src', `cfg.mapping.${i}.target`, m.target, bad.has('map.' + i + '.target'))}</td><td class="center" style="width:84px">${F.check('src', `cfg.mapping.${i}.req`, m.req, '')}</td><td style="width:120px">${mapState(m)}</td><td style="width:48px">${btn('', { act: 'src.maprm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>`).join('');
+    const php = d.conn === 'FILE' ? 'tên_cột' : d.conn === 'SDK' ? 'tên_trường' : 'tên hoặc đường dẫn, vd data.msisdn';
+    const rows = M.map((m, i) => `<tr class="${!m.target ? 'warnrow' : ''}"><td>${F.text('src', `cfg.mapping.${i}.f`, m.f, { sm: true, mono: true, ph: php, bad: bad.has('map.' + i + '.f') })}</td><td style="width:150px">${F.select('src', `cfg.mapping.${i}.type`, m.type, SRC_TYPES, { sm: true, rerender: true, bad: bad.has('map.' + i + '.type') })}</td><td style="width:175px">${mapFmtCell(m, i, bad)}</td><td>${targetSelect('src', `cfg.mapping.${i}.target`, m.target, bad.has('map.' + i + '.target'))}</td><td class="center" style="width:84px">${F.check('src', `cfg.mapping.${i}.req`, m.req, '')}</td><td style="width:120px">${mapState(m)}${otherSrcNote(m, w.id)}</td><td style="width:48px">${btn('', { act: 'src.maprm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>${mapVmRow(m, i, bad)}${mapNaRow(m, i)}`).join('');
     body += note('info', 'Khai báo từng trường trong dữ liệu của nguồn và chọn trường tương ứng trên CDP (trường hệ thống, thuộc tính, thuộc tính cấu trúc hoặc sự kiện). Bản ghi thiếu trường bắt buộc hoặc sai kiểu sẽ bị từ chối.')
       + `<div class="row"><div class="chips"><span class="chip on">Tất cả <b>${M.length}</b></span><span class="chip">Đã khớp <b>${ok}</b></span><span class="chip">Cần bạn chọn <b>${M.filter(m => !m.target).length}</b></span></div><div class="grow"></div>${btn('Thêm trường', { act: 'src.mapadd', icon: 'plus' })}</div>`
-      + tbl(`<table><tr><th>Trường ở nguồn</th><th>Kiểu</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th><th>Trạng thái</th><th></th></tr>${rows}</table>`)
-      + `<div>${F.check('src', 'noMsisdn', d.noMsisdn, 'Dữ liệu danh mục, không gắn với thuê bao (không yêu cầu trường Số thuê bao)')}</div>`;
+      + tbl(`<table><tr><th>Trường ở nguồn</th><th>Kiểu</th><th>Định dạng / quy đổi</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th><th>Trạng thái</th><th></th></tr>${rows}</table>`)
+      + `<div>${F.check('src', 'noMsisdn', d.noMsisdn, 'Dữ liệu danh mục, không gắn với thuê bao (không yêu cầu trường Số thuê bao)', { rerender: true })}</div>`
+      + (!d.noMsisdn && d.conn !== 'SDK' && !M.some(m => m.target === 'sys:sub_id') ? `<div class="mt12">${note('warn', 'Chưa ánh xạ <b>sub_id</b>. CDP sẽ tra sub_id theo số thuê bao tại thời điểm phát sinh; nên bổ sung nếu nguồn có, nhất là nguồn dùng để nạp lịch sử (dữ liệu trước khi số đổi chủ, cấp lại).')}</div>` : '')
+      + srcEvBox(d, bad) + srcFmtBox(d);
     const sch = d.schedule;
     const schFields = sch.kind === 'daily' ? F.field('Giờ giao chậm nhất', F.text('src', 'schedule.at', sch.at, { type: 'time', bad: bad.has('schedule.at') }), { req: true, help: 'Quá giờ này mà chưa nhận được file của ngày thì hệ thống cảnh báo quá SLA.' })
       : sch.kind === 'monthly' ? `<div class="g2">${F.field('Ngày giao chậm nhất', F.text('src', 'schedule.day', sch.day, { type: 'number', min: 1, max: 28, bad: bad.has('schedule.day') }), { req: true, help: 'Từ ngày 1 đến 28.' })}${F.field('Giờ', F.text('src', 'schedule.at', sch.at, { type: 'time' }), { req: true })}</div>`
@@ -4328,6 +4347,7 @@ function srcWizard() {
     body += note(s ? (live ? 'warn' : 'info') : 'info', s ? (live ? `Khi lưu, cấu hình được ghi thành <b>phiên bản v${s.pending ? s.pending.ver : s.ver + 1}</b>. Chọn <b>Lưu & áp dụng</b> để dùng ngay, hoặc <b>Lưu</b> để áp dụng sau.` : 'Khi lưu, cấu hình được cập nhật ngay.') : 'Chọn <b>Lưu & kích hoạt</b> để CDP bắt đầu nhận dữ liệu ngay, hoặc <b>Lưu</b> để giữ ở trạng thái Chưa kích hoạt.')
       + `<div class="sumgrid"><div class="box"><h4>${ic('info', 17)}Thông tin chung${ed(1)}</h4>${kv([['Hệ thống nguồn', esc((DB.get('systems', d.sysId) || {}).name || '—')], ['Tên nguồn', esc(d.name) || '<span class="late">Chưa nhập</span>'], ['Loại kết nối', connTag(d.conn)], ['Chủ sở hữu', d.ownerId ? esc(owner(d.ownerId).name) + `<div class="small muted" style="font-weight:400">${esc(owner(d.ownerId).unit)}</div>` : '<span class="late">Chưa chọn</span>'], ['Mô tả', esc(d.desc) || '—']], 'sm')}</div>
         <div class="box"><h4>${ic('clock', 17)}Lịch giao và SLA${ed(2)}</h4>${kv([['Lịch giao', schedShort(sc)], ['Thời hạn SLA', esc(slaLabel(sc))]], 'sm')}</div></div>
+      <div class="sumgrid"><div class="box"><h4>${ic('link', 17)}Kết nối${ed(1)}</h4>${connKv({ code: d.code, conn: d.conn, cfg: { cx: d.cfg.cx }, createdAt: nowISO() })}</div><div class="box"><h4>${ic('sliders', 17)}Định dạng và sự kiện${ed(2)}</h4>${fmtKv({ conn: d.conn, cfg: { fmt: d.cfg.fmt, mapping: d.cfg.mapping, ev: srcEvKeys(d.cfg.mapping).length && d.conn !== 'SDK' ? cleanCfgExt(d).ev : null } })}</div></div>
       <div class="box"><h4>${ic('swap', 17)}Data mapping · ${d.cfg.mapping.length} trường${ed(2)}</h4>${mapTable(d.cfg.mapping.map(m => ({ ...m, f: m.f || '(chưa đặt tên)', target: m.target || '' })))}${d.noMsisdn ? '<div class="small muted mt8">Dữ liệu danh mục, không gắn với thuê bao.</div>' : ''}</div>`;
   }
   const last = w.step === 3;
@@ -4340,7 +4360,7 @@ act('src.sys', el => {
   const prev = DB.get('systems', d.sysId); if (prev && !UI.wiz.id) { if (d.name === prev.name) d.name = ''; if (d.desc === (prev.desc || '')) d.desc = ''; d.ownerId = ''; }
   if (v === '__new') { d.sysId = ''; d.newSys = { name: '', ownerMode: 'pick', ownerId: '', oName: '', oUnit: '', oEmail: '', err: null, bad: [] }; Modal.paint(); return; }
   const x = DB.get('systems', v); d.newSys = null; d.sysId = v;
-  if (x) { d.name = x.name; d.ownerId = x.ownerId; if (!UI.wiz.id) d.conn = x.conn; if (!d.desc.trim()) d.desc = x.desc || ''; }
+  if (x) { d.name = x.name; d.ownerId = x.ownerId; if (!UI.wiz.id) { d.conn = x.conn; if (!d.code || d.code === d._autoCode) { d.code = d._autoCode = srcSlug(x.name.replace(/\s+–\s+/, '_')).slice(0, 40); } d.cfg.cx = cxDefault(d.conn, d.code); } if (!d.desc.trim()) d.desc = x.desc || ''; }
   Modal.paint();
 });
 act('src.sysCancel', () => { UI.drafts.src.newSys = null; Modal.paint(); });
@@ -4361,7 +4381,7 @@ act('src.sysSave', () => {
   d.newSys = null; d.sysId = x.id; d.name = x.name; d.ownerId = oid; DB.save();
   toast(`Đã thêm “${esc(x.name)}” vào danh mục hệ thống nguồn.`); Modal.paint();
 });
-act('src.conn', el => { UI.drafts.src.conn = el.dataset.k; Modal.paint(); });
+act('src.conn', el => { const d = UI.drafts.src; if (d.conn !== el.dataset.k) { d.conn = el.dataset.k; d.cfg.cx = cxDefault(d.conn, d.code); const fileLike = ['daily', 'monthly'].includes(d.schedule.kind); if (d.conn === 'FILE' && !fileLike) d.schedule.kind = 'daily'; if (d.conn !== 'FILE' && fileLike) d.schedule.kind = 'realtime'; } Modal.paint(); });
 act('src.mapadd', () => { UI.drafts.src.cfg.mapping.push({ f: '', type: 'Văn bản', target: '', req: false }); Modal.paint(); const mb = $('#ovl .mb'); if (mb) mb.scrollTop = mb.scrollHeight; });
 act('src.maprm', el => { UI.drafts.src.cfg.mapping.splice(+el.dataset.i, 1); Modal.paint(); });
 act('wiz.src.back', () => { UI.errs.src = null; UI.wiz.step = Math.max(1, UI.wiz.step - 1); Modal.paint(true); });
@@ -4372,12 +4392,13 @@ act('wiz.src.next', () => {
   UI.errs.src = null; w.step += 1; Modal.paint(true);
 });
 function validateSource(d, id, steps = [1, 2, 3]) {
-  const E = [], miss = []; const has = n => steps.includes(n);
+  const E = [], miss = [], out0 = []; const has = n => steps.includes(n);
   if (has(1)) {
     if (!id && !d.sysId) { miss.push('Hệ thống nguồn'); E.push({ field: 'sysId' }); }
     if (!d.name.trim()) { miss.push('Tên nguồn'); E.push({ field: 'name' }); }
     if (!d.conn) miss.push('Loại kết nối');
     if (!d.ownerId) { miss.push('Chủ sở hữu'); E.push({ field: 'ownerId' }); }
+    validateConn(d, id, E, miss, out0);
   }
   if (has(2)) {
     const sc = d.schedule;
@@ -4388,6 +4409,7 @@ function validateSource(d, id, steps = [1, 2, 3]) {
   const out = [];
   if (miss.length) out.push({ code: 'NG-01', msg: errMsg('NG-01', { 'tên trường': miss.join(', ') }) });
   if (has(1) && d.name.trim() && DB.all('sources').some(s => s.id !== id && s.name.trim().toLowerCase() === d.name.trim().toLowerCase())) { out.push({ code: 'NG-03', msg: errMsg('NG-03') }); E.push({ field: 'name' }); }
+  out.push(...out0);
   if (has(2)) {
     const mapIssues = [], mapNames = [];
     if (!d.cfg.mapping.length) mapIssues.push('chưa có trường nào');
@@ -4397,23 +4419,25 @@ function validateSource(d, id, steps = [1, 2, 3]) {
       if (!f) { mapNames.push(`dòng ${i + 1}`); mapIssues.push(`dòng ${i + 1} thiếu tên trường`); E.push({ field: `map.${i}.f` }); }
       else if (seen[f]) { mapNames.push(f); mapIssues.push(`${f} bị trùng`); E.push({ field: `map.${i}.f` }); } else seen[f] = 1;
       if (!m.target) { mapNames.push(f || `dòng ${i + 1}`); mapIssues.push(`${f || 'dòng ' + (i + 1)} chưa chọn trường CDP`); E.push({ field: `map.${i}.target` }); }
+      else if (m.target === '__newattr') { mapNames.push(f || `dòng ${i + 1}`); mapIssues.push(`${f || 'dòng ' + (i + 1)} chưa tạo xong thuộc tính mới`); E.push({ field: `map.${i}.target` }); }
       else { const ti = targetInfo(m.target); if (!ti) { mapNames.push(f); mapIssues.push(`${f} ánh xạ tới thuộc tính không còn dùng`); E.push({ field: `map.${i}.target` }); } else if (!typeOk(m.type, ti.type)) { mapNames.push(f); mapIssues.push(`${f} kiểu ${m.type} không khớp với ${ti.label} (${ti.type})`); E.push({ field: `map.${i}.type` }); } }
     });
-    if (!d.noMsisdn && !d.cfg.mapping.some(m => m.target === 'sys:msisdn')) { mapNames.push('Số thuê bao (MSISDN)'); mapIssues.push('thiếu trường bắt buộc Số thuê bao (MSISDN)'); }
-    if (mapIssues.length) out.push({ code: 'NG-02', msg: errMsg('NG-02', { 'tên trường': [...new Set(mapNames)].join(', ') }) + ' Chi tiết: ' + mapIssues.slice(0, 4).join('; ') + '.' });
+    validateMapExt(d, E, mapIssues, mapNames);
+    if (!d.noMsisdn && !d.cfg.mapping.some(m => m.target === 'sys:msisdn') && !(d.conn === 'SDK' && d.cfg.mapping.some(m => m.target === 'attr:ma_an_danh'))) { mapNames.push('Số thuê bao (MSISDN)'); mapIssues.push('thiếu trường bắt buộc Số thuê bao (MSISDN)'); }
+    if (mapIssues.length) out.push({ code: 'NG-02', msg: errMsg('NG-02', { 'tên trường': [...new Set(mapNames)].join(', ') }) + ' Chi tiết: ' + mapIssues.slice(0, 6).join('; ') + '.' });
   }
   return { list: out, fields: E };
 }
-const stepOfField = f => /^(sysId|name|ownerId)$/.test(f) ? 1 : 2;
+const stepOfField = f => /^(sysId|name|ownerId|code)$/.test(f) || /^cx\./.test(f) ? 1 : 2;
 act('src.save', el => {
   const w = UI.wiz; const id = w.id; const d = UI.drafts.src; const then = el.dataset.then;
   const v = validateSource(d, id);
   if (v.list.length) { UI.errs.src = [...v.list, ...v.fields.map(x => ({ field: x.field }))]; const fs = v.fields.map(x => stepOfField(x.field)); w.step = fs.length ? Math.min(...fs) : (v.list.some(x => x.code === 'NG-02') ? 2 : 1); Modal.paint(true); return; }
-  const cfg = { mapping: d.cfg.mapping.map(m => ({ f: m.f.trim(), type: m.type, target: m.target, req: !!m.req })), errThreshold: +d.cfg.errThreshold, sample: +d.cfg.sample, retries: +d.cfg.retries, retryGap: +d.cfg.retryGap };
+  const cfg = { mapping: d.cfg.mapping.map(mapClean), ...cleanCfgExt(d), errThreshold: +d.cfg.errThreshold, sample: +d.cfg.sample, retries: +d.cfg.retries, retryGap: +d.cfg.retryGap };
   const sc = d.schedule.kind === 'daily' ? { kind: 'daily', at: d.schedule.at } : d.schedule.kind === 'monthly' ? { kind: 'monthly', day: +d.schedule.day, at: d.schedule.at || '06:00' } : { kind: d.schedule.kind, mins: +d.schedule.mins };
   let s, testVer = null;
   if (!id) {
-    s = DB.add('sources', { id: uid('s'), name: d.name.trim(), conn: d.conn, ownerId: d.ownerId, desc: d.desc.trim(), noMsisdn: !!d.noMsisdn, status: 'inactive', schedule: sc, cfg, ver: 1, pending: null, connReady: true, simErr: 1.5, lastRecvAt: null, tests: [], alerts: [], createdAt: nowISO(), createdBy: Auth.name(), activatedAt: null, versions: [{ v: 1, at: nowISO(), by: Auth.name(), note: 'Khai báo nguồn', cfg: clone(cfg), schedule: clone(sc) }] });
+    s = DB.add('sources', { id: uid('s'), name: d.name.trim(), code: d.code.trim(), conn: d.conn, ownerId: d.ownerId, desc: d.desc.trim(), noMsisdn: !!d.noMsisdn, status: 'inactive', schedule: sc, cfg, ver: 1, pending: null, connReady: true, simErr: 1.5, lastRecvAt: null, tests: [], alerts: [], createdAt: nowISO(), createdBy: Auth.name(), activatedAt: null, versions: [{ v: 1, at: nowISO(), by: Auth.name(), note: 'Khai báo nguồn', cfg: clone(cfg), schedule: clone(sc) }] });
     const sy = DB.get('systems', d.sysId); if (sy) { sy.srcId = s.id; s.sysId = sy.id; }
     Audit.log('Khai báo nguồn', s.name, 'Phiên bản 1 · Chưa kích hoạt'); testVer = 1;
     if (!then) toast('Đã lưu cấu hình. Nguồn ở trạng thái Chưa kích hoạt; nhấn Kích hoạt khi sẵn sàng nhận dữ liệu.');
@@ -4437,6 +4461,7 @@ act('src.save', el => {
       if (!then) toast(`Đã lưu phiên bản ${pv} chờ áp dụng. Nguồn vẫn nhận dữ liệu theo phiên bản ${s.ver}.`);
     } else { if (general.length) Audit.log('Sửa thông tin chung nguồn', s.name, general.map(g => g[0]).join(', ')); testVer = s.pending ? s.pending.ver : s.ver; if (!then) toast('Đã lưu thông tin chung.'); }
   }
+  const syn = srcSync(s, cfg); if (syn.length) setTimeout(() => toast(`Đã gắn nguồn “${esc(s.name)}” cho: ${esc(syn.slice(0, 4).join(', '))}${syn.length > 4 ? '…' : ''}.`), 900);
   DB.save(); Modal.close(); go('/sources/' + s.id);
   if (then === 'activate') setTimeout(() => { if (s.status === 'active') { if (s.pending) A['src.applyPending']({ dataset: { id: s.id } }); else toast('Đã lưu. Nguồn đang hoạt động theo cấu hình mới.'); } else A['src.activate']({ dataset: { id: s.id } }); }, 60);
 });
@@ -4584,6 +4609,304 @@ registerModule({
 });
 
 /* =========================================================
+   Khai báo nguồn: thông số kết nối, định dạng, sự kiện, quy đổi giá trị
+   ========================================================= */
+ERRS['NG-07'] = { case: 'Mã nguồn sai định dạng hoặc đã dùng', msg: 'Mã nguồn <mã> <lý do>. Vui lòng nhập mã khác.' };
+const srcSlug = n => String(n || '').toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[–-]/)[0].replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 30) || 'nguon';
+const SRC_HOST = 'https://cdp.mobifone.vn';
+const DATEF = [['iso', 'ISO 8601 (2026-11-03T09:15:42+07:00)'], ['yyyy-MM-dd', 'yyyy-MM-dd'], ['yyyy-MM-dd HH:mm:ss', 'yyyy-MM-dd HH:mm:ss'], ['dd/MM/yyyy', 'dd/MM/yyyy'], ['dd/MM/yyyy HH:mm:ss', 'dd/MM/yyyy HH:mm:ss'], ['yyyyMMdd', 'yyyyMMdd'], ['yyyyMMddHHmmss', 'yyyyMMddHHmmss'], ['epoch_ms', 'Epoch (mili giây)']];
+const DATEF_L = Object.fromEntries(DATEF.map(x => [x[0], x[0] === 'iso' ? 'ISO 8601' : x[1]]));
+const DELIM = [[',', 'Dấu phẩy ( , )'], [';', 'Chấm phẩy ( ; )'], ['|', 'Gạch đứng ( | )'], ['tab', 'Tab']];
+const ENC = [['UTF-8', 'UTF-8'], ['UTF-8-BOM', 'UTF-8 có BOM'], ['Windows-1258', 'Windows-1258']];
+const EMPTY_L = { keep: 'Giữ giá trị đang có trên CDP', clear: 'Xóa giá trị trên CDP' };
+const TZ_L = { '+07:00': 'Giờ Việt Nam (UTC+07:00)', 'Z': 'UTC' };
+
+function cxDefault(conn, code) {
+  const c = code || 'nguon';
+  if (conn === 'FILE') return { folder: '/cdp/inbox/' + c, pattern: c.toUpperCase() + '_{YYYYMMDD}.csv', delim: ',', enc: 'UTF-8', header: true };
+  if (conn === 'KAFKA') return { topic: 'cdp.' + c.replace(/_/g, '.'), mfmt: 'JSON', root: '' };
+  if (conn === 'SDK') return { android: true, ios: true, web: false };
+  return { root: '' };
+}
+const fmtDefault = () => ({ tz: '+07:00', dec: '.', empty: 'keep' });
+const srcEvKeys = map => [...new Set(map.filter(m => (m.target || '').startsWith('evt:')).map(m => m.target.slice(4).split('.')[0]))];
+const isDateT = t => t === 'Ngày' || t === 'Ngày giờ';
+function evCfgDefault(map) {
+  const ks = srcEvKeys(map);
+  const by = t => (map.find(m => m.target === t) || {}).f || '';
+  const idCol = by('sys:event_id') || (map.find(m => /ma_giao_dich$/.test(m.target || '')) || {}).f || '__auto';
+  const timeCol = by('sys:occurred_at') || (map.find(m => isDateT(m.type)) || {}).f || '';
+  return { mode: 'fixed', key: ks[0] || '', col: '', vmap: [], idCol, timeCol };
+}
+/* chuẩn hóa nguồn cũ / dữ liệu mẫu */
+function srcNorm(s) {
+  if (!s.code) s.code = s.id === 's_app' ? 'app_mymobifone' : s.id === 's_web' ? 'web_mua_sim' : srcSlug(s.name).slice(0, 24) + '_' + s.id.replace(/^s_/, '').slice(0, 6);
+  const fix = c => {
+    if (!c.cx) c.cx = cxDefault(s.conn, s.code);
+    if (!c.fmt) c.fmt = fmtDefault();
+    c.mapping.forEach(m => { if (isDateT(m.type) && !m.fmt) m.fmt = s.conn === 'FILE' ? (m.type === 'Ngày' ? 'yyyy-MM-dd' : 'yyyy-MM-dd HH:mm:ss') : 'iso'; if (m.type === 'Danh mục' && !m.vmap) m.vmap = []; });
+    if (!c.ev && srcEvKeys(c.mapping).length) c.ev = evCfgDefault(c.mapping);
+  };
+  fix(s.cfg); (s.versions || []).forEach(v => v.cfg && fix(v.cfg)); if (s.pending) fix(s.pending.cfg);
+  return s;
+}
+/* giá trị danh mục của đích ánh xạ */
+function targetEnum(t) {
+  if (!t) return [];
+  const [k, r] = t.split(':'); if (!r) return [];
+  if (k === 'attr') { const a = attrByKey(r); return a && a.rules && a.rules.enum ? a.rules.enum.filter(e => e.on !== false).map(e => e.v) : []; }
+  if (k === 'arr') { const [ak, fk] = r.split('.'); const a = attrByKey(ak); const f = a && a.struct && a.struct.fields.find(x => x.key === fk); return f && f.enum ? f.enum : []; }
+  if (k === 'evt') { const [ek, pk] = r.split('.'); const e = evByKey(ek); const f = e && e.fields.find(x => x.k === pk); return f && f.enum ? f.enum : []; }
+  if (t === 'sys:owner_event') return ['Đổi chủ', 'Thu hồi', 'Cấp lại', 'Đổi SIM', 'Chuyển mạng giữ số'];
+  return [];
+}
+/* các nguồn đang ánh xạ vào thuộc tính / sự kiện */
+const srcMaps = s => [...s.cfg.mapping, ...(s.pending ? s.pending.cfg.mapping : [])];
+function attrSrcs(key) { const a = attrByKey(key); return DB.all('sources').filter(s => (a && a.source === s.id) || srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.'))); }
+function evMapSrcs(key) { return DB.all('sources').filter(s => srcMaps(s).some(m => (m.target || '').startsWith('evt:' + key + '.'))); }
+const srcLinks = L => L.length ? L.map(s => `<a class="lnk" data-go="/sources/${s.id}?dt=map">${esc(s.name)}</a>`).join(', ') : '<span class="muted">Chưa có nguồn nào ánh xạ</span>';
+
+/* ---------- bước 1: thông số kết nối ---------- */
+function srcConnBox(d, s, bad) {
+  const cx = d.cfg.cx; const T = (p, o = {}) => F.text('src', 'cfg.cx.' + p, cx[p], Object.assign({ bad: bad.has('cx.' + p) }, o));
+  let b = '';
+  if (d.conn === 'FILE') b = `<div class="g2">${F.field('Thư mục trên SFTP', T('folder', { mono: true, ph: '/cdp/inbox/pne_hoa_don' }), { req: true, help: 'Nguồn đặt file vào thư mục này; CDP quét theo lịch giao.' })}${F.field('Mẫu tên file', T('pattern', { mono: true, ph: 'PNE_HOADON_{YYYYMMDD}.csv' }), { req: true, help: '{YYYYMMDD} là ngày dữ liệu; file không đúng mẫu bị bỏ qua và báo lỗi.' })}</div>
+      <div class="g3 mt12">${F.field('Ký tự phân cách', F.select('src', 'cfg.cx.delim', cx.delim, DELIM), { req: true })}${F.field('Bảng mã', F.select('src', 'cfg.cx.enc', cx.enc, ENC), { req: true })}${F.field('Dòng tiêu đề', `<div class="row" style="min-height:38px">${F.check('src', 'cfg.cx.header', cx.header, 'Dòng đầu tiên là tên cột')}</div>`)}</div>`;
+  else if (d.conn === 'KAFKA') b = `<div class="g3">${F.field('Topic', T('topic', { mono: true, ph: 'mbf.flowone.package.txn' }), { req: true })}${F.field('Định dạng message', F.select('src', 'cfg.cx.mfmt', cx.mfmt, [['JSON', 'JSON'], ['Avro', 'Avro (có schema registry)']]), { req: true })}${F.field('Đường dẫn tới bản ghi', T('root', { mono: true, ph: 'payload' }), { help: 'Để trống nếu mỗi message là một bản ghi phẳng.' })}</div>
+      <div class="small muted mt8">Nhóm đọc (consumer group): <span class="mono">cdp-${esc(d.code || 'ma_nguon')}</span> · khóa phân vùng do nguồn đặt theo sub_id hoặc số thuê bao.</div>`;
+  else if (d.conn === 'API') b = `${kv([['Địa chỉ nhận', `<span class="mono">POST ${SRC_HOST}/api/v1/ingest/${esc(d.code || '{ma_nguon}')}</span>`], ['Xác thực', 'Khóa API (header <span class="mono">x-api-key</span>) cấp sau khi lưu, gửi tới chủ sở hữu']], 'sm')}
+      <div class="g2 mt12">${F.field('Đường dẫn tới danh sách bản ghi', T('root', { mono: true, ph: 'data.records' }), { help: 'Để trống nếu nguồn gửi từng bản ghi hoặc mảng ở gốc.' })}<div></div></div>`;
+  else b = `${F.field('Nền tảng tích hợp SDK', `<div class="row ${bad.has('cx.plat') ? 'badbox' : ''}" style="gap:18px;min-height:38px">${F.check('src', 'cfg.cx.android', cx.android, 'Android')}${F.check('src', 'cfg.cx.ios', cx.ios, 'iOS')}${F.check('src', 'cfg.cx.web', cx.web, 'Web')}</div>`, { req: true })}
+      <div class="small muted mt8">Khóa SDK (write key) cho từng nền tảng được cấp sau khi lưu. Tên sự kiện lấy từ trường <span class="mono">event_name</span>, tham số kiểm tra theo khai báo ở mục Sự kiện.</div>`;
+  return `<div class="box mt16"><h4>${ic('link', 17)}Thông số kết nối · ${esc(CONN[d.conn])}</h4>${b}</div>`;
+}
+function validateConn(d, id, E, miss, out) {
+  const code = (d.code || '').trim();
+  if (!code) { miss.push('Mã nguồn'); E.push({ field: 'code' }); }
+  else if (!id) {
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(code)) { out.push({ code: 'NG-07', msg: errMsg('NG-07', { 'mã': code, 'lý do': 'chỉ gồm chữ thường không dấu, chữ số, dấu gạch dưới, bắt đầu bằng chữ, tối đa 40 ký tự' }) }); E.push({ field: 'code' }); }
+    else if (DB.all('sources').some(s => s.code === code)) { out.push({ code: 'NG-07', msg: errMsg('NG-07', { 'mã': code, 'lý do': 'đã được dùng cho nguồn khác' }) }); E.push({ field: 'code' }); }
+  }
+  const cx = d.cfg.cx || {};
+  if (d.conn === 'FILE') { if (!String(cx.folder || '').trim()) { miss.push('Thư mục trên SFTP'); E.push({ field: 'cx.folder' }); } if (!String(cx.pattern || '').trim()) { miss.push('Mẫu tên file'); E.push({ field: 'cx.pattern' }); } }
+  if (d.conn === 'KAFKA' && !String(cx.topic || '').trim()) { miss.push('Topic'); E.push({ field: 'cx.topic' }); }
+  if (d.conn === 'SDK' && !cx.android && !cx.ios && !cx.web) { miss.push('Nền tảng tích hợp SDK'); E.push({ field: 'cx.plat' }); }
+}
+
+/* ---------- bước 2: định dạng, quy đổi, sự kiện ---------- */
+function mapFmtCell(m, i, bad) {
+  if (isDateT(m.type)) return F.select('src', `cfg.mapping.${i}.fmt`, m.fmt || 'iso', DATEF.filter(x => m.type === 'Ngày giờ' || !/HH/.test(x[0])), { sm: true });
+  if (m.type === 'Danh mục') { const n = (m.vmap || []).filter(x => x.s).length; return btn(n ? `Quy đổi · ${n}` : 'Quy đổi giá trị', { sm: true, act: 'src.vmOpen', data: { i }, kind: bad.has('map.' + i + '.vm') ? 'link late' : 'link' }); }
+  return '<span class="muted small">—</span>';
+}
+function mapVmRow(m, i, bad) {
+  if (m.type !== 'Danh mục' || !m._vm) return '';
+  const en = targetEnum(m.target); const V = m.vmap || [];
+  const rows = V.map((x, j) => `<div class="row" style="gap:8px;margin-bottom:6px">${F.text('src', `cfg.mapping.${i}.vmap.${j}.s`, x.s, { sm: true, mono: true, ph: 'Giá trị ở nguồn, ví dụ 1', style: 'width:200px' })}<span class="muted">→</span>${en.length ? F.select('src', `cfg.mapping.${i}.vmap.${j}.c`, x.c, en.map(v => [v, v]), { sm: true, ph: '— Giá trị trên CDP —', bad: bad.has(`map.${i}.vm.${j}`) }) : F.text('src', `cfg.mapping.${i}.vmap.${j}.c`, x.c, { sm: true, ph: 'Giá trị trên CDP', style: 'width:200px' })}${btn('', { act: 'src.vmDel', data: { i, j }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa cặp' })}</div>`).join('');
+  return `<tr class="vmrow"><td colspan="7" style="background:#f8fafc"><div class="small b mb8">Quy đổi giá trị của trường <span class="mono">${esc(m.f || 'dòng ' + (i + 1))}</span></div>${rows || '<div class="small muted mb8">Chưa có cặp quy đổi; giá trị được giữ nguyên rồi kiểm tra theo danh mục trên CDP.</div>'}<div class="row" style="gap:8px">${btn('Thêm cặp', { act: 'src.vmAdd', data: { i }, icon: 'plus', sm: true })}<span class="small muted">Giá trị không có trong bảng được giữ nguyên; không khớp danh mục trên CDP thì bản ghi bị từ chối.</span></div></td></tr>`;
+}
+act('src.vmOpen', el => { const m = UI.drafts.src.cfg.mapping[+el.dataset.i]; m._vm = !m._vm; if (!m.vmap) m.vmap = []; if (m._vm && !m.vmap.length) m.vmap.push({ s: '', c: '' }); Modal.paint(); });
+act('src.vmAdd', el => { const m = UI.drafts.src.cfg.mapping[+el.dataset.i]; (m.vmap = m.vmap || []).push({ s: '', c: '' }); Modal.paint(); });
+act('src.vmDel', el => { UI.drafts.src.cfg.mapping[+el.dataset.i].vmap.splice(+el.dataset.j, 1); Modal.paint(); });
+
+function srcFmtBox(d) {
+  const f = d.cfg.fmt;
+  return `<div class="box mt16"><h4>${ic('sliders', 17)}Định dạng dữ liệu</h4><div class="g3">${F.field('Múi giờ khi giá trị không ghi múi giờ', F.select('src', 'cfg.fmt.tz', f.tz, Object.entries(TZ_L)))}${F.field('Dấu thập phân', F.seg('src', 'cfg.fmt.dec', f.dec, [['.', 'Dấu chấm (1234.5)'], [',', 'Dấu phẩy (1234,5)']]))}${F.field('Khi trường có giá trị rỗng', F.select('src', 'cfg.fmt.empty', f.empty, Object.entries(EMPTY_L)), { help: 'Áp dụng cho trường đưa vào thuộc tính.' })}</div></div>`;
+}
+function srcEvBox(d, bad) {
+  const ks = srcEvKeys(d.cfg.mapping); if (!ks.length) return '';
+  if (d.conn === 'SDK') return `<div class="box mt16"><h4>${ic('bolt_f', 17)}Dữ liệu sự kiện</h4><div class="small muted">Nguồn SDK: tên sự kiện lấy từ trường <span class="mono">event_name</span>; mã sự kiện và thời điểm phát sinh lấy từ trường chung của SDK.</div></div>`;
+  if (!d.cfg.ev) d.cfg.ev = evCfgDefault(d.cfg.mapping);
+  const e = d.cfg.ev; const cols = d.cfg.mapping.filter(m => (m.f || '').trim()).map(m => [m.f.trim(), m.f.trim()]);
+  const dcols = d.cfg.mapping.filter(m => (m.f || '').trim() && isDateT(m.type)).map(m => [m.f.trim(), m.f.trim()]);
+  const evs = evOn().map(x => [x.key, `${x.label} (${x.key})`]);
+  let pick = '';
+  if (e.mode === 'fixed') pick = F.field('Sự kiện', F.select('src', 'cfg.ev.key', e.key, evs, { ph: '— Chọn sự kiện —', bad: bad.has('ev.key') }), { req: true });
+  else pick = `${F.field('Cột chứa loại sự kiện', F.select('src', 'cfg.ev.col', e.col, cols, { ph: '— Chọn cột —', bad: bad.has('ev.col'), rerender: true }), { req: true })}
+    <div class="mt12"><div class="small b mb8">Giá trị của cột → sự kiện trên CDP</div>${(e.vmap || []).map((x, j) => `<div class="row" style="gap:8px;margin-bottom:6px">${F.text('src', `cfg.ev.vmap.${j}.v`, x.v, { sm: true, mono: true, ph: 'Ví dụ: TOPUP', style: 'width:200px', bad: bad.has('ev.vm.' + j) })}<span class="muted">→</span>${F.select('src', `cfg.ev.vmap.${j}.ev`, x.ev, evs, { sm: true, ph: '— Sự kiện —', bad: bad.has('ev.vm.' + j) })}${btn('', { act: 'src.evvDel', data: { j }, icon: 'trash', kind: 'ghost', sm: true })}</div>`).join('')}${btn('Thêm giá trị', { act: 'src.evvAdd', icon: 'plus', sm: true })}<div class="small muted mt8">Dòng có giá trị không nằm trong bảng bị từ chối và đưa vào hàng chờ lỗi.</div></div>`;
+  return `<div class="box mt16"><h4>${ic('bolt_f', 17)}Dữ liệu sự kiện</h4>
+    ${F.field('Xác định sự kiện của mỗi dòng', F.seg('src', 'cfg.ev.mode', e.mode, [['fixed', 'Mọi dòng là cùng một sự kiện'], ['col', 'Theo giá trị của một cột']]))}
+    <div class="mt12">${pick}</div>
+    <div class="g2 mt12">${F.field('Khóa chống trùng', F.select('src', 'cfg.ev.idCol', e.idCol, [['__auto', 'Ghép số thuê bao + thời điểm phát sinh'], ...cols], { ph: '— Chọn cột —', bad: bad.has('ev.idCol') }), { req: true, help: 'Bản ghi trùng khóa chỉ được ghi một lần.' })}${F.field('Thời điểm phát sinh', F.select('src', 'cfg.ev.timeCol', e.timeCol, dcols, { ph: '— Chọn cột ngày giờ —', bad: bad.has('ev.timeCol') }), { req: true, help: 'Bản ghi thiếu thời điểm phát sinh bị từ chối.' })}</div></div>`;
+}
+act('src.evvAdd', () => { const e = UI.drafts.src.cfg.ev; (e.vmap = e.vmap || []).push({ v: '', ev: '' }); Modal.paint(); });
+act('src.evvDel', el => { UI.drafts.src.cfg.ev.vmap.splice(+el.dataset.j, 1); Modal.paint(); });
+function validateMapExt(d, E, issues, names) {
+  d.cfg.mapping.forEach((m, i) => {
+    if (m.type === 'Danh mục' && m.target) { const en = targetEnum(m.target); (m.vmap || []).forEach((x, j) => { if (!x.s && !x.c) return; if (!String(x.s).trim() || !String(x.c).trim()) { issues.push(`${m.f} có cặp quy đổi chưa đủ giá trị`); names.push(m.f); E.push({ field: `map.${i}.vm` }); } else if (en.length && !en.includes(x.c)) { issues.push(`${m.f}: ${x.c} không có trong danh mục`); names.push(m.f); E.push({ field: `map.${i}.vm.${j}` }); } }); }
+  });
+  const ks = srcEvKeys(d.cfg.mapping); if (!ks.length || d.conn === 'SDK') return;
+  const e = d.cfg.ev || evCfgDefault(d.cfg.mapping); const cols = d.cfg.mapping.map(m => (m.f || '').trim());
+  if (e.mode === 'fixed') { if (!e.key) { issues.push('chưa chọn sự kiện'); names.push('Sự kiện'); E.push({ field: 'ev.key' }); } else ks.filter(k => k !== e.key).forEach(k => { issues.push(`có trường đưa vào sự kiện ${k} khác sự kiện đã chọn ${e.key}; chọn “Theo giá trị của một cột” nếu nguồn gửi nhiều loại sự kiện`); names.push('Sự kiện'); E.push({ field: 'ev.key' }); }); }
+  else {
+    if (!e.col || !cols.includes(e.col)) { issues.push('chưa chọn cột chứa loại sự kiện'); names.push('Cột chứa loại sự kiện'); E.push({ field: 'ev.col' }); }
+    const vm = (e.vmap || []).filter(x => x.v || x.ev); vm.forEach((x, j) => { if (!String(x.v).trim() || !x.ev) { issues.push('bảng giá trị → sự kiện có dòng chưa đủ'); names.push('Giá trị → sự kiện'); E.push({ field: 'ev.vm.' + j }); } });
+    ks.filter(k => !vm.some(x => x.ev === k)).forEach(k => { issues.push(`sự kiện ${k} chưa có giá trị nào của cột ${e.col || 'loại sự kiện'} trỏ tới`); names.push('Giá trị → sự kiện'); });
+  }
+  if (!e.idCol || (e.idCol !== '__auto' && !cols.includes(e.idCol))) { issues.push('chưa chọn khóa chống trùng'); names.push('Khóa chống trùng'); E.push({ field: 'ev.idCol' }); }
+  const tm = d.cfg.mapping.find(m => (m.f || '').trim() === e.timeCol);
+  if (!tm || !isDateT(tm.type)) { issues.push('chưa chọn cột thời điểm phát sinh (kiểu Ngày hoặc Ngày giờ)'); names.push('Thời điểm phát sinh'); E.push({ field: 'ev.timeCol' }); }
+}
+function cleanCfgExt(d) {
+  const ks = srcEvKeys(d.cfg.mapping);
+  const ev = ks.length && d.conn !== 'SDK' && d.cfg.ev ? { mode: d.cfg.ev.mode, key: d.cfg.ev.mode === 'fixed' ? d.cfg.ev.key : '', col: d.cfg.ev.mode === 'col' ? d.cfg.ev.col : '', vmap: d.cfg.ev.mode === 'col' ? (d.cfg.ev.vmap || []).filter(x => x.v && x.ev).map(x => ({ v: String(x.v).trim(), ev: x.ev })) : [], idCol: d.cfg.ev.idCol, timeCol: d.cfg.ev.timeCol } : null;
+  return { cx: clone(d.cfg.cx), fmt: clone(d.cfg.fmt), ev };
+}
+const mapClean = m => { const o = { f: m.f.trim(), type: m.type, target: m.target, req: !!m.req }; if (isDateT(m.type)) o.fmt = m.fmt || 'iso'; if (m.type === 'Danh mục') o.vmap = (m.vmap || []).filter(x => String(x.s).trim() && String(x.c).trim()).map(x => ({ s: String(x.s).trim(), c: x.c })); return o; };
+/* đồng bộ: thuộc tính, sự kiện nhận nguồn này */
+function srcSync(s, cfg) {
+  const out = [];
+  cfg.mapping.forEach(m => {
+    const t = m.target || '';
+    if (t.startsWith('attr:') || t.startsWith('arr:')) { const a = attrByKey(t.split(':')[1].split('.')[0]); if (a && (!a.source || !DB.get('sources', a.source))) { a.source = s.id; out.push(a.label); } }
+  });
+  srcEvKeys(cfg.mapping).forEach(k => { const e = evByKey(k); if (e && !e.srcs.includes(s.id)) { e.srcs.push(s.id); out.push('sự kiện ' + e.label); } });
+  return [...new Set(out)];
+}
+/* hiển thị ở drawer */
+function connKv(s) {
+  const cx = s.cfg.cx || {}; const key = '••••••••' + (s.code || 'x').split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 65536, 7).toString(16).padStart(4, '0');
+  const rows = [['Mã nguồn', `<span class="mono">${esc(s.code)}</span>`]];
+  if (s.conn === 'FILE') rows.push(['Thư mục SFTP', `<span class="mono">${esc(cx.folder)}</span>`], ['Mẫu tên file', `<span class="mono">${esc(cx.pattern)}</span>`], ['Đọc file', `${esc((DELIM.find(x => x[0] === cx.delim) || [, cx.delim])[1])} · ${esc(cx.enc)} · ${cx.header ? 'có dòng tiêu đề' : 'không có dòng tiêu đề'}`]);
+  if (s.conn === 'KAFKA') rows.push(['Topic', `<span class="mono">${esc(cx.topic)}</span>`], ['Định dạng message', esc(cx.mfmt)], ['Nhóm đọc', `<span class="mono">cdp-${esc(s.code)}</span>`]);
+  if (s.conn === 'API') rows.push(['Địa chỉ nhận', `<span class="mono">POST ${SRC_HOST}/api/v1/ingest/${esc(s.code)}</span>`], ['Khóa API', `<span class="mono">${key}</span> <span class="small muted">· cấp ${fmtDT(s.createdAt)}</span>`]);
+  if (s.conn === 'SDK') rows.push(['Nền tảng', ['android', 'ios', 'web'].filter(p => cx[p]).map(p => ({ android: 'Android', ios: 'iOS', web: 'Web' })[p]).join(', ')], ['Khóa SDK', `<span class="mono">${key}</span> <span class="small muted">· cấp ${fmtDT(s.createdAt)}</span>`]);
+  if ((s.conn === 'API' || s.conn === 'KAFKA') && cx.root) rows.push(['Đường dẫn tới bản ghi', `<span class="mono">${esc(cx.root)}</span>`]);
+  return kv(rows);
+}
+act('src.rekey', el => { const s = srcOf(el.dataset.id); Audit.log('Cấp lại khóa kết nối', s.name, ''); DB.save(); toast(`Đã cấp khóa mới và gửi email cho chủ sở hữu ${esc(owner(s.ownerId).name)}. Khóa cũ hết hiệu lực sau 24 giờ.`); });
+function fmtKv(s) {
+  const f = s.cfg.fmt || fmtDefault(); const e = s.cfg.ev; const rows = [['Múi giờ mặc định', TZ_L[f.tz] || f.tz], ['Dấu thập phân', f.dec === ',' ? 'Dấu phẩy' : 'Dấu chấm'], ['Khi giá trị rỗng', EMPTY_L[f.empty]]];
+  if (e) rows.push(['Sự kiện', e.mode === 'fixed' ? `${esc((evByKey(e.key) || {}).label || e.key)} <span class="mono small muted">${esc(e.key)}</span>` : `Theo cột <span class="mono">${esc(e.col)}</span>: ${e.vmap.map(x => `<span class="mono">${esc(x.v)}</span> → ${esc(x.ev)}`).join(', ')}`], ['Khóa chống trùng', e.idCol === '__auto' ? 'Ghép số thuê bao + thời điểm phát sinh' : `<span class="mono">${esc(e.idCol)}</span>`], ['Thời điểm phát sinh', `<span class="mono">${esc(e.timeCol)}</span>`]);
+  else if (s.conn === 'SDK' && srcEvKeys(s.cfg.mapping).length) rows.push(['Sự kiện', 'Theo trường event_name của SDK']);
+  return kv(rows);
+}
+const SRC_TYPES = [...TYPES, 'Danh sách'];
+const EV_TYPES = [...TYPES, 'Danh sách'];
+/* nguồn ghi vào thuộc tính: hiển thị chỉ đọc, gốc là data mapping của nguồn */
+function attrSrcView(a) {
+  const L = a ? attrSrcs(a.key) : [];
+  return `<div class="srcro">${a ? srcLinks(L) : '<span class="muted">Chọn ở Nguồn dữ liệu › Cấu hình nguồn</span>'}</div>`;
+}
+const attrSrcHelp = a => { const n = a ? attrSrcs(a.key).length : 0; return n > 1 ? 'Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất.' : 'Theo data mapping của nguồn; thuộc tính phải ở trạng thái Đang dùng mới chọn được khi ánh xạ.'; };
+function attrSrcInfo(a) {
+  if (a.kind === 'calc') return 'CDP tính toán';
+  const L = attrSrcs(a.key); if (!L.length && a.source === 'cdp') return 'Quản lý trên CDP';
+  return srcLinks(L) + (L.length > 1 ? '<div class="small muted mt8" style="font-weight:400">Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất; trùng thời điểm thì lấy bản ghi nhận sau.</div>' : '');
+}
+const attrSrcNames = a => a.kind === 'calc' ? 'CDP tính toán' : (attrSrcs(a.key).map(s => s.name).join(', ') || (a.source === 'cdp' ? 'Quản lý trên CDP' : 'Chưa có nguồn'));
+/* cảnh báo khi ngừng dùng thuộc tính / sự kiện đang được nguồn ánh xạ */
+function stopMapNote(L, what) {
+  if (!L.length) return '';
+  return note('warn', `Đang được ánh xạ ở nguồn: ${L.map(s => `<b>${esc(s.name)}</b>`).join(', ')}. ${what} CDP gửi email cho chủ sở hữu nguồn để gỡ khỏi data mapping.`);
+}
+/* nguồn khác cũng ghi vào cùng đích */
+function otherSrcNote(m, sid) {
+  const t = m.target || ''; if (!t.startsWith('attr:') && !t.startsWith('arr:')) return '';
+  const key = t.split(':')[1].split('.')[0]; const L = attrSrcs(key).filter(s => s.id !== sid);
+  return L.length ? `<div class="small muted mt4" title="CDP lấy giá trị có thời điểm phát sinh mới nhất">Cùng ghi: ${esc(L.map(s => s.name.split(' – ')[0]).join(', '))}</div>` : '';
+}
+
+/* ---------- thêm dòng ánh xạ vào nguồn, áp dụng ngay (phiên bản mới) ---------- */
+ERRS['TT-10'] = { case: 'Trường ở nguồn đã ánh xạ vào nơi khác', msg: 'Trường <tên trường> đã có trong data mapping của nguồn <tên nguồn>. Vui lòng nhập tên khác.' };
+function srcAddMap(sid, row, why) {
+  const s = srcOf(sid); if (!s) return null;
+  const add = c => { const ex = c.mapping.find(m => m.f === row.f); if (ex) Object.assign(ex, clone(row)); else c.mapping.push(clone(row)); };
+  srcNorm(s); s.ver += 1; add(s.cfg);
+  s.versions.unshift({ v: s.ver, at: nowISO(), by: Auth.name(), note: why, cfg: clone(s.cfg), schedule: clone(s.schedule) });
+  if (s.pending) { add(s.pending.cfg); s.pending.ver = s.ver + 1; }
+  Audit.log('Thêm ánh xạ vào nguồn', s.name, `${row.f} → ${targetLabel(row.target)} · phiên bản ${s.ver}`);
+  return s;
+}
+const mapRowFor = (f, type, target, fmt) => { const o = { f, type, target, req: false }; if (isDateT(type)) o.fmt = fmt || 'iso'; if (type === 'Danh mục') o.vmap = []; return o; };
+/* chiều 1: tạo thuộc tính thường kèm nguồn + trường ở nguồn */
+const attrMapEditable = (d, a) => (d.kind === 'custom' || d.kind === 'std') && (!a || a.status === 'draft');
+function attrMapFields(d, a, bad) {
+  if (!attrMapEditable(d, a)) return { src: F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) + ' Thêm nguồn khác ở Nguồn dữ liệu › Cấu hình nguồn.' }), row: '' };
+  const m = d.map; if (m.src) d.source = m.src; const S = DB.all('sources').filter(s => !s.noMsisdn);
+  const s = srcOf(m.src);
+  const ph = !s ? 'tên_cột' : s.conn === 'FILE' ? 'tên_cột, ví dụ due_date' : s.conn === 'SDK' ? 'tên_trường' : 'tên hoặc đường dẫn, ví dụ data.due_date';
+  const src = F.field('Nguồn dữ liệu', F.select('attr', 'map.src', m.src, S.map(x => [x.id, x.name]), { ph: '— Chọn nguồn —', bad: bad.has('map.src'), rerender: true }), { req: true });
+  const row = !m.src ? '' : `<div>${F.field('Trường ở nguồn', F.text('attr', 'map.f', m.f, { mono: true, ph, bad: bad.has('map.f') }), { req: true, help: 'Khi áp dụng, CDP tự thêm trường này vào data mapping của nguồn.' })}</div>`
+    + (isDateT(d.type) ? `<div>${F.field('Định dạng ở nguồn', F.select('attr', 'map.fmt', m.fmt || 'iso', DATEF.filter(x => d.type === 'Ngày giờ' || !/HH/.test(x[0]))))}</div>` : '<div></div>')
+    + `<div class="small muted" style="align-self:center">${s ? `${connTag(s.conn)} ${s.status === 'active' ? 'Nguồn đang chạy: áp dụng thuộc tính sẽ cập nhật ngay data mapping thành phiên bản mới.' : ''}` : ''}</div>`;
+  return { src, row };
+}
+function validateAttrMap(d, a, need, L, B, miss) {
+  if (d.kind === 'struct') return validateStructMap(d, a, need, miss, L, B);
+  if (!attrMapEditable(d, a) || !d.map) return;
+  need(d.map.src, 'Nguồn dữ liệu', 'map.src');
+  if (!d.map.src) return;
+  const f = (d.map.f || '').trim(); need(f, 'Trường ở nguồn', 'map.f');
+  const s = srcOf(d.map.src); if (!f || !s) return;
+  const ex = srcMaps(s).find(m => m.f === f && m.target !== 'attr:' + d.key.trim());
+  if (ex) { L.push({ code: 'TT-10', msg: errMsg('TT-10', { 'tên trường': f, 'tên nguồn': s.name }) + ` (đang đưa vào ${targetLabel(ex.target)}).` }); B.push('map.f'); }
+}
+function attrLinkPend(a) {
+  const p = a.pendMap; if (!p || !p.src) return false;
+  let s = null, names = '';
+  if (p.rows) { if (!p.rows.length) { a.pendMap = null; return false; } const ss = srcOf(p.src); if (ss) srcNorm(ss); const why = 'Thêm ánh xạ khi áp dụng thuộc tính ' + a.label; p.rows.forEach((r, i) => { const f = a.struct.fields.find(x => x.key === r.fk); if (!f) return; const row = mapRowFor(r.f, f.type, `arr:${a.key}.${r.fk}`, r.fmt); if (i === 0) s = srcAddMap(p.src, row, why); else if (s) { const add = c => { if (!c.mapping.some(m => m.f === row.f)) c.mapping.push(clone(row)); }; add(s.cfg); add(s.versions[0].cfg); if (s.pending) add(s.pending.cfg); } }); names = p.rows.map(r => r.f).join(', '); }
+  else { s = srcAddMap(p.src, mapRowFor(p.f, a.type, 'attr:' + a.key, p.fmt), 'Thêm ánh xạ khi áp dụng thuộc tính ' + a.label); names = p.f; }
+  a.pendMap = null; a.source = p.src;
+  if (s) setTimeout(() => toast(`Đã thêm ${esc(names)} vào data mapping của nguồn “${esc(s.name)}” (phiên bản v${s.ver}, áp dụng ngay).`), 700);
+  return !!s;
+}
+/* chiều 2: đang ánh xạ ở nguồn → tạo nhanh thuộc tính */
+const naLabel = f => { const t = String(f || '').split('.').pop().replace(/[_-]+/g, ' ').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1) : ''; };
+function mapNaRow(m, i) {
+  if (m.target !== '__newattr') return '';
+  if (!m._na) m._na = { label: '', def: '', group: '', sens: false, enumTxt: '', err: '' };
+  const n = m._na; const bad = new Set(n.bad || []);
+  const okType = TYPES.includes(m.type);
+  return `<tr class="vmrow"><td colspan="7" style="background:#f6f9ff"><div class="small b mb8">${ic('plus', 14)} Tạo thuộc tính mới cho trường <span class="mono">${esc(m.f || 'dòng ' + (i + 1))}</span> · kiểu ${esc(m.type)}</div>
+    ${n.err ? `<div class="mb8">${note('err', n.err)}</div>` : ''}
+    ${!okType ? note('warn', 'Kiểu Danh sách không dùng cho thuộc tính thường. Đổi kiểu của trường hoặc ánh xạ vào sự kiện, thuộc tính cấu trúc.') : `<div class="g3">${F.field('Tên hiển thị', F.text('src', `cfg.mapping.${i}._na.label`, n.label, { sm: true, ph: naLabel(m.f) || 'Ví dụ: Hạn thanh toán', bad: bad.has('label') }), { req: true })}${F.field('Nhóm thuộc tính', F.select('src', `cfg.mapping.${i}._na.group`, n.group, GROUPS, { sm: true, ph: '— Chọn nhóm —' }))}<div>${F.field('Tên kỹ thuật', `<div class="mono small" style="min-height:32px;display:flex;align-items:center">${esc(cwKey(n.label || naLabel(m.f) || 'thuoc_tinh'))}</div>`)}</div>
+      <div class="span2">${F.field('Định nghĩa nghiệp vụ', F.text('src', `cfg.mapping.${i}._na.def`, n.def, { sm: true, ph: 'Ý nghĩa thống nhất của thuộc tính', bad: bad.has('def') }), { req: true })}</div>
+      <div>${m.type === 'Danh mục' ? F.field('Giá trị cho phép', F.text('src', `cfg.mapping.${i}._na.enumTxt`, n.enumTxt, { sm: true, ph: 'Cách nhau dấu phẩy', bad: bad.has('enum') }), { req: true }) : ''}</div></div>
+      <div class="row mt8" style="gap:10px">${F.check('src', `cfg.mapping.${i}._na.sens`, n.sens, 'Dữ liệu nhạy cảm')}<span class="grow"></span>${btn('Hủy', { act: 'src.naCancel', data: { i }, sm: true })}${btn('Tạo và gắn vào dòng này', { act: 'src.naSave', data: { i }, sm: true, kind: 'pri', icon: 'tick' })}</div>`}
+  </td></tr>`;
+}
+act('src.naCancel', el => { const m = UI.drafts.src.cfg.mapping[+el.dataset.i]; m.target = ''; m._na = null; Modal.paint(); });
+act('src.naSave', el => {
+  const d = UI.drafts.src; const m = d.cfg.mapping[+el.dataset.i]; const n = m._na; const bad = [];
+  const label = (n.label || naLabel(m.f)).trim(); const def = (n.def || '').trim(); const en = m.type === 'Danh mục' ? [...new Set(String(n.enumTxt || '').split(',').map(x => x.trim()).filter(Boolean))] : [];
+  if (!label) bad.push('label'); if (!def) bad.push('def'); if (m.type === 'Danh mục' && !en.length) bad.push('enum');
+  if (bad.length) { n.err = `<span class="code">TT-01</span>${esc(errMsg('TT-01', { 'tên trường': bad.map(b => ({ label: 'Tên hiển thị', def: 'Định nghĩa nghiệp vụ', enum: 'Giá trị cho phép' })[b]).join(', ') }))}`; n.bad = bad; Modal.paint(); return; }
+  if (DB.all('attributes').some(a => a.label.trim().toLowerCase() === label.toLowerCase())) { n.err = `Đã có thuộc tính tên “${esc(label)}”. Chọn thuộc tính đó trong danh sách hoặc đặt tên khác.`; n.bad = ['label']; Modal.paint(); return; }
+  const key = cwKey(label); const now = nowISO(); const sid = UI.wiz && UI.wiz.id;
+  const a = DB.add('attributes', { id: 'at_' + key, key, kind: 'custom', level: 'tb', status: 'on', ver: 1, identity: false, createdAt: now, createdBy: Auth.name(), ownerUid: Auth.user.id, purpose: '', req: null, applied: true, rules: en.length ? { req: false, enum: en.map(v => ({ v, on: true })) } : { req: false }, versions: [{ v: 1, at: now, by: Auth.name(), reason: 'Tạo khi khai báo data mapping của nguồn ' + (d.name || ''), changes: [] }], label, def, group: n.group || 'Thông tin thuê bao', type: m.type, source: sid || '', sens: n.sens ? 'NC' : 'TT', unit: '' });
+  Audit.log('Tạo thuộc tính', a.label, 'Thường · Đang dùng · tạo từ data mapping của nguồn ' + (d.name || ''));
+  m.target = 'attr:' + key; m._na = null; DB.save();
+  toast(`Đã tạo thuộc tính “${esc(label)}” (Đang dùng) và gắn vào trường ${esc(m.f)}.`); Modal.paint();
+});
+
+/* ---------- thuộc tính cấu trúc: chọn nguồn + cột ở nguồn cho từng thông tin ---------- */
+const structMapEditable = (d, a) => d.kind === 'struct' && Auth.can('manage') && (!a || a.status === 'draft');
+const pendOf = d => d.kind === 'struct' ? { src: d.map.src, rows: d.struct.fields.filter(f => f.on !== false && (f.srcF || '').trim()).map(f => ({ fk: f.key, f: f.srcF.trim(), fmt: isDateT(f.type) ? (f.srcFmt || 'iso') : null })) } : { src: d.map.src, f: d.map.f.trim(), fmt: d.map.fmt };
+function swSrcField(d, a, bad) {
+  if (!structMapEditable(d, a)) return F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) + ' Thêm nguồn khác ở Nguồn dữ liệu › Cấu hình nguồn.' });
+  if (!d.map) d.map = { src: srcOf(d.source) ? d.source : '' };
+  if (d.map.src) d.source = d.map.src;
+  const s = srcOf(d.map.src);
+  return F.field('Nguồn dữ liệu', F.select('attr', 'map.src', d.map.src, DB.all('sources').filter(x => !x.noMsisdn).map(x => [x.id, x.name]), { ph: '— Chọn nguồn —', bad: bad.has('map.src'), rerender: true }), { req: true, help: s ? `${s.status === 'active' ? 'Nguồn đang chạy: áp dụng sẽ cập nhật ngay data mapping thành phiên bản mới.' : 'Áp dụng sẽ thêm các cột vào data mapping của nguồn.'}` : 'Chọn nguồn để khai báo cột ở nguồn cho từng thông tin.' });
+}
+const swHasSrc = (d, a) => structMapEditable(d, a) && d.map && d.map.src;
+const swSrcCell = (f, i, bad) => F.text('attr', `struct.fields.${i}.srcF`, f.srcF || '', { sm: true, mono: true, ph: 'Cột ở nguồn', bad: bad.has(`sf.${i}.src`) });
+const swSrcFmt = (f, i) => isDateT(f.type) ? `<div class="mt8 row" style="gap:8px"><span class="small muted">Định dạng ngày ở nguồn</span>${F.select('attr', `struct.fields.${i}.srcFmt`, f.srcFmt || 'iso', DATEF.filter(x => f.type === 'Ngày giờ' || !/HH/.test(x[0])), { sm: true })}</div>` : '';
+function validateStructMap(d, a, need, miss, L, B) {
+  if (!structMapEditable(d, a) || !d.map) return;
+  need(d.map.src, 'Nguồn dữ liệu', 'map.src'); if (!d.map.src) return;
+  const s = srcOf(d.map.src); const seen = {};
+  d.struct.fields.forEach((f, i) => {
+    if (f.on === false) return; const c = (f.srcF || '').trim();
+    if (!c) { miss.push(`Cột ở nguồn của “${f.label || 'thông tin ' + (i + 1)}”`); B.push(`sf.${i}.src`); return; }
+    if (seen[c]) { L.push({ code: 'TT-10', msg: `Cột ${c} được khai báo cho hai thông tin. Mỗi thông tin cần một cột riêng ở nguồn.` }); B.push(`sf.${i}.src`); } seen[c] = 1;
+    const ex = s && srcMaps(s).find(m => m.f === c && !(m.target || '').startsWith('arr:' + d.key + '.'));
+    if (ex) { L.push({ code: 'TT-10', msg: errMsg('TT-10', { 'tên trường': c, 'tên nguồn': s.name }) + ` (đang đưa vào ${targetLabel(ex.target)}).` }); B.push(`sf.${i}.src`); }
+  });
+}
+
+/* =========================================================
    Từ điển sự kiện – taxonomy sự kiện (CDP_006)
    Danh sách sự kiện · Sự kiện chưa khai báo · Thêm, sửa (phiên bản), ngừng dùng – quản trị viên CDP cấu hình
    ========================================================= */
@@ -4671,10 +4994,10 @@ const PgEvents = {
 /* ---------- ngăn chi tiết ---------- */
 function evPayload(e) {
   const ex = { event_id: 'evt_7f3a9c21', event_name: e.key, event_time: '2026-11-03T09:15:42+07:00', msisdn: '849012****', device_id: 'dev_****', session_id: 'ss_****', params: {} };
-  e.fields.filter(f => f.on).forEach(f => { ex.params[f.k] = f.enum.length ? f.enum[0] : f.t === 'Số nguyên' ? 3 : f.t === 'Số thập phân' ? 50000 : f.t === 'Đúng/Sai' ? true : f.t === 'Ngày' ? '2026-11-03' : f.t === 'Ngày giờ' ? '2026-11-03T09:15:00+07:00' : (f.k.startsWith('ma_') ? f.k.slice(3).toUpperCase().slice(0, 3) + '123456' : 'Giá trị mẫu'); });
+  e.fields.filter(f => f.on).forEach(f => { ex.params[f.k] = f.enum.length ? f.enum[0] : f.t === 'Số nguyên' ? 3 : f.t === 'Số thập phân' ? 50000 : f.t === 'Đúng/Sai' ? true : f.t === 'Ngày' ? '2026-11-03' : f.t === 'Ngày giờ' ? '2026-11-03T09:15:00+07:00' : f.t === 'Danh sách' ? ['Giá trị 1', 'Giá trị 2'] : (f.k.startsWith('ma_') ? f.k.slice(3).toUpperCase().slice(0, 3) + '123456' : 'Giá trị mẫu'); });
   return JSON.stringify(ex, null, 2);
 }
-const paramTable = (fields, o = {}) => `<table class="mini"><tr><th>Tham số</th><th>Kiểu</th><th class="center">Bắt buộc</th><th>Giá trị cho phép</th>${o.st ? '<th>Trạng thái</th>' : ''}</tr>${fields.map(f => `<tr class="${f.on === false ? 'muted' : ''}"><td><span class="mono">${esc(f.k)}</span><div class="s">${esc(f.l)}</div></td><td>${esc(f.t)}</td><td class="center">${f.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td><td class="small">${f.enum && f.enum.length ? f.enum.map(v => tag(v)).join(' ') : '<span class="muted">—</span>'}</td>${o.st ? `<td>${f.on === false ? st('Ngừng dùng', 'off') : st('Đang dùng', 'ok')}</td>` : ''}</tr>`).join('')}</table>`;
+const paramTable = (fields, o = {}) => `<table class="mini"><tr><th>Tham số</th><th>Kiểu</th><th class="center">Bắt buộc</th><th>Giá trị cho phép</th>${o.st ? '<th>Trạng thái</th>' : ''}</tr>${fields.map(f => `<tr class="${f.on === false ? 'muted' : ''}"><td><span class="mono">${esc(f.k)}</span><div class="s">${esc(f.l)}</div></td><td>${esc(f.t)}${f.sens ? ' ' + tag('Nhạy cảm', 'orange') : ''}</td><td class="center">${f.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td><td class="small">${f.enum && f.enum.length ? f.enum.map(v => tag(v)).join(' ') : '<span class="muted">—</span>'}</td>${o.st ? `<td>${f.on === false ? st('Ngừng dùng', 'off') : st('Đang dùng', 'ok')}</td>` : ''}</tr>`).join('')}</table>`;
 function evDrawer(e, q) {
   const tab = q.dt || 'ov'; const M = Auth.can('manage');
   const back = '/events' + (q.f ? '?f=' + q.f : ''); const base = '/events/' + e.id + (q.f ? '?f=' + q.f : '');
@@ -4740,19 +5063,21 @@ function evWizard() {
   const sim = evSimilar(d, e ? e.key : null);
   const simNote = sim.length ? note('warn', `<span class="code">SK-05</span>${esc(errMsg('SK-05', { 'tên sự kiện': sim.map(x => x.e.label).join(', '), 'lý do': sim[0].why }))}<div class="mt8 row wrap" style="gap:6px">${sim.map(x => btn('Mở ' + x.e.label, { sm: true, icon: 'eye', act: 'ev.openSim', data: { id: x.e.id } })).join('')}</div>`) : '';
   if (w.step === 1) {
-    const srcOpts = DB.all('sources').filter(s => s.conn === 'SDK' || s.conn === 'API' || s.conn === 'FILE');
+    const srcOpts = DB.all('sources').filter(s => !s.noMsisdn || s.conn === 'SDK'); const mapped = e ? evMapSrcs(e.key) : []; const lost = mapped.filter(s => !d.srcs.includes(s.id)); const nomap = d.srcs.map(id => srcOf(id)).filter(s => s && s.conn !== 'SDK' && !mapped.some(x => x.id === s.id));
     body += (live ? note('warn', 'Sự kiện đang dùng: thay đổi được lưu thành <b>phiên bản mới</b>. Không đổi được tên kỹ thuật; tham số chỉ được thay đổi theo hướng không làm hỏng dữ liệu đang gửi.') : note('info', 'Sự kiện mới được thêm vào từ điển; nguồn chỉ gửi được sau khi áp dụng.'))
       + `<div class="g2">${F.field('Tên hiển thị', F.text('ev', 'label', d.label, { ph: 'Ví dụ: Xem chi tiết gói cước', bad: bad.has('label'), rerender: true }), { req: true })}${F.field('Tên kỹ thuật', F.text('ev', 'key', d.key, { mono: true, ph: 'xem_chi_tiet_goi', bad: bad.has('key'), disabled: !!e && (e.status === 'on' || e.status === 'off') }), { req: true, help: e ? 'Không đổi được sau khi đã áp dụng.' : 'Tự tạo từ tên hiển thị; đây là tên App, Web, hệ thống nguồn dùng khi gửi.' })}</div>`
       + F.field('Phát sinh khi nào (định nghĩa)', F.area('ev', 'desc', d.desc, { rows: 2, ph: 'Ví dụ: Khách mở trang chi tiết một gói cước trên App (ghi khi trang hiển thị xong).', bad: bad.has('desc') }), { req: true, help: 'Mô tả chính xác thời điểm ghi sự kiện để mọi nguồn hiểu giống nhau.' })
       + `<div class="g2">${F.field('Đầu mối chịu trách nhiệm', F.select('ev', 'ownerId', d.ownerId, DB.all('owners').map(o => [o.id, `${o.name} – ${o.unit}`]), { ph: '— Chọn đầu mối —', bad: bad.has('ownerId') }), { req: true, help: 'Nhận cảnh báo khi sự kiện có tỷ lệ lỗi cao.' })}<div></div></div>`
-      + F.field(`Nguồn gửi <span class="small muted" style="font-weight:400">· đã chọn ${d.srcs.length}</span>`, `<div class="evsrc ${bad.has('srcs') ? 'bad' : ''}">${srcOpts.map(s => `<label class="chkl"><input type="checkbox" data-act="ev.src" data-id="${s.id}" ${d.srcs.includes(s.id) ? 'checked' : ''}><span>${esc(s.name)}</span>${connTag(s.conn)}</label>`).join('')}</div>`, { req: true, help: 'Chỉ nguồn được chọn mới được gửi sự kiện này.' })
+      + F.field(`Nguồn gửi <span class="small muted" style="font-weight:400">· đã chọn ${d.srcs.length}</span>`, `<div class="evsrc ${bad.has('srcs') ? 'bad' : ''}">${srcOpts.map(s => `<label class="chkl"><input type="checkbox" data-act="ev.src" data-id="${s.id}" ${d.srcs.includes(s.id) ? 'checked' : ''}><span>${esc(s.name)}</span>${connTag(s.conn)}${s.conn !== 'SDK' && d.srcs.includes(s.id) && !mapped.some(x => x.id === s.id) ? '<span class="small late" title="Nguồn chưa ánh xạ cột nào vào sự kiện này">chưa ánh xạ</span>' : ''}</label>`).join('')}</div>`, { req: true, help: 'Chỉ nguồn được chọn mới được gửi sự kiện này. Nguồn SDK gửi theo tên kỹ thuật; nguồn API, Kafka, File cần ánh xạ cột vào sự kiện ở Nguồn dữ liệu › Cấu hình nguồn.' })
+      + (lost.length ? note('warn', `Nguồn ${lost.map(s => `<b>${esc(s.name)}</b>`).join(', ')} đang ánh xạ cột vào sự kiện này. Bỏ chọn thì bản ghi sự kiện từ nguồn đó bị từ chối (SK-08).`) : '')
+      + (nomap.length ? note('info', `Nguồn ${nomap.map(s => `<b>${esc(s.name)}</b>`).join(', ')} chưa ánh xạ cột nào vào sự kiện này. Sau khi áp dụng, vào Nguồn dữ liệu › Cấu hình nguồn để ánh xạ.`) : '')
       + simNote;
   } else if (w.step === 2) {
-    const rows = d.fields.map((f, i) => { const old = !f._new && live; return `<tr class="${f.on === false ? 'muted' : ''}"><td>${F.text('ev', `fields.${i}.k`, f.k, { sm: true, mono: true, ph: 'ten_tham_so', bad: bad.has('f.' + i + '.k'), disabled: old })}</td><td>${F.text('ev', `fields.${i}.l`, f.l, { sm: true, ph: 'Tên hiển thị', bad: bad.has('f.' + i + '.l') })}</td><td style="width:140px">${F.select('ev', `fields.${i}.t`, f.t, TYPES, { sm: true, rerender: true, bad: bad.has('f.' + i + '.t') })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.req`, f.req, '', { disabled: old || (live && f._new) })}</td><td>${f.t === 'Danh mục' ? F.text('ev', `fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị cách nhau dấu phẩy', bad: bad.has('f.' + i + '.enum') }) : '<span class="muted small">—</span>'}</td><td style="width:96px">${old ? btn(f.on === false ? 'Dùng lại' : 'Ngừng', { sm: true, kind: 'ghost', act: 'ev.fOn', data: { i } }) : btn('', { act: 'ev.frm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>`; }).join('');
+    const rows = d.fields.map((f, i) => { const old = !f._new && live; return `<tr class="${f.on === false ? 'muted' : ''}"><td>${F.text('ev', `fields.${i}.k`, f.k, { sm: true, mono: true, ph: 'ten_tham_so', bad: bad.has('f.' + i + '.k'), disabled: old })}</td><td>${F.text('ev', `fields.${i}.l`, f.l, { sm: true, ph: 'Tên hiển thị', bad: bad.has('f.' + i + '.l') })}</td><td style="width:140px">${F.select('ev', `fields.${i}.t`, f.t, EV_TYPES, { sm: true, rerender: true, bad: bad.has('f.' + i + '.t') })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.req`, f.req, '', { disabled: old || (live && f._new) })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.sens`, f.sens, '')}</td><td>${f.t === 'Danh mục' ? F.text('ev', `fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị cách nhau dấu phẩy', bad: bad.has('f.' + i + '.enum') }) : '<span class="muted small">—</span>'}</td><td style="width:96px">${old ? btn(f.on === false ? 'Dùng lại' : 'Ngừng', { sm: true, kind: 'ghost', act: 'ev.fOn', data: { i } }) : btn('', { act: 'ev.frm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>`; }).join('');
     body += note('info', 'Trường chung (mã sự kiện, thời điểm phát sinh, số thuê bao hoặc mã ẩn danh, mã thiết bị, mã phiên) hệ thống tự kiểm tra; chỉ khai báo các tham số riêng của sự kiện. Tên kỹ thuật tham số chỉ gồm chữ thường không dấu, chữ số, dấu gạch dưới.')
       + (live ? note('warn', 'Sự kiện đang dùng: được thêm tham số <b>không bắt buộc</b>, sửa tên hiển thị, thêm giá trị cho phép, ngừng dùng tham số, mở rộng kiểu (Số nguyên → Số thập phân, Ngày → Ngày giờ, Danh mục → Văn bản). Không được xóa tham số, đổi tên kỹ thuật, bỏ giá trị cho phép đã có, chuyển tham số thành bắt buộc.') : '')
       + `<div class="row"><div class="chips"><span class="chip on">Tham số <b>${d.fields.length}</b></span><span class="chip">Bắt buộc <b>${d.fields.filter(f => f.req).length}</b></span></div><div class="grow"></div>${btn('Thêm tham số', { act: 'ev.fadd', icon: 'plus' })}</div>`
-      + tbl(`<table><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th>Giá trị cho phép</th><th></th></tr>${rows}</table>`)
+      + tbl(`<table><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center" title="Che giá trị với người không có quyền xem dữ liệu nhạy cảm">Nhạy cảm</th><th>Giá trị cho phép</th><th></th></tr>${rows}</table>`)
       + simNote;
   } else {
     const prev = { key: d.key, fields: evNormFields(d.fields) };
@@ -4769,7 +5094,7 @@ function evWizard() {
     + (last ? (live ? btn(`Lưu & áp dụng v${live.ver + 1}`, { kind: 'pri', icon: 'tick', act: 'ev.save', data: { then: 'apply' } }) : btn('Lưu nháp', { act: 'ev.save', icon: 'save' }) + btn('Áp dụng', { kind: 'pri', icon: 'tick', act: 'ev.save', data: { then: 'apply' } })) : btn('Tiếp tục', { kind: 'pri', act: 'wiz.ev.next' }));
   return { title: e ? 'Sửa sự kiện · ' + esc(e.label) : 'Khai báo sự kiện', steps: steps(EV_STEPS(), w.step, 'wiz.ev.goto'), body, foot, left: `Bước ${w.step}/3${live ? ` · Phiên bản đang áp dụng v${live.ver}` : ''}` };
 }
-const evNormFields = F0 => F0.filter(f => (f.k || '').trim()).map(f => ({ k: f.k.trim(), l: (f.l || '').trim() || f.k.trim(), t: f.t, req: !!f.req, enum: f.t === 'Danh mục' ? String(f.enumTxt || '').split(',').map(x => x.trim()).filter(Boolean) : [], on: f.on !== false }));
+const evNormFields = F0 => F0.filter(f => (f.k || '').trim()).map(f => ({ k: f.k.trim(), l: (f.l || '').trim() || f.k.trim(), t: f.t, req: !!f.req, enum: f.t === 'Danh mục' ? String(f.enumTxt || '').split(',').map(x => x.trim()).filter(Boolean) : [], on: f.on !== false, sens: !!f.sens }));
 function evChanges(e, d) {
   const ch = []; const nf = evNormFields(d.fields); const of = Object.fromEntries(e.fields.map(f => [f.k, f]));
   if (e.label !== d.label.trim()) ch.push(['Tên hiển thị', e.label, d.label.trim()]);
@@ -4777,7 +5102,7 @@ function evChanges(e, d) {
   if (e.group !== d.group) ch.push(['Nhóm', e.group, d.group]);
   if (e.ownerId !== d.ownerId) ch.push(['Đầu mối', owner(e.ownerId).name, owner(d.ownerId).name]);
   if (e.srcs.join() !== d.srcs.join()) ch.push(['Nguồn gửi', e.srcs.map(srcName).join(', '), d.srcs.map(srcName).join(', ')]);
-  nf.forEach(f => { const o = of[f.k]; if (!o) ch.push(['Thêm tham số', '—', `${f.k} (${f.l}, ${f.req ? 'bắt buộc' : 'không bắt buộc'})`]); else { if (o.l !== f.l) ch.push([`Tên tham số ${f.k}`, o.l, f.l]); if (o.t !== f.t) ch.push([`Kiểu ${f.k}`, o.t, f.t]); if (o.enum.join() !== f.enum.join()) ch.push([`Giá trị cho phép ${f.k}`, o.enum.join(', '), f.enum.join(', ')]); if (o.on !== f.on) ch.push([`Tham số ${f.k}`, o.on ? 'Đang dùng' : 'Ngừng dùng', f.on ? 'Đang dùng' : 'Ngừng dùng']); } });
+  nf.forEach(f => { const o = of[f.k]; if (!o) ch.push(['Thêm tham số', '—', `${f.k} (${f.l}, ${f.req ? 'bắt buộc' : 'không bắt buộc'})`]); else { if (o.l !== f.l) ch.push([`Tên tham số ${f.k}`, o.l, f.l]); if (!!o.sens !== f.sens) ch.push([`Nhạy cảm ${f.k}`, o.sens ? 'Có' : 'Không', f.sens ? 'Có' : 'Không']); if (o.t !== f.t) ch.push([`Kiểu ${f.k}`, o.t, f.t]); if (o.enum.join() !== f.enum.join()) ch.push([`Giá trị cho phép ${f.k}`, o.enum.join(', '), f.enum.join(', ')]); if (o.on !== f.on) ch.push([`Tham số ${f.k}`, o.on ? 'Đang dùng' : 'Ngừng dùng', f.on ? 'Đang dùng' : 'Ngừng dùng']); } });
   return ch;
 }
 const evGroupOf = srcs => { const S = srcs.map(srcOf).filter(Boolean); return S.some(x => /Loyalty/.test(x.name)) && S.length === 1 ? 'Loyalty' : S.some(x => /FlowOne|Payment|Evoucher|PNE/.test(x.name)) ? 'Giao dịch' : S.some(x => /TCQLKH|mSale|HLR/.test(x.name)) ? 'Thuê bao' : 'Hành vi trên App, Web'; };
@@ -4859,7 +5184,7 @@ act('ev.del', el => { const e = evById(el.dataset.id); Modal.confirm({ title: 'X
 act('ev.stop', el => { const e = evById(el.dataset.id); const U = evUsages(e.key).filter(u => u.active);
   if (U.length) { Modal.open({ size: 'md', render: () => ({ title: 'Không ngừng dùng được', icon: 'alert', body: note('err', `<span class="code">SK-07</span>${esc(errMsg('SK-07', { 'danh sách nơi dùng': U.map(u => u.name).join(', ') }))}`) + usageTable(U) }) }); return; }
   UI.drafts.stop = { reason: '' }; UI.errs.stop = null;
-  Modal.open({ render: () => ({ title: `Ngừng dùng sự kiện “${esc(e.label)}”?`, icon: 'stop', body: note('warn', 'Sau khi ngừng dùng, sự kiện cùng tên gửi đến bị từ chối (SK-08). Dữ liệu đã nhận giữ nguyên.') + F.field('Lý do', F.area('stop', 'reason', '', { rows: 2, bad: !!UI.errs.stop }), { req: true }), foot: btn('Hủy', { act: 'modal.close' }) + btn('Ngừng dùng', { kind: 'danger solid', act: 'ev.stopOk', data: { id: e.id } }) }) }); });
+  Modal.open({ render: () => ({ title: `Ngừng dùng sự kiện “${esc(e.label)}”?`, icon: 'stop', body: note('warn', 'Sau khi ngừng dùng, sự kiện cùng tên gửi đến bị từ chối (SK-08). Dữ liệu đã nhận giữ nguyên.') + stopMapNote(evMapSrcs(e.key), 'Bản ghi sự kiện này từ các nguồn đó cũng bị từ chối vào hàng chờ lỗi (SK-08).') + F.field('Lý do', F.area('stop', 'reason', '', { rows: 2, bad: !!UI.errs.stop }), { req: true }), foot: btn('Hủy', { act: 'modal.close' }) + btn('Ngừng dùng', { kind: 'danger solid', act: 'ev.stopOk', data: { id: e.id } }) }) }); });
 act('ev.stopOk', el => { const e = evById(el.dataset.id); const r = UI.drafts.stop.reason.trim(); if (!r) { UI.errs.stop = true; Modal.paint(); return; } e.status = 'off'; e.offReason = r; e.ver += 1; e.versions.unshift({ v: e.ver, at: nowISO(), by: Auth.name(), reason: 'Ngừng dùng: ' + r, changes: [['Trạng thái', 'Đang dùng', 'Ngừng dùng']] }); Audit.log('Ngừng dùng sự kiện', e.label, r); DB.save(); Modal.close(); toast('Đã ngừng dùng sự kiện.', 'warn'); App.render(); });
 act('ev.reuse', el => { const e = evById(el.dataset.id); e.status = 'on'; e.ver += 1; e.versions.unshift({ v: e.ver, at: nowISO(), by: Auth.name(), reason: 'Dùng lại sự kiện', changes: [['Trạng thái', 'Ngừng dùng', 'Đang dùng']] }); Audit.log('Dùng lại sự kiện', e.label, ''); DB.save(); toast('Sự kiện đang dùng trở lại.'); App.render(); });
 
@@ -5387,7 +5712,7 @@ const PgProfile = {
     } else if (tab === 'sess') {
       const ev = DB.all('events').filter(e => e.pid === x.id && e.type !== 'su_dung_ngay').sort((a, b) => b.at.localeCompare(a.at)).slice(0, 25);
       body = card('Phiên đăng nhập App', sess.length ? `<table><tr><th>Mã phiên</th><th>Mã ẩn danh</th><th>Mã thiết bị</th><th>Bắt đầu – kết thúc</th><th class="right">Sự kiện</th><th>Gộp hành vi</th></tr>${sess.map(s => `<tr><td>${kbd(s.id)}</td><td>${Auth.can('view_sensitive') ? kbd(s.anon) : '***'}</td><td>${Auth.can('view_sensitive') ? kbd(s.device) : '***'}</td><td>${fmtDT(s.start)} – ${fmtT(s.end)}</td><td class="right">${s.events}</td><td>${s.merged ? st('Đã gộp vào hồ sơ', 'ok') : st('Đã tách, lưu theo mã ẩn danh', 'off')}</td></tr>`).join('')}</table>` : emptyBox('Chưa có phiên đăng nhập App', 'phone'), { np: true, ex: '<span class="muted">Chỉ gộp hành vi của đúng phiên đăng nhập; không gộp theo mã thiết bị</span>' })
-        + card('Sự kiện gần đây', ev.length ? `<table><tr><th>Thời điểm</th><th>Sự kiện</th><th>Chi tiết</th><th>Nguồn</th></tr>${ev.map(e => `<tr><td class="nowrap">${fmtDT(e.at)}</td><td>${tag(evLabel(e.type), 'blue')}</td><td class="small">${Object.entries(e.props).map(([k, v]) => `${esc(k)}: ${esc(k === 'so_tien' || k === 'gia' ? fmtNum(v) : v)}`).join(' · ')}</td><td class="small muted">${esc(srcName(e.src))}</td></tr>`).join('')}</table>` : emptyBox('Chưa có sự kiện', 'n_bolt'), { np: true });
+        + card('Sự kiện gần đây', ev.length ? `<table><tr><th>Thời điểm</th><th>Sự kiện</th><th>Chi tiết</th><th>Nguồn</th></tr>${ev.map(e => `<tr><td class="nowrap">${fmtDT(e.at)}</td><td>${tag(evLabel(e.type), 'blue')}</td><td class="small">${Object.entries(e.props).map(([k, v]) => { const f = ((evByKey(e.type) || {}).fields || []).find(z => z.k === k); return `${esc(k)}: ${f && f.sens && !Auth.can('view_sensitive') ? '***' : esc(k === 'so_tien' || k === 'gia' ? fmtNum(v) : Array.isArray(v) ? v.join(', ') : v)}`; }).join(' · ')}</td><td class="small muted">${esc(srcName(e.src))}</td></tr>`).join('')}</table>` : emptyBox('Chưa có sự kiện', 'n_bolt'), { np: true });
     } else {
       body = card('Lịch sử hồ sơ', `<div class="tl">${x.hist.map(h => `<div class="e"><i class="${h.undone ? 'gr' : ''}"></i><div class="c"><div class="row"><b>${esc(h.action)}</b>${h.undone ? tag('Đã hoàn tác') : ''}<span class="grow"></span>${h.undo && !h.undone && M ? btn('Hoàn tác', { act: 'prof.undo', data: { id: x.id, h: h.id }, sm: true, icon: 'undo' }) : ''}</div>${h.detail ? `<div class="small" style="color:var(--ink-2)">${esc(h.detail)}</div>` : ''}<div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`);
     }
@@ -5797,7 +6122,7 @@ PgProfile.render = function (p, q) {
     const grpN = k => all.filter(e => (EVT[e.type] || {}).group === k).length;
     const bar = `<div class="row mb12" style="gap:6px;flex-wrap:wrap">${chip('Tất cả', !g, qs(b0, 'r', r), all.length)}${EV_GROUPS.filter(k => grpN(k)).map(k => chip(k, g === k, qs(qs(b0, 'r', r), 'g', k), grpN(k))).join('')}<span class="grow"></span>${[7, 30, 90].map(d => chip(d + ' ngày', r === d, g ? qs(qs(b0, 'r', d), 'g', g) : qs(b0, 'r', d))).join('')}</div>`;
     const GC = { 'Giao dịch': 'green', 'Hành vi trên App, Web': 'blue', 'Thuê bao': 'cyan', 'Loyalty': 'purple', 'Quyền riêng tư': 'orange', 'Tương tác thông điệp': '' };
-    const pv = (e) => { const fs = (EVT[e.type] || {}).fields || []; return Object.entries(e.props).map(([k, v]) => { const f = fs.find(z => z.k === k); return `${esc(f ? f.l : k)}: <b>${esc(k === 'so_tien' || k === 'gia' ? fmtNum(v) + ' đ' : v)}</b>`; }).join(' · '); };
+    const pv = (e) => { const fs = (EVT[e.type] || {}).fields || []; return Object.entries(e.props).map(([k, v]) => { const f = fs.find(z => z.k === k); return `${esc(f ? f.l : k)}: <b>${f && f.sens && !Auth.can('view_sensitive') ? '<span class="muted">***</span>' : esc(k === 'so_tien' || k === 'gia' ? fmtNum(v) + ' đ' : Array.isArray(v) ? v.join(', ') : v)}</b>`; }).join(' · '); };
     let lastDay = ''; const shown = L.slice(0, 100);
     const tl = shown.length ? `<div class="p3tl">${shown.map(e => { const dday = fmtD(e.at); const h = dday !== lastDay ? `<div class="dd">${dday}</div>` : ''; lastDay = dday; const et = EVT[e.type] || { label: e.type }; return `${h}<div class="ti"><span class="tm">${fmtT(e.at)}</span>${tag(et.label, GC[et.group] || '')}<span class="pv small">${pv(e)}</span></div>`; }).join('')}</div>${L.length > 100 ? `<div class="small muted mt8">Đang hiện 100/${L.length} sự kiện mới nhất</div>` : ''}` : emptyBox('Không có sự kiện trong khoảng thời gian này', 'n_bolt');
     body = card(`Dòng thời gian hoạt động ${PROP}`, bar + tl, { ex: '<span class="muted">Mức sử dụng theo ngày hiện ở biểu đồ khối B</span>' })
@@ -6152,13 +6477,15 @@ function attrDraft(kind, id) {
     const base = { _k: k, kind: kind === 'normal' ? 'custom' : kind, label: '', key: '', def: '', group: kind === 'calc' ? 'Chỉ số tính toán' : '', level: 'tb', type: kind === 'struct' ? 'Mảng đối tượng' : kind === 'calc' ? 'Số nguyên' : 'Văn bản', source: kind === 'calc' ? 'calc' : '', sens: 'TT', unit: '', rules: { req: false, maxLen: '', pattern: '', min: '', max: '', from: '', to: '', enum: [] }, newEnum: '', reason: '' };
     if (kind === 'calc') base.calc = { tpl: 'agg', src: 'evt:nap_tien', fn: 'count', field: '', n: '30', filter: { f: '', op: '=', v: '' }, rows: [{ a: '', op: '>=', v: '', r: '' }], def: '', x: '', op: '+', y: '', d1: '', d2: 'today', unit: 'day', anchor: 'evt:mua_goi', dir: 'since', schedule: { time: C.calc.time, onChange: false } };
     if (kind === 'struct') base.struct = { fields: [{ key: '', label: '', type: 'Văn bản', req: true, isKey: true, on: true, enumTxt: '', _new: true }], mode: 'replace', max: String(C.struct.items), sort: '' };
+    if (kind === 'normal') base.map = { src: '', f: '', fmt: 'iso' };
+    if (kind === 'struct') base.map = { src: '' };
     return UI.drafts.attr = base;
   }
   const a = attr(id); const d = clone(a); d._k = k;
   d.rules = Object.assign({ req: false, maxLen: '', pattern: '', min: '', max: '', from: '', to: '', enum: [] }, d.rules || {}); ['maxLen', 'min', 'max'].forEach(x => d.rules[x] = d.rules[x] == null ? '' : String(d.rules[x])); d.rules.enum = (d.rules.enum || []).map(e => ({ ...e, _old: true }));
-  d.newEnum = ''; d.reason = '';
+  d.newEnum = ''; d.reason = ''; d.map = Object.assign({ src: '', f: '', fmt: 'iso' }, clone(a.pendMap || {}));
   if (d.kind === 'calc') { const c = clone(a.pendingCalc ? a.pendingCalc.calc : a.calc); d.calc = Object.assign({ fn: 'count', field: '', n: '30', filter: { f: '', op: '=', v: '' }, rows: [{ a: '', op: '>=', v: '', r: '' }], def: '', x: '', op: '+', y: '', d1: '', d2: 'today', unit: 'day', anchor: 'evt:mua_goi', dir: 'since' }, c); d.calc.filter = d.calc.filter || { f: '', op: '=', v: '' }; d.calc.n = String(d.calc.n || 30); }
-  if (d.kind === 'struct') { d.struct.fields = d.struct.fields.map(f => ({ ...f, enumTxt: (f.enum || []).join(', '), _new: false })); d.struct.max = String(d.struct.max); }
+  if (d.kind === 'struct') { d.struct.fields = d.struct.fields.map(f => ({ ...f, enumTxt: (f.enum || []).join(', '), _new: false })); d.struct.max = String(d.struct.max); if (a.pendMap && a.pendMap.rows) d.struct.fields.forEach(f => { const r = a.pendMap.rows.find(x => x.fk === f.key); if (r) { f.srcF = r.f; f.srcFmt = r.fmt; } }); }
   return UI.drafts.attr = d;
 }
 /* =========================================================
@@ -6202,13 +6529,13 @@ const PgAttrHub = {
         rowCls: a => a.pendingCalc ? 'hl' : '',
         search: { ph: 'Tìm theo tên hiển thị, tên kỹ thuật, định nghĩa', fn: (a, qq) => (a.label + ' ' + a.key + ' ' + a.def).toLowerCase().includes(qq) },
         filters: [{ k: 'kind', label: 'Loại', opts: [['normal', 'Thường'], ['calc', 'Tính toán'], ['struct', 'Cấu trúc']], fn: (a, v) => kindOf(a) === v }, { k: 'g', label: 'Nhóm', opts: GROUPS, fn: (a, v) => a.group === v }, { k: 't', label: 'Kiểu', opts: [...TYPES, 'Mảng đối tượng'], fn: (a, v) => a.type === v }, { k: 'sens', label: 'Nhạy cảm', opts: Object.entries(SENS), fn: (a, v) => a.sens === v }, { k: 'st', label: 'Trạng thái', opts: ['draft', 'on', 'off'].map(x => [x, ATTR_ST[x][0]]), fn: (a, v) => a.status === v },
-          { k: 'src', label: 'Nguồn', opts: [...new Set(A.map(a => srcName(a.source)))].sort(), fn: (a, v) => srcName(a.source) === v },],
+          { k: 'src', label: 'Nguồn', opts: [...new Set(A.flatMap(a => a.kind === 'calc' ? ['CDP tính toán'] : attrSrcs(a.key).map(s => s.name)))].sort(), fn: (a, v) => attrSrcNames(a).split(', ').includes(v) },],
         cols: [
           { h: 'Thuộc tính', r: a => nameCell(KIND_IC[a.kind][0], esc(a.label), kbd(a.key), KIND_IC[a.kind][1]) },
           { h: 'Loại', f: 'kind', r: a => kindTag(a) },
           { h: 'Nhóm', f: 'g', r: a => esc(a.group) },
           { h: 'Kiểu dữ liệu', f: 't', r: a => esc(a.type) },
-          { h: 'Nguồn', f: 'src', r: a => `<span class="small ell" title="${esc(srcName(a.source))}">${esc(srcName(a.source))}</span>` },
+          { h: 'Nguồn', f: 'src', r: a => { const n = attrSrcNames(a); const L = n.split(', '); return `<span class="small ell" title="${esc(n)}">${esc(L[0])}${L.length > 1 ? ` <span class="muted">+${L.length - 1}</span>` : ''}</span>`; } },
           { h: 'Mức nhạy cảm', f: 'sens', r: a => sensTag(a.sens) },
           { h: 'Trạng thái', f: 'st', r: a => attrSt(a) + (a.pendingCalc ? `<div class="s">Có phiên bản v${a.pendingCalc.ver} chờ áp dụng</div>` : '') + (() => { if (a.kind !== 'calc' || a.status !== 'on') return ''; const r = DB.all('calcRuns').filter(x => x.attrId === a.id).sort((x, y) => String(y.at).localeCompare(String(x.at)))[0]; return r ? `<div class="s" style="color:${r.status === 'ok' ? 'var(--ink-3)' : r.status === 'fail' ? 'var(--red-ink)' : 'var(--orange-ink, #b26a00)'}">Tính ${fmtDT(r.at)} · ${esc(RUN_ST[r.status][0])}</div>` : ''; })() }
         ], empty: 'Không có thuộc tính phù hợp'
@@ -6233,6 +6560,7 @@ function openAttrWizard(kind, id, step) {
 }
 act('attr.new', () => openAttrWizard(Auth.can('manage') ? 'normal' : 'calc', null, 1));
 act('attr.edit', el => { const a = attr(el.dataset.id); if (a.kind === 'calc') openCalcWizard(a.id, 2); else if (a.kind === 'struct') openStructWizard(a.id, 2, Auth.can('manage') && reqPending(a)); else openAttrWizard(kindOf(a), a.id, 2); });
+act('attr.nc', () => { const d = UI.drafts.attr; d.sens = d.sens === 'TT' ? 'NC' : 'TT'; Modal.paint(); });
 act('attr.kind', el => { const w = UI.wiz; if (w.id) return; if (!Auth.can('manage') && el.dataset.k === 'normal') return; if (w.kind !== el.dataset.k) { w.kind = el.dataset.k; UI.drafts.attr = null; attrDraft(w.kind, null); } Modal.paint(); });
 act('wiz.attr.goto', el => { const w = UI.wiz; const n = +el.dataset.s; if (w.id && n === 1) return; UI.errs.attr = null; w.step = n; Modal.paint(true); });
 act('wiz.attr.back', () => { const w = UI.wiz; UI.errs.attr = null; w.step = Math.max(w.id ? 2 : 1, w.step - 1); Modal.paint(true); });
@@ -6273,7 +6601,7 @@ function attrWizard() {
 }
 const srcOpts = () => [['cdp', 'Quản lý trên CDP'], ...DB.all('sources').map(s => [s.id, s.name])];
 function commonSec(d, a, bad) {
-  const live = isLive(a);
+  const live = isLive(a); const MF = d.kind === 'std' || d.kind === 'custom' ? attrMapFields(d, a, bad) : {};
   const typeOpts = d.kind === 'struct' ? ['Mảng đối tượng'] : d.kind === 'calc' ? (d.calc.tpl === 'ifthen' ? ['Danh mục', 'Văn bản'] : ['Số nguyên', 'Số thập phân']) : (live ? [a.type, ...(WIDEN[a.type] || [])] : TYPES);
   return `<div class="box"><h4>${ic('info', 17)}Thông tin chung</h4><div class="g3">
     ${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { ph: 'Ví dụ: Sẵn sàng chuyển 5G', bad: bad.has('label') }), { req: true })}
@@ -6281,8 +6609,10 @@ function commonSec(d, a, bad) {
     ${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}
     <div class="span3">${F.field('Định nghĩa nghiệp vụ', F.area('attr', 'def', d.def, { rows: 2, ph: 'Ý nghĩa thống nhất của thuộc tính', bad: bad.has('def') }), { req: true })}</div>
     ${F.field('Kiểu dữ liệu', F.select('attr', 'type', d.type, typeOpts, { rerender: true, disabled: typeOpts.length === 1, bad: bad.has('type') }), { req: true, help: live && d.kind !== 'struct' && d.kind !== 'calc' ? (WIDEN[a.type] ? 'Chỉ đổi được theo hướng không làm mất dữ liệu.' : 'Kiểu dữ liệu này không đổi được.') : '' })}
-    ${F.field('Nguồn dữ liệu', d.kind === 'calc' ? F.text('attr', 'x', 'CDP tính toán', { disabled: true }) : F.select('attr', 'source', d.source, srcOpts(), { ph: '— Chọn nguồn —', bad: bad.has('source') }), { req: true })}
+    ${d.kind === 'calc' ? F.field('Nguồn dữ liệu', F.text('attr', 'x', 'CDP tính toán', { disabled: true }), { req: true }) : d.kind === 'struct' ? F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) }) : MF.src}
     ${d.kind !== 'struct' ? F.field('Đơn vị', F.text('attr', 'unit', d.unit, { ph: 'Ví dụ: đ, MB, ngày' })) : ''}
+    ${d.kind === 'std' || d.kind === 'custom' ? MF.row : ''}
+    ${d.kind === 'std' || d.kind === 'custom' ? `<div class="span3"><label class="chkl"><input type="checkbox" data-act="attr.nc" ${d.sens !== 'TT' ? 'checked' : ''} ${a && a.sens === 'NCC' ? 'disabled' : ''}><span><b>Dữ liệu nhạy cảm</b> <span class="muted">· che giá trị với tài khoản không có quyền xem dữ liệu nhạy cảm (tiền, số liên hệ, thông tin tài chính)</span></span></label></div>` : ''}
   </div></div>`;
 }
 function rulesSec(d, a, bad) {
@@ -6367,8 +6697,8 @@ function validateAttr(d, a) {
   const live = isLive(a);
   const need = (cond, label, field) => { if (!cond) { miss.push(label); if (field) B.push(field); } };
   need(d.label.trim(), 'Tên hiển thị', 'label'); need(d.key.trim(), 'Tên kỹ thuật', 'key'); need(d.def.trim(), 'Định nghĩa nghiệp vụ', 'def'); need(d.level, 'Cấp hồ sơ'); need(d.type, 'Kiểu dữ liệu', 'type');
-  if (d.kind !== 'calc') need(d.source, 'Nguồn dữ liệu', 'source');
   need(d.sens, 'Mức nhạy cảm');
+  validateAttrMap(d, a, need, L, B, miss);
   if (live) need(d.reason.trim(), 'Lý do thay đổi', 'reason');
   if (d.kind === 'calc' && !Auth.can('manage')) need((d.purpose || '').trim(), 'Mục đích sử dụng', 'purpose');
   if (miss.length) L.push({ code: 'TT-01', msg: errMsg('TT-01', { 'tên trường': miss.join(', ') }) });
@@ -6438,7 +6768,7 @@ function attrChanges(a, d) {
 }
 const normCalc = c => { const o = clone(c); delete o._xs; delete o._ys; o.n = +o.n || 30; if (o.filter && !o.filter.f) o.filter = null; return o; };
 const normRules = (d) => { const r = d.rules; const o = { req: !!r.req }; if (d.type === 'Văn bản') { if (r.maxLen !== '') o.maxLen = +r.maxLen; if (r.pattern) o.pattern = r.pattern; } if (NUM.includes(d.type)) { if (r.min !== '') o.min = +r.min; if (r.max !== '') o.max = +r.max; } if (d.type === 'Ngày' || d.type === 'Ngày giờ') { if (r.from) o.from = r.from; if (r.to) o.to = r.to; } if (d.type === 'Danh mục' || (d.type === 'Văn bản' && r.enum.length)) o.enum = r.enum.map(e => ({ v: e.v, on: e.on })); return o; };
-const normStruct = s => ({ fields: s.fields.map(f => ({ key: f.key.trim(), label: f.label.trim(), type: f.type, req: !!f.req, isKey: !!f.isKey, on: f.on !== false, enum: f.type === 'Danh mục' ? f.enumTxt.split(',').map(x => x.trim()).filter(Boolean) : null })), mode: s.mode, max: +s.max, sort: s.sort });
+const normStruct = s => ({ delKey: s.mode === 'element' ? (s.delKey || '') : '', fields: s.fields.map(f => ({ key: f.key.trim(), label: f.label.trim(), type: f.type, req: !!f.req, isKey: !!f.isKey, on: f.on !== false, enum: f.type === 'Danh mục' ? f.enumTxt.split(',').map(x => x.trim()).filter(Boolean) : null })), mode: s.mode, max: +s.max, sort: s.sort });
 act('attr.save', el => {
   const w = UI.wiz; const id = w.id; const a = id ? attr(id) : null; const d = UI.drafts.attr; const then = el.dataset.then;
   const { L, B } = validateAttr(d, a);
@@ -6452,13 +6782,14 @@ act('attr.save', el => {
       const n = Object.assign({ id: 'at_' + d.key.trim(), key: d.key.trim(), kind: d.kind, level: d.level, status: 'draft', ver: 1, identity: false, createdAt: now, createdBy: Auth.name(), ownerUid: Auth.user.id, purpose: (d.purpose || '').trim(), req: null, applied: false, rules: d.kind === 'struct' || d.kind === 'calc' ? (d.type === 'Danh mục' ? { req: false, enum: [...new Set(d.calc.rows.map(r => r.r).concat(d.calc.def))].filter(Boolean).map(v => ({ v, on: true })) } : { req: false }) : normRules(d), versions: [{ v: 1, at: now, by: Auth.name(), reason: 'Tạo thuộc tính', changes: [] }] }, common);
       if (d.kind === 'calc') n.calc = Object.assign(normCalc(d.calc), UI.cwTest ? { testedVer: 1, lastTest: UI.cwTest } : { testedVer: 0 });
       if (d.kind === 'struct') n.struct = normStruct(d.struct);
+      if (d.map && d.map.src && (attrMapEditable(d, null) || structMapEditable(d, null))) { n.pendMap = pendOf(d); n.source = d.map.src; }
       DB.add('attributes', n); Audit.log('Tạo thuộc tính', n.label, `${KIND[n.kind]} · Nháp · phiên bản 1`);
       if (!then) toast(n.kind === 'calc' ? (UI.cwTest ? 'Đã lưu ở trạng thái Nháp. Mở thuộc tính và nhấn ' + (Auth.can('manage') ? 'Áp dụng' : 'Gửi duyệt') + ' khi sẵn sàng.' : 'Đã lưu ở trạng thái Nháp. Chọn Chạy thử để tính thử trên 1.000 hồ sơ mẫu.') : 'Đã lưu thuộc tính ở trạng thái Nháp, phiên bản 1.');
       finish(n.id, ''); return;
     }
     const changes = attrChanges(a, d);
     if (!live) {
-      Object.assign(a, common); if (a.status === 'rejected') { a.status = 'draft'; } if (a.kind === 'std' || a.kind === 'custom') a.rules = normRules(d);
+      Object.assign(a, common); if (a.status === 'rejected') { a.status = 'draft'; } if ((attrMapEditable(d, a) || structMapEditable(d, a)) && d.map && d.map.src) { a.pendMap = pendOf(d); a.source = d.map.src; } if (a.kind === 'std' || a.kind === 'custom') a.rules = normRules(d);
       if (a.kind === 'calc') { a.calc = Object.assign(normCalc(d.calc), UI.cwTest ? { testedVer: a.ver, lastTest: UI.cwTest } : { testedVer: 0 }, { schedule: d.calc.schedule }); if (d.type === 'Danh mục') a.rules = { req: false, enum: [...new Set(a.calc.rows.map(r => r.r).concat(a.calc.def))].filter(Boolean).map(v => ({ v, on: true })) }; }
       if (a.kind === 'struct') a.struct = normStruct(d.struct);
       Audit.log('Sửa thuộc tính (Nháp)', a.label, changes.map(c => c[0]).join(', ') || 'Không thay đổi'); if (!then) toast('Đã lưu. Thuộc tính Nháp không tạo phiên bản mới.');
@@ -6526,18 +6857,19 @@ function attrDrawer(a, q) {
     if (a.status === 'draft' && !Auth.can('manage') && canEditAttr(a)) notes.push(note('info', 'Thuộc tính <b>Nháp</b> chưa được tính và chưa dùng được khi phân khúc. Kiểm tra kết quả xem trước bên dưới rồi nhấn <b>Gửi duyệt</b>.'));
     else if (a.status === 'draft') notes.push(note('info', a.kind === 'calc' ? 'Thuộc tính <b>Nháp</b> chưa được tính và chưa dùng được khi phân khúc. Nhấn <b>Áp dụng</b> để tính lần đầu cho toàn bộ khách hàng.' : 'Thuộc tính <b>Nháp</b> chưa nhận dữ liệu và chưa dùng được khi phân khúc. Nhấn <b>Áp dụng</b> để chuyển sang Đang dùng.'));
     if (a.pendingCalc) notes.push(note('warn', `Phiên bản <b>v${a.pendingCalc.ver}</b> do ${esc(a.pendingCalc.by)} lưu lúc ${fmtDT(a.pendingCalc.at)} đang chờ áp dụng. Nhấn <b>Áp dụng v${a.pendingCalc.ver}</b> để dùng phiên bản mới.`));
-    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nhóm', esc(a.group)], ['Cấp hồ sơ', a.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'], ['Kiểu dữ liệu', esc(a.type)], ['Nguồn dữ liệu', esc(srcName(a.source))], ['Mức nhạy cảm', sensTag(a.sens) + `<div class="small muted mt8" style="font-weight:400">${a.sens === 'TT' ? 'Mọi tài khoản xem được; dùng được khi phân khúc; xuất theo quyền xuất dữ liệu.' : a.sens === 'NC' ? 'Chỉ tài khoản có quyền xem dữ liệu nhạy cảm thấy giá trị; dùng được khi phân khúc; chỉ xuất khi có quyền xuất dữ liệu nhạy cảm.' : 'Luôn hiển thị dạng che; không xuất; không dùng làm điều kiện lọc khi phân khúc.'}</div>`], ['Đơn vị', esc(a.unit) || '—'], ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`]]);
+    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nhóm', esc(a.group)], ['Cấp hồ sơ', a.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'], ['Kiểu dữ liệu', esc(a.type)], ['Nguồn dữ liệu', attrSrcInfo(a)], ['Mức nhạy cảm', sensTag(a.sens) + `<div class="small muted mt8" style="font-weight:400">${a.sens === 'TT' ? 'Mọi tài khoản xem được; dùng được khi phân khúc; xuất theo quyền xuất dữ liệu.' : a.sens === 'NC' ? 'Chỉ tài khoản có quyền xem dữ liệu nhạy cảm thấy giá trị; dùng được khi phân khúc; chỉ xuất khi có quyền xuất dữ liệu nhạy cảm.' : 'Luôn hiển thị dạng che; không xuất; không dùng làm điều kiện lọc khi phân khúc.'}</div>`], ['Đơn vị', esc(a.unit) || '—'], ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`]]);
     let extra = '';
     if (a.kind === 'std' || a.kind === 'custom') { const r = a.rules || {}; extra = sec('Quy tắc kiểm tra', kv([['Bắt buộc có giá trị', r.req ? 'Có' : 'Không'], r.maxLen ? ['Độ dài tối đa', r.maxLen] : null, r.pattern ? ['Mẫu định dạng', kbd(r.pattern)] : null, r.min != null ? ['Giá trị nhỏ nhất', fmtNum(r.min)] : null, r.max != null ? ['Giá trị lớn nhất', fmtNum(r.max)] : null, r.enum ? ['Danh mục giá trị', `<div class="tags">${r.enum.map(e => tag(e.v + (e.on ? '' : ' · ngừng dùng'), e.on ? 'blue' : '')).join('')}</div>`] : null]) + `<div class="mt12 small muted">Bản ghi không đạt bị từ chối vào hàng chờ lỗi kèm tên thuộc tính và quy tắc không đạt (mã lỗi SDK-02 hoặc KF-02).</div>`); }
     if (a.kind === 'calc' && reqPending(a) && M) { const sm = cwSame(a.pendingCalc && a.req.type === 'version' ? a.pendingCalc.calc : a.calc, a.id), nr = sm.length ? [] : cwNear(a.calc, a.id); if (sm.length) notes.push(note('err', `<b>Trùng công thức</b> với thuộc tính đã có: ${sm.map(x => `<a data-go="/attributes/${x.id}">${esc(x.label)}</a>`).join(', ')}. Cân nhắc từ chối và đề nghị dùng lại.`)); else if (nr.length) notes.push(note('info', `Gần giống thuộc tính đã có: ${nr.slice(0, 3).map(x => `<a data-go="/attributes/${x.id}">${esc(x.label)}</a>`).join(', ')}.`)); }
     if (a.kind === 'calc') { const c = a.calc; extra = sec('Công thức', `<div class="mb12">${tag((CQ.find(x => x[0] === qOf(c)) || [, TPL[c.tpl][0]])[1], 'cyan')}</div><div class="formula mb16">${esc(Calc.text(c))}</div>` + kv([['Lịch tính', `Hằng ngày lúc ${c.schedule.time}${c.schedule.onChange ? '; tính lại khi dữ liệu đầu vào thay đổi' : ''}`], ['Dữ liệu đầu vào', Calc.deps(c).map(k => `<a data-go="/attributes/at_${k}">${esc((attrByKey(k) || {}).label || k)}</a>`).join(', ') || [c.src, c.anchor].filter(x => x && x.startsWith('evt:')).map(x => `Sự kiện “${esc(evLabel(x.slice(4)))}”`).join(', ') || '—'], ['Tình trạng tính', calcRunLine(a)], a.ownerUid && a.ownerUid !== 'u_qtv' ? ['Người đề xuất', esc((DB.get('users', a.ownerUid) || {}).name || a.createdBy)] : null])) + (a.status === 'on' ? attrUseHint(a) : '') + (a.status !== 'on' && a.status !== 'off' ? `<div class="sec">${cwPreviewView({ calc: clone(c), label: a.label, unit: a.unit, sens: a.sens, key: '' })}</div>` : '') + (a.pendingCalc ? sec(`Phiên bản v${a.pendingCalc.ver} chờ áp dụng`, `<div class="formula mb16">${esc(Calc.text(a.pendingCalc.calc))}</div>` + kv([['Lưu bởi', `${esc(a.pendingCalc.by)} · ${fmtDT(a.pendingCalc.at)}`], ['Lý do', esc(a.pendingCalc.reason)], ['Chạy thử', a.pendingCalc.test ? (a.pendingCalc.test.slow ? st('Không đạt', 'err') : st('Đạt', 'ok')) : 'Chưa chạy thử']])) : ''); }
     if (a.kind === 'struct' && !M) extra = structBizView(a);
-    else if (a.kind === 'struct') { const s = a.struct; extra = structBizView(a) + sec('Cấu trúc kỹ thuật (quản trị viên)', `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${kbd(f.key)}</td><td>${esc(f.label)}${f.enum ? `<div class="s">${esc(f.enum.join(', '))}</div>` : ''}</td><td>${esc(f.type)}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td><td>${f.on ? st('Đang dùng', 'ok') : st('Ngừng dùng', 'warn')}</td></tr>`).join('')}</table><div class="mt16">${kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ' : 'Theo phần tử'], ['Số phần tử tối đa mỗi hồ sơ', s.max], ['Trường sắp xếp', kbd(s.sort)], ['Cách truy vấn khi phân khúc', '<span style="font-weight:400">Có ít nhất một phần tử thỏa · Không có phần tử nào thỏa · Số phần tử thỏa so với một giá trị; điều kiện trên nhiều trường xét trên cùng một phần tử</span>']])}</div>`); }
+    else if (a.kind === 'struct') { const s = a.struct; extra = structBizView(a) + sec('Cấu trúc kỹ thuật (quản trị viên)', `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${kbd(f.key)}</td><td>${esc(f.label)}${f.enum ? `<div class="s">${esc(f.enum.join(', '))}</div>` : ''}</td><td>${esc(f.type)}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td><td>${f.on ? st('Đang dùng', 'ok') : st('Ngừng dùng', 'warn')}</td></tr>`).join('')}</table><div class="mt16">${kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ danh sách mỗi lần nguồn gửi' : 'Theo phần tử' + (s.delKey ? ` · xóa phần tử khi ${kbd(s.delKey)} = Đúng` : ' · phần tử chỉ bị loại khi vượt số tối đa')], ['Số phần tử tối đa mỗi hồ sơ', s.max], ['Trường sắp xếp', kbd(s.sort)], ['Cách truy vấn khi phân khúc', '<span style="font-weight:400">Có ít nhất một phần tử thỏa · Không có phần tử nào thỏa · Số phần tử thỏa so với một giá trị; điều kiện trên nhiều trường xét trên cùng một phần tử</span>']])}</div>`); }
+    const V = attrInfoView(a, M);
     const idv = (p, k) => k === 'sub_id' ? p.subId : k === 'msisdn' ? p.msisdn : k === 'so_cccd' ? p.cccd : null;
     const filled = DB.all('profiles').filter(p => p.status === 'active' && (a.kind === 'struct' ? (p.arr[a.key] || []).length : (idv(p, a.key) || p.vals[a.key]))).length, tot = DB.all('profiles').filter(p => p.status === 'active').length;
     const pct = tot ? filled / tot * 100 : 0;
     const techFirst = !M && (a.kind === 'calc' || a.kind === 'struct');
-    body = (notes.length ? `<div class="notes" style="margin:0">${notes.join('')}</div>` : '') + (techFirst ? extra + sec('Thông tin chung', `<div class="mb12">${esc(a.def) || '—'}</div><details class="tech"><summary>${ic('down', 14)} Thông tin kỹ thuật (tên kỹ thuật, kiểu dữ liệu, nguồn…)</summary>${info}</details>`) : sec('Thông tin chung', info) + extra)
+    body = (notes.length ? `<div class="notes" style="margin:0">${notes.join('')}</div>` : '') + sec('Thông tin chung', V.info) + V.extra
       + sec('Đang được dùng ở', usageTable(U));
   } else if (tab === 'ver') {
     body = `<div class="tl">${a.versions.map(v => `<div class="e"><i class="${v.v === a.ver ? '' : 'gr'}"></i><div class="c"><div class="row">${tag('v' + v.v, v.v === a.ver ? 'blue' : '')}<b>${esc(v.reason)}</b></div><div class="w mb8">${fmtDT(v.at)} · ${esc(v.by)}</div>${(v.changes || []).length ? `<table class="mini"><tr><th>Thông tin</th><th>Giá trị cũ</th><th>Giá trị mới</th></tr>${v.changes.map(c => `<tr><td>${esc(c[0])}</td><td class="muted">${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</table>` : ''}</div></div>`).join('')}</div><div class="small muted">Phiên bản cũ được giữ để truy vết; không sửa, không xóa được.</div>`;
@@ -6550,9 +6882,9 @@ function attrDrawer(a, q) {
 
 act('attr.del', el => { const a = attr(el.dataset.id); Modal.confirm({ title: `Xóa thuộc tính “${esc(a.label)}”?`, icon: 'trash', danger: true, ok: 'Xóa', body: 'Thuộc tính Nháp chưa từng được dùng sẽ bị xóa hẳn.', onOk: () => { DB.del('attributes', a.id); Audit.log('Xóa thuộc tính (Nháp)', a.label, ''); DB.save(); toast('Đã xóa thuộc tính.'); go('/attributes'); } }); });
 act('attr.apply', el => {
-  const a = attr(el.dataset.id); Modal.close(); a.status = 'on'; if (a.req && a.req.type === 'apply' && a.req.state !== 'pending') a.req = null; a.applied = true; Audit.log('Áp dụng thuộc tính', a.label, `Phiên bản ${a.ver}`);
+  const a = attr(el.dataset.id); Modal.close(); a.status = 'on'; if (a.req && a.req.type === 'apply' && a.req.state !== 'pending') a.req = null; a.applied = true; Audit.log('Áp dụng thuộc tính', a.label, `Phiên bản ${a.ver}`); const linked = attrLinkPend(a);
   if (a.kind === 'calc') { const r = Calc.runOne(a, { trigger: 'Lần tính đầu sau khi áp dụng' }); DB.save(); toast(`Đã áp dụng. Lần tính đầu cho toàn bộ hồ sơ: ${r.status === 'ok' ? 'hoàn tất' : 'đang chạy lại'}.`); }
-  else { DB.save(); toast(a.kind === 'struct' ? `Đã áp dụng. Tiếp theo: khai báo data mapping tại nguồn “${srcName(a.source)}” để danh sách có dữ liệu; sau đó lọc khách ở Phân khúc › Điều kiện thuộc tính cấu trúc.` : 'Đã áp dụng. Thuộc tính chọn được trong data mapping, thuộc tính tính toán và phân khúc.'); }
+  else { DB.save(); toast(a.kind === 'struct' ? `Đã áp dụng. ${linked ? 'Dữ liệu từ nguồn đổ vào danh sách từ lần gửi tới;' : 'Tiếp theo: vào Nguồn dữ liệu › Cấu hình nguồn để ánh xạ các trường vào danh sách này;'} sau đó lọc khách ở Phân khúc › Điều kiện thuộc tính cấu trúc.` : 'Đã áp dụng. Thuộc tính chọn được trong data mapping, thuộc tính tính toán và phân khúc.'); }
   App.render();
 });
 act('attr.stop', el => {
@@ -6561,7 +6893,7 @@ act('attr.stop', el => {
   const U = usagesOf(a.key).filter(u => u.active);
   if (U.length) { Modal.open({ size: 'md', render: () => ({ title: 'Không ngừng dùng được', icon: 'alert', body: note('err', `<span class="code">TT-07</span>${esc(errMsg('TT-07', { 'danh sách nơi dùng': U.map(u => u.name).join(', ') }))}`) + usageTable(U) }) }); return; }
   UI.drafts.stop = { reason: '' }; UI.errs.stop = null;
-  Modal.open({ render: () => ({ title: `Ngừng dùng “${esc(a.label)}”?`, icon: 'stop', body: `${UI.errs.stop ? note('err', `<span class="code">TT-01</span>${esc(errMsg('TT-01', { 'tên trường': 'Lý do' }))}`) : ''}<div class="muted">Thuộc tính không nhận dữ liệu mới; dữ liệu đã lưu giữ nguyên, vẫn xem được trên hồ sơ kèm nhãn Ngừng dùng và được lưu theo thời gian lưu trữ quy định (CDP_015).</div>${F.field('Lý do', F.area('stop', 'reason', UI.drafts.stop.reason), { req: true })}`, foot: btn('Hủy', { act: 'modal.close' }) + btn('Ngừng dùng', { kind: 'danger solid', icon: 'stop', act: 'attr.stopOk', data: { id: a.id } }) }) });
+  Modal.open({ render: () => ({ title: `Ngừng dùng “${esc(a.label)}”?`, icon: 'stop', body: `${UI.errs.stop ? note('err', `<span class="code">TT-01</span>${esc(errMsg('TT-01', { 'tên trường': 'Lý do' }))}`) : ''}<div class="muted">Thuộc tính không nhận dữ liệu mới; dữ liệu đã lưu giữ nguyên, vẫn xem được trên hồ sơ kèm nhãn Ngừng dùng và được lưu theo thời gian lưu trữ quy định (CDP_015).</div>${stopMapNote(attrSrcs(a.key), 'Sau khi ngừng dùng, CDP vẫn nhận bản ghi từ các nguồn này nhưng bỏ qua trường đưa vào thuộc tính và ghi cảnh báo vào hàng chờ lỗi.')}${F.field('Lý do', F.area('stop', 'reason', UI.drafts.stop.reason), { req: true })}`, foot: btn('Hủy', { act: 'modal.close' }) + btn('Ngừng dùng', { kind: 'danger solid', icon: 'stop', act: 'attr.stopOk', data: { id: a.id } }) }) });
 });
 act('attr.stopOk', el => { const a = attr(el.dataset.id); const r = UI.drafts.stop.reason.trim(); if (!r) { UI.errs.stop = true; Modal.paint(); return; } if (reqPending(a) && a.req.type === 'stop') { const rr = a.req; rr.state = 'approved'; rr.decidedBy = Auth.name(); rr.decidedAt = nowISO(); a.req = null; Audit.log('Duyệt đề nghị', a.label, 'ngừng dùng · đề nghị của ' + rr.by); reqNotifyOwner(a, rr, true); } a.status = 'off'; a.ver += 1; a.versions.unshift({ v: a.ver, at: nowISO(), by: Auth.name(), reason: r, changes: [['Trạng thái', 'Đang dùng', 'Ngừng dùng']] }); Audit.log('Ngừng dùng thuộc tính', a.label, r); DB.save(); Modal.close(); toast('Đã ngừng dùng thuộc tính.', 'warn'); App.render(); });
 act('attr.reuse', el => { const a = attr(el.dataset.id); UI.drafts.reuse = { reason: '' }; UI.errs.reuse = null; Modal.open({ render: () => ({ title: `Dùng lại “${esc(a.label)}”?`, icon: 'refresh', body: `${UI.errs.reuse ? note('err', `<span class="code">TT-01</span>${esc(errMsg('TT-01', { 'tên trường': 'Lý do' }))}`) : ''}${F.field('Lý do', F.area('reuse', 'reason', UI.drafts.reuse.reason), { req: true })}`, foot: btn('Hủy', { act: 'modal.close' }) + btn('Dùng lại', { kind: 'pri', act: 'attr.reuseOk', data: { id: a.id } }) }) }); });
@@ -6695,6 +7027,66 @@ registerModule({
   key: 'attr',
   routes: { '/attributes/new/:kind': redirect(() => '/attributes'), '/attributes/:id/edit': redirect(p => '/attributes/' + p.id), '/attributes/:id/formula': redirect(p => '/attributes/' + p.id), '/attributes/:id/structure': redirect(p => '/attributes/' + p.id), '/attributes': PgAttrHub, '/attributes/:id': PgAttrHub, '/calc-runs': redirect(() => '/attributes') }
 });
+
+/* =========================================================
+   Chi tiết thuộc tính: hiển thị đúng các trường đã khai báo trên form tạo/sửa
+   ========================================================= */
+function attrSrcFieldView(a) {
+  const key = a.key; const hit = s => srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.')); const A0 = attrSrcs(key); const L = A0.some(hit) ? A0.filter(hit) : A0;
+  const rows = L.map(s => {
+    const ms = srcMaps(s).filter(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.'));
+    const uniq = [...new Map(ms.map(m => [m.f, m])).values()];
+    const fs = uniq.map(m => `<span class="mono">${esc(m.f)}</span>${m.fmt && a.kind !== 'struct' ? ` <span class="muted">(${esc(DATEF_L[m.fmt] || m.fmt)})</span>` : ''}`).join(', ');
+    return `<div style="margin-bottom:4px"><a class="lnk" data-go="/sources/${s.id}?dt=map">${esc(s.name)}</a>${fs ? ` <span class="small muted">· trường</span> ${fs}` : ' <span class="small muted">· chưa ánh xạ trường</span>'}</div>`;
+  });
+  if (a.pendMap && a.pendMap.src) { const s = srcOf(a.pendMap.src); rows.push(`<div>${esc(s ? s.name : a.pendMap.src)} <span class="small muted">· trường</span> <span class="mono">${esc(a.pendMap.f)}</span> <span class="small muted">· thêm vào data mapping khi áp dụng</span></div>`); }
+  if (!rows.length) return a.source === 'cdp' ? 'Quản lý trên CDP' : '<span class="muted">Chưa có nguồn</span>';
+  return rows.join('') + (L.length > 1 ? '<div class="small muted mt8" style="font-weight:400">Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất.</div>' : '');
+}
+const sensView = a => a.sens === 'TT' ? 'Không' : sensTag(a.sens) + `<span class="small muted" style="margin-left:6px">${a.sens === 'NC' ? 'che với tài khoản không có quyền xem dữ liệu nhạy cảm' : 'luôn che, không xuất'}</span>`;
+const createdRow = a => ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`];
+function attrInfoView(a, M) {
+  if (a.kind === 'calc') {
+    const c = a.calc; const t4 = typeof cwT4 === 'function' ? (CW_T4.find(x => x[0] === cwT4(qOf(c))) || [])[1] : '';
+    const input = Calc.deps(c).map(k => `<a class="lnk" data-go="/attributes/at_${k}">${esc((attrByKey(k) || {}).label || k)}</a>`).join(', ') || [c.src, c.anchor].filter(x => x && x.startsWith('evt:')).map(x => `Sự kiện “${esc(evLabel(x.slice(4)))}”`).join(', ') || '—';
+    const info = kv([
+      ['Tên kỹ thuật', kbd(a.key)],
+      ['Tính gì', `${tag(t4 || (CQ.find(x => x[0] === qOf(c)) || [, TPL[c.tpl][0]])[1], 'cyan')}<div class="formula mt8">${esc(Calc.text(c))}</div>`],
+      ['Dữ liệu đầu vào', input],
+      ['Kiểu kết quả', esc(a.type) + (a.unit ? ` · đơn vị ${esc(a.unit)}` : '')],
+      ['Tính lại', `Hằng đêm lúc ${esc((c.schedule && c.schedule.time) || '01:00')}${c.schedule && c.schedule.onChange ? ' và ngay khi có dữ liệu mới' : ''}`],
+      ['Mức nhạy cảm', sensTag(a.sens) + '<span class="small muted" style="margin-left:6px">tự theo dữ liệu đầu vào</span>'],
+      ['Định nghĩa', esc(a.def) || '—'],
+      ['Tình trạng tính', calcRunLine(a)],
+      a.ownerUid && a.ownerUid !== 'u_qtv' ? ['Người đề xuất', esc((DB.get('users', a.ownerUid) || {}).name || a.createdBy)] : null,
+      createdRow(a)]);
+    const extra = (a.status === 'on' ? attrUseHint(a) : '') + (a.pendingCalc ? sec(`Phiên bản v${a.pendingCalc.ver} chờ áp dụng`, `<div class="formula mb16">${esc(Calc.text(a.pendingCalc.calc))}</div>` + kv([['Lưu bởi', `${esc(a.pendingCalc.by)} · ${fmtDT(a.pendingCalc.at)}`], ['Lý do', esc(a.pendingCalc.reason)]])) : '');
+    return { info, extra };
+  }
+  if (a.kind === 'struct') {
+    const s = a.struct;
+    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nguồn dữ liệu', attrSrcFieldView(a)], ['Mức nhạy cảm', sensTag(a.sens)], createdRow(a)]);
+    const tbl = `<table class="mini"><tr><th>Thông tin</th><th>Tên kỹ thuật</th><th>Kiểu dữ liệu</th><th>Giá trị cho phép</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${esc(f.label)}${f.isKey ? ' ' + tag('Mã phần tử', 'blue') : ''}</td><td>${kbd(f.key)}</td><td>${esc(f.type)}</td><td class="small">${f.enum && f.enum.length ? esc(f.enum.join(', ')) : '<span class="muted">—</span>'}</td><td>${f.on ? st('Đang dùng', 'ok') : st('Ngừng dùng', 'warn')}</td></tr>`).join('')}</table><div class="small muted mt8">Hai bản ghi trùng mã phần tử được coi là một phần tử: CDP cập nhật phần tử đó thay vì thêm mới.</div>`;
+    const del = s.delKey ? (s.fields.find(f => f.key === s.delKey) || {}).label || s.delKey : '';
+    const upd = kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ danh sách mỗi lần nguồn gửi' : 'Cập nhật từng phần tử theo mã phần tử'], s.mode === 'element' ? ['Trường đánh dấu xóa', del ? `${esc(del)} = Đúng thì xóa phần tử` : '<span class="muted">Không dùng · phần tử chỉ bị loại khi vượt số tối đa</span>'] : null]);
+    let use = '';
+    if (a.status === 'on' && typeof segListDef === 'function') { const c = segListDef(a.key); use = sec('Tạo tập khách từ danh sách này', `<div class="readback"><span>Ví dụ điều kiện</span>Khách ${segListText(c).replace(/^<b>[^<]*<\/b>: /, '').replace(/ <span class="muted">\(([^)]*)\)<\/span>/, ' — <b>$1</b>')}.</div><div class="mt12">${btn('Tạo tập khách với điều kiện này', { icon: 'plus', act: 'attr.toSegList', data: { k: a.key }, sm: true })} <span class="small muted">mở màn Phân khúc với điều kiện mẫu, sửa được</span></div>`); }
+    const prop = a.ownerUid && a.ownerUid !== 'u_qtv' && a.status !== 'on' ? sec('Đề xuất của người dùng nghiệp vụ', kv([['Người đề xuất', esc((DB.get('users', a.ownerUid) || {}).name || a.createdBy)], ['Mục đích sử dụng', esc(a.purpose) || '—'], ['Nguồn có thể cung cấp', esc(a.srcHint) || 'Chưa rõ']])) : '';
+    return { info, extra: prop + sec('Mỗi phần tử gồm những thông tin gì?', tbl) + sec('Cách cập nhật', upd) + use };
+  }
+  const r = a.rules || {};
+  const info = kv([
+    ['Tên kỹ thuật', kbd(a.key)],
+    ['Nhóm thuộc tính', esc(a.group) || '—'],
+    ['Định nghĩa nghiệp vụ', esc(a.def) || '—'],
+    ['Kiểu dữ liệu', esc(a.type)],
+    r.enum && r.enum.length ? ['Danh mục giá trị', `<div class="tags">${r.enum.map(e => tag(e.v + (e.on ? '' : ' · ngừng dùng'), e.on ? 'blue' : '')).join('')}</div>`] : null,
+    ['Nguồn dữ liệu', attrSrcFieldView(a)],
+    ['Đơn vị', esc(a.unit) || '—'],
+    ['Dữ liệu nhạy cảm', sensView(a)],
+    createdRow(a)]);
+  return { info, extra: '' };
+}
 
 /* =========================================================
    Thuộc tính tính toán – hộp thoại tạo theo câu hỏi nghiệp vụ
@@ -6981,7 +7373,7 @@ function calcWizard() {
     </div></div>`;
   const slow = !L.length && cwPreview(c).t.slow;
   const foot = btn('Hủy', { act: 'modal.close' }) + btn(a ? 'Lưu thay đổi' : 'Áp dụng', { kind: 'pri', icon: 'tick', act: 'cw.save', data: { then: 'apply' }, disabled: slow, title: slow ? 'Công thức tính quá lâu' : '' });
-  return { title: a ? `Sửa công thức · ${esc(a.label)}` : 'Tạo thuộc tính tính toán', body, foot, left: 'Hệ thống tự tính lại hằng đêm lúc 01:00' };
+  return { title: a ? `Sửa công thức · ${esc(a.label)}` : 'Tạo thuộc tính tính toán', body, foot, left: `<span title="Mặc định hệ thống tính lại lúc 01:00 hằng đêm">${F.check('attr', 'calc.schedule.onChange', c.schedule && c.schedule.onChange, 'Tính lại ngay khi có dữ liệu mới')}</span><span class="small muted" style="margin-left:6px">· luôn tính lại 01:00 hằng đêm</span>` };
 }
 act('cw.save', el => {
   const w = UI.wiz; const d = UI.drafts.attr; const a = w.id ? attr(w.id) : null; const then = el.dataset.then;
@@ -7068,6 +7460,7 @@ const SW_STEPS = () => ['Khách có thể có nhiều cái gì', 'Mỗi phần t
 function swSync(d) {
   d.struct.fields.forEach(f => { if (f._new && (!f.key || f.key === f._ak)) { f.key = slugVN(f.label).slice(0, 60); if (f.key && !/^[a-z]/.test(f.key)) f.key = 't_' + f.key; f._ak = f.key; } });
   const pk = d._sortLabel; if (pk) { const f = d.struct.fields.find(x => x.label === pk); if (f && f.key) { d.struct.sort = f.key; d._sortLabel = null; } }
+  if (!d._sortLabel) { const S = d.struct; const df0 = S.fields.some(f => f.on !== false && f.key && (f.type === 'Ngày giờ' || f.type === 'Ngày')); const ok = (S.sort === '__recv' && !df0) || S.fields.some(f => f.key === S.sort && f.on !== false && (f.type === 'Ngày' || f.type === 'Ngày giờ')); if (!ok) { const df = S.fields.find(f => f.on !== false && f.key && (f.type === 'Ngày giờ' || f.type === 'Ngày')); S.sort = df ? df.key : '__recv'; } }
   if (!d.key || d.key === d._autoKey) { d.key = d.label ? cwKey(d.label) : ''; d._autoKey = d.key; }
 }
 function swSample(d) {
@@ -7099,6 +7492,7 @@ act('sw.preset', el => {
   const d = UI.drafts.attr; const id = el.dataset.id; d._picked = id;
   if (id === 'blank') { Object.assign(d, { label: '', def: '', source: '', sens: 'TT', group: '' }); d.struct = { fields: [sfx('', 'Văn bản', { req: true, isKey: true })], mode: 'replace', max: String(DB.cfg().struct.items), sort: '' }; d._rows = null; d._sortLabel = null; }
   else { const p = SPRESET.find(x => x.id === id); Object.assign(d, { label: p.label, def: p.def, source: p.source, sens: p.sens, group: p.group }); d.struct = { fields: clone(p.fields), mode: p.mode, max: String(DB.cfg().struct.items), sort: '' }; d._rows = p.rows.map(r => Object.fromEntries(p.fields.map((f, j) => [f.label, r[j]]))); d._sortLabel = p.sort; }
+  d.map = { src: srcOf(d.source) ? d.source : '' };
   d._autoKey = d.key = ''; UI.drafts.tr = null; UI.errs.attr = null; UI.wiz.step = 2; Modal.paint(true);
 });
 act('sw.goto', el => { const w = UI.wiz; const n = +el.dataset.s; if (n > w.step || (w.id && n === 1)) return; UI.errs.attr = null; w.step = n; Modal.paint(true); });
@@ -7195,7 +7589,7 @@ function structWizardFull() {
     body += `<div class="cwgrid r"><div><div class="box"><h4>${ic('edit', 17)}Đặt tên và nguồn dữ liệu</h4>
         ${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}
         <div class="mt16">${F.field('Định nghĩa nghiệp vụ', F.area('attr', 'def', d.def, { rows: 2, bad: bad.has('def') }), { req: true })}</div>
-        <div class="g2 mt16">${F.field('Nguồn dữ liệu', F.select('attr', 'source', d.source, DB.all('sources').map(x => [x.id, x.name]), { ph: '— Chọn nguồn —', bad: bad.has('source') }), { req: true, help: 'Hệ thống gửi danh sách này về CDP.' })}${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}</div>
+        <div class="g2 mt16">${F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) })}${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}</div>
         <div class="mt16">${F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { req: true, help: 'Chọn Nhạy cảm nếu danh sách chứa tiền, số liên hệ, thông tin tài chính.' })}</div>
         ${live ? `<div class="mt16">${F.field('Lý do thay đổi', F.area('attr', 'reason', d.reason, { rows: 2, bad: bad.has('reason') }), { req: true })}</div>` : ''}</div>
       <div class="box mt16"><h4 class="click" data-act="sw.adv">${ic('gear', 17)}Thiết lập nâng cao <span class="muted" style="font-weight:400;font-size:13px">· hệ thống đã tự điền</span><span class="grow"></span>${ic(d._adv ? 'up' : 'down', 16)}</h4>${d._adv ? adv : `<div class="small muted">${esc(d.key || '—')} · ${s.fields.length} thông tin · ${d.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'}</div>`}</div></div>
@@ -7221,19 +7615,28 @@ function structWizardSimple() {
   let body = errBox(errs);
   if (a && live) body += `<div class="mb16">${note('warn', `Danh sách đang dùng: thêm được thông tin mới, ngừng dùng thông tin cũ; không đổi được mã phần tử. Lưu thành phiên bản v${a.ver + 1}.`)}</div>`;
   const typeOpts = f => live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : TYPES;
-  const rows = s.fields.map((f, i) => `<div class="sfrow sfrow2 ${f.on ? '' : 'off'}"><div class="g">${F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}<span>${f._new ? btn('', { act: 'sf.rm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa thông tin' }) : f.isKey ? '' : f.on ? btn('Ngừng dùng', { act: 'sf.off', data: { i }, sm: true }) : btn('Dùng lại', { act: 'sf.on', data: { i }, sm: true })}</span></div>${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Các giá trị cho phép, cách nhau dấu phẩy. Ví dụ: Chưa dùng, Đã dùng, Hết hạn' })}</div>` : ''}</div>`).join('');
+  const hs = swHasSrc(d, a);
+  const rows = (hs ? '<div class="sfrow sfrow2 wsrc sfhead"><div class="g small muted"><span>Thông tin</span><span>Kiểu dữ liệu</span><span>Cột ở nguồn</span><span></span></div></div>' : '') + s.fields.map((f, i) => `<div class="sfrow sfrow2 ${hs ? 'wsrc' : ''} ${f.on ? '' : 'off'}"><div class="g">${F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}${hs ? swSrcCell(f, i, bad) : ''}<span>${f._new ? btn('', { act: 'sf.rm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa thông tin' }) : f.isKey ? '' : f.on ? btn('Ngừng dùng', { act: 'sf.off', data: { i }, sm: true }) : btn('Dùng lại', { act: 'sf.on', data: { i }, sm: true })}</span></div>${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Các giá trị cho phép, cách nhau dấu phẩy. Ví dụ: Chưa dùng, Đã dùng, Hết hạn' })}</div>` : ''}${hs ? swSrcFmt(f, i) : ''}</div>`).join('');
   const ki = s.fields.findIndex(f => f.isKey);
   const keySel = `<div class="swkey"><b style="font-size:13.5px">Mã phần tử</b><select class="in sm" data-change="sw.key" style="width:auto;min-width:200px" ${live ? 'disabled' : ''}>${ki < 0 ? '<option value="">— chọn —</option>' : ''}${s.fields.map((f, i) => `<option value="${i}" ${i === ki ? 'selected' : ''}>${esc(f.label || 'Thông tin ' + (i + 1))}</option>`).join('')}</select><span class="small muted">Hai bản ghi trùng mã được coi là một phần tử: CDP cập nhật phần tử đó thay vì thêm mới.</span></div>`;
   const pre = a ? '' : `<select class="in sm" data-change="sw.preset2" style="width:auto"><option value="">Bắt đầu từ mẫu…</option>${SPRESET.map(p => `<option value="${p.id}" ${d._picked === p.id ? 'selected' : ''}>${esc(p.t)}</option>`).join('')}<option value="blank" ${d._picked === 'blank' ? 'selected' : ''}>Tự khai báo</option></select>`;
   body += `<div class="cw1"><div>
       <div class="box"><div class="row mb12" style="gap:12px"><b>Thông tin chung</b><span class="grow"></span>${pre}</div>
-        <div class="g2">${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label') || bad.has('key'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}${F.field('Nguồn dữ liệu', F.select('attr', 'source', d.source, DB.all('sources').map(x => [x.id, x.name]), { ph: '— Chọn nguồn —', bad: bad.has('source') }), { req: true })}</div>
+        <div class="g2">${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label') || bad.has('key'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}${swSrcField(d, a, bad)}</div>
         <div class="mt12">${F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { help: 'Chọn Nhạy cảm nếu danh sách có tiền, số liên hệ, thông tin tài chính.' })}</div></div>
       <div class="box mt16"><h4>${ic('cols_f', 17)}Mỗi phần tử gồm những thông tin gì?</h4>${rows}<div class="mt12">${btn('Thêm thông tin', { act: 'sf.add', icon: 'plus', sm: true })}</div>${keySel}</div>
+      ${swModeBox(s, live)}
     </div></div>`;
   const foot = btn('Hủy', { act: 'modal.close' }) + btn(a ? (live ? `Lưu phiên bản v${a.ver + 1}` : 'Lưu thay đổi') : 'Áp dụng', { kind: 'pri', icon: 'tick', act: 'sw.save', data: { then: a && live ? '' : 'apply' } });
   return { title: a ? `Sửa cấu trúc · ${esc(a.label)}` : 'Tạo thuộc tính cấu trúc', body, foot, left: '' };
 }
+function swModeBox(s, live) {
+  const bools = s.fields.filter(f => f.on && f.type === 'Đúng/Sai' && (f.key || f.label));
+  if (s.delKey && !bools.some(f => f.key === s.delKey)) s.delKey = '';
+  const del = s.mode !== 'element' ? '' : `<div class="mt12">${bools.length ? F.field('Trường đánh dấu xóa phần tử', F.select('attr', 'struct.delKey', s.delKey || '', bools.map(f => [f.key, f.label || f.key]), { ph: '— Không dùng —', sm: true }), { help: 'Nguồn gửi phần tử có trường này = Đúng thì CDP xóa phần tử đó khỏi danh sách.' }) : '<div class="small muted">Muốn nguồn báo xóa phần tử (ví dụ voucher đã dùng), thêm một thông tin kiểu Đúng/Sai như “Đã xóa”. Nếu không, phần tử chỉ bị loại khi vượt số phần tử tối đa.</div>'}</div>`;
+  return `<div class="box mt16"><h4>${ic('refresh', 17)}Cách cập nhật</h4>${F.seg('attr', 'struct.mode', s.mode, [['replace', 'Thay toàn bộ danh sách'], ['element', 'Cập nhật từng phần tử']], { disabled: live })}<div class="small muted mt8">${s.mode === 'replace' ? 'Mỗi lần gửi, nguồn gửi đủ danh sách hiện tại của thuê bao; CDP thay danh sách cũ. Phù hợp nguồn file hằng ngày.' : 'Nguồn chỉ gửi phần tử mới hoặc thay đổi; CDP thêm hoặc cập nhật theo mã phần tử.'}${live ? ' Không đổi được khi thuộc tính đang dùng.' : ''}</div>${del}</div>`;
+}
+
 /* =========================================================
    Thuộc tính cấu trúc – "Thử lọc": chọn điều kiện như ở màn Phân khúc,
    xem khách nào được chọn, khách nào không và vì sao; xem tin nhắn mẫu.
@@ -8179,7 +8582,7 @@ function lkDrawer(l, q) {
     body = `<div class="lkq"><div class="lkqi">${lkQrSvg(content, { px: 220, fg: d.fg })}<div class="small muted mt8 center">${esc(l.domain)}/${esc(l.slug)}</div></div><div style="flex:1;min-width:0">`
       + F.field('Loại mã', `<div>${l.qr.dynamic ? tag('QR động', 'blue') : tag('QR tĩnh')}</div><div class="small muted mt8">${l.qr.dynamic ? 'Mã chứa liên kết rút gọn: đổi URL đích không cần in lại mã; lượt quét được đo.' : 'Mã chứa thẳng URL đích: không đổi được đích sau khi in, không đo được lượt quét.'}</div>`)
       + F.field('Nội dung mã', `<span class="kbd" style="word-break:break-all">${esc(content)}</span>`)
-      + `<div class="g2">${F.field('Kích thước', F.select('lkqr', 'px', d.px, [['256', '256 × 256 px'], ['512', '512 × 512 px'], ['1024', '1024 × 1024 px']]))}${F.field('Màu mã', F.select('lkqr', 'fg', d.fg, [['#0d2b6b', 'Xanh MobiFone'], ['#000000', 'Đen']], { rerender: true }))}</div>`
+      + `<div class="g2">${F.field('Kích thước', F.select('lkqr', 'px', d.px, [['256', '256 × 256 px'], ['512', '512 × 512 px'], ['1024', '1024 × 1024 px']]))}<div></div></div>`
       + F.field('Định dạng', F.seg('lkqr', 'fmt', d.fmt, ['PNG', 'SVG']))
       + `<div class="row" style="gap:8px">${btn('Tải mã QR', { kind: 'pri', icon: 'download', act: 'lk.qrdl', data: { id: l.id } })}${btn(l.qr.dynamic ? 'Đổi sang QR tĩnh' : 'Đổi sang QR động', { icon: 'swap', act: 'lk.qrtype', data: { id: l.id } })}</div></div></div>`;
   } else if (tab === 'cfg') body = kv([['Liên kết rút gọn', `<span class="kbd">${esc(lkShort(l))}</span> ${btn('', { icon: 'copy', kind: 'ghost', sm: true, act: 'lk.copy', data: { id: l.id }, title: 'Sao chép' })}`], ['Tên miền', esc(l.domain) + ' <span class="muted small">· do MobiFone cấp</span>'], ['Loại đích', esc(l.kind)], ['URL đích', `<span style="word-break:break-all">${esc(l.target)}</span>`], ['URL khi khách mở (kèm tham số)', `<span class="small" style="word-break:break-all">${esc(lkFinal(l))}</span>`], ['Tham số chiến dịch', ['source', 'medium', 'campaign', 'content'].map(k => (l.utm || {})[k] ? `utm_${k}=<b>${esc(l.utm[k])}</b>` : '').filter(Boolean).join('<br>') || '—'], ['Hiệu lực đến', l.expires ? fmtD(l.expires) : 'Không thời hạn'], ['URL dự phòng', l.fallback ? `<span style="word-break:break-all">${esc(l.fallback)}</span>` : '<span class="muted">Chưa đặt · khi tắt hoặc hết hạn, khách thấy trang “Liên kết không còn hiệu lực”</span>'], ['Người tạo', `${esc(l.createdBy)} · ${fmtDT(l.createdAt)}`]])
@@ -8410,7 +8813,7 @@ act('cmp.impdo', () => {
 });
 
 /* hoàn tất dữ liệu mẫu cần hồ sơ, sự kiện, đồng ý nhận tin (chạy sau khi DB.d đã có) */
-Seed.post = d => { SeedSeg.finish(d); SeedPush.finish(d); };
+Seed.post = d => { SeedSeg.finish(d); SeedPush.finish(d); [['nap_tien', 'so_nap_ho']].forEach(([ek, pk]) => { const e = d.eventTypes.find(x => x.key === ek); const f = e && e.fields.find(z => z.k === pk); if (f) f.sens = true; }); };
 
 
 /* =========================================================
