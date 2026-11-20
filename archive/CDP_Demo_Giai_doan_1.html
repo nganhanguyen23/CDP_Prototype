@@ -625,6 +625,9 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 .pnh img{width:16px;height:16px;border-radius:4px;object-fit:contain;background:#fff}
 .pnl{margin-top:10px;font-size:11.5px;color:#fff;display:flex;align-items:center;gap:5px;opacity:.9}
 .pdw{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+.dpg{display:flex;flex-direction:column;gap:22px}
+.dpg .pdw,.cmpd .pdw{grid-template-columns:minmax(0,1fr) 300px;gap:32px} .dpg .pdw>div:last-child,.cmpd .pdw>div:last-child{position:sticky;top:68px}
+.dpg .pdw>div:first-child,.cmpd .pdw>div:first-child{display:flex;flex-direction:column;gap:22px}
 .lkq{display:flex;gap:20px;align-items:flex-start}
 .lkqi{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}
 .lkc{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line)}
@@ -3869,7 +3872,7 @@ const NAV = [
   ] },
   { grp: 'Kích hoạt & Truyền thông', gk: 'kt', i: 'n_mega', items: [
     { k: 'perso', l: 'Cá nhân hóa real-time', i: 'grid', dis: true },
-    { k: 'journey', l: 'Hành trình', i: 'sliders', dis: true },
+    { k: 'journey', l: 'Hành trình', i: 'sliders', go: '/journeys', roles: ['qtv'] },
     { k: 'campaigns', l: 'Chiến dịch', i: 'send', go: '/campaigns', badge: () => DB.all('campaigns').filter(p => Auth.isAdmin() ? p.status === 'pending' || p.status === 'interrupted' : p.status === 'rejected' || p.status === 'interrupted').length },
     { k: 'orch', l: 'Điều phối truyền thông', i: 'merge', dis: true },
     { k: 'msgmon', l: 'Giám sát thông điệp', i: 'inbox', dis: true },
@@ -5843,7 +5846,7 @@ const PgImports = {
     if (s0._qf !== (q.f || '')) { s0.f.st = q.f || ''; s0._qf = q.f || ''; s0.page = 1; }
     const f = s0.f.st; const sg = k => f === k ? '/imports' : '/imports?f=' + k;
     const x = p.id ? impOf(p.id) : null;
-    return pageHead('Nguồn dữ liệu', 'Nạp dữ liệu lịch sử: đưa dữ liệu nhiều tháng, nhiều năm của hệ thống nguồn vào CDP: kiểm tra file, xem trước, đối soát số bản ghi, xử lý dòng lỗi và chạy lại', btn('Tạo lần nạp', { kind: 'pri', icon: 'plus', act: 'imp.new' })) + secTabs(SRC_SEC(), 'imp')
+    return pageHead('Nguồn dữ liệu', 'Nạp dữ liệu lịch sử: đưa dữ liệu nhiều tháng, nhiều năm của hệ thống nguồn vào CDP: kiểm tra file, xem trước, đối soát số bản ghi, xử lý dòng lỗi và chạy lại', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'imp.new' })) + secTabs(SRC_SEC(), 'imp')
       + panel(dtable('imp', {
         rows: X, rowGo: x => '/imports/' + x.id + (f ? '?f=' + f : ''), pageSize: 10,
         rowCls: x => x.status === 'stopped' ? 'errrow' : x.status === 'ready' || x.status === 'done_err' ? 'warnrow' : '',
@@ -6918,7 +6921,7 @@ const PgAttrHub = {
     const T = [['list', 'Thuộc tính']];
     const body = this.list(q);
     let dr = ''; if (p.id) { const a = attr(p.id); if (a) dr = attrDrawer(a, q); }
-    return pageHead('Danh mục thuộc tính', 'Toàn bộ thuộc tính của hồ sơ khách hàng: định nghĩa, kiểu dữ liệu, nguồn, mức nhạy cảm, trạng thái và nơi đang dùng', M ? btn('Tạo thuộc tính', { kind: 'pri', icon: 'plus', act: 'attr.new' }) : '') + (T.length > 1 ? tabs(T, tab, '/attributes') : '') + body + dr;
+    return pageHead('Danh mục thuộc tính', 'Toàn bộ thuộc tính của hồ sơ khách hàng: định nghĩa, kiểu dữ liệu, nguồn, mức nhạy cảm, trạng thái và nơi đang dùng', M ? btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'attr.new' }) : '') + (T.length > 1 ? tabs(T, tab, '/attributes') : '') + body + dr;
   },
   list(q) {
     const A = DB.all('attributes'); const s0 = tstate('attrs'); if (s0._qf !== (q.k || '')) { s0.f.kind = q.k || ''; s0._qf = q.k || ''; s0.page = 1; } const k = s0.f.kind;
@@ -8357,7 +8360,7 @@ const SEG_KINDS = [
   ['cmp', 'Lịch sử chiến dịch', 'Đã nhận, đã mở hoặc chưa mở App push của chiến dịch', 'send', 'green'],
   ['seg', 'Tập khách có sẵn', 'Thuộc hoặc không thuộc một tập khách khác, kể cả tập nhập từ Excel', 'users', 'purple']
 ];
-const SEG_KINDS_OFF = [['Vị trí', 'Theo vị trí địa lý của khách', 'globe'], ['Dự đoán hành vi (AI)', 'Khả năng mua gói, rời mạng…', 'activity'], ['RFM', 'Gần đây, tần suất, giá trị', 'chart'], ['Phễu', 'Khách dừng ở bước nào của phễu', 'filter']];
+const SEG_KINDS_OFF = [['Tập khách có sẵn', 'Thuộc hoặc không thuộc một tập khách khác, kể cả tập nhập từ Excel', 'users'], ['Vị trí', 'Theo vị trí địa lý của khách', 'globe'], ['Dự đoán hành vi (AI)', 'Khả năng mua gói, rời mạng…', 'activity'], ['RFM', 'Gần đây, tần suất, giá trị', 'chart'], ['Phễu', 'Khách dừng ở bước nào của phễu', 'filter']];
 const segKindOf = c => c.k === 'attr' ? (SEG_DEV_G.includes((attrByKey(c.a) || {}).group) ? 'dev' : 'sub') : c.k;
 const segNewCond = (k, g) => {
   if (k === 'list') { const LS = SEG_LISTS(); return Object.assign(segListDef((LS.find(a => a.key === 'goi_dang_dung') || LS[0] || {}).key), { g }); }
@@ -8371,7 +8374,7 @@ const segNewCond = (k, g) => {
 const SEG_HELP = {
   title: 'Phân khúc', intro: 'Tạo tập khách theo điều kiện thuộc tính và sự kiện, đặt tên và lưu lại. Tập khách tự cập nhật theo SLA và được dùng làm đối tượng gửi App push.',
   items: [
-    ['Tạo tập khách', ['Nhấn <b>Tạo tập khách</b>. Bên trái là khung điều kiện, bên phải là tên tập khách và <b>Số khách ước tính</b>.', 'Nút <b>+</b> trong nhóm hoặc <b>+ Điều kiện</b> mở bảng chọn loại điều kiện: <b>Thông tin thuê bao</b>, <b>Hành vi</b>, <b>Thiết bị và App</b>, <b>Gói cước, quà, đơn hàng</b>, <b>Lịch sử chiến dịch</b>, <b>Tập khách có sẵn</b>.', 'Thông tin dạng danh mục chọn được nhiều giá trị cùng lúc (ví dụ Tỉnh/thành là một trong Hà Nội, Đà Nẵng).', 'Điều kiện hành vi so sánh số lần (≥, >, =, ≤, <, chưa lần nào), chọn khoảng thời gian (N ngày gần nhất hoặc từ ngày đến ngày) và lọc thêm theo tham số của hành vi (ví dụ kênh nạp, số tiền).']],
+    ['Tạo tập khách', ['Nhấn <b>Tạo tập khách</b>. Bên trái là khung điều kiện, bên phải là tên tập khách và <b>Số khách ước tính</b>.', 'Nút <b>+</b> trong nhóm hoặc <b>+ Điều kiện</b> mở bảng chọn loại điều kiện: <b>Thông tin thuê bao</b>, <b>Hành vi</b>, <b>Thiết bị và App</b>, <b>Gói cước, quà, đơn hàng</b>, <b>Lịch sử chiến dịch</b>. Các loại gắn nhãn Giai đoạn sau (như <b>Tập khách có sẵn</b>) hiển thị mờ, chưa chọn được.', 'Thông tin dạng danh mục chọn được nhiều giá trị cùng lúc (ví dụ Tỉnh/thành là một trong Hà Nội, Đà Nẵng).', 'Điều kiện hành vi so sánh số lần (≥, >, =, ≤, <, chưa lần nào), chọn khoảng thời gian (N ngày gần nhất hoặc từ ngày đến ngày) và lọc thêm theo tham số của hành vi (ví dụ kênh nạp, số tiền).']],
     ['Nhóm điều kiện và VÀ / HOẶC', ['Điều kiện cùng nhóm nằm trên một đường viền xanh. Bấm nhãn <b>VÀ / HOẶC</b> giữa hai điều kiện để đổi cách nối trong nhóm.', '<b>+ Điều kiện</b> tạo nhóm mới; chọn <b>VÀ / HOẶC</b> giữa các nhóm. Ví dụ: (Trả trước VÀ nạp tiền ≥ 2 lần trong 30 ngày) HOẶC (Hội viên Vàng VÀ ARPU 3 tháng từ 150.000 đ).', 'Khung <b>Đọc lại điều kiện</b> diễn giải toàn bộ thành câu để kiểm tra lại.']],
     ['Số khách ước tính', ['Cập nhật ngay khi đổi điều kiện: số khách thỏa điều kiện, tỷ lệ trên tổng hồ sơ đang hoạt động và số khách nhận được App push (đã dùng App, có mã nhận thông báo, đồng ý nhận tin theo mục đích).', 'Danh sách chính thức được chốt khi lưu và tự cập nhật theo SLA.']],
     ['Tự cập nhật theo SLA', ['Với tập khách tạo theo điều kiện, hệ thống tự chạy lại điều kiện theo chu kỳ SLA: khách mới thỏa điều kiện được thêm vào, khách không còn thỏa được loại ra. Mỗi lần cập nhật được ghi vào <b>Lịch sử</b>.', 'Muốn cập nhật sớm hơn chu kỳ SLA, nhấn <b>Cập nhật danh sách</b> để chạy lại điều kiện ngay.', 'Tập khách nhập từ Excel là danh sách cố định, không tự cập nhật.']],
@@ -8384,9 +8387,10 @@ const PgSegments = {
   nav: 'segments', help: SEG_HELP,
   render(p, q) {
     if (p.id === 'new' || p.eid) return this.builder(p.eid);
-    const S = DB.all('segments'); const s = p.id ? DB.get('segments', p.id) : null;
+    if (p.id) { const s = DB.get('segments', p.id); return s ? segPage(s, q) : pageHead('Phân khúc', '', '', '', { crumb: [['Phân khúc', '/segments'], 'Không tìm thấy'] }) + panel(emptyBox('Không tìm thấy tập khách', 'users')); }
+    const S = DB.all('segments');
     const users = [...new Set(S.map(x => x.createdBy))];
-    return pageHead('Phân khúc', 'Tập khách hàng tạo theo điều kiện thuộc tính và sự kiện, hoặc nhập danh sách từ Excel; dùng làm đối tượng gửi App push', btn('Tải template', { icon: 'download', act: 'seg.tpldl' }) + btn('Nhập từ Excel', { icon: 'upload', act: 'seg.imp' }) + btn('Tạo tập khách', { kind: 'pri', icon: 'plus', go: '/segments/new' }))
+    return pageHead('Phân khúc', 'Tập khách hàng tạo theo điều kiện thuộc tính và sự kiện, hoặc nhập danh sách từ Excel; dùng làm đối tượng gửi App push', btn('Tải template', { icon: 'download', act: 'seg.tpldl' }) + btn('Nhập từ Excel', { icon: 'upload', act: 'seg.imp' }) + btn('Tạo mới', { kind: 'pri', icon: 'plus', go: '/segments/new' }))
       + panel(dtable('segs', {
         rows: S, rowGo: x => '/segments/' + x.id, pageSize: 12,
         search: { ph: 'Tìm theo tên, mã tập khách', fn: (x, qq) => (x.name + ' ' + x.code + ' ' + (x.desc || '')).toLowerCase().includes(qq) },
@@ -8394,7 +8398,7 @@ const PgSegments = {
           { k: 'by', label: 'Người tạo', opts: users, fn: (x, v) => x.createdBy === v },
           { k: 'upd', label: 'Cập nhật danh sách', opts: [['1', 'Trong 24 giờ'], ['7', 'Trong 7 ngày'], ['old', 'Hơn 7 ngày']], fn: (x, v) => { const d = (Date.now() - new Date(x.refreshedAt)) / SEG_DAY; return v === 'old' ? d > 7 : d <= +v; } },
           { k: 'st', label: 'Trạng thái', opts: [['Đang hoạt động', 'Đang dùng'], ['Ngừng dùng', 'Ngừng dùng']], fn: (x, v) => x.status === v },
-          { k: 'kind', label: 'Loại điều kiện', opts: [['attr', 'Thông tin thuê bao, thiết bị'], ['ev', 'Hành vi'], ['list', 'Gói cước, quà, đơn hàng'], ['cmp', 'Lịch sử chiến dịch'], ['seg', 'Tập khách có sẵn'], ['imp', 'Nhập từ Excel']], fn: (x, v) => v === 'imp' ? !!x.imported : x.conds.some(c => c.k === v) }
+          { k: 'kind', label: 'Loại điều kiện', opts: [['attr', 'Thông tin thuê bao, thiết bị'], ['ev', 'Hành vi'], ['list', 'Gói cước, quà, đơn hàng'], ['cmp', 'Lịch sử chiến dịch'], ['imp', 'Nhập từ Excel']], fn: (x, v) => v === 'imp' ? !!x.imported : x.conds.some(c => c.k === v) }
         ],
         cols: [
           { h: 'Tập khách', w: '24%', r: x => nameCell('n_seg', esc(x.name), `<span class="mono">${esc(x.code)}</span>`, 'purple') },
@@ -8405,7 +8409,7 @@ const PgSegments = {
           { h: 'Cập nhật danh sách', f: 'upd', r: x => `${fmtAgo(x.refreshedAt)}<div class="s">${fmtDT(x.refreshedAt)}</div>` },
           { h: 'Trạng thái', f: 'st', r: x => segSt(x) }
         ], empty: 'Chưa có tập khách', emptyIcon: 'users'
-      })) + (s ? segDrawer(s, q) : '');
+      }));
   },
   builder(eid) {
     const s = eid ? DB.get('segments', eid) : null;
@@ -8475,7 +8479,8 @@ function segCard(c, i, isBad) {
   return `<div class="sgcc k_${segKindOf(c)} ${isBad ? 'bad' : ''}">${head}${body}</div>`;
 }
 
-function segDrawer(s, q) {
+/* trang chi tiết phân khúc (thay cho ngăn kéo): breadcrumb, nút thao tác ở đầu trang, tab bên dưới */
+function segPage(s, q) {
   const tab = q.dt || 'info'; const base = '/segments/' + s.id;
   const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
   const pushes = DB.all('campaigns').filter(p => p.target.kind === 'seg' && p.target.segId === s.id);
@@ -8491,12 +8496,11 @@ function segDrawer(s, q) {
     + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], s.imported ? null : ['Phiên bản điều kiện', 'v' + s.ver]]))
 ;
   const on = s.status === 'Đang hoạt động';
-  return drawer({
-    icon: 'n_seg', iconCls: 'purple', title: esc(s.name), sub: `<span class="mono">${esc(s.code)}</span>`, tags: segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : tag('Tự cập nhật', 'blue')), closeTo: '/segments', base, tab, w: 760,
-    tabs: [['info', 'Tổng quan'], ['members', 'Danh sách khách', M.length], ['hist', 'Lịch sử', s.hist.length]], body,
-    footLeft: btn(on ? 'Ngừng dùng' : 'Dùng lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' }),
-    foot: (s.imported ? '' : btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }))
-  });
+  const acts = btn(on ? 'Ngừng dùng' : 'Dùng lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
+    + (s.imported ? '' : btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }));
+  return pageHead(esc(s.name), '', acts, `<span class="mono small muted">${esc(s.code)}</span>` + segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : tag('Tự cập nhật', 'blue')), { crumb: [['Phân khúc', '/segments'], s.name] })
+    + tabs([['info', 'Tổng quan'], ['members', 'Danh sách khách', M.length, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']], tab, base, 'dt')
+    + panel(tab === 'members' ? body : `<div class="dpg">${body}</div>`);
 }
 
 const segSnapshot = s => { const L = Seg.run(s.conds, s.logic, s.glog); s.members = L.map(x => x.id); s.reachN = Seg.reach(L, 'Quảng cáo').ok; s.refreshedAt = nowISO(); s.attrs = Seg.attrsOf(s.conds); };
@@ -8516,7 +8520,7 @@ Jobs.segSla = function (force) {
   return n > 0;
 };
 act('seg.pv', () => App.render());
-act('seg.pick', el => { const g = el.dataset.g; Modal.open({ size: 'md', render: () => ({ title: g === 'new' ? 'Thêm điều kiện (nhóm mới)' : 'Thêm điều kiện vào nhóm', icon: 'filter', body: `<div class="small muted mb12">Chọn loại điều kiện. Các loại gắn nhãn Giai đoạn sau hiển thị để thấy hướng phát triển.</div><div class="tiles">${SEG_KINDS.filter(k => k[0] !== 'list' || SEG_LISTS().length).map(k => tile({ act: 'seg.addk', data: { k: k[0], g }, icon: k[3], cls: k[4], title: k[1], desc: k[2] })).join('')}${SEG_KINDS_OFF.map(k => tile({ dis: true, disTitle: 'Giai đoạn sau', icon: k[2], title: esc(k[0]) + ' ' + PHASE2, desc: k[1] })).join('')}</div>` }) }); });
+act('seg.pick', el => { const g = el.dataset.g; Modal.open({ size: 'md', render: () => ({ title: g === 'new' ? 'Thêm điều kiện (nhóm mới)' : 'Thêm điều kiện vào nhóm', icon: 'filter', body: `<div class="small muted mb12">Chọn loại điều kiện. Các loại gắn nhãn Giai đoạn sau hiển thị để thấy hướng phát triển.</div><div class="tiles">${SEG_KINDS.filter(k => k[0] !== 'seg' && (k[0] !== 'list' || SEG_LISTS().length)).map(k => tile({ act: 'seg.addk', data: { k: k[0], g }, icon: k[3], cls: k[4], title: k[1], desc: k[2] })).join('')}${SEG_KINDS_OFF.map(k => tile({ dis: true, disTitle: 'Giai đoạn sau', icon: k[2], title: esc(k[0]) + ' ' + PHASE2, desc: k[1] })).join('')}</div>` }) }); });
 act('seg.addk', el => { const d = UI.drafts.seg; let g = el.dataset.g; if (g === 'new') { g = d.conds.length ? Math.max(...d.conds.map(c => +c.g || 0)) + 1 : 0; d.glog[g] = 'and'; } else g = +g; d.conds.push(segNewCond(el.dataset.k, g)); Modal.close(); App.render(); });
 act('seg.cdel', el => { const d = UI.drafts.seg; d.conds.splice(+el.dataset.i, 1); App.render(); });
 act('seg.glog', el => { const d = UI.drafts.seg; const g = +el.dataset.g; d.glog[g] = d.glog[g] === 'or' ? 'and' : 'or'; App.render(); });
@@ -8816,7 +8820,7 @@ const CMP_HELP = {
   items: [
     ['Tạo chiến dịch', ['Bấm <b>Tạo chiến dịch</b>, chọn kênh App push. Trang tạo gồm 4 khối: <b>Nội dung</b>, <b>Tập khách</b>, <b>Lịch gửi và tùy chọn</b>, <b>Thông tin chiến dịch</b>; khung <b>xem trước iOS/Android</b> (thu gọn, mở rộng) luôn hiện bên phải.', '<b>Nội dung</b>: chọn mẫu đã duyệt; tiêu đề, nội dung, ảnh, nút và màn mở khi bấm lấy nguyên theo mẫu, không sửa trong chiến dịch.', '<b>Tập khách</b>: chọn tập, xem số khách và số khách nhận được. Mục đích nhận tin và loại trừ mặc định (VIP, doanh nghiệp, nội bộ…) hệ thống tự áp dụng.', '<b>Lịch gửi và tùy chọn</b>: gửi một lần, định kỳ hoặc theo hành vi; mức ưu tiên, thời gian chờ gửi tối đa, mục tiêu đo lường.']],
     ['Chạy thử', ['Nút <b>Chạy thử</b> chỉ gửi tới <b>danh sách số thử</b>, không gửi cho khách trong phân khúc và không tính vào kết quả. Mỗi lần chạy thử được lưu ở tab Chạy thử.']],
-    ['Kiểm tra và duyệt', ['<b>Kiểm tra & gửi duyệt</b> mở bước kiểm tra chéo: số khách sẽ nhận, lý do bỏ qua, một số khách mẫu, nội dung hiển thị, lần chạy thử gần nhất, lịch gửi.', 'Người dùng nghiệp vụ gửi duyệt; Quản trị viên kiểm tra lại và <b>duyệt</b> hoặc <b>từ chối</b> kèm lý do. Người duyệt chịu trách nhiệm về chiến dịch đã duyệt.', 'Khách thuộc nhiều chiến dịch trong 24 giờ chỉ nhận chiến dịch có mức ưu tiên cao hơn.']],
+    ['Kiểm tra và duyệt', ['<b>Gửi duyệt</b> mở bước kiểm tra chéo: số khách sẽ nhận, lý do bỏ qua, một số khách mẫu, nội dung hiển thị, lần chạy thử gần nhất, lịch gửi.', 'Người dùng nghiệp vụ gửi duyệt; Quản trị viên kiểm tra lại và <b>duyệt</b> hoặc <b>từ chối</b> kèm lý do. Người duyệt chịu trách nhiệm về chiến dịch đã duyệt.', 'Khách thuộc nhiều chiến dịch trong 24 giờ chỉ nhận chiến dịch có mức ưu tiên cao hơn.']],
     ['Theo dõi', ['Danh sách hiện <b>tiến độ gửi</b>; hệ thống gửi thông báo khi chiến dịch gửi xong và cảnh báo <b>AP-20</b> khi gửi bị gián đoạn (kèm số khách chưa gửi, gửi tiếp được phần còn lại).', 'Kết quả: đã gửi, đã nhận trên máy, đã mở, bỏ qua, lỗi; <b>Xuất báo cáo</b> theo từng chiến dịch.']]
   ]
 };
@@ -8897,13 +8901,14 @@ const PgCampaigns = {
   nav: 'campaigns', help: CMP_HELP,
   render(p, q) {
     if (p.eid) return this.form(p.eid);
-    const L = DB.all('campaigns').slice().sort((a, b) => (b.sentAt || b.sendAt || b.createdAt).localeCompare(a.sentAt || a.sendAt || a.createdAt)); const x = p.id ? DB.get('campaigns', p.id) : null;
+    if (p.id) { const x = DB.get('campaigns', p.id); return x ? cmpPage(x, q) : pageHead('Chiến dịch', '', '', '', { crumb: [['Chiến dịch', '/campaigns'], 'Không tìm thấy'] }) + panel(emptyBox('Không tìm thấy chiến dịch', 'send')); }
+    const L = DB.all('campaigns').slice().sort((a, b) => (b.sentAt || b.sendAt || b.createdAt).localeCompare(a.sentAt || a.sendAt || a.createdAt));
     const nPend = L.filter(r => r.status === 'pending').length, nRun = L.filter(r => r.status === 'sending' || r.status === 'running' || r.status === 'scheduled').length;
     const nIssue = L.filter(r => r.status === 'interrupted' || (r.res && pushSum(r).err && r.status === 'done')).length;
     const wk = L.filter(r => r.res && Date.now() - new Date(r.lastRunAt || r.sentAt || 0) <= 7 * 86400000); const sent7 = wk.reduce((a, r) => a + pushSum(r).sent, 0), open7 = wk.reduce((a, r) => a + (r.res || []).filter(z => z.st === 'sent' && z.open).length, 0);
     const f = q.f || ''; const sg = k => f === k ? '/campaigns' : '/campaigns?f=' + k;
     const fx = r => f === 'pending' ? r.status === 'pending' : f === 'run' ? ['sending', 'running', 'scheduled'].includes(r.status) : f === 'issue' ? (r.status === 'interrupted' || (r.res && pushSum(r).err && r.status === 'done')) : true;
-    return pageHead('Chiến dịch', 'Lập kế hoạch, chạy thử, gửi duyệt và gửi App push tới tập khách bằng mẫu nội dung; theo dõi tiến độ và kết quả gửi', btn('Tạo chiến dịch', { kind: 'pri', icon: 'plus', act: 'cmp.new' }))
+    return pageHead('Chiến dịch', 'Lập kế hoạch, chạy thử, gửi duyệt và gửi App push tới tập khách bằng mẫu nội dung; theo dõi tiến độ và kết quả gửi', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'cmp.new' }))
       + secTabs(CMP_SEC(), 'cmp')
       + panel(dtable('cmps', {
         rows: L.filter(fx), rowGo: r => '/campaigns/' + r.id, pageSize: 12,
@@ -8911,19 +8916,17 @@ const PgCampaigns = {
         filters: [
                     { k: 'tm', label: 'Cách gửi', opts: CMP_TYPES, fn: (r, v) => (r.type || 'broadcast') === v },
           { k: 'tg', label: 'Phân khúc', opts: DB.all('segments').map(s => [s.id, s.name]), fn: (r, v) => r.target.segId === v },
-          { k: 'pr', label: 'Ưu tiên', opts: CMP_PRIO, fn: (r, v) => String(r.prio || 3) === v },
           { k: 'st', label: 'Trạng thái', opts: PUSH_ST_OPTS, fn: (r, v) => pushStKey(r.status) === v }
         ],
         cols: [
           { h: 'Chiến dịch', w: '25%', r: r => `<b>${esc(r.name)}</b><div class="s"><span class="mono">${esc(r.code)}</span></div>` },
           { h: 'Lịch', w: '18%', f: 'tm', r: r => cmpSched(r) },
           { h: 'Phân khúc', f: 'tg', r: r => esc(pushTarget(r)) },
-          { h: 'Ưu tiên', f: 'pr', r: r => `<span class="nowrap">${esc(cmpPrioL(r.prio))}</span>` },
           { h: 'Tiến độ gửi', w: '150px', r: r => cmpProgCell(r) },
           { h: 'Đã mở', cls: 'right', r: r => r.res && pushSum(r).sent ? `${fmtNum(r.res.filter(z => z.st === 'sent' && z.open).length)}<div class="s">${Math.round(r.res.filter(z => z.st === 'sent' && z.open).length / pushSum(r).sent * 100)}%</div>` : '<span class="muted">—</span>' },
           { h: 'Trạng thái', w: '128px', f: 'st', r: r => `<span style="white-space:nowrap">${pushSt(r)}</span>` }
         ], empty: f ? 'Không có chiến dịch phù hợp' : 'Chưa có chiến dịch', emptyIcon: 'send'
-      })) + (x ? cmpDrawer(x, q) : '');
+      }));
   },
   draftOf(ex) {
     return ex ? { _id: ex.id, code: ex.code, name: ex.name, desc: ex.desc || '', goal: ex.goal, cat: ex.category || '', owner: ex.owner, purpose: ex.purpose, prio: String(ex.prio || 3), segId: ex.target.segId || '', tplId: ex.tplId || '', title: ex.title, body: ex.body, screen: ex.link.screen, param: ex.link.param || '', mode: ex.status === 'scheduled' || (ex.status === 'pending' && ex.intent === 'later') ? 'later' : 'now', at: ex.sendAt ? toLocalInput(ex.sendAt) : '', type: ex.type || 'broadcast', freq: (ex.rec || {}).freq || 'week', dow: (ex.rec || {}).dow || 'Thứ 6', dom: String((ex.rec || {}).dom || 1), time: (ex.rec || {}).time || '10:00', start: (ex.rec || ex.trg || {}).start || todayISO(), end: (ex.rec || ex.trg || {}).end || '', ev: (ex.trg || {}).ev || 'nap_tien', du: (ex.trg || {}).du || cmpDu(+(ex.trg || {}).delay || 0), delay: String((+(ex.trg || {}).delay || 0) / CMP_DUM[(ex.trg || {}).du || cmpDu(+(ex.trg || {}).delay || 0)]), stopEv: (ex.trg || {}).stop || '', cap: (ex.trg || ex.rec || {}).cap || (ex.type === 'recurring' ? 'none' : 'once'), goals: clone(cmpGoals(ex)), cw: String(ex.cw || 24), ttl: String(ex.ttl || 2), os: 'ios', tests: [], step: 1, seen: { 1: true, 2: true, 3: true, 4: true } }
@@ -8973,14 +8976,14 @@ const PgCampaigns = {
     const estBox = `<div class="cwest2">${est ? `<div class="row" style="gap:12px">${cmpDonut(pc).replace('width="140" height="140"', 'width="76" height="76"')}<div><div class="small muted">Số khách sẽ nhận (ước tính)</div><div class="sgen">${fmtNum(est.ok)}</div><div class="small muted">trên ${fmtNum(est.total)} khách trong tập</div></div></div>${Object.keys(est.why).length ? `<details class="mt8"><summary class="small">Vì sao ${fmtNum(est.total - est.ok)} khách không nhận được</summary><table class="mini mt8">${Object.entries(est.why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table></details>` : ''}` : `<div class="small muted">${ic('users', 16)} Chọn tập khách để xem số khách sẽ nhận.</div>`}</div>`;
     const preview = `<div class="cwpv"><div class="cwpvh"><b>Xem trước</b>${hasP ? `<span class="small muted">${sx ? `Thông tin khách theo khách mẫu ${Mask.msisdn(sx.msisdn)}` : 'Thông tin khách hiện theo chữ thay thế'}</span>` : ''}</div>${pvPush({ title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), img: tpl && tpl.img, cta: tpl && tpl.cta, link: { screen: d.screen, param: d.param } }, d.os, 'cmp')}</div>`;
     const sec = (k, title, body) => `<div class="card cwsec" id="cws${k}"><div class="hd"><h3><span class="cwn ${secBad[k - 1] ? 'bad' : secOk[k - 1] ? 'ok' : ''}">${k}</span>${title}</h3></div><div class="bd">${body}</div></div>`;
-    const okL = Auth.isAdmin() ? (d.type !== 'broadcast' ? 'Kiểm tra & kích hoạt' : d.mode === 'later' ? 'Kiểm tra & lên lịch' : 'Kiểm tra & gửi') : 'Kiểm tra & gửi duyệt';
+    const okL = Auth.isAdmin() ? (d.type !== 'broadcast' ? 'Kiểm tra & kích hoạt' : d.mode === 'later' ? 'Kiểm tra & lên lịch' : 'Kiểm tra & gửi') : 'Gửi duyệt';
     const K = cmpKind(d.type);
     if (UI.cmpScroll) { const id = UI.cmpScroll; UI.cmpScroll = null; setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 20); }
     return pageHead(ex ? 'Sửa chiến dịch' : 'Tạo chiến dịch App push', '', `<span class="cwk">${ic(K[3], 14)} ${esc(K[1])}</span>`, '', { crumb: [['Chiến dịch', '/campaigns'], ex ? ex.name : 'Tạo chiến dịch'] })
       + (ex && ex.status === 'rejected' && ex.reject ? `<div class="mb16">${note('err', `<b>Bị từ chối duyệt</b> · ${esc(ex.reject.by)} lúc ${fmtDT(ex.reject.at)}: ${esc(ex.reject.reason)}`)}</div>` : '')
       + (e ? `<div class="mb16">${note('err', `<span class="code">${e.code}</span>${esc(e.msg)}`)}</div>` : '')
       + `<div class="cwg"><div>${sec(1, 'Nội dung', s1)}${sec(2, 'Tập khách', s2)}${sec(3, 'Lịch gửi và tùy chọn', s3)}${sec(4, 'Thông tin chiến dịch', s4)}</div><div class="cwside">${preview}</div></div>`
-      + `<div class="cwbar"><div class="cwbari">${btn('Hủy', { go: ex ? '/campaigns/' + ex.id : '/campaigns' })}<span class="small muted">${lt ? `Chạy thử gần nhất ${fmtDT(lt.at)} · ${lt.sent}/${lt.n} số thử nhận được` : 'Chưa chạy thử'}</span><span class="grow"></span>${btn('Chạy thử', { icon: 'flask', act: 'cmp.test', data: { src: 'form' } })}${btn('Lưu nháp', { icon: 'save', act: 'cmp.save', data: { m: 'draft' } })}${btn(okL, { kind: 'pri', icon: 'shield', act: 'cmp.save', data: { m: 'send' } })}</div></div>`;
+      + `<div class="cwbar"><div class="cwbari">${btn('Hủy', { go: ex ? '/campaigns/' + ex.id : '/campaigns' })}<span class="small muted">${lt ? `Chạy thử gần nhất ${fmtDT(lt.at)} · ${lt.sent}/${lt.n} số thử nhận được` : 'Chưa chạy thử'}</span><span class="grow"></span>${btn('Chạy thử', { icon: 'flask', act: 'cmp.test', data: { src: 'form' } })}${btn('Lưu nháp', { icon: 'save', act: 'cmp.save', data: { m: 'draft' } })}${btn(okL, { kind: 'pri', icon: Auth.isAdmin() ? 'shield' : 'send', act: 'cmp.save', data: { m: 'send' } })}</div></div>`;
   },
   targetOf(d) {
     const raw = String(d.list || '').split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
@@ -8993,8 +8996,9 @@ const PgCampaigns = {
 const toLocalInput = iso => { const d = new Date(iso); const z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
 const PgCmpNew = { nav: 'campaigns', help: CMP_HELP, render: () => PgCampaigns.form('new') };
 
-function cmpDrawer(p, q) {
-  const tab = q.dt || (p.res ? 'res' : 'cfg'); const base = '/campaigns/' + p.id; const c = pushSum(p); const R = p.res || [];
+/* trang chi tiết chiến dịch (thay cho ngăn kéo): breadcrumb, nút thao tác ở đầu trang, tab bên dưới */
+function cmpPage(p, q) {
+  const tab = q.dt || 'cfg'; const base = '/campaigns/' + p.id; const c = pushSum(p); const R = p.res || [];
   const tpl = DB.get('templates', p.tplId); const tests = p.tests || [];
   let body;
   const banner = p.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · ${esc((p.hist.find(h => /Gửi duyệt/.test(h.what)) || {}).by || p.createdBy)} gửi duyệt, sau khi duyệt sẽ ${cmpIntentL(p.intent)}${p.intent === 'later' && p.sendAt ? ' lúc ' + fmtDT(p.sendAt) : ''}.`)
@@ -9018,12 +9022,12 @@ function cmpDrawer(p, q) {
   else if (tab === 'hist') body = `<div class="tl">${p.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else body = `<div class="pdw"><div>${sec('1. Nội dung', kv([['Kênh', 'App push'], ['Mẫu nội dung', tpl ? `<a data-go="/templates/${tpl.id}">${esc(tpl.name)}</a> · ${esc(tpl.code)}` : '—'], ['Tiêu đề', esc(p.title)], ['Nội dung', esc(p.body)], ['Deep link', `<span class="kbd">${esc(pushLink(p.link))}</span>`], ['Thử nghiệm A/B', PHASE2]]))}
       ${sec('2. Tập khách', kv([['Tập khách', esc(pushTarget(p)) + ` · <a data-go="/segments/${p.target.segId}">Xem tập khách</a>`], ['Mục đích đồng ý nhận tin', esc(p.purpose)], ['Loại trừ mặc định', cmpCfg().excl.filter(r => r.on).map(r => esc(r.label)).join(', ')]]))}
-      ${sec('3. Tùy chọn gửi', kv([['Cách gửi', esc(cmpTypeL(p.type))], [p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Quy tắc gửi' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · mỗi khách: ${esc(cmpCapL(p.rec.cap || 'none').toLowerCase())} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · mỗi khách: ${esc(cmpCapL(p.trg.cap).toLowerCase())} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.sendAt ? 'Hẹn ' + fmtDT(p.sendAt) : p.intent === 'now' ? 'Gửi ngay sau khi duyệt' : '—'], ['Mức ưu tiên', esc(cmpPrioL(p.prio))], ['Thời gian chờ gửi tối đa', `${p.ttl || 2} ngày`], ['Mục tiêu đo lường', cmpGoals(p).length ? `${esc(cmpGoals(p).map(evL).join(', '))} · ghi nhận trong ${p.cw || 24} giờ` : '<span class="muted">Không đặt</span>']]))}
+      ${sec('3. Tùy chọn gửi', kv([['Cách gửi', esc(cmpTypeL(p.type))], [p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Quy tắc gửi' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · mỗi khách: ${esc(cmpCapL(p.rec.cap || 'none').toLowerCase())} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · mỗi khách: ${esc(cmpCapL(p.trg.cap).toLowerCase())} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.sendAt ? 'Hẹn ' + fmtDT(p.sendAt) : p.intent === 'now' ? 'Gửi ngay sau khi duyệt' : '—'], ['Thời gian chờ gửi tối đa', `${p.ttl || 2} ngày`], ['Mục tiêu đo lường', cmpGoals(p).length ? `${esc(cmpGoals(p).map(evL).join(', '))} · ghi nhận trong ${p.cw || 24} giờ` : '<span class="muted">Không đặt</span>']]))}
       ${sec('4. Thông tin chiến dịch', kv([['Mã', `<span class="mono">${esc(p.code)}</span>`], ['Người phụ trách', esc(p.owner || '—')], ['Mô tả', esc(p.desc || '—')], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`], ['Người duyệt', p.approval ? `${esc(p.approval.by)} · ${fmtDT(p.approval.at)}` : '<span class="muted">Chưa duyệt</span>']]))}</div><div>${pvPush({ ...cmpPv(p), img: tpl && tpl.img, cta: tpl && tpl.cta, link: p.link }, (UI.drafts.cmpview || {}).os || 'ios', 'cmpview')}</div></div>`;
-  const T = [['res', 'Kết quả'], ['rcp', 'Người nhận', R.length], ['test', 'Chạy thử', tests.length], ['cfg', 'Cấu hình'], ['hist', 'Lịch sử']];
+  const T = [['cfg', 'Cấu hình'], ['res', 'Kết quả'], ['rcp', 'Người nhận', R.length, 'gr'], ['test', 'Chạy thử', tests.length, 'gr'], ['hist', 'Lịch sử']];
   let foot = ''; let footLeft = '';
   const adm = Auth.isAdmin(); const testB = btn('Chạy thử', { icon: 'play', act: 'cmp.test', data: { src: p.id } });
-  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn(adm ? 'Kiểm tra & gửi' : 'Kiểm tra & gửi duyệt', { kind: 'pri', icon: 'shield', act: 'cmp.submit', data: { id: p.id } });
+  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data: { id: p.id } });
   else if (p.status === 'pending') { if (adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data: { id: p.id } }); foot = testB + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data: { id: p.id } }); } else foot = testB + btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data: { id: p.id } }); }
   else if (p.status === 'scheduled') foot = btn('Hủy lịch', { icon: 'stop', act: 'cmp.cancel', data: { id: p.id } }) + btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + (adm ? btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } }) : '');
   else if (p.status === 'interrupted') foot = btn(`Gửi tiếp phần còn lại (${fmtNum(c.wait)})`, { kind: 'pri', icon: 'play', act: 'cmp.resumeSend', data: { id: p.id } });
@@ -9032,7 +9036,9 @@ function cmpDrawer(p, q) {
   else if (p.status === 'running') foot = btn('Xuất báo cáo', { icon: 'download', act: 'cmp.export', data: { id: p.id }, disabled: !p.res }) + btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + btn('Tạm dừng', { kind: 'danger', icon: 'pause', act: 'cmp.pause', data: { id: p.id } });
   else if (p.status === 'paused') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + btn('Tiếp tục chạy', { kind: 'pri', icon: 'play', act: 'cmp.resume', data: { id: p.id } });
   else foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } });
-  return drawer({ icon: 'send', iconCls: 'cyan', title: esc(p.name), sub: `<span class="mono">${esc(p.code)}</span> · ${esc(pushTarget(p))} · ưu tiên ${esc(cmpPrioL(p.prio))}`, tags: pushSt(p) + tag('Push', 'blue') + tag(p.goal), closeTo: '/campaigns', base, tab, w: 860, tabs: T, body: (banner ? `<div class="mb12">${banner}</div>` : '') + body, foot, footLeft });
+  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span><span class="muted">·</span><span class="small muted">${esc(pushTarget(p))}</span>` + pushSt(p) + tag('Push', 'blue') + tag(p.goal), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
+    + (banner ? `<div class="mb16">${banner}</div>` : '')
+    + tabs(T, tab, base, 'dt') + panel(`<div class="cmpd">${body}</div>`);
 }
 
 const cmpValidate = (d, mode) => {
@@ -9069,7 +9075,7 @@ const cmpExec = p => {
 /* bước kiểm tra chéo trước khi gửi duyệt / duyệt */
 function cmpReview(p, opt) {
   UI.drafts.crev = { ok: false, os: 'ios' }; UI.crevOk = opt.onOk;
-  Modal.open({ size: 'lg', sticky: true, render: () => {
+  Modal.open({ size: 'md', sticky: true, render: () => {
     const r = UI.drafts.crev; const seg = DB.get('segments', p.target.segId); const tpl = DB.get('templates', p.tplId);
     const plan = Push.plan(p); const okL = plan.filter(x => x.st === 'ok'); const sk = {};
     plan.filter(x => x.st !== 'ok').forEach(x => { const g = x.code === 'AP-18' || x.code === 'AP-19' ? x.reason : reachGrp(x.reason); sk[g] = (sk[g] || 0) + 1; });
@@ -9077,27 +9083,26 @@ function cmpReview(p, opt) {
     const tests = (p.tests || []).concat(opt.tests || []).sort((a, b) => b.at.localeCompare(a.at)); const lt = tests[0];
     const when = p.type === 'recurring' ? cmpRecText(p.rec) + ' · từ ' + fmtD(p.rec.start) : p.type === 'triggered' ? cmpTrgText(p.trg) : p.sendAt ? 'Hẹn gửi lúc ' + fmtDT(p.sendAt) : 'Gửi ngay sau khi ' + (Auth.isAdmin() ? 'xác nhận' : 'được duyệt');
     const ck = (ok, txt, warn) => `<div class="cki ${ok ? 'ok' : ''}" ${warn && !ok ? 'style="color:#b4232f"' : ''}>${ic(ok ? 'tick' : 'alert', 15)}<span>${txt}</span></div>`;
-    const body = `<div class="crv"><div>`
+    const body = `<div>`
       + ck(okL.length > 0, `Đối tượng: <b>${esc(seg ? seg.name : '—')}</b> · ${fmtNum(plan.length)} khách trong tập, <b>${fmtNum(okL.length)}</b> khách sẽ nhận, ${fmtNum(plan.length - okL.length)} khách bỏ qua`)
       + ck(true, `Nội dung: mẫu <b>${esc(tpl ? tpl.code : '—')}</b> · tiêu đề “${esc(p.title)}” · mở màn ${esc(pvLinkText(p.link))}`)
       + ck(!!lt, lt ? `Đã chạy thử lúc ${fmtDT(lt.at)} · ${lt.sent}/${lt.n} số thử nhận được` : 'Chưa chạy thử trên máy thật. Nên chạy thử trước khi gửi.', true)
-      + ck(true, `Lịch gửi: ${esc(when)} · mức ưu tiên ${esc(cmpPrioL(p.prio))}`)
+      + ck(true, `Lịch gửi: ${esc(when)}`)
       + ck(true, `Loại trừ mặc định đang áp dụng: ${esc(cmpCfg().excl.filter(x => x.on).map(x => x.label).join(', '))}`)
       + (Object.keys(sk).length ? `<table class="mini mt12"><tr><th>Lý do bỏ qua</th><th class="right">Số khách</th></tr>${Object.entries(sk).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table>` : '')
       + `<h4 class="mt16 mb8" style="font-size:13.5px">Một số khách sẽ nhận (kiểm tra mẫu)</h4><table class="mini"><tr><th>Số thuê bao</th><th>Loại thuê bao</th><th>Tỉnh/thành</th><th>Hạng hội viên</th></tr>${sample.map(x => `<tr class="click" data-go="/profiles/${x.id}"><td class="mono">${Mask.msisdn(x.msisdn)}</td><td>${esc(pval(x, 'loai_thue_bao') || '—')}</td><td>${esc(pval(x, 'tinh_thanh') || '—')}</td><td>${esc(pval(x, 'hang_hoi_vien') || '—')}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Không có khách nào nhận được</td></tr>'}</table>`
-      + `<label class="chkl mt16 crok"><input type="checkbox" data-bind="crev:ok" data-change="crev.tick" ${r.ok ? 'checked' : ''}><span>Tôi đã kiểm tra đối tượng, nội dung hiển thị và lịch gửi của chiến dịch.</span></label>`
-      + `</div><div>${pvPush({ ...cmpPv(p), img: tpl && tpl.img, cta: tpl && tpl.cta, link: p.link }, r.os, 'crev')}</div></div>`;
-    return { title: `${esc(opt.title)} · ${esc(p.name)}`, icon: 'shield', body, foot: btn('Quay lại', { act: 'modal.close' }) + btn(opt.ok, { kind: 'pri', icon: opt.icon || 'send', act: 'crev.ok', disabled: !r.ok, title: r.ok ? '' : 'Đánh dấu đã kiểm tra để tiếp tục' }) };
+      + `</div>`;
+    return { title: `${esc(opt.title)} · ${esc(p.name)}`, icon: 'shield', body, foot: btn('Quay lại', { act: 'modal.close' }) + btn(opt.ok, { kind: 'pri', icon: opt.icon || 'send', act: 'crev.ok' }) };
   } });
 }
 act('crev.tick', () => Modal.paint());
-act('crev.ok', () => { if (!UI.drafts.crev || !UI.drafts.crev.ok) { toast(errMsg('AP-21'), 'err'); return; } const f = UI.crevOk; Modal.close(); if (f) f(); });
+act('crev.ok', () => { const f = UI.crevOk; Modal.close(); if (f) f(); });
 /* gửi duyệt (người dùng nghiệp vụ) hoặc duyệt và thực hiện ngay (quản trị viên) */
 function cmpSubmit(p, d, isNew) {
   const C = Push.count(Push.plan(p));
   if (!C.ok) { if (d) { UI.errs.cmp = { code: 'AP-06', msg: errMsg('AP-06'), f: [] }; cmpErrGo(d, UI.errs.cmp); App.render(); window.scrollTo(0, 0); } else Modal.open({ size: 'xs', render: () => ({ title: 'Không gửi được', icon: 'alert', body: note('err', `<span class="code">AP-06</span>${esc(errMsg('AP-06'))}`) }) }); return; }
   const intent = p.type !== 'broadcast' ? 'activate' : p.sendAt ? 'later' : 'now'; const adm = Auth.isAdmin();
-  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: adm ? (intent === 'activate' ? 'Kích hoạt' : intent === 'later' ? 'Lên lịch gửi' : 'Gửi') : 'Gửi duyệt', icon: adm ? 'send' : 'shield', onOk: () => {
+  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: adm ? (intent === 'activate' ? 'Kích hoạt' : intent === 'later' ? 'Lên lịch gửi' : 'Gửi') : 'Gửi duyệt', icon: 'send', onOk: () => {
     const now = nowISO();
     if (isNew && !DB.get('campaigns', p.id)) DB.add('campaigns', p);
     if (d && d.tests && d.tests.length) { p.tests = d.tests.concat(p.tests || []); d.tests = []; }
@@ -9144,11 +9149,11 @@ act('cmp.test', el => {
   const src = el.dataset.src; const isForm = src === 'form';
   if (isForm) { const e = cmpValidate(Object.assign({}, UI.drafts.cmp, { code: UI.drafts.cmp.code || 'CMP_TMP', name: UI.drafts.cmp.name || 'x' }), 'test'); if (e && e.code !== 'AP-13') { UI.errs.cmp = e; cmpErrGo(UI.drafts.cmp, e); App.render(); window.scrollTo(0, 0); return; } }
   UI.drafts.ctest = { src, list: cmpCfg().testList.map(m => '0' + m.slice(2)).join('\n'), os: 'ios', done: null }; UI.errs.ctest = null;
-  Modal.open({ size: 'lg', sticky: true, render: () => {
-    const t = UI.drafts.ctest; const o = isForm ? UI.drafts.cmp : DB.get('campaigns', src); const tpl = DB.get('templates', o.tplId); const e = UI.errs.ctest;
+  Modal.open({ size: 'md', sticky: true, render: () => {
+    const t = UI.drafts.ctest; const o = isForm ? UI.drafts.cmp : DB.get('campaigns', src); const e = UI.errs.ctest;
     const res = t.done ? `<table class="mini mt12"><tr><th>Số thử</th><th>Kết quả</th></tr>${t.done.res.map(r => `<tr><td class="mono">${Mask.msisdn(r.m)}</td><td>${r.st === 'sent' ? st('Đã gửi', 'ok') : st(r.st === 'err' ? 'Lỗi' : 'Không gửi', r.st === 'err' ? 'err' : 'off') + ` <span class="small">${esc(r.reason || '')}</span>`}</td></tr>`).join('')}</table>` : '';
     return { title: 'Chạy thử · ' + esc(o.name || 'chiến dịch mới'), icon: 'flask', body: note('info', '<b>Chạy thử chỉ gửi tới các số trong danh sách thử bên dưới</b>, không gửi cho khách hàng trong phân khúc và không tính vào kết quả chiến dịch.') + (e ? `<div class="mt12">${note('err', `<span class="code">${e.code}</span>${esc(e.msg)}`)}</div>` : '')
-      + `<div class="crv mt12"><div>${F.field('Danh sách số thử', `<textarea class="in" rows="6" data-bind="ctest:list" placeholder="Mỗi dòng một số, ví dụ 0901234567">${esc(t.list)}</textarea>`, { req: true, help: `Tối đa ${PUSH_MAX_TEST} số; số lặp chỉ gửi 1 lần. Danh sách được lưu cho lần chạy thử sau.` })}${res}</div><div>${pvPush({ ...cmpPv(o), img: tpl && tpl.img, cta: tpl && tpl.cta, link: isForm ? { screen: o.screen, param: o.param } : o.link }, t.os, 'ctest')}</div></div>`,
+      + `<div class="mt12">${F.field('Danh sách số thử', `<textarea class="in" rows="6" data-bind="ctest:list" placeholder="Mỗi dòng một số, ví dụ 0901234567">${esc(t.list)}</textarea>`, { req: true, help: `Tối đa ${PUSH_MAX_TEST} số; số lặp chỉ gửi 1 lần. Danh sách được lưu cho lần chạy thử sau.` })}${res}</div>`,
       foot: btn(t.done ? 'Đóng' : 'Hủy', { act: 'modal.close' }) + btn(t.done ? 'Gửi thử lại' : 'Gửi thử', { kind: 'pri', icon: 'play', act: 'cmp.testrun' }) };
   } });
 });
@@ -9497,7 +9502,7 @@ const PgJourneys = {
     if (p.id) return this.view(p.id, q);
     const L = DB.all('journeys'); L.forEach(j => { if (['live', 'dryrun', 'paused', 'sunset'].includes(j.status) && !j.run) j.run = jRun(j, { dry: j.status === 'dryrun' }); });
     const live = L.filter(j => j.status === 'live'); const sum = k => live.reduce((a, j) => a + (j.run ? j.run[k] : 0), 0);
-    return pageHead('Hành trình', '', btn('Tạo hành trình', { kind: 'pri', icon: 'plus', act: 'j.new' }), tag('Prototype giai đoạn T+12', 'blue'))
+    return pageHead('Hành trình', '', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'j.new' }), tag('Prototype giai đoạn T+12', 'blue'))
       + panel(dtable('jrs', {
         rows: L, rowGo: r => '/journeys/' + r.id, pageSize: 12,
         search: { ph: 'Tìm theo tên, mã hành trình', fn: (r, qq) => (r.code + ' ' + r.name).toLowerCase().includes(qq) },
@@ -9713,48 +9718,49 @@ const tplPreview = (t, os, ns) => t.channel === 'SMS' ? pvSms(t) : t.channel ===
 const PgTemplates = {
   nav: 'templates', help: TPL_HELP,
   render(p, q) {
-    const all = DB.all('templates').filter(x => x.channel !== 'SMS'); const L = all; const t = p.id ? DB.get('templates', p.id) : null;
+    if (p.id) { const t = DB.get('templates', p.id); return t ? tplPage(t, q) : pageHead('Mẫu nội dung', '', '', '', { crumb: [['Mẫu nội dung', '/templates'], 'Không tìm thấy'] }) + panel(emptyBox('Không tìm thấy mẫu nội dung', 'doc')); }
+    const all = DB.all('templates').filter(x => x.channel !== 'SMS'); const L = all;
     const nPend = all.filter(x => x.status === 'pending').length;
     const detail = x => x.channel === 'Push' ? `${esc(pvLinkText(x.link))}${x.cta ? `<div class="s">Nút: ${esc(x.cta)}</div>` : ''}` : x.channel === 'SMS' ? (i => `${i.seg} tin nhắn<div class="s">${fmtNum(i.n)} ký tự · ${i.uni ? 'có dấu' : 'không dấu'}</div>`)(smsInfo(x.body)) : `${esc((WEB_KINDS.find(k => k[0] === x.kind) || ['', ''])[1])}<div class="s">${esc(webTrgText(x))}</div>`;
     const chTag = c => tag(tplChL(c).split(' (')[0], c === 'Push' ? 'blue' : c === 'SMS' ? 'green' : 'cyan');
-    return pageHead('Mẫu nội dung', 'Soạn nội dung theo từng kênh, xem trước như khách thấy, gửi duyệt rồi dùng khi tạo chiến dịch', btn('Tạo mẫu nội dung', { kind: 'pri', icon: 'plus', act: 'tpl.pick' }))
+    return pageHead('Mẫu nội dung', 'Soạn nội dung theo từng kênh, xem trước như khách thấy, gửi duyệt rồi dùng khi tạo chiến dịch', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'tpl.pick' }))
       + (nPend && Auth.isAdmin() ? `<div class="mb16">${note('warn', `Có <b>${nPend}</b> mẫu nội dung chờ duyệt. Mở mẫu để xem trước và duyệt.`)}</div>` : '')
       + panel(dtable('tpls', {
         rows: L, rowGo: x => '/templates/' + x.id, pageSize: 12,
         search: { ph: 'Tìm theo mã, tên, nội dung', fn: (x, qq) => (x.code + ' ' + x.name + ' ' + (x.title || '') + ' ' + x.body).toLowerCase().includes(qq) },
         filters: [
           { k: 'ch', label: 'Kênh', opts: TPL_CH.filter(([k]) => k !== 'SMS').map(([k, l]) => [k, l]), fn: (x, v) => x.channel === v },
-          { k: 'goal', label: 'Mục tiêu', opts: CMP_GOALS, fn: (x, v) => x.goal === v },
           { k: 'st', label: 'Trạng thái', opts: Object.entries(TPL_ST).map(([k, [l]]) => [k, l]), fn: (x, v) => x.status === v }
         ],
         cols: [
-          { h: 'Mẫu', w: '19%', r: x => nameCell('doc', esc(x.name), `<span class="mono">${esc(x.code)}</span> · v${x.ver}`, 'cyan') },
+          { h: 'Mẫu', w: '24%', r: x => nameCell('doc', esc(x.name), `<span class="mono">${esc(x.code)}</span> · v${x.ver}`, 'cyan') },
           { h: 'Kênh', f: 'ch', w: '8%', r: x => `<span class="nowrap">${chTag(x.channel)}</span>` },
-          { h: 'Mục tiêu', f: 'goal', w: '10%', r: x => esc(x.goal) },
-          { h: 'Nội dung', w: '32%', r: x => `<div class="row" style="gap:10px;align-items:flex-start">${x.img ? `<img src="${x.img}" alt="" style="width:48px;height:24px;object-fit:cover;border-radius:4px;flex:none;margin-top:3px">` : ''}<div style="min-width:0">${x.title ? `<b class="small cl1">${esc(x.title)}</b>` : ''}<div class="s cl1">${esc(x.body)}</div></div></div>` },
+          { h: 'Nội dung', w: '36%', r: x => `<div class="row" style="gap:10px;align-items:flex-start">${x.img ? `<img src="${x.img}" alt="" style="width:48px;height:24px;object-fit:cover;border-radius:4px;flex:none;margin-top:3px">` : ''}<div style="min-width:0">${x.title ? `<b class="small cl1">${esc(x.title)}</b>` : ''}<div class="s cl1">${esc(x.body)}</div></div></div>` },
           { h: 'Hiển thị', w: '15%', r: x => detail(x) },
           { h: 'Trạng thái', f: 'st', w: '130px', r: x => `<span class="nowrap">${tplSt(x)}</span>` }
         ], empty: 'Chưa có mẫu nội dung', emptyIcon: 'doc'
-      })) + (t ? tplDrawer(t, q) : '');
+      }));
   }
 };
-function tplDrawer(t, q) {
+/* trang chi tiết mẫu nội dung (thay cho ngăn kéo): breadcrumb, nút thao tác ở đầu trang; Sửa vẫn mở popup */
+function tplPage(t, q) {
   const U = tplUsed(t); const on = t.status === 'on'; const adm = Auth.isAdmin(); const ch = t.channel;
   const info = ch === 'Push' ? [['Tiêu đề', esc(t.title)], ['Nội dung', esc(t.body)], ['Ảnh banner', t.img ? 'Có · tỉ lệ 2:1' : '<span class="muted">Không có</span>'], ['Nút hành động (CTA)', t.cta ? esc(t.cta) : '<span class="muted">Không có</span>'], ['Deep link', `<span class="kbd">${esc(pushLink(t.link))}</span>`]]
     : ch === 'SMS' ? [['Brandname', esc(t.brand || 'MobiFone')], ['Nội dung', esc(t.body)], ['Độ dài', esc(smsInfo(t.body).txt)]]
       : [['Kiểu hiển thị', esc((WEB_KINDS.find(k => k[0] === t.kind) || ['', ''])[1])], ['Tiêu đề', esc(t.title)], ['Nội dung', esc(t.body)], ['Nút hành động', esc(t.cta || '—')], ['URL đích', `<span class="kbd">${esc(t.url || '—')}</span>`], ['Điều kiện hiện', esc(webTrgText(t))], ['Trang áp dụng', t.page ? `Đường dẫn chứa “${esc(t.page)}”` : 'Mọi trang'], ['Kết quả 30 ngày', t.stats ? `${fmtNum(t.stats.view)} lượt hiển thị · ${fmtNum(t.stats.click)} lượt bấm (${Math.round(t.stats.click / Math.max(1, t.stats.view) * 1000) / 10}%)` : '—']];
   const banner = t.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · ${esc(t.updatedBy || t.createdBy)} gửi lúc ${fmtDT(t.updatedAt)}. Mẫu chưa dùng được cho chiến dịch.`) : t.status === 'rejected' && t.reject ? note('err', `<b>Bị từ chối duyệt</b> · ${esc(t.reject.by)} lúc ${fmtDT(t.reject.at)}: ${esc(t.reject.reason)}`) : '';
-  const body = (banner ? `<div class="mb12">${banner}</div>` : '') + `<div class="pdw"><div>${kv([['Mã', `<span class="mono">${esc(t.code)}</span>`], ['Kênh', esc(tplChL(ch))], ['Mục tiêu', esc(t.goal)], ...info, ['Phiên bản', `v${t.ver} · cập nhật ${fmtDT(t.updatedAt)}`], ['Người tạo', `${esc(t.createdBy)} · ${fmtDT(t.createdAt)}`], ['Người duyệt', t.approval ? `${esc(t.approval.by)} · ${fmtDT(t.approval.at)}` : '<span class="muted">Chưa duyệt</span>'], ['Dùng trong chiến dịch', U.length ? U.map(c => `<a data-go="/campaigns/${c.id}">${esc(c.code)}</a>`).join(', ') : '<span class="muted">Chưa dùng</span>']])}
+  const body = `<div class="pdw"><div>${kv([['Mã', `<span class="mono">${esc(t.code)}</span>`], ['Kênh', esc(tplChL(ch))], ...info, ['Phiên bản', `v${t.ver} · cập nhật ${fmtDT(t.updatedAt)}`], ['Người tạo', `${esc(t.createdBy)} · ${fmtDT(t.createdAt)}`], ['Người duyệt', t.approval ? `${esc(t.approval.by)} · ${fmtDT(t.approval.at)}` : '<span class="muted">Chưa duyệt</span>'], ['Dùng trong chiến dịch', U.length ? U.map(c => `<a data-go="/campaigns/${c.id}">${esc(c.code)}</a>`).join(', ') : '<span class="muted">Chưa dùng</span>']])}
     ${sec('Lịch sử', `<div class="tl">${t.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`)}</div><div>${tplPreview(t, (UI.drafts.tplview || {}).os || 'ios', ch === 'Push' ? 'tplview' : null)}</div></div>`;
   let foot = btn('Sửa', { icon: 'edit', act: 'tpl.edit', data: { id: t.id }, kind: t.status === 'pending' && adm ? '' : 'pri' }); let footLeft = '';
   if (t.status === 'pending' && adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data: { id: t.id } }); foot += btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data: { id: t.id } }); }
   else if (on || t.status === 'off') footLeft = btn(on ? 'Ngừng dùng' : 'Dùng lại', { icon: on ? 'pause' : 'play', act: 'tpl.toggle', data: { id: t.id } });
-  return drawer({ icon: 'doc', iconCls: 'cyan', title: esc(t.name), sub: `<span class="mono">${esc(t.code)}</span>`, tags: tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue'), closeTo: '/templates?ch=' + ch, w: 860, body, footLeft, foot });
+  return pageHead(esc(t.name), '', footLeft + foot, `<span class="mono small muted">${esc(t.code)}</span>` + tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue'), { crumb: [['Mẫu nội dung', '/templates?ch=' + ch], t.name] })
+    + (banner ? `<div class="mb16">${banner}</div>` : '') + panel(`<div class="dpg">${body}</div>`);
 }
 function openTpl(t, ch) {
   ch = t ? t.channel : ch || 'Push';
-  UI.drafts.tpl = t ? { _id: t.id, channel: ch, code: t.code, name: t.name, goal: t.goal, title: t.title || '', body: t.body, screen: 'custom', param: t.link ? pushLink(t.link) : '', img: t.img || '', cta: t.cta || '', brand: t.brand || 'MobiFone', kind: t.kind || 'popup', url: t.url || '', trg: t.trg || 'scroll', trgV: String(t.trgV || 30), page: t.page || '', os: 'ios', lk: '' }
-    : { _id: null, channel: ch, code: '', name: '', goal: 'Bán gói data', title: '', body: '', screen: 'custom', param: '', img: '', cta: '', brand: 'MobiFone', kind: 'popup', url: '', trg: 'scroll', trgV: '30', page: '', os: 'ios', lk: '' };
+  UI.drafts.tpl = t ? { _id: t.id, channel: ch, code: t.code, name: t.name, title: t.title || '', body: t.body, screen: 'custom', param: t.link ? pushLink(t.link) : '', img: t.img || '', cta: t.cta || '', brand: t.brand || 'MobiFone', kind: t.kind || 'popup', url: t.url || '', trg: t.trg || 'scroll', trgV: String(t.trgV || 30), page: t.page || '', os: 'ios', lk: '' }
+    : { _id: null, channel: ch, code: '', name: '', title: '', body: '', screen: 'custom', param: '', img: '', cta: '', brand: 'MobiFone', kind: 'popup', url: '', trg: 'scroll', trgV: '30', page: '', os: 'ios', lk: '' };
   UI.errs.tpl = null;
   Modal.open({ size: 'lg', sticky: true, render: () => {
     const d = UI.drafts.tpl; const e = UI.errs.tpl; const bad = new Set(e ? e.f : []); const C = d.channel;
@@ -9776,9 +9782,9 @@ function openTpl(t, ch) {
     return { title: (t ? 'Sửa mẫu · ' + esc(t.name) : 'Tạo mẫu nội dung') + ' · ' + esc(tplChL(C)), icon: 'doc', body: (e ? note('err', `<span class="code">${e.code}</span>${esc(e.msg)}`) : '')
       + `<div class="crv"><div>`
       + `<div class="g2">${F.field('Mã mẫu', F.text('tpl', 'code', d.code, { mono: true, bad: bad.has('code'), ph: 'TPL_…', disabled: !!t }), { req: true, help: t ? 'Không đổi được mã.' : 'Viết hoa, không dấu, bắt đầu bằng TPL_.' })}${F.field('Tên mẫu', F.text('tpl', 'name', d.name, { bad: bad.has('name'), ph: 'Ví dụ: Push gói data' }), { req: true })}</div>`
-      + `<div class="g2">${F.field('Kênh', `<div class="chips"><span class="chip on">${esc(tplChL(C))}</span></div>`, { req: true })}${F.field('Mục tiêu', F.select('tpl', 'goal', d.goal, CMP_GOALS))}</div>`
+      + `${F.field('Kênh', `<div class="chips"><span class="chip on">${esc(tplChL(C))}</span></div>`, { req: true })}`
       + fields + `<div class="small muted mt8">${appr}</div></div><div id="tplpv">${tplPreview(d, d.os, 'tpl')}</div></div>`,
-      foot: btn('Hủy', { act: 'modal.close' }) + btn(Auth.isAdmin() ? (t ? 'Lưu và duyệt' : 'Tạo và duyệt') : 'Lưu và gửi duyệt', { kind: 'pri', icon: Auth.isAdmin() ? 'save' : 'send', act: 'tpl.save' }) };
+      foot: btn('Hủy', { act: 'modal.close' }) + btn(Auth.isAdmin() ? (t ? 'Lưu và duyệt' : 'Tạo và duyệt') : 'Gửi duyệt', { kind: 'pri', icon: Auth.isAdmin() ? 'save' : 'send', act: 'tpl.save' }) };
   } });
 }
 act('tpl.repaint', () => Modal.paint());
@@ -9797,7 +9803,7 @@ const TPL_CHS_OFF = [['Web (popup, góc màn hình)', 'grid'], ['Zalo ZNS', 'msg
 act('tpl.pick', () => Modal.open({ size: 'md', render: () => ({ title: 'Tạo mẫu nội dung', icon: 'file', body: `<div class="small muted mb12">Chọn kênh. Mỗi kênh có khung soạn và xem trước riêng.</div><div class="tiles">${TPL_CHS.map(c => tile({ act: 'tpl.pickOk', data: { ch: c[0] }, icon: c[3], cls: c[4], title: c[1], desc: c[2] })).join('')}</div><div class="cwoff">Giai đoạn sau</div><div class="tiles">${TPL_CHS_OFF.map(c => tile({ dis: true, disTitle: 'Giai đoạn sau', icon: c[1], title: c[0] })).join('')}</div>` }) }));
 act('tpl.pickOk', el => { Modal.close(); openTpl(null, el.dataset.ch); });
 act('tpl.edit', el => openTpl(DB.get('templates', el.dataset.id)));
-act('tpl.use', el => { const t = DB.get('templates', el.dataset.id); const d = PgCampaigns.draftOf(null); Object.assign(d, { tplId: t.id, goal: t.goal, purpose: goalPurpose(t.goal), title: t.title, body: t.body, screen: t.link.screen, param: t.link.param || '' }); UI.drafts.cmp = d; UI.errs.cmp = null; go('/campaigns/new'); });
+act('tpl.use', el => { const t = DB.get('templates', el.dataset.id); const d = PgCampaigns.draftOf(null); Object.assign(d, { tplId: t.id, title: t.title, body: t.body, screen: t.link.screen, param: t.link.param || '' }); UI.drafts.cmp = d; UI.errs.cmp = null; go('/campaigns/new'); });
 act('tpl.toggle', el => { const t = DB.get('templates', el.dataset.id); t.status = t.status === 'on' ? 'off' : 'on'; t.hist.unshift({ at: nowISO(), by: Auth.name(), what: t.status === 'on' ? 'Dùng lại mẫu' : 'Ngừng dùng mẫu' }); DB.save(); App.render(); });
 act('tpl.approve', el => { const t = DB.get('templates', el.dataset.id); Modal.confirm({ title: 'Duyệt mẫu nội dung', icon: 'tick', body: `<div>Duyệt mẫu <b>${esc(t.name)}</b> (${esc(t.code)} v${t.ver}). Sau khi duyệt, mẫu chọn được khi tạo chiến dịch.</div><div class="small muted mt8">Người duyệt chịu trách nhiệm về nội dung đã duyệt.</div>`, ok: 'Duyệt', onOk: () => { const now = nowISO(); t.status = 'on'; t.approval = { by: Auth.name(), at: now }; t.reject = null; t.hist.unshift({ at: now, by: Auth.name(), what: `Duyệt mẫu (v${t.ver})` }); Audit.log('Duyệt mẫu nội dung', t.code, 'v' + t.ver); Notif.push('MN-08', 'Mẫu nội dung đã được duyệt', `${Auth.name()} đã duyệt mẫu “${t.name}”.`, '/templates/' + t.id + '?ch=' + t.channel, ['nv']); DB.save(); toast('Đã duyệt mẫu'); App.render(); } }); });
 act('tpl.reject', el => { const t = DB.get('templates', el.dataset.id); UI.drafts.trj = { reason: '' }; UI.errs.trj = null; Modal.open({ size: 'xs', sticky: true, render: () => ({ title: 'Từ chối duyệt mẫu', icon: 'close', body: (UI.errs.trj ? note('err', esc(UI.errs.trj)) : '') + F.field('Lý do từ chối', F.area('trj', 'reason', UI.drafts.trj.reason, { rows: 3, ph: 'Ví dụ: ảnh banner chưa đúng nhận diện thương hiệu' }), { req: true }), foot: btn('Hủy', { act: 'modal.close' }) + btn('Từ chối', { kind: 'danger solid', act: 'tpl.rejectOk', data: { id: t.id } }) }) }); });
@@ -9821,7 +9827,7 @@ act('tpl.save', () => {
   if (C === 'Web') { if (!/^https:\/\/[^\s.]+\.[^\s]+$/.test(d.url.trim())) return E('MN-05', ['url']); if (d.trg !== 'exit' && !(+d.trgV >= 1)) return E('MN-01', ['trgV'], { 'tên trường': 'Điều kiện hiện' }); }
   const now = nowISO(); let t = d._id ? DB.get('templates', d._id) : null; const adm = Auth.isAdmin();
   if (!t) { t = { id: uid('tp'), code, channel: C, status: 'pending', ver: 0, createdAt: now, createdBy: Auth.name(), hist: [] }; DB.add('templates', t); }
-  Object.assign(t, { name: d.name.trim(), goal: d.goal, title: C === 'SMS' ? '' : d.title.trim(), body: d.body.trim(), link: C === 'Push' ? { screen: 'custom', param: String(d.param || '').trim() } : null, img: C === 'SMS' ? '' : d.img, cta: C === 'SMS' ? '' : d.cta.trim(), brand: C === 'SMS' ? d.brand : undefined, kind: C === 'Web' ? d.kind : undefined, url: C === 'Web' ? d.url.trim() : undefined, trg: C === 'Web' ? d.trg : undefined, trgV: C === 'Web' ? +d.trgV || 0 : undefined, page: C === 'Web' ? d.page.trim() : undefined, updatedAt: now, updatedBy: Auth.name() }); t.ver++;
+  Object.assign(t, { name: d.name.trim(), title: C === 'SMS' ? '' : d.title.trim(), body: d.body.trim(), link: C === 'Push' ? { screen: 'custom', param: String(d.param || '').trim() } : null, img: C === 'SMS' ? '' : d.img, cta: C === 'SMS' ? '' : d.cta.trim(), brand: C === 'SMS' ? d.brand : undefined, kind: C === 'Web' ? d.kind : undefined, url: C === 'Web' ? d.url.trim() : undefined, trg: C === 'Web' ? d.trg : undefined, trgV: C === 'Web' ? +d.trgV || 0 : undefined, page: C === 'Web' ? d.page.trim() : undefined, updatedAt: now, updatedBy: Auth.name() }); t.ver++;
   if (adm) { t.status = 'on'; t.approval = { by: Auth.name(), at: now }; t.reject = null; t.hist.unshift({ at: now, by: Auth.name(), what: (t.ver === 1 ? 'Tạo mẫu' : `Sửa mẫu (v${t.ver})`) + ' và duyệt (Quản trị viên)' }); }
   else { t.status = 'pending'; t.approval = null; t.hist.unshift({ at: now, by: Auth.name(), what: (t.ver === 1 ? 'Tạo mẫu' : `Sửa mẫu (v${t.ver})`) + ' · gửi duyệt' }); Notif.push('MN-07', 'Mẫu nội dung chờ duyệt', `${Auth.name()} gửi duyệt mẫu “${t.name}” (${t.code}).`, '/templates/' + t.id + '?ch=' + C); }
   Audit.log(t.ver === 1 ? 'Tạo mẫu nội dung' : 'Sửa mẫu nội dung', t.code, t.name);
@@ -9889,7 +9895,7 @@ const PgLinks = {
   render(p, q) {
     const L = DB.all('links'); const l = p.id ? DB.get('links', p.id) : null;
     const camps = [...new Set(L.map(x => (x.utm || {}).campaign).filter(Boolean))];
-    return pageHead('Chiến dịch', 'Liên kết rút gọn trên tên miền MobiFone, mã QR cho ấn phẩm, điểm bán và số lượt nhấp, lượt quét', btn('Tạo liên kết', { kind: 'pri', icon: 'plus', act: 'lk.new' }))
+    return pageHead('Chiến dịch', 'Liên kết rút gọn trên tên miền MobiFone, mã QR cho ấn phẩm, điểm bán và số lượt nhấp, lượt quét', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'lk.new' }))
       + secTabs(CMP_SEC(), 'links')
       + panel(dtable('links', {
         rows: L, rowGo: x => '/links/' + x.id, pageSize: 12,
