@@ -737,7 +737,7 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 /* ---------- xem trước iOS / Android / SMS / Web ---------- */
 .pvw{display:flex;flex-direction:column;gap:10px;align-items:center}
 .pvsw{display:inline-flex;background:#eef1f6;border-radius:8px;padding:3px;gap:2px}
-.pvsw a{padding:4px 16px;border-radius:6px;font-size:12.5px;font-weight:600;color:#4a5363;cursor:pointer}
+.pvsw a{white-space:nowrap;padding:4px 16px;border-radius:6px;font-size:12.5px;font-weight:600;color:#4a5363;cursor:pointer}
 .pvsw a:hover{text-decoration:none}
 .pvsw a.on{background:#fff;color:#1f5fd6;box-shadow:0 1px 2px rgba(0,0,0,.1)}
 .phs{height:auto;min-height:380px}
@@ -753,7 +753,7 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 .pact{margin-top:8px;font-size:11px;color:#fff;opacity:.85;text-align:center}
 
 /* xem trước App push dạng điện thoại thật */
-.pv2c{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center}.pv2c .pvsw a{padding:4px 11px}.pv2-di{width:60px!important;height:22px}.pv2.ios .pv2-sb{padding-left:20px;font-size:11px}
+.pv2c{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.pv2c .pvsw a{padding:4px 11px}.pv2-di{width:60px!important;height:22px}.pv2.ios .pv2-sb{padding-left:20px;font-size:11px}
 .pv2-ph{width:272px;padding:9px;background:#0d0f14;border-radius:44px;box-shadow:0 10px 30px rgba(15,25,50,.25),inset 0 0 0 2px #2a2e38}
 .pv2{position:relative;height:536px;border-radius:36px;overflow:hidden;color:#fff;font-family:-apple-system,"SF Pro Text",Inter,system-ui,sans-serif;background:radial-gradient(120% 70% at 20% 10%,#7aa2ff 0%,rgba(122,162,255,0) 60%),radial-gradient(90% 60% at 90% 80%,#9b6bff 0%,rgba(155,107,255,0) 60%),linear-gradient(165deg,#3e63e0 0%,#2440a8 50%,#16225e 100%)}
 .pv2.android{background:radial-gradient(100% 60% at 80% 0%,#4b6cb7 0%,rgba(75,108,183,0) 60%),linear-gradient(170deg,#1c2433 0%,#253350 55%,#101622 100%)}
@@ -1308,7 +1308,16 @@ tr.vmrow td{padding:10px 12px}
 .sfhead{padding:0 0 2px;border-bottom:0}
 .errsticky{position:sticky;top:60px;z-index:4}.errsticky .note{box-shadow:0 6px 18px rgba(20,30,60,.16)}
 /* ghi chú theo khối khi duyệt hành trình */
-.rdc .s,.rdc .mono{overflow-wrap:anywhere}th.tact,td.tact{text-align:center;white-space:nowrap;vertical-align:middle}.racts{display:inline-flex;gap:2px}.ract{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer}.ract:hover,.ract:focus-visible{background:#e8effc;color:#1f5fd6;border-color:#cfdcf7;outline:0}.lkt{gap:5px;background:#eef1f6;color:#4b5565}.lkn{display:flex;gap:8px;align-items:flex-start}.lkn svg{flex:none;margin-top:2px}
+.rdc .s,.rdc .mono{overflow-wrap:anywhere}/* trang chi tiết (thay ngăn kéo) */
+.ddh .h1 .ddi,.ddh h1 .ddi{display:inline-flex;vertical-align:middle;width:36px;height:36px;border-radius:9px;margin:-4px 12px 0 0}
+.dfl{display:inline-flex;align-items:center;margin-right:8px;font-size:13px;color:var(--ink-3)}
+.ddp .tabs{margin-bottom:22px}.ddb{display:flex;flex-direction:column;gap:22px;min-width:0}.ddb>.btn{align-self:flex-start}
+.ddb .kv{grid-template-columns:200px minmax(0,1fr)}
+.ddb .stats{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ddb .tcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ddb .eb{margin:0}
+.ddh .acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+table.t:has(th.tact) th:not(.tact):not(.chk),table.t:has(th.tact) td:not(.tact):not(.chk){padding-left:12px;padding-right:12px}@media(max-width:1500px){table.t:has(th.tact) th:not(.tact):not(.chk),table.t:has(th.tact) td:not(.tact):not(.chk){padding-left:9px;padding-right:9px}}th.tact,td.tact{text-align:left;white-space:nowrap;vertical-align:middle;padding-left:8px!important;padding-right:8px!important}.racts{display:inline-flex;gap:2px}.ract{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border:1px solid transparent;border-radius:6px;background:none;color:var(--ink-3);cursor:pointer}.ract:hover,.ract:focus-visible{background:#e8effc;color:#1f5fd6;border-color:#cfdcf7;outline:0}.ract.pri{color:#1f5fd6}.ract.danger{color:#b42318}.ract.danger:hover,.ract.danger:focus-visible{background:#fdecea;color:#b42318;border-color:#f6c9c4}.ract[disabled]{opacity:.38;pointer-events:none}.lkt{gap:5px;background:#eef1f6;color:#4b5565}.lkn{display:flex;gap:8px;align-items:flex-start}.lkn svg{flex:none;margin-top:2px}
 .jnc{display:inline-flex;align-items:center;gap:3px;background:#fff3e0;color:#b25e00;border:1px solid #f3d2a6;border-radius:10px;padding:0 6px;font-size:11px;font-weight:600;line-height:16px}
 .jnc.done{background:#eef6ef;color:#2c7a4b;border-color:#cfe6d6}
 .jnotes{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
@@ -1336,7 +1345,7 @@ const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANcAAABBCAIAAADNIKa8
    CDP – Nền tảng dữ liệu khách hàng · bản demo
    Lõi ứng dụng: tiện ích, kho dữ liệu, phân quyền, điều hướng
    ========================================================= */
-const APP = { key: 'cdp_mbf_data_v2', sessKey: 'cdp_mbf_session_v2', schema: 22, name: 'CDP', full: 'Nền tảng dữ liệu khách hàng' };
+const APP = { key: 'cdp_mbf_data_v2', sessKey: 'cdp_mbf_session_v2', schema: 23, name: 'CDP', full: 'Nền tảng dữ liệu khách hàng' };
 
 /* ---------- tiện ích ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -3943,7 +3952,9 @@ function dtable(key, o) {
   const chev = o.rowGo && o.chev !== false && !o.actions;
   const fcols = o.cols.some(c => c.f);
   const thf = c => { const f = (o.filters || []).find(z => z.k === c.f); if (!f) return c.h; const v = s.f[f.k] || ''; const it = (ov, l) => `<div class="thf-i ${v === String(ov) ? 'on' : ''}" data-act="t.fset" data-key="${key}" data-f="${f.k}" data-v="${esc(ov)}"><span>${esc(l)}</span>${v === String(ov) ? ic('check', 14) : ''}</div>`; return `<span class="thh">${c.h}<details class="thf ${v ? 'set' : ''}"><summary title="Lọc theo ${esc(f.label)}">${ic('filter', 13)}</summary><div class="thf-m">${it('', 'Tất cả')}${f.opts.map(op => { const [ov, l] = Array.isArray(op) ? op : [op, op]; return it(ov, l); }).join('')}</div></details></span>`; };
-  const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || '92px'}">Thao tác</th>` : ''}</tr>`;
+  /* độ rộng cột Thao tác theo số icon nhiều nhất trong bảng, để các dòng không bị cắt mà bảng cũng không rộng thừa */
+  const actWidth = o.actions ? Math.max(2, ...(o.rows || []).map(r => (String(o.actions(r)).match(/class="ract/g) || []).length)) * 32 + 20 + 'px' : '';
+  const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || actWidth}">Thao tác</th>` : ''}</tr>`;
   const body = view.map((r, i) => { const id = ids[i]; const can = selOn && (!o.select.can || o.select.can(r)); const g = o.rowGo ? o.rowGo(r) : null; const rc = o.rowCls ? o.rowCls(r) : ''; return `<tr class="${g ? 'click' : ''} ${rc || ''} ${selOn && s.sel.includes(id) ? 'sel' : ''}" ${g ? `data-go="${esc(g)}"` : ''}>${selOn ? `<td class="chk">${can ? `<input type="checkbox" class="cbx" data-change="t.sel" data-key="${key}" data-id="${esc(id)}" ${s.sel.includes(id) ? 'checked' : ''}>` : ''}</td>` : ''}${o.cols.map(c => `<td class="${c.cls || ''}">${c.r(r)}</td>`).join('')}${chev ? `<td class="chev">${ic('right', 16)}</td>` : ''}${o.actions ? `<td class="tact">${o.actions(r)}</td>` : ''}</tr>`; }).join('');
   const pager = total > ps ? `<div class="pager"><span>Hiển thị ${(s.page - 1) * ps + 1}–${Math.min(s.page * ps, total)} trên ${fmtNum(total)}</span><div class="grow"></div><button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''}>${ic('left', 14)}</button>${pagesList(s.page, pages).map(p => p === '…' ? '<span>…</span>' : `<button class="pg ${p === s.page ? 'on' : ''}" data-act="t.page" data-key="${key}" data-p="${p}">${p}</button>`).join('')}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''}>${ic('right', 14)}</button></div>` : (total ? `<div class="pager"><span>${fmtNum(total)} bản ghi</span></div>` : '');
   return `${o.above || ''}${bar}${total || o.cols.some(c => c.f) ? `<div style="overflow-x:auto"><table class="t">${head}${total ? body : ''}</table></div>` : ''}${total ? '' : emptyBox(o.empty || 'Không có dữ liệu phù hợp', o.emptyIcon || 'search')}${pager}`;
@@ -3956,12 +3967,15 @@ act('t.page', el => { tstate(el.dataset.key).page = +el.dataset.p; App.render();
 act('t.sel', el => { const s = tstate(el.dataset.key); const id = el.dataset.id; s.sel = el.checked ? [...new Set([...s.sel, id])] : s.sel.filter(x => x !== id); App.render(); });
 act('t.selall', el => { const s = tstate(el.dataset.key); const ids = el.dataset.ids.split(',').filter(Boolean); s.sel = el.checked ? [...new Set([...s.sel, ...ids])] : s.sel.filter(x => !ids.includes(x)); App.render(); });
 
-/* ---------- ngăn kéo chi tiết ---------- */
+/* ---------- trang chi tiết (thay cho ngăn kéo): tiêu đề, nút thao tác, tab, nội dung ---------- */
+const DRW_LIST = { '/sources': 'Nguồn dữ liệu', '/events': 'Sự kiện', '/imports': 'Nạp dữ liệu lịch sử', '/attributes': 'Danh mục thuộc tính', '/links': 'Liên kết rút gọn & QR', '/identity': 'Hồ sơ 360' };
+const htmlText = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').trim(); };
 function drawer(o) {
+  const path = String(o.closeTo || '').split('?')[0];
   const tb = o.tabs ? `<div class="tabs">${o.tabs.map(([k, l, c]) => `<a class="${k === o.tab ? 'on' : ''}" data-go="${esc(qs(o.base, 'dt', k))}">${esc(l)}${c ? `<span class="n gr">${fmtNum(c)}</span>` : ''}</a>`).join('')}</div>` : '';
-  return `<div class="dim" data-go="${esc(o.closeTo)}"></div><aside class="drawer" data-closeto="${esc(o.closeTo)}" ${o.w ? `style="width:${o.w}px"` : ''}>
-    <div class="dh ${o.tabs ? '' : 'nt'}"><div class="row1">${o.icon ? `<div class="ib ${o.iconCls || ''}">${ic(o.icon, 20)}</div>` : ''}<div style="flex:1;min-width:0">${o.pre || ''}<h2>${o.title}</h2>${o.sub ? `<div class="sub">${o.sub}</div>` : ''}${o.tags ? `<div class="tags">${o.tags}</div>` : ''}</div>${o.badge || ''}<button class="x" data-go="${esc(o.closeTo)}" title="Đóng">${ic('close', 16)}</button></div>${tb}</div>
-    <div class="db">${o.body}</div>${o.foot || o.footLeft ? `<div class="df">${o.footLeft ? `<div class="l">${o.footLeft}</div>` : ''}${o.foot || ''}</div>` : ''}</aside>`;
+  const meta = (o.pre || '') + (o.sub ? `<span class="small muted">${o.sub}</span>` : '') + (o.badge || '') + (o.tags ? `<span class="tags" style="margin:0">${o.tags}</span>` : '');
+  const acts = (o.footLeft ? `<span class="dfl">${o.footLeft}</span>` : '') + (o.foot || '');
+  return `${crumbs([[DRW_LIST[path] || 'Quay lại danh sách', o.closeTo], htmlText(o.title)])}<div class="ph ddh"><div class="t"><h1>${o.icon ? `<span class="ib ddi ${o.iconCls || ''}">${ic(o.icon, 20)}</span>` : ''}${o.title}</h1>${meta ? `<div class="meta">${meta}</div>` : ''}</div>${acts ? `<div class="acts">${acts}</div>` : ''}${helpIcon()}</div>${panel(`<div class="ddp">${tb}<div class="ddb">${o.body}</div></div>`)}`;
 }
 
 /* ---------- hộp thoại, thông báo nổi ---------- */
@@ -4013,12 +4027,12 @@ const NAV = [
   { k: 'dash', l: 'CDP Dashboard', i: 'n_dash', go: '/dashboard', roles: ['qtv'] },
   { grp: 'Khách hàng & Dữ liệu', gk: 'kh', i: 'n_users', items: [
     { k: 'profiles', l: 'Hồ sơ 360', i: 'n_prof', go: '/profiles' },
-    { k: 'events', l: 'Sự kiện', i: 'n_bolt', go: '/events', badge: () => Auth.isAdmin() ? DB.all('eventTypes').filter(e => evHot(e)).length : 0 },
     { k: 'segments', l: 'Phân khúc', i: 'n_seg', go: '/segments' },
     { k: 'consent', l: 'Consent & Quyền riêng tư', i: 'n_shield', go: '/consent' },
     { sub: 'Dữ liệu', gk: 'dl', i: 'n_db', items: [
       { k: 'sources', l: 'Nguồn dữ liệu', i: 'server', go: '/sources', badge: () => DB.all('sources').filter(s => slaOver(s)).length },
-      { k: 'attrs', l: 'Danh mục thuộc tính', i: 'n_tag', go: '/attributes', badge: () => Auth.isAdmin() ? DB.all('calcRuns').filter(r => r.status === 'fail' && isLatestRun(r)).length : 0 }
+      { k: 'attrs', l: 'Danh mục thuộc tính', i: 'n_tag', go: '/attributes', badge: () => Auth.isAdmin() ? DB.all('calcRuns').filter(r => r.status === 'fail' && isLatestRun(r)).length : 0 },
+      { k: 'events', l: 'Sự kiện', i: 'n_bolt', go: '/events', badge: () => Auth.isAdmin() ? DB.all('eventTypes').filter(e => evHot(e)).length : 0 }
     ] }
   ] },
   { grp: 'Phân tích & Thử nghiệm', gk: 'pt', i: 'n_ana', items: [
@@ -4030,8 +4044,8 @@ const NAV = [
   ] },
   { grp: 'Kích hoạt & Truyền thông', gk: 'kt', i: 'n_mega', items: [
     { k: 'perso', l: 'Cá nhân hóa real-time', i: 'grid', dis: true },
-    { k: 'journey', l: 'Hành trình', i: 'sliders', go: '/journeys', roles: ['qtv'] },
-    { k: 'campaigns', l: 'Chiến dịch', i: 'send', go: '/campaigns', badge: () => DB.all('campaigns').filter(p => Auth.isAdmin() ? p.status === 'pending' : p.status === 'rejected').length },
+    { k: 'journey', l: 'Hành trình', i: 'sliders', go: '/journeys', roles: ['qtv'], badge: () => DB.all('journeys').filter(j => j.status === 'pending' || !!j.stopReq).length },
+    { k: 'campaigns', l: 'Chiến dịch', i: 'send', go: '/campaigns', badge: () => DB.all('campaigns').filter(p => Auth.isAdmin() ? p.status === 'pending' || !!p.stopReq : p.status === 'rejected').length },
     { k: 'orch', l: 'Điều phối truyền thông', i: 'merge', dis: true },
     { k: 'msgmon', l: 'Giám sát thông điệp', i: 'inbox', dis: true },
     { k: 'offers', l: 'Ưu đãi & Voucher', i: 'gift', dis: true },
@@ -4715,6 +4729,7 @@ const PgSourceHub = {
     let body = tab === 'ingest' ? this.ingest(q) : this.list(q);
     let dr = '';
     if (p.id) { const s = srcOf(p.id); dr = s ? srcDrawer(s, q) : ''; }
+    if (dr) return dr;
     return pageHead('Nguồn dữ liệu', 'Dữ liệu khách hàng được đưa về CDP từ hệ thống nào, có đến đúng hạn không và có bị lỗi không', acts)
       + secTabs(SRC_SEC(), tab) + body + dr;
   },
@@ -4723,7 +4738,7 @@ const PgSourceHub = {
     const f = s0.f.st; const sg = k => f === k ? '/sources' : '/sources?f=' + k;
     return (Auth.can('manage') ? '' : ``)
       + panel(dtable('src', {
-        rows: S, rowGo: s => '/sources/' + s.id + (f ? '?f=' + f : ''), pageSize: 10,
+        rows: S, rowGo: s => '/sources/' + s.id + (f ? '?f=' + f : ''), actions: s => rowIcons('/sources/' + s.id + (f ? '?f=' + f : ''), srcActs(s), 'nguồn'), pageSize: 10,
         rowCls: s => slaOver(s) ? 'errrow' : s.status === 'paused' ? 'warnrow' : '',
         search: { ph: 'Tìm theo tên nguồn, chủ sở hữu', fn: (s, qq) => (s.name + ' ' + owner(s.ownerId).name + ' ' + owner(s.ownerId).unit).toLowerCase().includes(qq) },
         filters: [{ k: 'st', label: 'Trạng thái', opts: [...Object.entries(SRC_ST).map(([k, [l]]) => [k, l]), ['over', 'Quá SLA']], fn: (s, v) => v === 'over' ? slaOver(s) : s.status === v }, { k: 'conn', label: 'Loại kết nối', opts: Object.entries(CONN), fn: (s, v) => s.conn === v }, { k: 'own', label: 'Chủ sở hữu', opts: DB.all('owners').filter(o => S.some(x => x.ownerId === o.id)).map(o => [o.id, o.unit || o.name]), fn: (s, v) => s.ownerId === v },
@@ -4784,13 +4799,8 @@ act('err.clear', () => { tstate('errq').sel = []; App.render(); });
 const testFor = (s, ver) => s.tests.find(t => t.ver === ver);
 const latestTest = s => s.tests[0];
 const tbl = h => `<div class="tbl">${h}</div>`;
-function srcDrawer(s, q) {
-  const tab = q.dt || 'ov'; const M = Auth.can('manage');
-  const back = '/sources' + (q.f ? '?f=' + q.f : '');
-  const base = '/sources/' + s.id + (q.f ? '?f=' + q.f : '');
-  const pendTest = s.pending ? testFor(s, s.pending.ver) : null;
-  const needTestVer = s.status === 'active' ? null : s.ver;
-  const curTest = needTestVer ? s.tests.find(t => t.ver === needTestVer && (!s.pausedAt || t.at > s.pausedAt)) : null;
+function srcActs(s) {
+  const M = Auth.can('manage');
   let acts = '';
   if (M) {
     const ed = btn('Sửa cấu hình', { icon: 'edit', act: 'src.edit', data: { id: s.id } });
@@ -4798,6 +4808,16 @@ function srcDrawer(s, q) {
     if (s.status === 'active') acts = btn('Tạm dừng', { kind: 'danger', icon: 'pause', act: 'src.pause', data: { id: s.id } }) + ed + (s.pending ? btn(`Áp dụng v${s.pending.ver}`, { kind: 'pri', icon: 'tick', act: 'src.applyPending', data: { id: s.id } }) : '');
     if (s.status === 'paused') acts = ed + btn('Kích hoạt lại', { kind: 'pri', icon: 'refresh', act: 'src.activate', data: { id: s.id } });
   }
+  return acts;
+}
+function srcDrawer(s, q) {
+  const tab = q.dt || 'ov'; const M = Auth.can('manage');
+  const back = '/sources' + (q.f ? '?f=' + q.f : '');
+  const base = '/sources/' + s.id + (q.f ? '?f=' + q.f : '');
+  const pendTest = s.pending ? testFor(s, s.pending.ver) : null;
+  const needTestVer = s.status === 'active' ? null : s.ver;
+  const curTest = needTestVer ? s.tests.find(t => t.ver === needTestVer && (!s.pausedAt || t.at > s.pausedAt)) : null;
+  const acts = srcActs(s);
   const banners = [];
   if (slaOver(s)) banners.push(note('err', `<span class="code">SL-01</span>${esc(errMsg('SL-01', { 'tên nguồn': s.name, 'SLA': slaLabel(s.schedule), 'thời điểm': fmtDT(s.lastRecvAt) }))}<div class="mt8">${btn('Xem cảnh báo SLA', { sm: true, icon: 'history', go: qs(base, 'dt', 'sla') })}</div>`));
   if (s.status === 'paused') banners.push(note('warn', `Nguồn đang <b>tạm dừng</b> từ ${fmtDT(s.pausedAt)}${s.pauseNote ? ' · ' + esc(s.pauseNote) : ''}. Dữ liệu gửi đến bị từ chối (mã lỗi ${s.conn === 'SDK' ? 'SDK-01' : 'KF-01'}).`));
@@ -5522,6 +5542,7 @@ const PgEvents = {
     const acts = M ? btn('Khai báo sự kiện', { kind: 'pri', icon: 'plus', act: 'ev.new' }) : '';
     const body = this.list(q);
     const e = p.id ? evById(p.id) : null;
+    if (e) return evDrawer(e, q);
     return pageHead('Sự kiện', 'Sự kiện nào được gửi về CDP, ý nghĩa và tham số của từng sự kiện, ai chịu trách nhiệm và chất lượng dữ liệu ra sao', acts)
       + body + (e ? evDrawer(e, q) : '');
   },
@@ -5532,7 +5553,7 @@ const PgEvents = {
     const hot = E.filter(evHot);
     return (M ? '' : ``)
       + panel(dtable('evs', {
-        rows: E, rowGo: e => '/events/' + e.id + (f ? '?f=' + f : ''), pageSize: 12,
+        rows: E, rowGo: e => '/events/' + e.id + (f ? '?f=' + f : ''), actions: e => rowIcons('/events/' + e.id + (f ? '?f=' + f : ''), evActs(e), 'sự kiện'), pageSize: 12,
         rowCls: e => evHot(e) ? 'errrow' : '',
         search: { ph: 'Tìm theo tên, tên kỹ thuật, định nghĩa, tham số', fn: (e, qq) => (e.label + ' ' + e.key + ' ' + e.desc + ' ' + e.fields.map(x => x.k + ' ' + x.l).join(' ')).toLowerCase().includes(qq) },
         filters: [{ k: 'st', label: 'Trạng thái', opts: [...['draft', 'on', 'off'].map(k => [k, ATTR_ST[k][0]]), ['hot', 'Lỗi vượt ngưỡng']], fn: (e, v) => v === 'hot' ? evHot(e) : e.status === v }, { k: 'grp', label: 'Nhóm', opts: EV_GROUPS, fn: (e, v) => e.group === v }, { k: 'src', label: 'Nguồn gửi', opts: DB.all('sources').filter(s => E.some(e => e.srcs.includes(s.id))).map(s => [s.id, s.name]), fn: (e, v) => e.srcs.includes(v) }],
@@ -5571,16 +5592,21 @@ function evPayload(e) {
   return JSON.stringify(ex, null, 2);
 }
 const paramTable = (fields, o = {}) => `<table class="mini"><tr><th>Tham số</th><th>Kiểu</th><th class="center">Bắt buộc</th><th>Giá trị cho phép</th>${o.st ? '<th>Trạng thái</th>' : ''}</tr>${fields.map(f => `<tr class="${f.on === false ? 'muted' : ''}"><td><span class="mono">${esc(f.k)}</span><div class="s">${esc(f.l)}</div></td><td>${esc(f.t)}${f.sens ? ' ' + tag('Nhạy cảm', 'orange') : ''}</td><td class="center">${f.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td><td class="small">${f.enum && f.enum.length ? f.enum.map(v => tag(v)).join(' ') : '<span class="muted">—</span>'}</td>${o.st ? `<td>${f.on === false ? st('Ngừng dùng', 'off') : st('Đang dùng', 'ok')}</td>` : ''}</tr>`).join('')}</table>`;
-function evDrawer(e, q) {
-  const tab = q.dt || 'ov'; const M = Auth.can('manage');
-  const back = '/events' + (q.f ? '?f=' + q.f : ''); const base = '/events/' + e.id + (q.f ? '?f=' + q.f : '');
-  const U = evUsages(e.key); const own = owner(e.ownerId);
+function evActs(e) {
+  const M = Auth.can('manage');
   let acts = '';
   if (M) {
     if (e.status === 'on') acts = btn('Ngừng dùng', { kind: 'danger', icon: 'stop', act: 'ev.stop', data: { id: e.id } }) + btn('Sửa', { icon: 'edit', act: 'ev.edit', data: { id: e.id } });
     else if (e.status === 'off') acts = btn('Dùng lại', { kind: 'pri', icon: 'refresh', act: 'ev.reuse', data: { id: e.id } });
     else if (e.status === 'draft') acts = btn('Xóa', { kind: 'danger', icon: 'trash', act: 'ev.del', data: { id: e.id } }) + btn('Sửa', { icon: 'edit', act: 'ev.edit', data: { id: e.id } }) + btn('Áp dụng', { kind: 'pri', icon: 'tick', act: 'ev.apply', data: { id: e.id } });
   }
+  return acts;
+}
+function evDrawer(e, q) {
+  const tab = q.dt || 'ov'; const M = Auth.can('manage');
+  const back = '/events' + (q.f ? '?f=' + q.f : ''); const base = '/events/' + e.id + (q.f ? '?f=' + q.f : '');
+  const U = evUsages(e.key); const own = owner(e.ownerId);
+  const acts = evActs(e);
   const banners = [];
   if (evHot(e)) banners.push(note('err', `<span class="code">SK-10</span>${esc(errMsg('SK-10', { 'tên sự kiện': e.label, x: fmtPct(evErrPct(e), 1).replace('%', ''), y: DB.cfg().ev.errWarn }))}`));
   if (e.status === 'off') banners.push(note('info', `Sự kiện đã ngừng dùng${e.offReason ? ': ' + esc(e.offReason) : ''}. Sự kiện cùng tên gửi đến bị từ chối (SK-08).`));
@@ -6003,9 +6029,10 @@ const PgImports = {
     if (s0._qf !== (q.f || '')) { s0.f.st = q.f || ''; s0._qf = q.f || ''; s0.page = 1; }
     const f = s0.f.st; const sg = k => f === k ? '/imports' : '/imports?f=' + k;
     const x = p.id ? impOf(p.id) : null;
+    if (x) return impDrawer(x, q);
     return pageHead('Nguồn dữ liệu', 'Nạp dữ liệu lịch sử: đưa dữ liệu nhiều tháng, nhiều năm của hệ thống nguồn vào CDP: kiểm tra file, xem trước, đối soát số bản ghi, xử lý dòng lỗi và chạy lại', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'imp.new' })) + secTabs(SRC_SEC(), 'imp')
       + panel(dtable('imp', {
-        rows: X, rowGo: x => '/imports/' + x.id + (f ? '?f=' + f : ''), pageSize: 10,
+        rows: X, rowGo: x => '/imports/' + x.id + (f ? '?f=' + f : ''), actions: x => rowIcons('/imports/' + x.id + (f ? '?f=' + f : ''), impActs(x), 'lần nạp'), pageSize: 10,
         rowCls: x => x.status === 'stopped' ? 'errrow' : x.status === 'ready' || x.status === 'done_err' ? 'warnrow' : '',
         search: { ph: 'Tìm theo mã, tên lần nạp, tên file', fn: (x, qq) => (x.id + ' ' + x.name + ' ' + x.files.map(f => f.name).join(' ')).toLowerCase().includes(qq) },
         filters: [{ k: 'st', label: 'Trạng thái', opts: [['done', 'Hoàn tất'], ['paused', 'Tạm dừng'], ['stop', 'Dừng']], fn: (x, v) => v === 'done' ? ['done', 'done_err'].includes(x.status) : v === 'stop' ? ['stopped', 'cancelled'].includes(x.status) : x.status === v }, { k: 'src', label: 'Nguồn', opts: DB.all('sources').filter(s => X.some(x => x.srcId === s.id)).map(s => [s.id, s.name]), fn: (x, v) => x.srcId === v },
@@ -6051,8 +6078,7 @@ function previewTable(x) {
   const badRow = (x.check && x.check.err) ? 5 : -1;
   return `<div style="overflow-x:auto"><table class="mini"><tr><th>Dòng</th>${M.map(m => `<th>${tag(m.f, 'cyan')}<div class="s" style="font-weight:400">→ ${esc(targetLabel(m.target))}</div></th>`).join('')}</tr>${P.map((p, i) => `<tr class="${i === badRow ? 'errrow' : ''}"><td>${i + 2}</td>${M.map((m, j) => `<td class="small ${i === badRow && j === 2 ? 'late b' : ''}">${i === badRow && j === 2 ? 'abc ⚠ sai kiểu' : esc(val(m, i))}</td>`).join('')}</tr>`).join('')}</table></div>`;
 }
-function impDrawer(x, q) {
-  const tab = q.dt === 'runs' ? 'runs' : 'ov'; const back = '/imports' + (q.f ? '?f=' + q.f : ''); const base = '/imports/' + x.id + (q.f ? '?f=' + q.f : '');
+function impActs(x) {
   let acts = '';
   const A = (l, a, o = {}) => btn(l, Object.assign({ act: a, data: { id: x.id } }, o));
   if (x.status === 'ready') acts = A('Hủy lần nạp', 'imp.cancel', { kind: 'danger', icon: 'x' }) + A('Xác nhận nạp', 'imp.confirm', { kind: 'pri', icon: 'play' });
@@ -6062,6 +6088,11 @@ function impDrawer(x, q) {
   if (x.status === 'stopped') acts = A('Hủy lần nạp', 'imp.cancel', { kind: 'danger', icon: 'x' }) + A('Tải danh sách lỗi', 'imp.dl', { icon: 'download' }) + A('Tiếp tục nạp', 'imp.resume', { kind: 'pri', icon: 'play' });
   if (x.status === 'done_err') acts = A('Tải danh sách lỗi', 'imp.dl', { icon: 'download' }) + A('Chạy lại dòng lỗi', 'imp.rerun', { kind: 'pri', icon: 'refresh' });
   if (x.status === 'done') acts = A('Chạy lại toàn bộ', 'imp.rerunAll', { icon: 'refresh' });
+  return acts;
+}
+function impDrawer(x, q) {
+  const tab = q.dt === 'runs' ? 'runs' : 'ov'; const back = '/imports' + (q.f ? '?f=' + q.f : ''); const base = '/imports/' + x.id + (q.f ? '?f=' + q.f : '');
+  const acts = impActs(x);
   const notes = [...x.notes.map(n => note(x.status === 'stopped' ? 'err' : 'info', esc(n)))];
   if (x.status === 'ready') notes.push(note('warn', 'Kiểm tra file đã đạt. Nhấn <b>Xác nhận nạp</b> để bắt đầu nạp.'));
   if (x.status === 'running') notes.push(note('info', `Đang nạp từ ${fmtDT(x.startedAt)}. Dữ liệu lịch sử không kích hoạt hành trình, chiến dịch; thuộc tính tính toán liên quan được tính lại sau khi nạp xong.`));
@@ -7078,13 +7109,14 @@ const PgAttrHub = {
     const T = [['list', 'Thuộc tính']];
     const body = this.list(q);
     let dr = ''; if (p.id) { const a = attr(p.id); if (a) dr = attrDrawer(a, q); }
+    if (dr) return dr;
     return pageHead('Danh mục thuộc tính', 'Toàn bộ thuộc tính của hồ sơ khách hàng: định nghĩa, kiểu dữ liệu, nguồn, mức nhạy cảm, trạng thái và nơi đang dùng', M ? btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'attr.new' }) : '') + (T.length > 1 ? tabs(T, tab, '/attributes') : '') + body + dr;
   },
   list(q) {
     const A = DB.all('attributes'); const s0 = tstate('attrs'); if (s0._qf !== (q.k || '')) { s0.f.kind = q.k || ''; s0._qf = q.k || ''; s0.page = 1; } const k = s0.f.kind;
     return (!Auth.can('manage') ? `` : '')
       + panel(dtable('attrs', {
-        rows: A, rowGo: a => '/attributes/' + a.id + (k ? '?k=' + k : ''), pageSize: 12,
+        rows: A, rowGo: a => '/attributes/' + a.id + (k ? '?k=' + k : ''), actions: a => rowIcons('/attributes/' + a.id + (k ? '?k=' + k : ''), attrActs(a), 'thuộc tính'), pageSize: 12,
         rowCls: a => a.pendingCalc ? 'hl' : '',
         search: { ph: 'Tìm theo tên hiển thị, tên kỹ thuật, định nghĩa', fn: (a, qq) => (a.label + ' ' + a.key + ' ' + a.def).toLowerCase().includes(qq) },
         filters: [{ k: 'kind', label: 'Loại', opts: [['normal', 'Thường'], ['calc', 'Tính toán'], ['struct', 'Cấu trúc']], fn: (a, v) => kindOf(a) === v }, { k: 'g', label: 'Nhóm', opts: GROUPS, fn: (a, v) => a.group === v }, { k: 't', label: 'Kiểu', opts: [...TYPES, 'Mảng đối tượng'], fn: (a, v) => a.type === v }, { k: 'sens', label: 'Nhạy cảm', opts: Object.entries(SENS), fn: (a, v) => a.sens === v }, { k: 'st', label: 'Trạng thái', opts: ['draft', 'on', 'off'].map(x => [x, ATTR_ST[x][0]]), fn: (a, v) => a.status === v },
@@ -7094,7 +7126,7 @@ const PgAttrHub = {
           { h: 'Loại', f: 'kind', r: a => kindTag(a) },
           { h: 'Nhóm', f: 'g', r: a => esc(a.group) },
           { h: 'Kiểu dữ liệu', f: 't', r: a => esc(a.type) },
-          { h: 'Nguồn', f: 'src', r: a => { const n = attrSrcNames(a); const L = n.split(', '); return `<span class="small ell" title="${esc(n)}">${esc(L[0])}${L.length > 1 ? ` <span class="muted">+${L.length - 1}</span>` : ''}</span>`; } },
+          { h: 'Nguồn', f: 'src', r: a => { const n = attrSrcNames(a); const L = n.split(', '); return `<span class="small ell" style="max-width:136px" title="${esc(n)}">${esc(L[0])}${L.length > 1 ? ` <span class="muted">+${L.length - 1}</span>` : ''}</span>`; } },
           { h: 'Mức nhạy cảm', f: 'sens', r: a => sensTag(a.sens) },
           { h: 'Trạng thái', f: 'st', r: a => attrSt(a) + (a.pendingCalc ? `<div class="s">Có phiên bản v${a.pendingCalc.ver} chờ áp dụng</div>` : '') + (() => { if (a.kind !== 'calc' || a.status !== 'on') return ''; const r = DB.all('calcRuns').filter(x => x.attrId === a.id).sort((x, y) => String(y.at).localeCompare(String(x.at)))[0]; return r ? `<div class="s" style="color:${r.status === 'ok' ? 'var(--ink-3)' : r.status === 'fail' ? 'var(--red-ink)' : 'var(--orange-ink, #b26a00)'}">Tính ${fmtDT(r.at)} · ${esc(RUN_ST[r.status][0])}</div>` : ''; })() }
         ], empty: 'Không có thuộc tính phù hợp'
@@ -7382,10 +7414,8 @@ act('attr.save', el => {
 function openAttrWizardKeep() { if (UI.wiz) Modal.open({ size: 'lg', sticky: true, render: UI.wiz.t === 'calc' ? calcWizard : UI.wiz.t === 'struct' ? structWizard : attrWizard, onClose: () => { UI.drafts.attr = null; UI.errs.attr = null; UI.wiz = null; } }); }
 act('attr.backToWiz', () => openAttrWizardKeep());
 /* ---------- ngăn chi tiết thuộc tính ---------- */
-function attrDrawer(a, q) {
-  const tab = q.dt || 'info'; const M = Auth.can('manage'); const U = usagesOf(a.key);
-  const back = '/attributes' + (q.k ? '?k=' + q.k : ''); const base = '/attributes/' + a.id + (q.k ? '?k=' + q.k : '');
-  let acts = '';
+function attrActs(a) {
+  const M = Auth.can('manage'); let acts = '';
   const ed = btn(a.kind === 'calc' ? 'Sửa công thức' : a.kind === 'struct' ? 'Sửa cấu trúc' : 'Sửa', { icon: 'edit', act: 'attr.edit', data: { id: a.id } });
   const rq = reqPending(a) ? a.req : null;
   const tested = a.kind !== 'calc' || (a.calc.testedVer === a.ver && a.calc.lastTest && !a.calc.lastTest.slow);
@@ -7406,6 +7436,17 @@ function attrDrawer(a, q) {
     else if (a.status === 'draft' || a.status === 'rejected') acts = btn('Xóa', { icon: 'trash', kind: 'danger', act: 'attr.del', data: { id: a.id } }) + ed + (tested ? btn('Gửi duyệt', { kind: 'pri', icon: 'send', act: 'calc.submit', data: { id: a.id } }) : btn('Xem trước & gửi duyệt', { kind: 'pri', icon: 'send', act: 'attr.edit', data: { id: a.id } }));
     else if (a.status === 'on') acts = btn('Đề xuất ngừng dùng', { icon: 'stop', kind: 'danger', act: 'req.stop', data: { id: a.id } }) + ed + (a.pendingCalc ? (pTested ? btn(`Gửi duyệt v${a.pendingCalc.ver}`, { kind: 'pri', icon: 'send', act: 'calc.submit', data: { id: a.id } }) : btn(`Xem trước & gửi duyệt v${a.pendingCalc.ver}`, { kind: 'pri', icon: 'send', act: 'attr.edit', data: { id: a.id } })) : '');
   }
+  return acts;
+}
+function attrDrawer(a, q) {
+  const tab = q.dt || 'info'; const M = Auth.can('manage'); const U = usagesOf(a.key);
+  const back = '/attributes' + (q.k ? '?k=' + q.k : ''); const base = '/attributes/' + a.id + (q.k ? '?k=' + q.k : '');
+  let acts = '';
+  const ed = btn(a.kind === 'calc' ? 'Sửa công thức' : a.kind === 'struct' ? 'Sửa cấu trúc' : 'Sửa', { icon: 'edit', act: 'attr.edit', data: { id: a.id } });
+  const rq = reqPending(a) ? a.req : null;
+  const tested = a.kind !== 'calc' || (a.calc.testedVer === a.ver && a.calc.lastTest && !a.calc.lastTest.slow);
+  const pTested = a.pendingCalc && a.pendingCalc.test && !a.pendingCalc.test.slow;
+  acts = attrActs(a);
   const T = [['info', 'Tổng quan'], ['ver', 'Lịch sử', a.versions.length + (a.kind === 'calc' ? DB.all('calcRuns').filter(r => r.attrId === a.id).length : 0)]];
   if (a.kind === 'struct') T.push(['log', 'Nhật ký phần tử', DB.all('structLogs').filter(r => r.attrId === a.id).length]);
   let body = '';
@@ -8875,7 +8916,8 @@ const disSel = (ph) => `<select class="in" disabled><option>${esc(ph || 'Chọn'
 
 /* ---------- xem trước nội dung theo hệ điều hành và theo kênh ---------- */
 const PV_LIM = { ios: { t: 40, b: 110, bl: 4, n: 'iOS' }, android: { t: 38, b: 40, bl: 1, n: 'Android thu gọn' } };
-const pvOsSw = (ns, os, m) => `<div class="pv2c"><div class="pvsw">${[['ios', 'iOS'], ['android', 'Android']].map(([k, l]) => `<a class="${(os || 'ios') === k ? 'on' : ''}" data-act="pv.os" data-ns="${ns}" data-os="${k}">${l}</a>`).join('')}</div><div class="pvsw">${[['lock', 'Thu gọn'], ['exp', 'Mở rộng']].map(([k, l]) => `<a class="${(m || 'lock') === k ? 'on' : ''}" data-act="pv.mode" data-ns="${ns}" data-m="${k}" title="${k === 'exp' ? (os === 'android' ? 'Khách kéo thông báo xuống để xem đầy đủ' : 'Khách nhấn giữ thông báo để xem đầy đủ') : 'Thông báo như khi vừa nhận'}">${l}</a>`).join('')}</div></div>`;
+const pvOsSw = (ns, os, m, lang) => `<div class="pv2c"><div class="pvsw">${[['ios', 'iOS'], ['android', 'Android']].map(([k, l]) => `<a class="${(os || 'ios') === k ? 'on' : ''}" data-act="pv.os" data-ns="${ns}" data-os="${k}">${l}</a>`).join('')}</div><div class="pvsw">${[['lock', 'Thu gọn'], ['exp', 'Mở rộng']].map(([k, l]) => `<a class="${(m || 'lock') === k ? 'on' : ''}" data-act="pv.mode" data-ns="${ns}" data-m="${k}" title="${k === 'exp' ? (os === 'android' ? 'Khách kéo thông báo xuống để xem đầy đủ' : 'Khách nhấn giữ thông báo để xem đầy đủ') : 'Thông báo như khi vừa nhận'}">${l}</a>`).join('')}</div>${lang ? `<div class="pvsw">${[['vi', 'Tiếng Việt'], ['en', 'English']].map(([k, l]) => `<a class="${lang === k ? 'on' : ''}" data-act="pv.lang" data-ns="${ns}" data-l="${k}">${l}</a>`).join('')}</div>` : ''}</div>`;
+act('pv.lang', el => { const d = UI.drafts[el.dataset.ns] || (UI.drafts[el.dataset.ns] = {}); d.lang = el.dataset.l; if (el.closest('#ovl')) Modal.paint(); else App.render(); });
 act('pv.os', el => { const d = UI.drafts[el.dataset.ns] || (UI.drafts[el.dataset.ns] = {}); d.os = el.dataset.os; if (el.closest('#ovl')) Modal.paint(); else App.render(); });
 act('pv.mode', el => { const d = UI.drafts[el.dataset.ns] || (UI.drafts[el.dataset.ns] = {}); d.pvm = el.dataset.m; if (el.closest('#ovl')) Modal.paint(); else App.render(); });
 const pvWarn = (o, os) => {
@@ -8886,7 +8928,7 @@ const pvWarn = (o, os) => {
 };
 const pvLinkText = l => !l ? '—' : l.screen === 'custom' ? (l.param || '—') : pushScr(l.screen)[1] + (l.param ? ' · ' + l.param : '');
 const PV_SB = `<span class="pv2-ico"><svg width="17" height="11" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="11" rx="1" fill="currentColor"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path d="M7.5 2.2c2.2 0 4.2.9 5.7 2.3l1.1-1.1C12.5 1.6 10.1.6 7.5.6S2.5 1.6.7 3.4l1.1 1.1C3.3 3.1 5.3 2.2 7.5 2.2zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.1C10.8 4.5 9.2 3.8 7.5 3.8S4.2 4.5 3 5.6l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3zm0 3.2c.5 0 .9.2 1.2.5L7.5 10.3 6.3 9.1c.3-.3.7-.5 1.2-.5z" fill="currentColor"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="currentColor" opacity=".5"/></svg></span>`;
-const pvDate = () => { const d = new Date(); return `${['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}`; };
+const pvDate = lang => { const d = new Date(); if (lang === 'en') return `${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()]}, ${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][d.getMonth()]} ${d.getDate()}`; return `${['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'][d.getDay()]}, ${d.getDate()} tháng ${d.getMonth() + 1}`; };
 /* ---------- T+12 · App push nhiều thông điệp (3–6 ảnh) ---------- */
 const CAR_MIN = 3, CAR_MAX = 6, CAR_T = 40, CAR_B = 80;
 const CAR_ART = [['5g', 'Gói 5G', '#1f5fd6', '#6aa2ff'], ['data', 'Data tốc độ cao', '#0f8a5f', '#59d5a5'], ['roam', 'Roaming', '#7a3fc0', '#b78cf0'], ['gift', 'Quà hội viên', '#d9480f', '#ffa66b'], ['sim', 'SIM số đẹp', '#c2255c', '#ff8fb1'], ['pay', 'Nạp tiền', '#0b7285', '#66d9e8']];
@@ -8901,25 +8943,25 @@ const PV_CAM = `<svg width="21" height="17" viewBox="0 0 21 17"><path d="M7 2.2 
 const PV_WAL = `<svg width="19" height="16" viewBox="0 0 19 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x=".8" y=".8" width="17.4" height="14.4" rx="3.2"/><path d="M.8 5.6h17.4M13 10.6h2.4"/></svg>`;
 const PV_FP = `<svg width="28" height="30" viewBox="0 0 28 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 22.5V14a7.5 7.5 0 0 1 15 0v3"/><path d="M10.5 25V14a3.5 3.5 0 0 1 7 0v4c0 2.8-.5 4.8-1.4 7"/><path d="M3 19v-5a11 11 0 0 1 22 0v2"/><path d="M14 14v6c0 2-.4 3.6-1 5"/></svg>`;
 const pvPush = (o, os, ns) => {
-  os = os || 'ios'; const S = o.slides && o.slides.length ? o.slides : null; const im = o.img || (S ? S[0].img : ''); const m = (ns && (UI.drafts[ns] || {}).pvm) || (S ? 'exp' : 'lock');
-  const T = `<b class="pv_t">${esc(o.title || 'Tiêu đề thông báo')}</b>`, B = `<div class="pv_b">${esc(o.body || 'Nội dung thông báo hiển thị ở đây.')}</div>`;
+  os = os || 'ios'; const EN = o.lang === 'en', NOW = EN ? 'now' : 'bây giờ'; const S = o.slides && o.slides.length ? o.slides : null; const im = o.img || (S ? S[0].img : ''); const m = (ns && (UI.drafts[ns] || {}).pvm) || (S ? 'exp' : 'lock');
+  const T = `<b class="pv_t">${esc(o.title || (EN ? 'Notification title' : 'Tiêu đề thông báo'))}</b>`, B = `<div class="pv_b">${esc(o.body || (EN ? 'Notification text appears here.' : 'Nội dung thông báo hiển thị ở đây.'))}</div>`;
   const icon = `<span class="pv2-ic"><b>M</b></span>`;
   let scr, btn;
   if (os === 'ios') {
-    const lock = `<div class="pv2-lk"><span class="pv2-pad">${PV_PAD}</span><div class="pv2-dt">${pvDate()}</div><div class="pv2-tm">9:41</div></div>`;
-    const nCollapsed = `<div class="pv2-n">${icon}<div class="pv2-nb"><div class="pv2-nh">${T}<span>bây giờ</span></div>${B}</div>${im ? `<img class="pv2-th" src="${im}" alt="">` : ''}</div>`;
-    const nExp = `<div class="pv2-x"><div class="pv2-xn">${S ? carStrip(S) : o.img ? `<img class="pv2-big" src="${o.img}" alt="">` : ''}<div class="pv2-xb"><div class="pv2-xh">${icon.replace('pv2-ic', 'pv2-ic sm')}<span>MY MOBIFONE</span><span class="grow"></span><span>bây giờ</span></div>${T}${B}</div></div>${o.cta ? `<div class="pv2-acts"><div>${esc(o.cta)}<span>${ic('right', 13)}</span></div></div>` : ''}</div>`;
+    const lock = `<div class="pv2-lk"><span class="pv2-pad">${PV_PAD}</span><div class="pv2-dt">${pvDate(o.lang)}</div><div class="pv2-tm">9:41</div></div>`;
+    const nCollapsed = `<div class="pv2-n">${icon}<div class="pv2-nb"><div class="pv2-nh">${T}<span>${NOW}</span></div>${B}</div>${im ? `<img class="pv2-th" src="${im}" alt="">` : ''}</div>`;
+    const nExp = `<div class="pv2-x"><div class="pv2-xn">${S ? carStrip(S) : o.img ? `<img class="pv2-big" src="${o.img}" alt="">` : ''}<div class="pv2-xb"><div class="pv2-xh">${icon.replace('pv2-ic', 'pv2-ic sm')}<span>MY MOBIFONE</span><span class="grow"></span><span>${NOW}</span></div>${T}${B}</div></div>${o.cta ? `<div class="pv2-acts"><div>${esc(o.cta)}<span>${ic('right', 13)}</span></div></div>` : ''}</div>`;
     scr = `<div class="pv2 ios ${m}"><div class="pv2-sb"><span>MobiFone</span><span class="grow"></span>${PV_SB}</div><div class="pv2-di"></div>${lock}<div class="pv2-bt"><i>${PV_FL}</i><i>${PV_CAM}</i></div>${m === 'exp' ? `<div class="pv2-dim"></div>${nExp}` : `<div class="pv2-ns">${nCollapsed}</div>`}<div class="pv2-hm"></div></div>`;
     btn = '<i class="pv2-bn l1"></i><i class="pv2-bn l2"></i><i class="pv2-bn l3"></i><i class="pv2-bn r1"></i>';
   } else {
-    const head = `<div class="pv2-ah"><span class="pv2-ai">M</span><span>My MobiFone</span><span class="dot">•</span><span>bây giờ</span><span class="grow"></span><span class="pv2-chev ${m}">${ic('down', 12)}</span></div>`;
+    const head = `<div class="pv2-ah"><span class="pv2-ai">M</span><span>My MobiFone</span><span class="dot">•</span><span>${NOW}</span><span class="grow"></span><span class="pv2-chev ${m}">${ic('down', 12)}</span></div>`;
     const card = m === 'exp'
       ? `<div class="pv2-an exp">${head}<div class="pv2-ab">${T}${B}</div>${S ? carStrip(S) : o.img ? `<img class="pv2-big" src="${o.img}" alt="">` : ''}${o.cta ? `<div class="pv2-aa"><span>${esc(o.cta)}</span></div>` : ''}</div>`
       : `<div class="pv2-an">${head}<div class="pv2-arow"><div class="pv2-ab">${T}${B}</div>${im ? `<img class="pv2-th" src="${im}" alt="">` : ''}</div></div>`;
-    scr = `<div class="pv2 android ${m}"><span class="pv2-pn"></span><div class="pv2-sb"><span>MobiFone</span><span class="grow"></span>${PV_SBA}</div><div class="pv2-alk"><div class="pv2-tm">9:41</div><div class="pv2-dt">${pvDate()}</div></div><div class="pv2-ns">${card}</div><div class="pv2-sc"><i>${PV_WAL}</i><span class="fp">${PV_FP}</span><i>${PV_CAM}</i></div><div class="pv2-hm"></div></div>`;
+    scr = `<div class="pv2 android ${m}"><span class="pv2-pn"></span><div class="pv2-sb"><span>MobiFone</span><span class="grow"></span>${PV_SBA}</div><div class="pv2-alk"><div class="pv2-tm">9:41</div><div class="pv2-dt">${pvDate(o.lang)}</div></div><div class="pv2-ns">${card}</div><div class="pv2-sc"><i>${PV_WAL}</i><span class="fp">${PV_FP}</span><i>${PV_CAM}</i></div><div class="pv2-hm"></div></div>`;
     btn = '<i class="pv2-bn r1"></i><i class="pv2-bn r2"></i>';
   }
-  return `<div class="pvw">${ns ? pvOsSw(ns, os, m) : ''}<div class="pv2-ph ${os}">${btn}${scr}</div><div class="pv2-lnk">${ic('link', 12)}<span>${S ? `${S.length} ảnh · bấm từng ảnh mở màn riêng của ảnh; bấm nội dung mở <b>${esc(pvLinkText(o.link))}</b>` : `Khi bấm: mở <b>${esc(pvLinkText(o.link))}</b>`}</span></div></div>`;
+  return `<div class="pvw">${ns ? pvOsSw(ns, os, m, o.hasEn ? (o.lang || 'vi') : null) : ''}<div class="pv2-ph ${os}">${btn}${scr}</div><div class="pv2-lnk">${ic('link', 12)}<span>${S ? `${S.length} ảnh · bấm từng ảnh mở màn riêng của ảnh; bấm nội dung mở <b>${esc(pvLinkText(o.link))}</b>` : `Khi bấm: mở <b>${esc(pvLinkText(o.link))}</b>`}</span></div></div>`;
 };
 const smsInfo = s => { s = s || ''; const uni = /[^\x00-\x7F]/.test(s); const n = s.length; const per = uni ? (n <= 70 ? 70 : 67) : (n <= 160 ? 160 : 153); const seg = n ? Math.ceil(n / per) : 0; return { n, uni, seg, txt: `${fmtNum(n)} ký tự · ${uni ? 'có dấu (Unicode, 70 ký tự/tin)' : 'không dấu (160 ký tự/tin)'} · ${seg} tin nhắn` }; };
 const smsInfoHtml = s => { const i = smsInfo(s); return `${ic(i.seg > 3 ? 'alert' : 'tick', 13)}<span>${esc(i.txt)}${i.seg > 3 ? ' · vượt quá 3 tin' : ''}</span>`; };
@@ -9057,12 +9099,14 @@ const CMP_HELP = {
     ['Tạo chiến dịch', ['Bấm <b>Tạo chiến dịch</b>, chọn kênh App push. Trang tạo gồm 4 khối: <b>Nội dung</b>, <b>Phân khúc</b>, <b>Lịch gửi và tùy chọn</b>, <b>Thông tin chiến dịch</b>; khung <b>xem trước iOS/Android</b> (thu gọn, mở rộng) luôn hiện bên phải.', '<b>Nội dung</b>: chọn mẫu đã duyệt; tiêu đề, nội dung, ảnh, nút và màn mở khi bấm lấy nguyên theo mẫu, không sửa trong chiến dịch.', '<b>Phân khúc</b>: chọn phân khúc, xem số khách và số khách nhận được. Mục đích nhận tin và loại trừ mặc định (VIP, doanh nghiệp, nội bộ…) hệ thống tự áp dụng.', '<b>Lịch gửi và tùy chọn</b>: gửi một lần, định kỳ hoặc theo hành vi (bản T+12 thêm gửi theo vị trí: khi khách đến, rời hoặc ở lại một địa điểm); mức ưu tiên, thời gian chờ gửi tối đa, mục tiêu đo lường.']],
     ['Chạy thử', ['Nút <b>Chạy thử</b> chỉ gửi tới <b>danh sách số thử</b>, không gửi cho khách trong phân khúc và không tính vào kết quả. Mỗi lần chạy thử được lưu ở tab Chạy thử.']],
     ['Kiểm tra và duyệt', ['<b>Gửi duyệt</b> mở bước kiểm tra chéo: số khách sẽ nhận, lý do bỏ qua, một số khách mẫu, nội dung hiển thị, lần chạy thử gần nhất, lịch gửi.', 'Người dùng nghiệp vụ gửi duyệt; Quản trị viên kiểm tra lại và <b>duyệt</b> hoặc <b>từ chối</b> kèm lý do. Người duyệt chịu trách nhiệm về chiến dịch đã duyệt.', 'Khách thuộc nhiều chiến dịch trong 24 giờ chỉ nhận chiến dịch có mức ưu tiên cao hơn.']],
-    ['Theo dõi', ['Danh sách hiện <b>tiến độ gửi</b>; hệ thống gửi thông báo khi chiến dịch gửi xong. Cột Trạng thái dùng <b>Hoạt động</b> cho chiến dịch đang chạy (lặp lại, theo sự kiện) và chiến dịch đã gửi xong.', 'Kết quả: đã gửi, đã nhận trên máy, đã mở, bỏ qua, lỗi; <b>Xuất báo cáo</b> theo từng chiến dịch.']]
+    ['Theo dõi', ['Danh sách hiện <b>tiến độ gửi</b>; hệ thống gửi thông báo khi chiến dịch gửi xong. Cột Trạng thái dùng <b>Hoạt động</b> cho chiến dịch đang chạy (lặp lại, theo sự kiện) và chiến dịch đã gửi xong.', 'Kết quả: đã gửi, đã nhận trên máy, đã mở, bỏ qua, lỗi; <b>Xuất báo cáo</b> theo từng chiến dịch.', 'Cột <b>Thao tác</b> ở danh sách dùng icon (rê chuột để xem tên): xem chi tiết, nhân bản, sửa, gửi duyệt, dừng…']],
+    ['Dừng chiến dịch', ['Chiến dịch đã duyệt không tự dừng được. Người dùng nghiệp vụ bấm <b>Gửi yêu cầu dừng</b> kèm lý do; chiến dịch vẫn chạy cho tới khi Quản trị viên xử lý. Có thể <b>rút yêu cầu</b> nếu không cần nữa.', 'Quản trị viên <b>dừng theo yêu cầu</b> hoặc <b>từ chối</b> kèm lý do; người gửi nhận thông báo. Quản trị viên cũng dừng trực tiếp được: chiến dịch đang chạy chuyển sang <b>Tạm dừng</b>, chiến dịch đã hẹn giờ thì <b>Hủy lịch</b>.', 'Chiến dịch đã dừng chỉ <b>Quản trị viên</b> mới cho chạy lại.']]
   ]
 };
 
 Object.assign(ERRS, {
   'MN-12': { case: 'Số ảnh của thông báo nhiều thông điệp không hợp lệ', msg: 'Thông báo nhiều thông điệp cần từ <x> đến <y> ảnh.' },
+  'MN-15': { case: 'Nội dung tiếng Anh chưa đầy đủ', msg: 'Bản tiếng Anh cần có cả tiêu đề và nội dung. Điền đủ hoặc xóa hết phần tiếng Anh.' },
   'MN-13': { case: 'Ảnh trong thông báo nhiều thông điệp thiếu thông tin', msg: 'Ảnh <số> chưa có <trường>.' },
   'MN-14': { case: 'Tiêu đề hoặc nội dung ảnh vượt giới hạn', msg: 'Ảnh <số>: tiêu đề tối đa <x> ký tự, nội dung tối đa <y> ký tự.' }
 });
@@ -9256,14 +9300,15 @@ const PgCampaigns = {
     return pageHead('Chiến dịch', (Auth.t12() ? 'Lập kế hoạch, chạy thử, gửi duyệt và gửi qua App push, SMS, Email, Popup, Web push tới phân khúc bằng mẫu nội dung; theo dõi tiến độ và kết quả gửi' : 'Lập kế hoạch, chạy thử, gửi duyệt và gửi App push tới phân khúc bằng mẫu nội dung; theo dõi tiến độ và kết quả gửi'), btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'cmp.new' }))
       + secTabs(CMP_SEC(), 'cmp')
       + panel(dtable('cmps', {
-        rows: L.filter(fx), rowGo: r => '/campaigns/' + r.id, actions: r => rowActs('/campaigns/' + r.id, 'cmp.copy', r.id, 'chiến dịch'), pageSize: 12,
+        rows: L.filter(fx), rowGo: r => '/campaigns/' + r.id, actions: r => cmpRowActs(r), pageSize: 12,
         search: { ph: 'Tìm theo mã, tên chiến dịch', fn: (r, qq) => (r.code + ' ' + r.name + ' ' + r.title).toLowerCase().includes(qq) },
         filters: [
                     { k: 'tm', label: 'Cách gửi', opts: CMP_TYPES, fn: (r, v) => (r.type || 'broadcast') === v },
           ...(Auth.t12() ? [{ k: 'kn', label: 'Kênh', opts: CHN_ORDER.map(c => [c, chOf(c).l]), fn: (r, v) => (r.channel || 'Push') === v }] : []),
           { k: 'tg', label: 'Phân khúc', opts: DB.all('segments').map(s => [s.id, s.name]), fn: (r, v) => r.target.segId === v },
           ...(Auth.t12() ? [{ k: 'pr', label: 'Ưu tiên', opts: CMP_PRIO, fn: (r, v) => String(r.prio || 3) === v }] : []),
-          { k: 'st', label: 'Trạng thái', opts: PUSH_ST_OPTS, fn: (r, v) => pushStKey(r.status) === v }
+          { k: 'st', label: 'Trạng thái', opts: PUSH_ST_OPTS, fn: (r, v) => pushStKey(r.status) === v },
+          { k: 'sr', label: 'Yêu cầu dừng', opts: [['open', 'Đang chờ xử lý']], fn: (r, v) => !!r.stopReq }
         ],
         cols: [
           { h: 'Chiến dịch', w: '25%', r: r => `<div class="rdc"><b>${esc(r.name)}</b>${r.ab && r.ab.on ? ` ${tag('A/B', 'blue')}` : ''}<div class="s"><span class="mono">${esc(r.code).replace(/_/g, '_<wbr>')}</span></div></div>` },
@@ -9273,7 +9318,7 @@ const PgCampaigns = {
           ...(Auth.t12() ? [{ h: 'Ưu tiên', f: 'pr', r: r => `<span class="nowrap">${esc(cmpPrioL(r.prio))}</span>` }] : []),
           { h: 'Tiến độ gửi', w: '150px', r: r => cmpProgCell(r) },
           { h: 'Đã mở', cls: 'right', r: r => r.res && pushSum(r).sent && chOf(r.channel).opn ? `${fmtNum(r.res.filter(z => z.st === 'sent' && z.open).length)}<div class="s">${Math.round(r.res.filter(z => z.st === 'sent' && z.open).length / pushSum(r).sent * 100)}%</div>` : '<span class="muted">—</span>' },
-          { h: 'Trạng thái', w: '128px', f: 'st', r: r => `<span style="white-space:nowrap">${pushSt(r)}</span>` }
+          { h: 'Trạng thái', w: '140px', f: 'st', r: r => `<span style="white-space:nowrap">${pushSt(r)}</span>${r.stopReq ? `<div class="mt4">${stopTag(r)}</div>` : ''}` }
         ], empty: f ? 'Không có chiến dịch phù hợp' : 'Chưa có chiến dịch', emptyIcon: 'send'
       }));
   },
@@ -9330,7 +9375,7 @@ const PgCampaigns = {
     const toc = `<div class="cwtoc">${CMP_SEC4.map((t, i) => `<a class="${secBad[i] ? 'bad' : secOk[i] ? 'ok' : ''}" data-act="cmp.jump" data-s="${i + 1}"><i>${secBad[i] ? '!' : secOk[i] ? ic('tick', 12) : i + 1}</i>${t}</a>`).join('')}</div>`;
     const pc = est && est.total ? Math.round(est.ok / est.total * 100) : 0;
     const estBox = `<div class="cwest2">${est ? `<div class="row" style="gap:12px">${cmpDonut(pc).replace('width="140" height="140"', 'width="76" height="76"')}<div><div class="small muted">Số khách sẽ nhận (ước tính)</div><div class="sgen">${fmtNum(est.ok)}</div><div class="small muted">trên ${fmtNum(est.total)} khách trong phân khúc</div></div></div>${Object.keys(est.why).length ? `<details class="mt8"><summary class="small">Vì sao ${fmtNum(est.total - est.ok)} khách không nhận được</summary><table class="mini mt8">${Object.entries(est.why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table></details>` : ''}` : `<div class="small muted">${ic('users', 16)} Chọn phân khúc để xem số khách sẽ nhận.</div>`}</div>`;
-    const preview = `<div class="cwpv"><div class="cwpvh"><b>Xem trước</b>${hasP ? `<span class="small muted">${sx ? `Thông tin khách theo khách mẫu ${Mask.msisdn(sx.msisdn)}` : 'Thông tin khách hiện theo chữ thay thế'}</span>` : ''}</div>${d.channel === 'Push' ? pvPush({ title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: { screen: d.screen, param: d.param } }, d.os, 'cmp') : tplPreview(Object.assign({ channel: d.channel, title: '', body: '' }, tpl || {}, tpl ? { title: cmpPers(d.title, sx), body: cmpPers(d.body, sx) } : {}), d.os, 'cmp')}</div>`;
+    const preview = `<div class="cwpv"><div class="cwpvh"><b>Xem trước</b>${hasP ? `<span class="small muted">${sx ? `Thông tin khách theo khách mẫu ${Mask.msisdn(sx.msisdn)}` : 'Thông tin khách hiện theo chữ thay thế'}</span>` : ''}</div>${d.channel === 'Push' ? pvPush(pvLang({ title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: { screen: d.screen, param: d.param } }, tpl, 'cmp', t => cmpPers(t, sx)), d.os, 'cmp') : tplPreview(Object.assign({ channel: d.channel, title: '', body: '' }, tpl || {}, tpl ? { title: cmpPers(d.title, sx), body: cmpPers(d.body, sx) } : {}), d.os, 'cmp')}</div>`;
     const sec = (k, title, body) => `<div class="card cwsec" id="cws${k}"${e ? ' style="scroll-margin-top:140px"' : ''}><div class="hd"><h3><span class="cwn ${secBad[k - 1] ? 'bad' : secOk[k - 1] ? 'ok' : ''}">${k}</span>${title}</h3></div><div class="bd">${body}</div></div>`;
     const okL = Auth.isAdmin() ? (d.type !== 'broadcast' ? 'Kiểm tra & kích hoạt' : d.mode === 'later' ? 'Kiểm tra & lên lịch' : 'Kiểm tra & gửi') : 'Gửi duyệt';
     const K = cmpKind(d.type);
@@ -9358,9 +9403,9 @@ function cmpPage(p, q) {
   const tab = q.dt || 'cfg'; const base = '/campaigns/' + p.id; const c = pushSum(p); const R = p.res || [];
   const tpl = DB.get('templates', p.tplId); const tests = p.tests || [];
   let body;
-  const banner = p.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · ${esc((p.hist.find(h => /Gửi duyệt/.test(h.what)) || {}).by || p.createdBy)} gửi duyệt, sau khi duyệt sẽ ${cmpIntentL(p.intent)}${p.intent === 'later' && p.sendAt ? ' lúc ' + fmtDT(p.sendAt) : ''}.`)
+  const banner = stopBanner('cmp', p) || (p.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · ${esc((p.hist.find(h => /Gửi duyệt/.test(h.what)) || {}).by || p.createdBy)} gửi duyệt, sau khi duyệt sẽ ${cmpIntentL(p.intent)}${p.intent === 'later' && p.sendAt ? ' lúc ' + fmtDT(p.sendAt) : ''}.`)
     : p.status === 'rejected' && p.reject ? note('err', `<b>Bị từ chối duyệt</b> · ${esc(p.reject.by)} lúc ${fmtDT(p.reject.at)}: ${esc(p.reject.reason)}`)
-        : p.status === 'sending' ? note('info', `<b>Đang gửi</b> · bắt đầu ${fmtDT(new Date(p.sendStart).toISOString())}. Hệ thống gửi thông báo khi gửi xong.<div class="mt8">${cmpProgCell(p)}</div>`) : '';
+        : p.status === 'sending' ? note('info', `<b>Đang gửi</b> · bắt đầu ${fmtDT(new Date(p.sendStart).toISOString())}. Hệ thống gửi thông báo khi gửi xong.<div class="mt8">${cmpProgCell(p)}</div>`) : '');
   if (tab === 'res') {
     const why = {}; R.filter(r => r.st !== 'sent').forEach(r => { const k = `${r.ab === 'ctl' ? 'Đối chứng' : PUSH_RES[r.st][0]}|${r.code === 'AP-18' || r.code === 'AP-19' || r.code === 'AB-CTL' ? r.reason : reachGrp(r.reason)}`; why[k] = (why[k] || 0) + 1; });
     const sentL = R.filter(r => r.st === 'sent'); const rv = sentL.filter(r => r.recv !== false).length, op = sentL.filter(r => r.open).length; const pc = (a, b) => b ? Math.round(a / b * 1000) / 10 + '%' : '—';
@@ -9383,26 +9428,26 @@ function cmpPage(p, q) {
       ${p.ab && p.ab.on ? sec('Thử nghiệm A/B và nhóm đối chứng', abCfg(p)) : ''}
       ${sec('2. Phân khúc', kv([['Phân khúc', esc(pushTarget(p)) + ` · <a data-go="/segments/${p.target.segId}">Xem phân khúc</a>`], ['Mục đích đồng ý nhận tin', esc(p.purpose)], ['Loại trừ mặc định', cmpCfg().excl.filter(r => r.on).map(r => esc(r.label)).join(', ')]]))}
       ${sec('3. Tùy chọn gửi', kv([['Cách gửi', esc(cmpKindL(p))], [p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Quy tắc gửi' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · mỗi khách: ${esc(cmpCapL(p.rec.cap || 'none').toLowerCase())} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · mỗi khách: ${esc(cmpCapL(p.trg.cap).toLowerCase())} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.sendAt ? 'Hẹn ' + fmtDT(p.sendAt) : p.intent === 'now' ? 'Gửi ngay sau khi duyệt' : '—'], ...(Auth.t12() ? [['Mức ưu tiên', esc(cmpPrioL(p.prio))]] : []), ['Thời gian chờ gửi tối đa', `${p.ttl || 2} ngày`], ['Mục tiêu đo lường', cmpGoals(p).length ? `${esc(cmpGoals(p).map(evL).join(', '))} · ghi nhận trong ${p.cw || 24} giờ` : '<span class="muted">Không đặt</span>']]))}
-      ${sec('4. Thông tin chiến dịch', kv([['Mã', `<span class="mono">${esc(p.code)}</span>`], ['Người phụ trách', esc(p.owner || '—')], ['Mô tả', esc(p.desc || '—')], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`], ['Người duyệt', p.approval ? `${esc(p.approval.by)} · ${fmtDT(p.approval.at)}` : '<span class="muted">Chưa duyệt</span>']]))}</div><div>${!p.channel || p.channel === 'Push' ? pvPush({ ...cmpPv(p), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: p.link }, (UI.drafts.cmpview || {}).os || 'ios', 'cmpview') : tplPreview(Object.assign({ channel: p.channel }, tpl || {}, cmpPv(p)), 'ios', null)}</div></div>`;
+      ${sec('4. Thông tin chiến dịch', kv([['Mã', `<span class="mono">${esc(p.code)}</span>`], ['Người phụ trách', esc(p.owner || '—')], ['Mô tả', esc(p.desc || '—')], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`], ['Người duyệt', p.approval ? `${esc(p.approval.by)} · ${fmtDT(p.approval.at)}` : '<span class="muted">Chưa duyệt</span>']]))}</div><div>${!p.channel || p.channel === 'Push' ? pvPush(pvLang({ ...cmpPv(p), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: p.link }, tpl, 'cmpview', t => cmpPers(t, cmpSample({ segId: p.target ? p.target.segId : p.segId }))), (UI.drafts.cmpview || {}).os || 'ios', 'cmpview') : tplPreview(Object.assign({ channel: p.channel }, tpl || {}, cmpPv(p)), 'ios', null)}</div></div>`;
   const T = [['cfg', 'Cấu hình'], ['res', 'Kết quả'], ['rcp', 'Người nhận', R.length, 'gr'], ['test', 'Chạy thử', tests.length, 'gr'], ['hist', 'Lịch sử']];
   let foot = ''; let footLeft = '';
   const adm = Auth.isAdmin(); const testB = btn('Chạy thử', { icon: 'play', act: 'cmp.test', data: { src: p.id } });
   if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data: { id: p.id } });
   else if (p.status === 'pending') { if (adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data: { id: p.id } }); foot = testB + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data: { id: p.id } }); } else foot = testB + btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data: { id: p.id } }); }
-  else if (p.status === 'scheduled') foot = btn('Hủy lịch', { icon: 'stop', act: 'cmp.cancel', data: { id: p.id } }) + (adm ? btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } }) : '');
+  else if (p.status === 'scheduled') foot = stopBtns('cmp', p) + (adm ? btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } }) : '');
   else if (p.status === 'sending') foot = '';
   else if (p.status === 'done') foot = btn('Xuất báo cáo', { icon: 'download', act: 'cmp.export', data: { id: p.id } }) + btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + btn(c.err ? `Gửi lại cho số lỗi (${c.err})` : 'Gửi lại cho số lỗi', { kind: 'pri', icon: 'refresh', act: 'cmp.retry', data: { id: p.id }, disabled: !c.err, title: c.err ? '' : 'Không có số lỗi' });
-  else if (p.status === 'running') foot = btn('Xuất báo cáo', { icon: 'download', act: 'cmp.export', data: { id: p.id }, disabled: !p.res }) + btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + btn('Tạm dừng', { kind: 'danger', icon: 'pause', act: 'cmp.pause', data: { id: p.id } });
-  else if (p.status === 'paused') foot = btn('Tiếp tục chạy', { kind: 'pri', icon: 'play', act: 'cmp.resume', data: { id: p.id } });
+  else if (p.status === 'running') foot = btn('Xuất báo cáo', { icon: 'download', act: 'cmp.export', data: { id: p.id }, disabled: !p.res }) + btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + stopBtns('cmp', p);
+  else if (p.status === 'paused') foot = stopBtns('cmp', p);
   else foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } });
   if (!foot.includes('act="cmp.copy"')) foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + foot;
-  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span><span class="muted">·</span><span class="small muted">${esc(pushTarget(p))}</span>${Auth.t12() ? `<span class="muted">·</span><span class="small muted">ưu tiên ${esc(cmpPrioL(p.prio))}</span>` : ''}` + pushSt(p) + (cmpLocked(p) ? lockTag('cmp') : '') + (!p.channel || p.channel === 'Push' ? tag('Push', 'blue') : chTagH(p.channel)) + tag(p.goal), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
+  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span><span class="muted">·</span><span class="small muted">${esc(pushTarget(p))}</span>${Auth.t12() ? `<span class="muted">·</span><span class="small muted">ưu tiên ${esc(cmpPrioL(p.prio))}</span>` : ''}` + pushSt(p) + stopTag(p) + (cmpLocked(p) ? lockTag('cmp') : '') + (!p.channel || p.channel === 'Push' ? tag('Push', 'blue') : chTagH(p.channel)) + tag(p.goal), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
     + (banner ? `<div class="mb16">${banner}</div>` : '') + (cmpLocked(p) ? `<div class="mb16">${lockNote('cmp')}</div>` : '')
     + tabs(T, tab, base, 'dt') + panel(`<div class="cmpd">${body}</div>`);
 }
 
-const cmpTplRows = (t, c) => { const k = chOf(c); const R = []; if (k.title) R.push(['Tiêu đề', esc(t.title)]); R.push(['Nội dung', esc(t.body)]); if (c === 'SMS') R.push(['Brandname', esc(t.brand || 'MobiFone')]); else { R.push(t.slides ? ['Dạng thông báo', `Nhiều thông điệp · ${t.slides.length} ảnh${carList(t.slides, false)}`] : ['Ảnh banner', t.img ? (c === 'Push' ? 'Có · tỷ lệ 2:1' : 'Có') : '<span class="muted">Không có</span>']); R.push(['Nút', t.cta ? `<span class="cwcta">${esc(t.cta)}</span>` : '<span class="muted">Không có</span>']); } if (k.lk !== 'none') R.push([k.lk === 'url' ? 'Đường dẫn khi bấm' : 'Màn mở khi bấm', esc(pvLinkText(tplLk(t)))]); return R; };
-const cmpCfgRows = p => { const k = chOf(p.channel); const R = []; if (k.title) R.push(['Tiêu đề', esc(p.title)]); R.push(['Nội dung', esc(p.body)]); { const tp = DB.get('templates', p.tplId); if (tp && tp.slides) R.push(['Dạng thông báo', `Nhiều thông điệp · ${tp.slides.length} ảnh`]); } if (k.lk === 'deep') R.push(['Deep link', `<span class="kbd">${esc(pushLink(p.link))}</span>`]); else if (k.lk === 'url') R.push(['Đường dẫn khi bấm', `<span class="kbd">${esc(pushLink(p.link))}</span>`]); return R; };
+const cmpTplRows = (t, c) => { const k = chOf(c); const R = []; if (k.title) R.push(['Tiêu đề', esc(t.title)]); R.push(['Nội dung', esc(t.body)]); if (c === 'Push') R.push(...tplEnRows(t)); if (c === 'SMS') R.push(['Brandname', esc(t.brand || 'MobiFone')]); else { R.push(t.slides ? ['Dạng thông báo', `Nhiều thông điệp · ${t.slides.length} ảnh${carList(t.slides, false)}`] : ['Ảnh banner', t.img ? (c === 'Push' ? 'Có · tỷ lệ 2:1' : 'Có') : '<span class="muted">Không có</span>']); R.push(['Nút', t.cta ? `<span class="cwcta">${esc(t.cta)}</span>` : '<span class="muted">Không có</span>']); } if (k.lk !== 'none') R.push([k.lk === 'url' ? 'Đường dẫn khi bấm' : 'Màn mở khi bấm', esc(pvLinkText(tplLk(t)))]); return R; };
+const cmpCfgRows = p => { const k = chOf(p.channel); const R = []; if (k.title) R.push(['Tiêu đề', esc(p.title)]); R.push(['Nội dung', esc(p.body)]); if (!p.channel || p.channel === 'Push') R.push(...tplEnRows(DB.get('templates', p.tplId) || {})); { const tp = DB.get('templates', p.tplId); if (tp && tp.slides) R.push(['Dạng thông báo', `Nhiều thông điệp · ${tp.slides.length} ảnh`]); } if (k.lk === 'deep') R.push(['Deep link', `<span class="kbd">${esc(pushLink(p.link))}</span>`]); else if (k.lk === 'url') R.push(['Đường dẫn khi bấm', `<span class="kbd">${esc(pushLink(p.link))}</span>`]); return R; };
 const cmpValidate = (d, mode) => {
   const miss = [], f = [];
   if (!d._id && !d.code.trim()) { miss.push('Mã'); f.push('code'); }
@@ -9501,9 +9546,7 @@ act('cmp.reject', el => { const p = DB.get('campaigns', el.dataset.id); UI.draft
 act('cmp.rejectOk', el => { const p = DB.get('campaigns', el.dataset.id); const r = (UI.drafts.crj.reason || '').trim(); if (!r) { UI.errs.crj = 'Vui lòng nhập lý do từ chối.'; Modal.paint(); return; } const now = nowISO(); p.status = 'rejected'; p.reject = { by: Auth.name(), at: now, reason: r }; p.intent = null; p.hist.unshift({ at: now, by: Auth.name(), what: 'Từ chối duyệt · ' + r }); Audit.log('Từ chối duyệt chiến dịch', p.code, r); Notif.push('AP-25', 'Chiến dịch bị từ chối duyệt', `“${p.name}”: ${r}`, '/campaigns/' + p.id, ['nv']); DB.save(); Modal.close(); toast('Đã từ chối duyệt'); App.render(); });
 act('cmp.withdraw', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'draft'; p.intent = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Rút lại yêu cầu duyệt để sửa' }); DB.save(); App.render(); });
 act('cmp.now', el => { const p = DB.get('campaigns', el.dataset.id); const C = Push.count(Push.plan(p)); if (!C.ok) { Modal.open({ size: 'xs', render: () => ({ title: 'Không gửi được', icon: 'alert', body: note('err', `<span class="code">AP-06</span>${esc(errMsg('AP-06'))}`) }) }); return; } Modal.confirm({ title: 'Gửi ngay', icon: 'send', body: `Chiến dịch đã duyệt, đang hẹn ${fmtDT(p.sendAt)}. Gửi ngay tới <b>${fmtNum(C.ok)}</b> khách, bỏ qua <b>${fmtNum(C.skip)}</b> khách?`, ok: 'Gửi', onOk: () => { cmpDoSend(p); App.render(); } }); });
-act('cmp.pause', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'paused'; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tạm dừng chiến dịch' }); DB.save(); App.render(); });
-act('cmp.resume', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'running'; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tiếp tục chạy chiến dịch' }); DB.save(); App.render(); });
-act('cmp.cancel', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'cancel'; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Hủy lịch gửi' }); DB.save(); App.render(); });
+act('cmp.resume', el => { const p = DB.get('campaigns', el.dataset.id); if (!Auth.isAdmin()) { toast('Chỉ Quản trị viên mới cho chiến dịch chạy lại được.', 'err'); return; } p.status = 'running'; p.stopInfo = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tiếp tục chạy chiến dịch' }); DB.save(); App.render(); });
 act('cmp.retry', el => { const p = DB.get('campaigns', el.dataset.id); const before = pushSum(p).err; p.res.filter(r => r.st === 'err').forEach(r => { r.st = 'sent'; r.at = nowISO(); r.reason = null; r.code = null; r.retried = true; r.recv = true; }); p.lastRunAt = nowISO(); p.hist.unshift({ at: p.lastRunAt, by: Auth.name(), what: `Gửi lại ${before} số lỗi · không gửi lại số đã gửi thành công` }); DB.save(); toast(`Đã gửi lại ${before} số lỗi`); App.render(); });
 act('cmp.export', el => {
   const p = DB.get('campaigns', el.dataset.id); const s = pushSum(p); const R = p.res || []; const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
@@ -9561,16 +9604,16 @@ act('cmp.persOk', () => { const c = UI.drafts.cps; const d = UI.drafts.cmp; cons
 document.addEventListener('input', ev => {
   const el = ev.target; if (!el.matches || !el.matches('[data-pv]')) return;
   const d = UI.drafts.cmp && /cmp:/.test(el.dataset.bind) ? UI.drafts.cmp : UI.drafts.tpl && /tpl:/.test(el.dataset.bind) ? UI.drafts.tpl : null; if (!d) return;
-  const isC = d === UI.drafts.cmp; const sx = isC ? cmpSample(d) : null; const tt = isC ? cmpPers(d.title, sx) : d.title, bb = isC ? cmpPers(d.body, sx) : d.body;
-  document.querySelectorAll('.pv_t').forEach(x => x.textContent = tt || 'Tiêu đề thông báo');
-  document.querySelectorAll('.pv_b').forEach(x => x.textContent = bb || 'Nội dung thông báo hiển thị ở đây.');
+  const isC = d === UI.drafts.cmp; const sx = isC ? cmpSample(d) : null; const en = !isC && d.lang === 'en'; const D1 = en ? String(d.titleEn || '') : d.title, D2 = en ? String(d.bodyEn || '') : d.body; const tt = isC ? cmpPers(d.title, sx) : D1, bb = isC ? cmpPers(d.body, sx) : D2;
+  document.querySelectorAll('.pv_t').forEach(x => x.textContent = tt || (en ? 'Notification title' : 'Tiêu đề thông báo'));
+  document.querySelectorAll('.pv_b').forEach(x => x.textContent = bb || (en ? 'Notification text appears here.' : 'Nội dung thông báo hiển thị ở đây.'));
   document.querySelectorAll('.pv_s').forEach(x => x.textContent = d.body || 'Nội dung tin nhắn hiển thị ở đây.');
-  document.querySelectorAll('[data-pvw]').forEach(x => x.innerHTML = pvWarn(isC ? { title: tt, body: bb } : d, x.dataset.pvw));
+  document.querySelectorAll('[data-pvw]').forEach(x => x.innerHTML = pvWarn(isC || en ? { title: tt, body: bb } : d, x.dataset.pvw));
   const sc = document.getElementById('pv_sc'); if (sc) { sc.innerHTML = smsInfoHtml(d.body); sc.classList.toggle('ok', smsInfo(d.body).seg <= 3); }
   const ct = document.getElementById('pv_ct'), cb = document.getElementById('pv_cb');
   const LM = chLim(d.channel || 'Push');
-  if (ct) { ct.textContent = `${d.title.length}/${LM.t}`; ct.classList.toggle('late', d.title.length > LM.t); }
-  if (cb && d.channel !== 'SMS') { cb.textContent = `${d.body.length}/${LM.b}`; cb.classList.toggle('late', d.body.length > LM.b); }
+  if (ct) { ct.textContent = `${D1.length}/${LM.t}`; ct.classList.toggle('late', D1.length > LM.t); }
+  if (cb && d.channel !== 'SMS') { cb.textContent = `${D2.length}/${LM.b}`; cb.classList.toggle('late', D2.length > LM.b); }
   document.querySelectorAll('.pv_h').forEach(x => x.textContent = d.sub || '');
 });
 
@@ -9593,6 +9636,7 @@ const SeedPush = {
     const tg = mk({ code: 'CMP_CAM_ON_NAP_TIEN', name: 'Cảm ơn khách vừa nạp tiền', goal: 'Chăm sóc khách hàng', category: 'Nạp tiền', tpl: 'TPL_PUSH_SO_DU', target: { kind: 'seg', segId: 'sg1' }, type: 'triggered', trg: { ev: 'nap_tien', delay: 5, cap: 'daily', start: new Date(Date.now() - 86400000 * 10).toISOString().slice(0, 10), end: '' }, createdBy: 'Phạm Quốc Huy', owner: 'Phạm Quốc Huy' }, 60 * 24 * 11);
     Push.send(tg); tg.status = 'running'; tg.sentAt = minsAgo(60 * 24 * 9); tg.res.forEach((r, i) => r.at = minsAgo(60 * (2 + i * 17))); tg.lastRunAt = tg.res.length ? tg.res.map(r => r.at).sort().pop() : tg.sentAt;
     tg.hist = [{ at: minsAgo(60 * 24 * 10), by: tg.createdBy, what: 'Kích hoạt · ' + cmpTrgText(tg.trg) }, { at: tg.createdAt, by: tg.createdBy, what: 'Tạo chiến dịch' }];
+    rc.stopReq = { by: 'Nguyễn Minh Anh', uid: 'u_nv', at: minsAgo(95), reason: 'Gói data tuần này đã hết ưu đãi, cần dừng nhắc tới khi có chương trình mới' }; rc.hist.unshift({ at: rc.stopReq.at, by: 'Nguyễn Minh Anh', what: 'Gửi yêu cầu dừng · ' + rc.stopReq.reason });
     /* lần gửi thử cũ chuyển thành lần chạy thử của chiến dịch MAX90; danh sách số thử dùng chung */
     d.campaigns.splice(d.campaigns.indexOf(a), 1); cmpCfg().testList = [...new Set(tl)];
     b.tests = [{ id: 'ct_seed1', at: a.sentAt, by: 'Nguyễn Minh Anh', n: a.res.length, sent: a.res.filter(r => r.st === 'sent').length, res: a.res }];
@@ -9881,7 +9925,7 @@ const JRN_HELP = {
   items: [
     ['Dựng sơ đồ', ['Kéo một bước ở cột trái thả vào dấu <b>+</b> trên sơ đồ, hoặc bấm <b>+</b> để chọn bước. Kéo bước có sẵn sang dấu + khác để đổi vị trí.', 'Bấm vào một bước để cấu hình ở cột phải. Bước <b>Điều kiện</b> chia 2 nhánh Thỏa / Không thỏa; <b>Chia nhánh A/B</b> chia khách theo tỷ lệ.', '<b>Sao chép từ bước này</b> rồi dán vào dấu + khác để tái sử dụng một đoạn; <b>Lưu thành nhánh mẫu</b> để dùng cho hành trình khác. Có hoàn tác, làm lại, phóng to, thu nhỏ.']],
     ['Kiểm tra lỗi logic', ['Nút <b>Kiểm tra lỗi</b> liệt kê lỗi (đỏ) và cảnh báo (cam): bước chưa cấu hình, kiểm tra tương tác khi chưa có bước gửi tin phía trước, tổng tỷ lệ A/B khác 100%, nhánh trống, hai bước gửi tin liền nhau, chưa có bước gửi tin…', 'Sơ đồ dạng cây nên không thể tạo vòng lặp.']],
-    ['Lưu, kích hoạt, duyệt', ['Sơ đồ <b>tự động lưu</b> sau mỗi thay đổi; có hoàn tác và làm lại. <b>Lưu thành mẫu</b> để dùng lại khi tạo hành trình mới.', 'Nút <b>Kích hoạt</b> cho chọn: <b>Chạy thử</b> (đưa số thử vào, có thể bỏ qua các bước chờ), <b>Chạy khô</b> (khách thật đi qua các bước nhưng không nhận tin, để xem số khách vào từng nhánh) hoặc <b>Chạy thật</b> (cần Quản trị viên duyệt), kèm ngày bắt đầu, kết thúc.', 'Đang chạy có thể <b>Tạm dừng</b> (khách đang ở bước chờ được giữ nguyên vị trí). Hành trình đã duyệt bị <b>khóa, không sửa được</b>, kể cả khi tạm dừng; muốn thay đổi thì <b>Nhân bản</b> thành hành trình mới, chỉnh rồi gửi duyệt lại.']],
+    ['Lưu, kích hoạt, duyệt', ['Sơ đồ <b>tự động lưu</b> sau mỗi thay đổi; có hoàn tác và làm lại. <b>Lưu thành mẫu</b> để dùng lại khi tạo hành trình mới.', 'Nút <b>Kích hoạt</b> cho chọn: <b>Chạy thử</b> (đưa số thử vào, có thể bỏ qua các bước chờ), <b>Chạy khô</b> (khách thật đi qua các bước nhưng không nhận tin, để xem số khách vào từng nhánh) hoặc <b>Chạy thật</b> (cần Quản trị viên duyệt), kèm ngày bắt đầu, kết thúc.', 'Hành trình đang chạy: Quản trị viên bấm <b>Dừng hành trình</b> (khách đang ở bước chờ được giữ nguyên vị trí) và là người duy nhất cho chạy lại; người dùng nghiệp vụ bấm <b>Gửi yêu cầu dừng</b> kèm lý do để Quản trị viên xử lý. Hành trình đã duyệt bị <b>khóa, không sửa được</b>, kể cả khi tạm dừng; muốn thay đổi thì <b>Nhân bản</b> thành hành trình mới, chỉnh rồi gửi duyệt lại.']],
     ['Theo dõi', ['Sơ đồ hiện số khách đã đến, đang chờ, đã gửi, đã mở ở từng bước. Tab <b>Báo cáo</b> có số khách đã vào, đang trong hành trình, rơi khỏi, hoàn thành, thoát sớm, đạt mục tiêu, và tra cứu một khách đang ở bước nào.']]
   ]
 };
@@ -9921,9 +9965,9 @@ const PgJourneys = {
     const live = L.filter(j => j.status === 'live'); const sum = k => live.reduce((a, j) => a + (j.run ? j.run[k] : 0), 0);
     return pageHead('Hành trình', '', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'j.new' }), tag('Prototype giai đoạn T+12', 'blue'))
       + panel(dtable('jrs', {
-        rows: L, rowGo: r => '/journeys/' + r.id, actions: r => rowActs('/journeys/' + r.id, 'j.dup', r.id, 'hành trình'), pageSize: 12,
+        rows: L, rowGo: r => '/journeys/' + r.id, actions: r => jRowActs(r), pageSize: 12,
         search: { ph: 'Tìm theo tên, mã hành trình', fn: (r, qq) => (r.code + ' ' + r.name).toLowerCase().includes(qq) },
-        filters: [{ k: 'st', label: 'Trạng thái', opts: Object.entries(JST).map(([k, v]) => [k, v[0]]), fn: (r, v) => r.status === v }],
+        filters: [{ k: 'st', label: 'Trạng thái', opts: Object.entries(JST).map(([k, v]) => [k, v[0]]), fn: (r, v) => r.status === v }, { k: 'sr', label: 'Yêu cầu dừng', opts: [['open', 'Đang chờ xử lý']], fn: (r, v) => !!r.stopReq }],
         cols: [
           { h: 'Hành trình', w: '24%', r: r => `<div class="rdc"><b>${esc(r.name)}</b>${jIsAb(r) ? ` ${tag('A/B', 'blue')}` : ''}<div class="s mono">${esc(r.code).replace(/_/g, '_<wbr>')}</div></div>` },
           { h: 'Điểm vào', w: '24%', r: r => `<span class="small">${esc(jStartText(r.start))}</span>` },
@@ -9931,7 +9975,7 @@ const PgJourneys = {
           { h: 'Đã vào', cls: 'right', r: r => r.run ? fmtNum(r.run.entered) : '<span class="muted">—</span>' },
           { h: 'Đang trong', cls: 'right', r: r => r.run ? fmtNum(r.run.inprog) : '<span class="muted">—</span>' },
           { h: 'Đạt mục tiêu', cls: 'right', r: r => r.run && !r.run.dry ? `${fmtNum(r.run.goal)}<div class="s">${r.run.entered ? Math.round(r.run.goal / r.run.entered * 100) : 0}%</div>` : '<span class="muted">—</span>' },
-          { h: 'Trạng thái', w: '140px', r: r => jSt(r) }
+          { h: 'Trạng thái', w: '150px', r: r => jSt(r) + (r.stopReq ? `<div class="mt4">${stopTag(r)}</div>` : '') }
         ], empty: 'Chưa có hành trình', emptyIcon: 'sliders'
       }));
   },
@@ -9943,11 +9987,10 @@ const PgJourneys = {
     if (['draft', 'rejected', 'dryrun'].includes(j.status)) acts += btn('Sửa sơ đồ', { icon: 'edit', act: 'j.edit', data: { id: j.id } });
     if (['draft', 'rejected', 'dryrun'].includes(j.status)) acts += btn('Kích hoạt', { kind: 'pri', icon: 'play', act: 'j.launch', data: { id: j.id } });
     if (j.status === 'pending') acts += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'j.reject', data: { id: j.id } }) + btn('Duyệt và kích hoạt', { kind: 'pri', icon: 'tick', act: 'j.approve', data: { id: j.id } }) : btn('Rút lại để sửa', { icon: 'undo', act: 'j.withdraw', data: { id: j.id } });
-    if (j.status === 'live') acts += btn('Tạm dừng', { kind: 'danger', icon: 'pause', act: 'j.pause', data: { id: j.id } });
-    if (j.status === 'paused') acts += btn('Tiếp tục chạy', { kind: 'pri', icon: 'play', act: 'j.resume', data: { id: j.id } });
+    acts += stopBtns('j', j);
     acts += btn('Lưu thành mẫu', { icon: 'save', act: 'j.savet', data: { id: j.id } });
     acts += btn('Nhân bản', { icon: 'copy', act: 'j.dup', data: { id: j.id } });
-    const banner = j.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · gửi duyệt bởi ${esc((j.hist.find(h => /Gửi duyệt/.test(h.what)) || {}).by || j.createdBy)}.${jNoteBannerTxt(j)}`) : j.status === 'rejected' && j.reject ? note('err', `<b>Bị từ chối</b> · ${esc(j.reject.by)}: ${esc(j.reject.reason)}${jNoteBannerTxt(j)}`) : j.status === 'dryrun' ? note('info', '<b>Đang chạy khô</b> · khách thật đi qua hành trình nhưng không nhận tin nào. Số liệu dùng để kiểm tra số khách vào từng nhánh.') : '';
+    const banner = stopBanner('j', j) || (j.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · gửi duyệt bởi ${esc((j.hist.find(h => /Gửi duyệt/.test(h.what)) || {}).by || j.createdBy)}.${jNoteBannerTxt(j)}`) : j.status === 'rejected' && j.reject ? note('err', `<b>Bị từ chối</b> · ${esc(j.reject.by)}: ${esc(j.reject.reason)}${jNoteBannerTxt(j)}`) : j.status === 'dryrun' ? note('info', '<b>Đang chạy khô</b> · khách thật đi qua hành trình nhưng không nhận tin nào. Số liệu dùng để kiểm tra số khách vào từng nhánh.') : '');
     const kpi = R ? mstats([['Đã vào', fmtNum(R.entered)], ['Đang trong hành trình', fmtNum(R.inprog)], ['Rơi khỏi', fmtNum(R.dropped), R.dropped ? 'warn' : ''], ['Hoàn thành', fmtNum(R.done), 'ok'], ['Thoát sớm', fmtNum(R.exited)], R.dry ? null : ['Đạt mục tiêu', `${fmtNum(R.goal)} <small>${R.entered ? Math.round(R.goal / R.entered * 100) : 0}%</small>`, 'ok']]) : '';
     let body = '';
     if (tab === 'map') body = `${kpi}<div class="jvw mt12"><div class="jcvw"><div class="jtool"><a data-act="j.zoom" data-z="-1" title="Thu nhỏ">−</a><span>${Math.round((UI.jz || 1) * 100)}%</span><a data-act="j.zoom" data-z="1" title="Phóng to">+</a><a data-act="j.fit" title="Vừa khung">${ic('grid', 12)}</a><a data-act="j.zoom" data-z="0" title="Về 100%">1:1</a></div><div class="jcv ro">${jCanvas(jFrom(j), { ro: true, run: R, notes: jNoteLive(j) })}</div></div><div class="jside ro">${jViewSel(j) ? jViewNode(j, R) : `<div class="jph"><b>Thông tin</b></div>${kv([['Mã', `<span class="mono">${esc(j.code)}</span>`], ['Điểm vào', esc(jStartText(j.start))], ['Mục đích nhận tin', esc(j.set.purpose)], ['Mục tiêu', (j.set.goals || []).length ? esc(j.set.goals.map(evL).join(', ')) : '—'], ['Thoát sớm khi', j.set.exitEv ? esc(evL(j.set.exitEv)) : '—'], ['Mỗi khách vào', j.set.entry === 'again' ? `Được vào lại sau ${j.set.againD || 7} ngày` : '1 lần duy nhất'], ['Hiệu lực', `${fmtD(j.set.from)}${j.set.to ? ' – ' + fmtD(j.set.to) : ''}`], ['Mức ưu tiên', esc(cmpPrioL(j.set.prio))], ['Người tạo', esc(j.createdBy)], ['Người duyệt', j.approval ? `${esc(j.approval.by)} · ${fmtDT(j.approval.at)}` : '—']], 'sm')}${R ? `<div class="small muted mt12">Số liệu mô phỏng, cập nhật ${fmtDT(R.at)}.</div>` : ''}${jNoteSummary(j)}`}</div></div>`;
@@ -9963,7 +10006,7 @@ const PgJourneys = {
       }
     } else if (tab === 'test') body = (j.tests || []).length ? (j.tests || []).map(t => `<div class="card mb12"><div class="hd"><h3>${fmtDT(t.at)} · ${esc(t.by)}</h3><div class="ex small muted">${t.skip ? 'Bỏ qua các bước chờ' : 'Giữ các bước chờ'}</div></div><div class="bd">${jTestTable(j, t)}</div></div>`).join('') : emptyBox('Chưa chạy thử', 'flask');
     else body = `<div class="tl">${j.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
-    return pageHead(esc(j.name), '', acts, jSt(j) + (jLocked(j) ? lockTag('j') : ''), { crumb: [['Hành trình', '/journeys'], j.name] }) + (banner ? `<div class="mb16">${banner}</div>` : '') + (jLocked(j) ? `<div class="mb16">${lockNote('j')}</div>` : '')
+    return pageHead(esc(j.name), '', acts, jSt(j) + stopTag(j) + (jLocked(j) ? lockTag('j') : ''), { crumb: [['Hành trình', '/journeys'], j.name] }) + (banner ? `<div class="mb16">${banner}</div>` : '') + (jLocked(j) ? `<div class="mb16">${lockNote('j')}</div>` : '')
       + tabs([['map', 'Sơ đồ'], ['rep', 'Báo cáo'], ['test', 'Chạy thử', (j.tests || []).length], ['hist', 'Lịch sử']], tab, base, 't') + `<div class="mt16">${body}</div>`;
   },
   builder(eid) {
@@ -10054,8 +10097,7 @@ act('j.reject', el => { const j = DB.get('journeys', el.dataset.id); UI.drafts.j
 act('j.rejectOk', el => { const r = String(UI.drafts.jrj.reason || '').trim(); if (!r) { toast('Vui lòng nhập lý do từ chối.', 'err'); return; } const j = DB.get('journeys', el.dataset.id); const now = nowISO(); j.status = 'rejected'; j.reject = { by: Auth.name(), at: now, reason: r }; j.hist.unshift({ at: now, by: Auth.name(), what: 'Từ chối · ' + r }); DB.save(); Modal.close(); App.render(); });
 act('j.withdraw', el => { const j = DB.get('journeys', el.dataset.id); j.status = 'draft'; j.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Rút lại yêu cầu duyệt để sửa' }); DB.save(); App.render(); });
 act('j.dry', el => { const j = jCur(el.dataset.id); if (!jErrGate(j)) return; j.status = 'dryrun'; j.run = jRun(j, { dry: true }); j.hist.unshift({ at: nowISO(), by: Auth.name(), what: `Chạy khô · ${j.run.entered} khách đi qua, không gửi tin` }); DB.save(); toast('Đang chạy khô: khách đi qua hành trình nhưng không nhận tin'); App.render(); });
-act('j.pause', el => { const j = DB.get('journeys', el.dataset.id); j.status = 'paused'; j.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tạm dừng · khách đang ở bước chờ được giữ nguyên vị trí' }); DB.save(); App.render(); });
-act('j.resume', el => { const j = DB.get('journeys', el.dataset.id); if (!jErrGate(j)) return; j.status = 'live'; j.run = jRun(j); j.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tiếp tục chạy' }); DB.save(); App.render(); });
+act('j.resume', el => { const j = DB.get('journeys', el.dataset.id); if (!Auth.isAdmin()) { toast('Chỉ Quản trị viên mới cho hành trình chạy lại được.', 'err'); return; } if (!jErrGate(j)) return; j.status = 'live'; j.stopInfo = null; j.run = jRun(j); j.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Tiếp tục chạy' }); DB.save(); App.render(); });
 act('j.dup', el => { const s = DB.get('journeys', el.dataset.id); if (!s) return; const t = todayISO(); const set = clone(s.set); set.from = t; if (set.to && set.to < t) set.to = '';
   const j = jMake('blank', { name: dupName(s.name, (DB.d.journeys || []).map(x => x.name)), desc: s.desc, start: clone(s.start), steps: jCloneSteps(s.steps), set });
   j.hist = [{ at: nowISO(), by: Auth.name(), what: 'Nhân bản từ ' + s.code }]; DB.add('journeys', j); DB.save(); UI.drafts.jr = null; toast(`Đã nhân bản “${s.name}” thành bản nháp mới`); go('/journeys/edit/' + j.id); });
@@ -10110,6 +10152,7 @@ const SeedJrn = { finish(d) {
   const a = mk('buy', { code: 'JRN_NHAC_MUA_GOI', status: 'live', createdAt: ago(170), createdBy: 'Nguyễn Minh Anh', approval: { by: 'Phạm Quốc Huy', at: ago(150) } }); a.hist = [{ at: ago(150), by: 'Phạm Quốc Huy', what: 'Duyệt và kích hoạt' }, { at: ago(160), by: 'Nguyễn Minh Anh', what: 'Gửi duyệt' }, { at: ago(165), by: 'Nguyễn Minh Anh', what: 'Chạy thử với 3 số thử' }, { at: ago(170), by: 'Nguyễn Minh Anh', what: 'Tạo hành trình từ mẫu “Nhắc mua gói sau khi xem gói”' }];
   const b = mk('vip', { code: 'JRN_CHUC_MUNG_HANG_VANG', status: 'pending', createdAt: ago(30), createdBy: 'Nguyễn Minh Anh' }); b.hist.unshift({ at: ago(5), by: 'Nguyễn Minh Anh', what: 'Gửi duyệt' });
   const c = mk('new', { code: 'JRN_CHAO_KHACH_MOI', status: 'draft', createdAt: ago(4), createdBy: 'Phạm Quốc Huy', name: 'Chào khách mới dùng App (đang dựng)' }); c.steps[1].br[1].pct = '40';
+  a.stopReq = { by: 'Nguyễn Minh Anh', uid: 'u_nv', at: ago(2), reason: 'Điều kiện vào hành trình cần chỉnh lại, đề nghị dừng để nhân bản và sửa' }; a.hist.unshift({ at: a.stopReq.at, by: 'Nguyễn Minh Anh', what: 'Gửi yêu cầu dừng · ' + a.stopReq.reason });
   d.journeys = [b, c, a];
 } };
 
@@ -10162,7 +10205,7 @@ function tplExtraFix() {
     mk('TPL_INAPP_NAP_BANNER', 'Banner nạp tiền trên App', 'Tăng nạp tiền', 'InApp', { kind: 'banner', where: 'topup', title: 'Nạp tiền tặng thêm 10%', body: 'Áp dụng cho lần nạp từ 100.000 đ trong tuần này.', img: tplBanner('Nạp tiền', 'Tặng thêm 10%', '#e14f62', '#f08a3c'), cta: 'Nạp ngay', link: { screen: 'custom', param: 'mymobifone://topup' } }, 60 * 24 * 6),
     mk('TPL_EMAIL_UU_DAI', 'Email ưu đãi tháng', 'Bán gói data', 'Email', { sender: 'MobiFone Ưu đãi', title: 'Ưu đãi tháng này dành riêng cho bạn', sub: 'Gói MAX90 tặng thêm 5GB, đăng ký trước 30/12', body: 'Chào {Hạng hội viên|Quý khách},\n\nTrong tháng này MobiFone tặng thêm 5GB data khi bạn đăng ký gói MAX90 trên App My MobiFone.\n\nƯu đãi áp dụng cho thuê bao trả trước và trả sau.', img: tplBanner('MAX90', 'Tặng thêm 5GB data', '#1f5fd6', '#6a3fd0'), cta: 'Xem ưu đãi', url: 'https://www.mobifone.vn/uu-dai' }, 60 * 24 * 7),
     mk('TPL_EMAIL_DIEM_HV', 'Email nhắc điểm hội viên', 'Loyalty', 'Email', { sender: 'My MobiFone', title: 'Điểm hội viên của bạn sắp hết hạn', sub: 'Đổi điểm nhận voucher data trước khi hết hạn', body: 'Chào {Hạng hội viên|Quý khách},\n\nBạn đang có {Số điểm hiện có|một số} điểm hội viên. Đổi điểm nhận voucher data 5GB ngay trên App My MobiFone.', cta: 'Đổi điểm', url: 'https://www.mobifone.vn/hoi-vien' }, 60 * 24 * 4),
-    mk('TPL_PUSH_NHIEU_TB_T12', 'Push nhiều thông điệp ưu đãi tháng 12', 'Bán gói data', 'Push', { title: 'Ưu đãi tháng 12 dành cho bạn', body: 'Vuốt để xem 4 ưu đãi data, roaming và quà hội viên.', link: { screen: 'custom', param: 'mymobifone://offers' }, cta: 'Xem tất cả', fmt: 'carousel', img: carImg('5g'), slides: [{ t: 'Dùng thử 5G 7 ngày', b: 'Nhận 20GB tốc độ cao, miễn phí.', img: carImg('5g'), link: 'mymobifone://package/5G7' }, { t: 'MAX90 tặng thêm 5GB', b: 'Đăng ký trước 30/12.', img: carImg('data'), link: 'mymobifone://package/MAX90' }, { t: 'Roaming Hàn, Nhật', b: 'Gói 7 ngày chỉ từ 99.000 đ.', img: carImg('roam'), link: 'mymobifone://roaming' }, { t: 'Đổi điểm nhận quà', b: 'Voucher data 5GB cho hội viên.', img: carImg('gift'), link: 'mymobifone://loyalty' }] }, 60 * 24 * 3),
+    mk('TPL_PUSH_NHIEU_TB_T12', 'Push nhiều thông điệp ưu đãi tháng 12', 'Bán gói data', 'Push', { title: 'Ưu đãi tháng 12 dành cho bạn', body: 'Vuốt để xem 4 ưu đãi data, roaming và quà hội viên.', titleEn: 'December offers made for you', bodyEn: 'Swipe to see 4 offers: data, roaming and member gifts.', ctaEn: 'See all', link: { screen: 'custom', param: 'mymobifone://offers' }, cta: 'Xem tất cả', fmt: 'carousel', img: carImg('5g'), slides: [{ t: 'Dùng thử 5G 7 ngày', b: 'Nhận 20GB tốc độ cao, miễn phí.', tEn: 'Try 5G free for 7 days', bEn: 'Get 20GB of high-speed data, free.', img: carImg('5g'), link: 'mymobifone://package/5G7' }, { t: 'MAX90 tặng thêm 5GB', b: 'Đăng ký trước 30/12.', tEn: 'MAX90 with an extra 5GB', bEn: 'Sign up before Dec 30.', img: carImg('data'), link: 'mymobifone://package/MAX90' }, { t: 'Roaming Hàn, Nhật', b: 'Gói 7 ngày chỉ từ 99.000 đ.', tEn: 'Roaming in Korea and Japan', bEn: '7-day packs from only 99,000 VND.', img: carImg('roam'), link: 'mymobifone://roaming' }, { t: 'Đổi điểm nhận quà', b: 'Voucher data 5GB cho hội viên.', tEn: 'Redeem points for gifts', bEn: '5GB data voucher for members.', img: carImg('gift'), link: 'mymobifone://loyalty' }] }, 60 * 24 * 3),
     mk('TPL_WPUSH_5G', 'Web push gói 5G', 'Bán gói data', 'WebPush', { title: '5G miễn phí 7 ngày', body: 'Đăng ký trên website để nhận 20GB tốc độ cao.', img: tplBanner('5G', 'Miễn phí 7 ngày', '#13a3c9', '#1f5fd6'), cta: 'Đăng ký', url: 'https://www.mobifone.vn/goi-cuoc/5g' }, 60 * 24 * 3)
   ];
   let add = false; X.forEach(x => { if (!T.some(t => t.code === x.code)) { T.push(x); add = true; } }); return add;
@@ -10263,24 +10306,43 @@ const tplChL = c => (TPL_CH.find(x => x[0] === c) || [c, c])[1];
 const TPL_HELP = {
   title: 'Mẫu nội dung', intro: 'Soạn nội dung trực tiếp trên CDP theo từng kênh, xem trước đúng như khách thấy, gửi duyệt rồi mới dùng cho chiến dịch.',
   items: [
-    ['App push', ['Tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự), <b>ảnh banner</b> (JPG/PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB), <b>nút hành động (CTA)</b> và màn mở khi bấm (deeplink).', 'Khung xem trước có hai chế độ <b>iOS</b> và <b>Android</b>, thu gọn và mở rộng, đúng như khách thấy trên máy.', 'Bản T+12: App push có thêm dạng <b>Nhiều thông điệp</b> (3–6 ảnh vuốt xem, mỗi ảnh có tiêu đề, nội dung và deeplink riêng).']],
+    ['App push', ['Tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự), <b>ảnh banner</b> (JPG/PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB), <b>nút hành động (CTA)</b> và màn mở khi bấm (deeplink).', 'Khung xem trước có hai chế độ <b>iOS</b> và <b>Android</b>, thu gọn và mở rộng, đúng như khách thấy trên máy.', 'Bản T+12: App push có thêm dạng <b>Nhiều thông điệp</b> (3–6 ảnh vuốt xem, mỗi ảnh có tiêu đề, nội dung và deeplink riêng).', '<b>Nội dung tiếng Anh</b> (không bắt buộc): chọn <b>English</b> ở mục Ngôn ngữ nội dung để nhập tiêu đề, nội dung và nút hành động tiếng Anh (dạng Nhiều thông điệp nhập thêm cho từng ảnh). Ảnh banner và deeplink dùng chung với bản tiếng Việt; đã điền thì cần đủ tiêu đề và nội dung. Khung xem trước có công tắc <b>Tiếng Việt / English</b>.']],
     ['Web', ['Popup giữa màn hình hoặc thông báo góc màn hình trên website, ví dụ hiện khi khách cuộn tới 30% bài viết; đo được lượt hiển thị và lượt bấm nút.']],
     ['Phê duyệt', ['Mẫu do người dùng nghiệp vụ tạo hoặc sửa ở trạng thái <b>Chờ duyệt</b>; Quản trị viên xem trước rồi <b>duyệt</b> hoặc <b>từ chối</b> kèm lý do.', 'Chỉ mẫu đã duyệt mới chọn được khi tạo chiến dịch. Mẫu đã duyệt bị <b>khóa, không sửa được</b>; muốn đổi nội dung thì <b>Nhân bản</b> thành mẫu mới (mã mới) và gửi duyệt, chiến dịch đang dùng mẫu cũ không bị ảnh hưởng.', 'Gửi qua chiến dịch: App push có ở giai đoạn này; SMS, Email, Popup trong App, Web và Web push mở ở bản T+12.']]
   ]
 };
-const tplPreview = (t, os, ns) => t.channel === 'SMS' ? pvSms(t) : t.channel === 'Web' ? pvWeb(t) : t.channel === 'InApp' ? pvInApp(t) : t.channel === 'Email' ? pvEmail(t) : t.channel === 'WebPush' ? pvWebPush(t) : pvPush({ title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides }, os, ns);
+/* ---------- Nội dung tiếng Anh của mẫu App push (không bắt buộc) ---------- */
+const tplHasEn = t => !!t && (!t.channel || t.channel === 'Push') && !!(String(t.titleEn || '').trim() || String(t.bodyEn || '').trim());
+const tplEnView = t => Object.assign({}, t, { title: t.titleEn || '', body: t.bodyEn || '', cta: t.ctaEn || '', slides: t.slides ? t.slides.map(x => Object.assign({}, x, { t: x.tEn || '', b: x.bEn || '' })) : t.slides, lang: 'en' });
+const tplEnDraft = d => { const S = Auth.t12() && d.fmt === 'carousel' ? d.slides || [] : []; const o = { t: String(d.titleEn || '').trim(), b: String(d.bodyEn || '').trim(), c: String(d.ctaEn || '').trim() }; o.has = !!(o.t || o.b || o.c || S.some(x => String(x.tEn || '').trim() || String(x.bEn || '').trim())); return o; };
+/* chọn nội dung hiển thị theo ngôn ngữ người xem đang chọn (VI hoặc EN); chỉ hiện nút chuyển khi mẫu có bản tiếng Anh */
+function pvLang(o, tpl, ns, pers) {
+  if (!tplHasEn(tpl)) return o;
+  if ((UI.drafts[ns] || {}).lang !== 'en') return Object.assign({}, o, { hasEn: true });
+  const v = tplEnView(tpl); return Object.assign({}, o, { title: pers ? pers(v.title) : v.title, body: pers ? pers(v.body) : v.body, cta: v.cta, slides: v.slides, hasEn: true, lang: 'en' });
+}
+const tplEnRows = t => tplHasEn(t) ? [['Tiêu đề (tiếng Anh)', esc(t.titleEn)], ['Nội dung (tiếng Anh)', esc(t.bodyEn)], ['Nút hành động (tiếng Anh)', t.ctaEn ? esc(t.ctaEn) : '<span class="muted">Không có</span>']] : [['Tiếng Anh', '<span class="muted">Chưa có bản tiếng Anh</span>']];
+const tplLangTab = d => F.field('Ngôn ngữ nội dung', F.seg('tpl', 'lang', d.lang || 'vi', [['vi', 'Tiếng Việt'], ['en', 'English · ' + (tplEnDraft(d).has ? 'đã điền' : 'chưa có')]]).replace(/data-bind/g, 'data-change="tpl.repaint" data-bind'), { help: d.lang === 'en' ? 'Bản tiếng Anh không bắt buộc. Ảnh banner và deeplink dùng chung với bản tiếng Việt; đã điền thì cần đủ tiêu đề và nội dung.' : 'Có thể thêm bản tiếng Anh cho khách dùng App tiếng Anh.' });
+const tplEnFields = (d, bad, car) => {
+  const T = String(d.titleEn || ''), B = String(d.bodyEn || '');
+  const sl = car ? `<div class="fl"><label>Nội dung tiếng Anh của từng ảnh<span class="hint">${d.slides.length} ảnh</span></label><div class="slds">${d.slides.map((x, i) => `<div class="sld"><div class="sldh"><b>Ảnh ${i + 1}</b></div><div class="sldb"><div class="sldi">${x.img ? `<img src="${x.img}" alt="">` : `<div class="tpimg0">${ic('file', 18)}<span>Chưa có ảnh</span></div>`}</div><div class="sldf">${F.field('Tiêu đề ảnh (tiếng Anh, tối đa ' + CAR_T + ' ký tự)', F.text('tpl', `slides.${i}.tEn`, x.tEn || '', { sm: true, bad: bad.has('sl' + i + 'tEn'), ph: 'e.g. 7-day free 5G trial' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Nội dung ảnh (tiếng Anh, tối đa ' + CAR_B + ' ký tự)', F.text('tpl', `slides.${i}.bEn`, x.bEn || '', { sm: true, bad: bad.has('sl' + i + 'bEn'), ph: 'Optional' }).replace('data-bind', 'data-slpv data-bind'))}</div></div></div>`).join('')}</div></div>` : '';
+  return F.field(`Tiêu đề (tiếng Anh) <span class="cnt ${T.length > PUSH_T ? 'late' : ''}" id="pv_ct">${T.length}/${PUSH_T}</span>`, F.text('tpl', 'titleEn', d.titleEn || '', { bad: bad.has('titleEn'), ph: 'e.g. 46GB of data for only 90,000 VND/month' }).replace('data-bind', 'data-pv data-bind'))
+    + F.field(`Nội dung (tiếng Anh) <span class="cnt ${B.length > PUSH_B ? 'late' : ''}" id="pv_cb">${B.length}/${PUSH_B}</span>`, `<textarea class="in ${bad.has('bodyEn') ? 'bad' : ''}" rows="3" data-pv data-bind="tpl:bodyEn" placeholder="Short text that tells the customer the benefit">${esc(B)}</textarea>`)
+    + sl + `<div class="g2">${F.field('Nút hành động (tiếng Anh)', F.text('tpl', 'ctaEn', d.ctaEn || '', { ph: 'e.g. Sign up now', bad: bad.has('ctaEn') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}<div></div></div>`;
+};
+const tplPreview = (t, os, ns) => t.channel === 'SMS' ? pvSms(t) : t.channel === 'Web' ? pvWeb(t) : t.channel === 'InApp' ? pvInApp(t) : t.channel === 'Email' ? pvEmail(t) : t.channel === 'WebPush' ? pvWebPush(t) : pvPush(ns === 'tpl' && t.lang === 'en' ? tplEnView(t) : pvLang({ title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides }, t, ns), os, ns);
 const PgTemplates = {
   nav: 'templates', help: TPL_HELP,
   render(p, q) {
     if (p.id) { const t = DB.get('templates', p.id); return t ? tplPage(t, q) : pageHead('Mẫu nội dung', '', '', '', { crumb: [['Mẫu nội dung', '/templates'], 'Không tìm thấy'] }) + panel(emptyBox('Không tìm thấy mẫu nội dung', 'doc')); }
     const t12 = Auth.t12(); const all = DB.all('templates').filter(x => t12 || x.channel === 'Push' || x.channel === 'Web'); const L = all;
     const nPend = all.filter(x => x.status === 'pending').length;
-    const detail = x => TPL_RICH.includes(x.channel) ? tplRichDetail(x) : x.channel === 'Push' ? `${esc(pvLinkText(x.link))}${x.slides ? `<div class="s">Nhiều thông điệp · ${x.slides.length} ảnh</div>` : ''}${x.cta ? `<div class="s">Nút: ${esc(x.cta)}</div>` : ''}` : x.channel === 'SMS' ? (i => `${i.seg} tin nhắn<div class="s">${fmtNum(i.n)} ký tự · ${i.uni ? 'có dấu' : 'không dấu'}</div>`)(smsInfo(x.body)) : `${esc((WEB_KINDS.find(k => k[0] === x.kind) || ['', ''])[1])}<div class="s">${esc(webTrgText(x))}</div>`;
+    const detail = x => TPL_RICH.includes(x.channel) ? tplRichDetail(x) : x.channel === 'Push' ? `${esc(pvLinkText(x.link))}${x.slides ? `<div class="s">Nhiều thông điệp · ${x.slides.length} ảnh</div>` : ''}${x.cta ? `<div class="s">Nút: ${esc(x.cta)}</div>` : ''}${tplHasEn(x) ? '<div class="s">Có bản tiếng Anh</div>' : ''}` : x.channel === 'SMS' ? (i => `${i.seg} tin nhắn<div class="s">${fmtNum(i.n)} ký tự · ${i.uni ? 'có dấu' : 'không dấu'}</div>`)(smsInfo(x.body)) : `${esc((WEB_KINDS.find(k => k[0] === x.kind) || ['', ''])[1])}<div class="s">${esc(webTrgText(x))}</div>`;
     const chTag = c => tag(tplChL(c).split(' (')[0], chOf(c).tone);
     return pageHead('Mẫu nội dung', 'Soạn nội dung theo từng kênh, xem trước như khách thấy, gửi duyệt rồi dùng khi tạo chiến dịch', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'tpl.pick' }))
       + (nPend && Auth.isAdmin() ? `<div class="mb16">${note('warn', `Có <b>${nPend}</b> mẫu nội dung chờ duyệt. Mở mẫu để xem trước và duyệt.`)}</div>` : '')
       + panel(dtable('tpls', {
-        rows: L, rowGo: x => '/templates/' + x.id, actions: x => rowActs('/templates/' + x.id + '?ch=' + x.channel, 'tpl.copy', x.id, 'mẫu nội dung'), pageSize: 12,
+        rows: L, rowGo: x => '/templates/' + x.id, actions: x => tplRowActs(x), pageSize: 12,
         search: { ph: 'Tìm theo mã, tên, nội dung', fn: (x, qq) => (x.code + ' ' + x.name + ' ' + (x.title || '') + ' ' + x.body).toLowerCase().includes(qq) },
         filters: [
           { k: 'ch', label: 'Kênh', opts: TPL_CH.filter(([k]) => t12 || k === 'Push' || k === 'Web').map(([k, l]) => [k, l]), fn: (x, v) => x.channel === v },
@@ -10299,7 +10361,7 @@ const PgTemplates = {
 /* trang chi tiết mẫu nội dung (thay cho ngăn kéo): breadcrumb, nút thao tác ở đầu trang; Sửa vẫn mở popup */
 function tplPage(t, q) {
   const U = tplUsed(t); const on = t.status === 'on'; const adm = Auth.isAdmin(); const ch = t.channel;
-  const info = ch === 'Push' ? [['Tiêu đề', esc(t.title)], ['Nội dung', esc(t.body)], t.slides ? ['Dạng thông báo', `Nhiều thông điệp · ${t.slides.length} ảnh${carList(t.slides)}`] : ['Ảnh banner', t.img ? 'Có · tỉ lệ 2:1' : '<span class="muted">Không có</span>'], ['Nút hành động (CTA)', t.cta ? esc(t.cta) : '<span class="muted">Không có</span>'], ['Deep link', `<span class="kbd">${esc(pushLink(t.link))}</span>`]]
+  const info = ch === 'Push' ? [['Tiêu đề', esc(t.title)], ['Nội dung', esc(t.body)], ...tplEnRows(t), t.slides ? ['Dạng thông báo', `Nhiều thông điệp · ${t.slides.length} ảnh${carList(t.slides)}`] : ['Ảnh banner', t.img ? 'Có · tỉ lệ 2:1' : '<span class="muted">Không có</span>'], ['Nút hành động (CTA)', t.cta ? esc(t.cta) : '<span class="muted">Không có</span>'], ['Deep link', `<span class="kbd">${esc(pushLink(t.link))}</span>`]]
     : ch === 'SMS' ? [['Brandname', esc(t.brand || 'MobiFone')], ['Nội dung', esc(t.body)], ['Độ dài', esc(smsInfo(t.body).txt)]]
       : TPL_RICH.includes(ch) ? tplRichInfo(t, ch) : [['Kiểu hiển thị', esc((WEB_KINDS.find(k => k[0] === t.kind) || ['', ''])[1])], ['Tiêu đề', esc(t.title)], ['Nội dung', esc(t.body)], ['Nút hành động', esc(t.cta || '—')], ['URL đích', `<span class="kbd">${esc(t.url || '—')}</span>`], ['Điều kiện hiện', esc(webTrgText(t))], ['Trang áp dụng', t.page ? `Đường dẫn chứa “${esc(t.page)}”` : 'Mọi trang'], ['Kết quả 30 ngày', t.stats ? `${fmtNum(t.stats.view)} lượt hiển thị · ${fmtNum(t.stats.click)} lượt bấm (${Math.round(t.stats.click / Math.max(1, t.stats.view) * 1000) / 10}%)` : '—']];
   const banner = t.status === 'pending' ? note('warn', `<b>Chờ Quản trị viên duyệt</b> · ${esc(t.updatedBy || t.createdBy)} gửi lúc ${fmtDT(t.updatedAt)}. Mẫu chưa dùng được cho chiến dịch.`) : t.status === 'rejected' && t.reject ? note('err', `<b>Bị từ chối duyệt</b> · ${esc(t.reject.by)} lúc ${fmtDT(t.reject.at)}: ${esc(t.reject.reason)}`) : '';
@@ -10314,8 +10376,8 @@ function tplPage(t, q) {
 function openTpl(t, ch, cp) {
   const ed = !!t && !cp;
   ch = t ? t.channel : ch || 'Push';
-  UI.drafts.tpl = t ? { _id: t.id, channel: ch, code: t.code, name: t.name, title: t.title || '', body: t.body, screen: 'custom', param: t.link ? pushLink(t.link) : '', img: t.img || '', cta: t.cta || '', brand: t.brand || 'MobiFone', kind: t.kind || 'popup', url: t.url || '', trg: t.trg || 'scroll', trgV: String(t.trgV || 30), page: t.page || '', os: 'ios', lk: '', sub: t.sub || '', sender: t.sender || 'MobiFone', where: t.where || 'home', fmt: t.slides ? 'carousel' : 'std', slides: t.slides ? clone(t.slides) : [] }
-    : { _id: null, channel: ch, code: '', name: '', title: '', body: '', screen: 'custom', param: '', img: '', cta: '', brand: 'MobiFone', kind: 'popup', url: '', trg: 'scroll', trgV: '30', page: '', os: 'ios', lk: '', sub: '', sender: 'MobiFone', where: 'home', fmt: 'std', slides: [] };
+  UI.drafts.tpl = t ? { _id: t.id, channel: ch, lang: 'vi', titleEn: t.titleEn || '', bodyEn: t.bodyEn || '', ctaEn: t.ctaEn || '', code: t.code, name: t.name, title: t.title || '', body: t.body, screen: 'custom', param: t.link ? pushLink(t.link) : '', img: t.img || '', cta: t.cta || '', brand: t.brand || 'MobiFone', kind: t.kind || 'popup', url: t.url || '', trg: t.trg || 'scroll', trgV: String(t.trgV || 30), page: t.page || '', os: 'ios', lk: '', sub: t.sub || '', sender: t.sender || 'MobiFone', where: t.where || 'home', fmt: t.slides ? 'carousel' : 'std', slides: t.slides ? clone(t.slides) : [] }
+    : { _id: null, channel: ch, lang: 'vi', titleEn: '', bodyEn: '', ctaEn: '', code: '', name: '', title: '', body: '', screen: 'custom', param: '', img: '', cta: '', brand: 'MobiFone', kind: 'popup', url: '', trg: 'scroll', trgV: '30', page: '', os: 'ios', lk: '', sub: '', sender: 'MobiFone', where: 'home', fmt: 'std', slides: [] };
   if (cp) { const all = DB.all('templates'); Object.assign(UI.drafts.tpl, { _id: null, code: dupCode(t.code, all.map(x => x.code)), name: dupName(t.name, all.map(x => x.name)) }); }
   UI.errs.tpl = null;
   Modal.open({ size: 'lg', sticky: true, render: () => {
@@ -10325,9 +10387,9 @@ function openTpl(t, ch, cp) {
     const fmtF = C === 'Push' && Auth.t12() ? F.field('Dạng thông báo', F.seg('tpl', 'fmt', d.fmt, [['std', 'Tiêu chuẩn (1 ảnh)'], ['carousel', 'Nhiều thông điệp (3–6 ảnh)']]).replace(/data-bind/g, 'data-change="tpl.fmtc" data-bind'), { req: true, help: car ? 'Một thông báo kèm 3–6 ảnh khách vuốt xem; mỗi ảnh có tiêu đề, nội dung và deeplink riêng.' : '' }) : '';
     const slF = car ? `<div class="fl"><label><span class="req">*</span>Các ảnh trong thông báo<span class="hint">${d.slides.length}/${CAR_MAX} ảnh · tối thiểu ${CAR_MIN}</span></label><div class="slds">${d.slides.map((x, i) => `<div class="sld"><div class="sldh"><b>Ảnh ${i + 1}</b>${d.slides.length > CAR_MIN ? `<a data-act="tpl.sldel" data-i="${i}">Xóa ảnh</a>` : ''}</div><div class="sldb"><div class="sldi">${x.img ? `<img src="${x.img}" alt="">` : `<div class="tpimg0 ${bad.has('sl' + i + 'img') ? 'bad' : ''}">${ic('file', 18)}<span>Chưa có ảnh</span></div>`}<div class="sldbtn"><label class="btn sm">${ic('upload', 14)}<span>Tải ảnh</span><input type="file" accept="image/png,image/jpeg" data-slimg="${i}" style="display:none"></label><select class="in sm" data-change="tpl.slart" data-i="${i}" style="width:auto"><option value="">Ảnh mẫu…</option>${CAR_ART.map(a => `<option value="${a[0]}">${esc(a[1])}</option>`).join('')}</select></div></div><div class="sldf">${F.field('Tiêu đề ảnh (tối đa ' + CAR_T + ' ký tự)', F.text('tpl', `slides.${i}.t`, x.t, { sm: true, bad: bad.has('sl' + i + 't'), ph: 'Ví dụ: Gói 5G dùng thử 7 ngày' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Nội dung ảnh (tối đa ' + CAR_B + ' ký tự)', F.text('tpl', `slides.${i}.b`, x.b, { sm: true, bad: bad.has('sl' + i + 'b'), ph: 'Không bắt buộc' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Deeplink của ảnh', F.text('tpl', `slides.${i}.link`, x.link, { sm: true, mono: true, bad: bad.has('sl' + i + 'l'), ph: 'mymobifone://package/5G7' }))}</div></div></div>`).join('')}</div>${d.slides.length < CAR_MAX ? btn('Thêm ảnh', { sm: true, icon: 'plus', act: 'tpl.sladd' }) : ''}<div class="help">Ảnh JPG hoặc PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB; có thể chọn ảnh mẫu để xem thử nhanh.</div></div>` : '';
     let fields = '';
-    if (C === 'Push') fields = fmtF + F.field(`Tiêu đề <span class="cnt ${d.title.length > PUSH_T ? 'late' : ''}" id="pv_ct">${d.title.length}/${PUSH_T}</span>`, F.text('tpl', 'title', d.title, { bad: bad.has('title'), ph: 'Ví dụ: Data 46GB chỉ 90.000 đ/tháng' }).replace('data-bind', 'data-pv data-bind'), { req: true })
+    if (C === 'Push') fields = tplLangTab(d) + (d.lang === 'en' ? tplEnFields(d, bad, car) : fmtF + F.field(`Tiêu đề <span class="cnt ${d.title.length > PUSH_T ? 'late' : ''}" id="pv_ct">${d.title.length}/${PUSH_T}</span>`, F.text('tpl', 'title', d.title, { bad: bad.has('title'), ph: 'Ví dụ: Data 46GB chỉ 90.000 đ/tháng' }).replace('data-bind', 'data-pv data-bind'), { req: true })
       + F.field(`Nội dung <span class="cnt ${d.body.length > PUSH_B ? 'late' : ''}" id="pv_cb">${d.body.length}/${PUSH_B}</span>`, `<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="3" data-pv data-bind="tpl:body" placeholder="Nội dung ngắn gọn, nêu lợi ích cho khách">${esc(d.body)}</textarea>`, { req: true })
-      + (car ? slF : imgF) + `<div class="g2">${F.field('Nút hành động (CTA)', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Đăng ký ngay', bad: bad.has('cta') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}${F.field('Deeplink · màn mở khi bấm', F.text('tpl', 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true })}</div>`;
+      + (car ? slF : imgF) + `<div class="g2">${F.field('Nút hành động (CTA)', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Đăng ký ngay', bad: bad.has('cta') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}${F.field('Deeplink · màn mở khi bấm', F.text('tpl', 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true })}</div>`);
     else if (C === 'SMS') fields = `<div class="g2">${F.field('Brandname', F.select('tpl', 'brand', d.brand, ['MobiFone', 'MobiFone KM', 'MyMobiFone']), { req: true })}<div></div></div>`
       + F.field('Nội dung tin nhắn', `<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="5" data-pv data-bind="tpl:body" placeholder="Ví dụ: MobiFone tang ban goi MAX90...">${esc(d.body)}</textarea>`, { req: true, help: 'Có dấu: 70 ký tự/tin; không dấu: 160 ký tự/tin; tối đa 3 tin.' })
       + `<div class="row" style="gap:8px">${F.select('tpl', 'lk', d.lk, DB.all('links').filter(l => lkState(l) === 'on').map(l => [l.id, lkShort(l).replace('https://', '') + ' · ' + l.name]), { ph: 'Chọn liên kết rút gọn', style: 'max-width:360px' })}${btn('Chèn liên kết', { sm: true, icon: 'link', act: 'tpl.lk' })}</div>`;
@@ -10401,13 +10463,22 @@ act('tpl.save', () => {
   if (code && DB.all('templates').some(x => x.code === code)) return E('MN-03', ['code'], { 'mã': code });
   if (C === 'Push') { if (d.title.length > PUSH_T || d.body.length > PUSH_B) return E('AP-04', [d.title.length > PUSH_T ? 'title' : 'body'], { x: PUSH_T, y: PUSH_B }); if (pushLinkErr(d)) return E('AP-17', ['param'], { 'chi tiết': pushLinkErr(d) }); if (d.cta.length > 20) return E('AP-04', ['cta'], { x: PUSH_T, y: PUSH_B }); }
   if (C === 'Push' && Auth.t12() && d.fmt === 'carousel') { const S = d.slides; if (S.length < CAR_MIN || S.length > CAR_MAX) return E('MN-12', [], { x: CAR_MIN, y: CAR_MAX }); for (let i = 0; i < S.length; i++) { const x = S[i]; if (!x.img) return E('MN-13', ['sl' + i + 'img'], { 'số': i + 1, 'trường': 'ảnh' }); if (!String(x.t || '').trim()) return E('MN-13', ['sl' + i + 't'], { 'số': i + 1, 'trường': 'tiêu đề' }); if (!String(x.link || '').trim()) return E('MN-13', ['sl' + i + 'l'], { 'số': i + 1, 'trường': 'deeplink' }); if (x.t.length > CAR_T || (x.b || '').length > CAR_B) return E('MN-14', ['sl' + i + (x.t.length > CAR_T ? 't' : 'b')], { 'số': i + 1, x: CAR_T, y: CAR_B }); const le = pushLinkErr({ screen: 'custom', param: x.link }); if (le) return E('AP-17', ['sl' + i + 'l'], { 'chi tiết': le }); } }
+  if (C === 'Push') {
+    const en = tplEnDraft(d); const EE = (code, ff, pp) => { d.lang = 'en'; return E(code, ff, pp); };
+    if (en.has) {
+      if (!en.t || !en.b) return EE('MN-15', [!en.t ? 'titleEn' : 'bodyEn']);
+      if (en.t.length > PUSH_T || en.b.length > PUSH_B) return EE('AP-04', [en.t.length > PUSH_T ? 'titleEn' : 'bodyEn'], { x: PUSH_T, y: PUSH_B });
+      if (en.c.length > 20) return EE('MN-11', ['ctaEn']);
+      if (Auth.t12() && d.fmt === 'carousel') for (let i = 0; i < d.slides.length; i++) { const x = d.slides[i]; const te = String(x.tEn || '').trim(), be = String(x.bEn || '').trim(); if (!te) return EE('MN-13', ['sl' + i + 'tEn'], { 'số': i + 1, 'trường': 'tiêu đề tiếng Anh' }); if (te.length > CAR_T || be.length > CAR_B) return EE('MN-14', ['sl' + i + (te.length > CAR_T ? 'tEn' : 'bEn')], { 'số': i + 1, x: CAR_T, y: CAR_B }); }
+    }
+  }
   if (C === 'SMS' && smsInfo(d.body).seg > 3) return E('MN-06', ['body'], { n: smsInfo(d.body).seg });
   if (TPL_RICH.includes(C)) { const L = chLim(C); if (d.title.length > L.t || d.body.length > L.b) return E('MN-10', [d.title.length > L.t ? 'title' : 'body'], { 'kênh': tplChL(C), x: L.t, y: L.b }); if (d.cta.length > 20) return E('MN-11', ['cta']); if (C === 'InApp' && pushLinkErr(d)) return E('AP-17', ['param'], { 'chi tiết': pushLinkErr(d) }); if (C !== 'InApp' && d.url.trim() && !/^https:\/\/[^\s.]+\.[^\s]+$/.test(d.url.trim())) return E('MN-05', ['url']); }
   if (C === 'Web') { if (!/^https:\/\/[^\s.]+\.[^\s]+$/.test(d.url.trim())) return E('MN-05', ['url']); if (d.trg !== 'exit' && !(+d.trgV >= 1)) return E('MN-01', ['trgV'], { 'tên trường': 'Điều kiện hiện' }); }
   const now = nowISO(); let t = d._id ? DB.get('templates', d._id) : null; const adm = Auth.isAdmin();
   if (t && tplLocked(t)) { Modal.close(); UI.drafts.tpl = null; toast('Mẫu nội dung đã duyệt nên không sửa được. Hãy nhân bản thành mẫu mới.', 'err'); return; }
   if (!t) { t = { id: uid('tp'), code, channel: C, status: 'pending', ver: 0, createdAt: now, createdBy: Auth.name(), hist: [] }; DB.add('templates', t); }
-  Object.assign(t, { name: d.name.trim(), title: C === 'SMS' ? '' : d.title.trim(), body: d.body.trim(), link: C === 'Push' || C === 'InApp' ? { screen: 'custom', param: String(d.param || '').trim() } : null, img: C === 'SMS' ? '' : d.img, cta: C === 'SMS' ? '' : d.cta.trim(), brand: C === 'SMS' ? d.brand : undefined, kind: C === 'Web' || C === 'InApp' ? d.kind : undefined, url: C === 'Web' || C === 'Email' || C === 'WebPush' ? d.url.trim() : undefined, sub: C === 'Email' ? d.sub.trim() : undefined, sender: C === 'Email' ? d.sender : undefined, where: C === 'InApp' ? d.where : undefined, trg: C === 'Web' ? d.trg : undefined, trgV: C === 'Web' ? +d.trgV || 0 : undefined, page: C === 'Web' ? d.page.trim() : undefined, updatedAt: now, updatedBy: Auth.name() }); if (C === 'Push') { if (Auth.t12() && d.fmt === 'carousel') { t.fmt = 'carousel'; t.slides = d.slides.map(x => ({ t: x.t.trim(), b: (x.b || '').trim(), img: x.img, link: String(x.link || '').trim() })); t.img = t.slides[0].img; } else { delete t.fmt; delete t.slides; } } t.ver++;
+  Object.assign(t, { name: d.name.trim(), title: C === 'SMS' ? '' : d.title.trim(), body: d.body.trim(), link: C === 'Push' || C === 'InApp' ? { screen: 'custom', param: String(d.param || '').trim() } : null, img: C === 'SMS' ? '' : d.img, cta: C === 'SMS' ? '' : d.cta.trim(), brand: C === 'SMS' ? d.brand : undefined, kind: C === 'Web' || C === 'InApp' ? d.kind : undefined, url: C === 'Web' || C === 'Email' || C === 'WebPush' ? d.url.trim() : undefined, sub: C === 'Email' ? d.sub.trim() : undefined, sender: C === 'Email' ? d.sender : undefined, where: C === 'InApp' ? d.where : undefined, trg: C === 'Web' ? d.trg : undefined, trgV: C === 'Web' ? +d.trgV || 0 : undefined, page: C === 'Web' ? d.page.trim() : undefined, updatedAt: now, updatedBy: Auth.name() }); if (C === 'Push') { if (Auth.t12() && d.fmt === 'carousel') { t.fmt = 'carousel'; const enS = tplEnDraft(d).has; t.slides = d.slides.map(x => Object.assign({ t: x.t.trim(), b: (x.b || '').trim(), img: x.img, link: String(x.link || '').trim() }, enS ? { tEn: String(x.tEn || '').trim(), bEn: String(x.bEn || '').trim() } : {})); t.img = t.slides[0].img; } else { delete t.fmt; delete t.slides; } const en = tplEnDraft(d); if (en.has) Object.assign(t, { titleEn: en.t, bodyEn: en.b, ctaEn: en.c }); else { delete t.titleEn; delete t.bodyEn; delete t.ctaEn; } } t.ver++;
   if (adm) { t.status = 'on'; t.approval = { by: Auth.name(), at: now }; t.reject = null; t.hist.unshift({ at: now, by: Auth.name(), what: (t.ver === 1 ? 'Tạo mẫu' : `Sửa mẫu (v${t.ver})`) + ' và duyệt (Quản trị viên)' }); }
   else { t.status = 'pending'; t.approval = null; t.hist.unshift({ at: now, by: Auth.name(), what: (t.ver === 1 ? 'Tạo mẫu' : `Sửa mẫu (v${t.ver})`) + ' · gửi duyệt' }); Notif.push('MN-07', 'Mẫu nội dung chờ duyệt', `${Auth.name()} gửi duyệt mẫu “${t.name}” (${t.code}).`, '/templates/' + t.id + '?ch=' + C); }
   Audit.log(t.ver === 1 ? 'Tạo mẫu nội dung' : 'Sửa mẫu nội dung', t.code, t.name);
@@ -10423,6 +10494,7 @@ const SeedTpl = {
       mk('TPL_PUSH_HOI_VIEN', 'Push ưu đãi hội viên', 'Loyalty', 'Quà tặng riêng cho hội viên', 'Đổi điểm nhận voucher data 5GB trong tuần này. Bấm để xem ưu đãi.', { screen: 'loyalty', param: '' }, 60 * 24 * 8, by0, { img: tplBanner('Hội viên', 'Đổi điểm nhận voucher 5GB', '#c08a12', '#e8b923'), cta: 'Xem ưu đãi' }),
       mk('TPL_PUSH_SO_DU', 'Push nhắc kiểm tra data', 'Chăm sóc khách hàng', 'Kiểm tra data còn lại', 'Xem nhanh số dư, data còn lại và ngày hết hạn gói ngay trên App.', { screen: 'balance', param: '' }, 60 * 24 * 6)
     ];
+    { const EN = { TPL_PUSH_GOI_DATA: ['46GB of data for only 90,000 VND/month', 'Sign up for MAX90 in the app and use it freely for 30 days. Tap for details.', 'Sign up now'], TPL_PUSH_NAP_TIEN: ['Top up fast in the app', 'Running low? Top up in the My MobiFone app in just a few steps.', 'Top up now'], TPL_PUSH_HOI_VIEN: ['A gift just for members', 'Redeem points for a 5GB data voucher this week. Tap to see the offer.', 'View offers'] }; d.templates.forEach(t => { const e = EN[t.code]; if (e) Object.assign(t, { titleEn: e[0], bodyEn: e[1], ctaEn: t.cta ? e[2] : '' }); }); }
     const off = mk('TPL_PUSH_TRUNG_THU', 'Push mini game Trung thu', 'Loyalty', 'Rước đèn nhận quà Trung thu', 'Chơi mini game trên App nhận quà data. Chương trình đã kết thúc.', { screen: 'offer', param: '' }, 60 * 24 * 50);
     off.status = 'off'; off.hist.unshift({ at: minsAgo(60 * 24 * 30), by: by0, what: 'Ngừng dùng mẫu' }); d.templates.push(off);
     const pd = mk('TPL_PUSH_ROAMING', 'Push roaming cuối năm', 'Roaming', 'Đi nước ngoài dịp Tết? Mang theo data MobiFone', 'Gói roaming 7 ngày tại 50 quốc gia chỉ từ 199.000 đ, đăng ký ngay trên App trước khi bay.', { screen: 'custom', param: 'mymobifone://package/RM7' }, 90, by0, { img: tplBanner('Roaming', '7 ngày · 50 quốc gia', '#0e8a7d', '#2a6ddb'), cta: 'Xem gói' });
@@ -10474,11 +10546,12 @@ const PgLinks = {
   nav: 'campaigns', help: LK_HELP,
   render(p, q) {
     const L = DB.all('links'); const l = p.id ? DB.get('links', p.id) : null;
+    if (l) return lkDrawer(l, q);
     const camps = [...new Set(L.map(x => (x.utm || {}).campaign).filter(Boolean))];
     return pageHead('Chiến dịch', 'Liên kết rút gọn trên tên miền MobiFone, mã QR cho ấn phẩm, điểm bán và số lượt nhấp, lượt quét', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'lk.new' }))
       + secTabs(CMP_SEC(), 'links')
       + panel(dtable('links', {
-        rows: L, rowGo: x => '/links/' + x.id, pageSize: 12,
+        rows: L, rowGo: x => '/links/' + x.id, actions: x => rowIcons('/links/' + x.id, btn('Sửa', { icon: 'edit', act: 'lk.edit', data: { id: x.id } }) + btn(x.on ? 'Tắt liên kết' : 'Bật liên kết', { kind: x.on ? 'danger' : 'pri', icon: x.on ? 'pause' : 'play', act: 'lk.toggle', data: { id: x.id } }), 'liên kết'), pageSize: 12,
         search: { ph: 'Tìm theo tên, đường dẫn, URL đích', fn: (x, qq) => (x.name + ' ' + x.slug + ' ' + x.target).toLowerCase().includes(qq) },
         filters: [
           { k: 'kind', label: 'Loại đích', opts: LK_KINDS, fn: (x, v) => x.kind === v },
@@ -10511,6 +10584,7 @@ function lkReport(l) {
     + `<div class="g2">${sec('Nguồn truy cập', bars(grp('src')))}${sec('Thiết bị', bars(grp('dev')))}</div>`;
 }
 
+function lkActs(l) { return btn('Mở thử liên kết', { icon: 'globe', act: 'lk.try', data: { id: l.id } }) + btn('Sửa', { icon: 'edit', act: 'lk.edit', data: { id: l.id } }); }
 function lkDrawer(l, q) {
   const tab = q.dt || 'rep'; const base = '/links/' + l.id;
   const d = UI.drafts.lkqr && UI.drafts.lkqr._id === l.id ? UI.drafts.lkqr : (UI.drafts.lkqr = { _id: l.id, px: '512', fg: '#0d2b6b', fmt: 'PNG' });
@@ -10531,7 +10605,7 @@ function lkDrawer(l, q) {
     icon: 'link', iconCls: 'blue', title: esc(l.name), sub: `<span class="mono">${esc(lkShort(l))}</span>`, tags: lkSt(l) + tag(l.kind) + (l.qr.dynamic ? tag('QR động', 'blue') : tag('QR tĩnh')), closeTo: '/links', base, tab, w: 800,
     tabs: [['rep', 'Lượt truy cập'], ['qr', 'Mã QR'], ['cfg', 'Cấu hình & lịch sử', l.hist.length]], body,
     footLeft: `<span class="row small" style="gap:8px">${F.sw('lk_' + l.id, 'on', l.on).replace('data-bind', `data-change="lk.toggle" data-id="${l.id}" data-x`)} ${l.on ? 'Đang bật' : 'Đã tắt'}</span>`,
-    foot: btn('Mở thử liên kết', { icon: 'globe', act: 'lk.try', data: { id: l.id } }) + btn('Sửa', { icon: 'edit', act: 'lk.edit', data: { id: l.id } }) + (s === 'off' ? '' : '')
+    foot: lkActs(l)
   });
 }
 
@@ -11606,7 +11680,130 @@ function tplLocked(t) { return !!t && (t.status === 'on' || t.status === 'off');
 const LOCK_TXT = { cmp: 'Chiến dịch', j: 'Hành trình', tpl: 'Mẫu nội dung' };
 function lockTag(k) { return `<span class="tag lkt" title="${LOCK_TXT[k]} đã duyệt nên không sửa được. Cần thay đổi thì nhân bản thành bản mới rồi gửi duyệt lại.">${ic('lock', 12)}Đã duyệt · khóa sửa</span>`; }
 function lockNote(k, extra) { return note('info', `<div class="lkn">${ic('lock', 15)}<div><b>${LOCK_TXT[k]} đã duyệt nên không sửa được.</b> Cần thay đổi thì bấm <b>Nhân bản</b> để tạo bản mới, chỉnh rồi gửi duyệt lại.${extra ? ' ' + extra : ''}</div></div>`); }
-function rowActs(go, copyAct, id, what) { return `<div class="racts"><button type="button" class="ract" data-go="${esc(go)}" title="Xem chi tiết" aria-label="Xem chi tiết ${esc(what)}">${ic('eye', 16)}</button><button type="button" class="ract" data-act="${copyAct}" data-id="${esc(id)}" title="Nhân bản ${esc(what)}" aria-label="Nhân bản ${esc(what)}">${ic('copy', 16)}</button></div>`; }
+/* ===== Dừng và yêu cầu dừng chiến dịch, hành trình =====
+   Nội dung đã duyệt không tự dừng được: người dùng nghiệp vụ gửi yêu cầu kèm lý do, Quản trị viên dừng theo yêu cầu hoặc từ chối.
+   Quản trị viên được dừng trực tiếp và là người duy nhất cho chạy lại. */
+const STOP_KIND = {
+  cmp: { coll: 'campaigns', what: 'chiến dịch', What: 'Chiến dịch', ap: 'AP-27', ht: 'HT-06', link: id => '/campaigns/' + id },
+  j: { coll: 'journeys', what: 'hành trình', What: 'Hành trình', ap: 'AP-28', ht: 'HT-07', link: id => '/journeys/' + id }
+};
+const stopable = (k, p) => !!p && (k === 'cmp' ? ['scheduled', 'running'].includes(p.status) : p.status === 'live');
+function stopBtns(k, p) {
+  const adm = Auth.isAdmin(); const data = { id: p.id }; const K = STOP_KIND[k]; let h = '';
+  if (stopable(k, p)) {
+    const sch = k === 'cmp' && p.status === 'scheduled';
+    if (adm) {
+      if (p.stopReq) h += btn('Từ chối yêu cầu dừng', { icon: 'close', act: k + '.stopRej', data });
+      h += btn(p.stopReq ? 'Dừng theo yêu cầu' : sch ? 'Hủy lịch gửi' : 'Dừng ' + K.what, { kind: 'danger', icon: sch ? 'stop' : 'pause', act: k + '.stop', data });
+    } else if (p.stopReq) h += btn('Rút yêu cầu dừng', { icon: 'undo', act: k + '.stopReqWd', data });
+    else h += btn('Gửi yêu cầu dừng', { kind: 'danger', icon: sch ? 'stop' : 'pause', act: k + '.stopReq', data });
+  } else if (p.status === 'paused' && adm) h += btn('Tiếp tục chạy', { kind: 'pri', icon: 'play', act: k + '.resume', data });
+  return h;
+}
+const stopTag = p => p.stopReq ? tag('Có yêu cầu dừng', 'warn') : '';
+function stopBanner(k, p) {
+  const K = STOP_KIND[k]; const adm = Auth.isAdmin();
+  if (p.stopReq && stopable(k, p)) {
+    const r = p.stopReq;
+    return note('warn', `<b>Có yêu cầu dừng ${K.what}</b> · ${esc(r.by)} lúc ${fmtDT(r.at)}: ${esc(r.reason)}<div class="small mt8">${adm ? `Bấm <b>Dừng theo yêu cầu</b> để dừng, hoặc <b>Từ chối yêu cầu dừng</b> kèm lý do. ${K.What} vẫn chạy bình thường cho tới khi được xử lý.` : `Đang chờ Quản trị viên xử lý. ${K.What} vẫn chạy bình thường cho tới lúc đó; bấm <b>Rút yêu cầu dừng</b> nếu không cần nữa.`}</div>`);
+  }
+  if (p.stopInfo && (p.status === 'paused' || p.status === 'cancel')) {
+    const i = p.stopInfo;
+    return note('info', `<b>${i.kind === 'cancel' ? 'Đã hủy lịch gửi' : 'Đã dừng ' + K.what}</b> · ${esc(i.by)} lúc ${fmtDT(i.at)}${i.req ? ` theo yêu cầu của ${esc(i.req)}` : ''}${i.reason ? ': ' + esc(i.reason) : ''}${p.status === 'paused' ? '<div class="small mt8">Chỉ Quản trị viên mới cho chạy lại được.</div>' : ''}`);
+  }
+  return '';
+}
+function cmpRowActs(p) {
+  const adm = Auth.isAdmin(); const data = { id: p.id }; let h = '';
+  if (p.status === 'draft' || p.status === 'rejected') h += btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id });
+  h += btn('Nhân bản chiến dịch', { icon: 'copy', act: 'cmp.copy', data });
+  if (p.status === 'draft' || p.status === 'rejected') h += btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data });
+  if (p.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data }) + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data });
+  return rowIcons('/campaigns/' + p.id, h + stopBtns('cmp', p), 'chiến dịch');
+}
+function jRowActs(j) {
+  const adm = Auth.isAdmin(); const data = { id: j.id }; let h = '';
+  const open = ['draft', 'rejected', 'dryrun'].includes(j.status);
+  if (open) h += btn('Sửa sơ đồ', { icon: 'edit', act: 'j.edit', data });
+  h += btn('Nhân bản hành trình', { icon: 'copy', act: 'j.dup', data });
+  if (open) h += btn('Kích hoạt', { kind: 'pri', icon: 'play', act: 'j.launch', data });
+  if (j.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'j.reject', data }) + btn('Duyệt và kích hoạt', { kind: 'pri', icon: 'tick', act: 'j.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'j.withdraw', data });
+  return rowIcons('/journeys/' + j.id, h + stopBtns('j', j), 'hành trình');
+}
+function tplRowActs(t) {
+  const adm = Auth.isAdmin(); const data = { id: t.id }; let h = '';
+  if (!tplLocked(t)) h += btn('Sửa', { icon: 'edit', act: 'tpl.edit', data });
+  h += btn('Nhân bản mẫu nội dung', { icon: 'copy', act: 'tpl.copy', data });
+  if (t.status === 'pending' && adm) h += btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data }) + btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data });
+  else if (t.status === 'on' || t.status === 'off') h += btn(t.status === 'on' ? 'Ngừng dùng' : 'Dùng lại', { kind: t.status === 'on' ? 'danger' : 'pri', icon: t.status === 'on' ? 'pause' : 'play', act: 'tpl.toggle', data });
+  return rowIcons('/templates/' + t.id + '?ch=' + t.channel, h, 'mẫu nội dung');
+}
+['cmp', 'j'].forEach(k => {
+  const K = STOP_KIND[k]; const get = id => DB.get(K.coll, id);
+  const reasonBox = (ph, req) => (UI.errs.stp ? note('err', esc(UI.errs.stp)) : '') + F.field(req ? 'Lý do' : 'Ghi chú khi dừng', F.area('stp', 'reason', UI.drafts.stp.reason, { rows: 3, ph }), { req: !!req });
+  /* Quản trị viên: dừng trực tiếp hoặc dừng theo yêu cầu */
+  act(k + '.stop', el => {
+    const p = get(el.dataset.id); if (!Auth.isAdmin() || !stopable(k, p)) return;
+    UI.drafts.stp = { reason: '' }; UI.errs.stp = null; const sch = k === 'cmp' && p.status === 'scheduled'; const rq = p.stopReq;
+    const eff = sch ? `Lịch gửi ${p.sendAt ? 'lúc ' + fmtDT(p.sendAt) + ' ' : ''}bị hủy, chiến dịch chuyển sang <b>Đã hủy</b> và không gửi tin nào. Không hoàn tác được; cần gửi lại thì nhân bản.` : k === 'cmp' ? 'Chiến dịch chuyển sang <b>Tạm dừng</b>: các lần chạy sau và khách phát sinh sự kiện sẽ không nhận tin. Quản trị viên có thể cho chạy lại.' : 'Hành trình chuyển sang <b>Tạm dừng</b>: khách mới không vào thêm; khách đang ở bước chờ giữ nguyên vị trí và đi tiếp khi chạy lại.';
+    Modal.open({ size: 'xs', sticky: true, render: () => ({ title: sch ? 'Hủy lịch gửi' : 'Dừng ' + K.what, icon: sch ? 'stop' : 'pause', body: note('warn', `<b>${esc(p.name)}</b><div class="small mt8">${eff}</div>`) + (rq ? note('info', `<b>Yêu cầu của ${esc(rq.by)}</b> lúc ${fmtDT(rq.at)}: ${esc(rq.reason)}`) : '') + reasonBox(rq ? 'Ghi chú gửi lại cho người yêu cầu (không bắt buộc)' : 'Ghi chú vào lịch sử (không bắt buộc)', false), foot: btn('Đóng', { act: 'modal.close' }) + btn(sch ? 'Hủy lịch' : 'Dừng', { kind: 'danger solid', act: k + '.stopOk', data: { id: p.id } }) }) });
+  });
+  act(k + '.stopOk', el => {
+    const p = get(el.dataset.id); if (!Auth.isAdmin() || !stopable(k, p)) { Modal.close(); return; }
+    const r = ((UI.drafts.stp || {}).reason || '').trim(); const now = nowISO(); const rq = p.stopReq; const sch = k === 'cmp' && p.status === 'scheduled';
+    p.status = sch ? 'cancel' : 'paused'; p.stopInfo = { by: Auth.name(), at: now, reason: r, req: rq ? rq.by : '', kind: sch ? 'cancel' : 'pause' }; p.stopReq = null;
+    const what = sch ? 'Hủy lịch gửi' : k === 'cmp' ? 'Dừng chiến dịch' : 'Dừng hành trình · khách đang ở bước chờ được giữ nguyên vị trí';
+    p.hist.unshift({ at: now, by: Auth.name(), what: what + (rq ? ` theo yêu cầu của ${rq.by}` : '') + (r ? ' · ' + r : '') });
+    Audit.log(sch ? 'Hủy lịch gửi chiến dịch' : 'Dừng ' + K.what, p.code, r);
+    if (rq) Notif.toUser(rq.uid, K.ht, `Yêu cầu dừng ${K.what} đã được thực hiện`, `“${p.name}” đã ${sch ? 'hủy lịch' : 'dừng'} bởi ${Auth.name()}${r ? ': ' + r : ''}.`, K.link(p.id));
+    DB.save(); Modal.close(); toast(sch ? 'Đã hủy lịch gửi' : 'Đã dừng ' + K.what); App.render();
+  });
+  /* Người dùng nghiệp vụ: gửi và rút yêu cầu dừng */
+  act(k + '.stopReq', el => {
+    const p = get(el.dataset.id); if (Auth.isAdmin() || !stopable(k, p) || p.stopReq) return;
+    UI.drafts.stp = { reason: '' }; UI.errs.stp = null;
+    Modal.open({ size: 'xs', sticky: true, render: () => ({ title: `Gửi yêu cầu dừng ${K.what}`, icon: 'stop', body: note('info', `${K.What} đã duyệt nên bạn không tự dừng được. Quản trị viên nhận yêu cầu, xem lý do rồi dừng hoặc từ chối. ${K.What} vẫn chạy bình thường cho tới khi được xử lý.`) + reasonBox('Ví dụ: sai ưu đãi trong nội dung, cần dừng ngay', true), foot: btn('Đóng', { act: 'modal.close' }) + btn('Gửi yêu cầu', { kind: 'pri', icon: 'send', act: k + '.stopReqOk', data: { id: p.id } }) }) });
+  });
+  act(k + '.stopReqOk', el => {
+    const p = get(el.dataset.id); if (Auth.isAdmin() || !stopable(k, p) || p.stopReq) { Modal.close(); return; }
+    const r = ((UI.drafts.stp || {}).reason || '').trim(); if (!r) { UI.errs.stp = 'Vui lòng nhập lý do cần dừng.'; Modal.paint(); return; }
+    const now = nowISO(); p.stopReq = { by: Auth.name(), uid: Auth.user.id, at: now, reason: r };
+    p.hist.unshift({ at: now, by: Auth.name(), what: 'Gửi yêu cầu dừng · ' + r }); Audit.log(`Yêu cầu dừng ${K.what}`, p.code, r);
+    Notif.push(K.ap, `Yêu cầu dừng ${K.what}`, `${Auth.name()} đề nghị dừng “${p.name}”: ${r}`, K.link(p.id));
+    DB.save(); Modal.close(); toast('Đã gửi yêu cầu dừng tới Quản trị viên'); App.render();
+  });
+  act(k + '.stopReqWd', el => {
+    const p = get(el.dataset.id); if (!p || !p.stopReq) return;
+    p.stopReq = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Rút yêu cầu dừng' }); DB.save(); toast('Đã rút yêu cầu dừng'); App.render();
+  });
+  /* Quản trị viên: từ chối yêu cầu dừng */
+  act(k + '.stopRej', el => {
+    const p = get(el.dataset.id); if (!Auth.isAdmin() || !p || !p.stopReq) return;
+    UI.drafts.stp = { reason: '' }; UI.errs.stp = null;
+    Modal.open({ size: 'xs', sticky: true, render: () => ({ title: 'Từ chối yêu cầu dừng', icon: 'close', body: note('info', `<b>${esc(p.stopReq.by)}</b>: ${esc(p.stopReq.reason)}`) + reasonBox('Ví dụ: ưu đãi vẫn còn hiệu lực đến hết tháng, chưa cần dừng', true) + `<div class="small muted">${K.What} tiếp tục chạy; người gửi nhận được lý do.</div>`, foot: btn('Đóng', { act: 'modal.close' }) + btn('Từ chối yêu cầu', { kind: 'danger solid', act: k + '.stopRejOk', data: { id: p.id } }) }) });
+  });
+  act(k + '.stopRejOk', el => {
+    const p = get(el.dataset.id); if (!Auth.isAdmin() || !p || !p.stopReq) { Modal.close(); return; }
+    const r = ((UI.drafts.stp || {}).reason || '').trim(); if (!r) { UI.errs.stp = 'Vui lòng nhập lý do từ chối.'; Modal.paint(); return; }
+    const rq = p.stopReq; p.stopReq = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: `Từ chối yêu cầu dừng của ${rq.by} · ${r}` }); Audit.log(`Từ chối yêu cầu dừng ${K.what}`, p.code, r);
+    Notif.toUser(rq.uid, K.ht, `Yêu cầu dừng ${K.what} bị từ chối`, `“${p.name}” tiếp tục chạy. Lý do: ${r}`, K.link(p.id));
+    DB.save(); Modal.close(); toast('Đã từ chối yêu cầu dừng'); App.render();
+  });
+});
+/* Cột "Thao tác": mỗi nút là một icon (có chú thích khi rê chuột), dùng chung hàm tạo nút với trang chi tiết nên hai nơi luôn khớp nhau */
+function iconActs(html) {
+  const out = [];
+  String(html || '').replace(/<button\b([^>]*)>([\s\S]*?)<\/button>/g, (m, at, inner) => {
+    const k = (/class="btn ([^"]*)"/.exec(at) || [0, ''])[1];
+    const svg = (/<svg[\s\S]*?<\/svg>/.exec(inner) || [''])[0];
+    const lab = (/<span>([\s\S]*?)<\/span>/.exec(inner) || [0, ''])[1] || ((/title="([^"]*)"/.exec(at) || [0, ''])[1]);
+    const rest = at.replace(/\sclass="[^"]*"/, '').replace(/\stitle="[^"]*"/, '').replace(/\stype="[^"]*"/, '');
+    out.push(`<button type="button" class="ract${/danger/.test(k) ? ' danger' : /pri/.test(k) ? ' pri' : ''}"${rest} title="${lab}" aria-label="${lab}">${svg}</button>`);
+    return m;
+  });
+  return out.join('');
+}
+function rowIcons(go, html, what) { return `<div class="racts"><button type="button" class="ract" data-go="${esc(go)}" title="Xem chi tiết" aria-label="Xem chi tiết${what ? ' ' + esc(what) : ''}">${ic('eye', 16)}</button>${iconActs(html)}</div>`; }
 function dupName(name, taken) { const base = String(name).replace(/ \(bản sao(?: \d+)?\)$/, ''); let n = base + ' (bản sao)', k = 2; while (taken.includes(n)) n = `${base} (bản sao ${k++})`; return n; }
 function dupCode(code, taken) { const base = String(code).replace(/_COPY\d*$/, ''); let c = base + '_COPY', k = 2; while (taken.includes(c)) c = base + '_COPY' + k++; return c; }
 /* nhân bản các bước: id mới, nối lại tham chiếu giữa các bước (ví dụ "đã mở tin ở bước nào") */
