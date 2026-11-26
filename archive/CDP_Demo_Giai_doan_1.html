@@ -268,6 +268,7 @@ th.right,td.right{text-align:right} th.center,td.center{text-align:center}
 .in:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(43,101,197,.15)}
 .in:disabled,.in[readonly]{background:#fafafa;color:var(--ink-2);cursor:not-allowed}
 textarea.in{height:auto;min-height:64px;padding:8px 12px;resize:vertical;line-height:22px}
+textarea.in.tpl-body{min-height:128px}.tplvi-en{align-items:start}
 select.in{appearance:none;-webkit-appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
 select.in:disabled{background-color:#fafafa}
 .in.sm{height:32px;border-radius:6px;padding:0 10px} select.in.sm{padding-right:30px}
@@ -9351,7 +9352,7 @@ const CMP_HELP = {
 
 Object.assign(ERRS, {
   'MN-12': { case: 'Số ảnh của thông báo nhiều thông điệp không hợp lệ', msg: 'Thông báo nhiều thông điệp cần từ <x> đến <y> ảnh.' },
-  'MN-15': { case: 'Nội dung tiếng Anh chưa đầy đủ', msg: 'Bản tiếng Anh cần có cả tiêu đề và nội dung. Điền đủ hoặc xóa hết phần tiếng Anh.' },
+  'MN-15': { case: 'Thiếu tiêu đề hoặc nội dung tiếng Anh của App push', msg: 'Bản tiếng Anh là bắt buộc: cần có cả tiêu đề và nội dung.' },
   'MN-13': { case: 'Ảnh trong thông báo nhiều thông điệp thiếu thông tin', msg: 'Ảnh <số> chưa có <trường>.' },
   'MN-14': { case: 'Tiêu đề hoặc nội dung ảnh vượt giới hạn', msg: 'Ảnh <số>: tiêu đề tối đa <x> ký tự, nội dung tối đa <y> ký tự.' }
 });
@@ -9874,9 +9875,21 @@ document.addEventListener('input', ev => {
   const sc = document.getElementById('pv_sc'); if (sc) { sc.innerHTML = smsInfoHtml(d.body); sc.classList.toggle('ok', smsInfo(d.body).seg <= 3); }
   const ct = document.getElementById('pv_ct'), cb = document.getElementById('pv_cb');
   const LM = chLim(d.channel || 'Push');
-  if (ct) { ct.textContent = `${D1.length}/${LM.t}`; ct.classList.toggle('late', D1.length > LM.t); }
-  if (cb && d.channel !== 'SMS') { cb.textContent = `${D2.length}/${LM.b}`; cb.classList.toggle('late', D2.length > LM.b); }
+  const V1 = String(d.title || ''), V2 = String(d.body || '');
+  if (ct) { ct.textContent = `${V1.length}/${LM.t}`; ct.classList.toggle('late', V1.length > LM.t); }
+  if (cb && d.channel !== 'SMS') { cb.textContent = `${V2.length}/${LM.b}`; cb.classList.toggle('late', V2.length > LM.b); }
+  const cte = document.getElementById('pv_ctEn'), cbe = document.getElementById('pv_cbEn'), E1 = String(d.titleEn || ''), E2 = String(d.bodyEn || '');
+  if (cte) { cte.textContent = `${E1.length}/${LM.t}`; cte.classList.toggle('late', E1.length > LM.t); }
+  if (cbe) { cbe.textContent = `${E2.length}/${LM.b}`; cbe.classList.toggle('late', E2.length > LM.b); }
   document.querySelectorAll('.pv_h').forEach(x => x.textContent = d.sub || '');
+});
+
+/* màn soạn App push: bấm vào ô tiếng Anh thì khung xem trước chuyển sang English, bấm ô tiếng Việt thì về Tiếng Việt */
+document.addEventListener('focusin', ev => {
+  const el = ev.target; const k = el && el.dataset && el.dataset.bind; const m = /^tpl:(title|body|cta|titleEn|bodyEn|ctaEn)$/.exec(k || ''); if (!m) return;
+  const d = UI.drafts.tpl; const box = document.getElementById('tplpv'); if (!d || d.channel !== 'Push' || !box) return;
+  const want = /En$/.test(m[1]) ? 'en' : 'vi'; if ((d.lang || 'vi') === want) return;
+  d.lang = want; const c0 = box.querySelector('.pv2-car'); const sx = c0 ? c0.scrollLeft : 0; box.innerHTML = tplPreview(d, d.os, 'tpl'); const c1 = box.querySelector('.pv2-car'); if (c1) c1.scrollLeft = sx;
 });
 
 const SeedPush = {
@@ -10797,7 +10810,7 @@ const tplChL = c => (TPL_CH.find(x => x[0] === c) || [c, c])[1];
 const TPL_HELP = {
   title: 'Mẫu nội dung', intro: 'Soạn nội dung trực tiếp trên CDP theo từng kênh, xem trước đúng như khách thấy, gửi duyệt rồi mới dùng cho chiến dịch.',
   items: [
-    ['App push', ['Tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự), <b>ảnh banner</b> (JPG/PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB), <b>nút hành động (CTA)</b> và màn mở khi bấm (deeplink).', 'Khung xem trước có hai chế độ <b>iOS</b> và <b>Android</b>, thu gọn và mở rộng, đúng như khách thấy trên máy.', 'Bản T+12: App push có thêm dạng <b>Nhiều thông điệp</b> (3–6 ảnh vuốt xem, mỗi ảnh có tiêu đề, nội dung và deeplink riêng).', '<b>Nội dung tiếng Anh</b> (không bắt buộc): chọn <b>English</b> ở mục Ngôn ngữ nội dung để nhập tiêu đề, nội dung và nút hành động tiếng Anh (dạng Nhiều thông điệp nhập thêm cho từng ảnh). Ảnh banner và deeplink dùng chung với bản tiếng Việt; đã điền thì cần đủ tiêu đề và nội dung. Khung xem trước có công tắc <b>Tiếng Việt / English</b>.']],
+    ['App push', ['Tiêu đề (tối đa 65 ký tự), nội dung (tối đa 178 ký tự), <b>ảnh banner</b> (JPG/PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB), <b>nút hành động (CTA)</b> và màn mở khi bấm (deeplink).', 'Khung xem trước có hai chế độ <b>iOS</b> và <b>Android</b>, thu gọn và mở rộng, đúng như khách thấy trên máy.', 'Bản T+12: App push có thêm dạng <b>Nhiều thông điệp</b> (3–6 ảnh vuốt xem, mỗi ảnh có tiêu đề, nội dung và deeplink riêng).', '<b>Nội dung tiếng Anh</b> (bắt buộc): nhập ở các ô <b>tiếng Anh</b> nằm ngay dưới các ô tiếng Việt. Tiêu đề và nội dung tiếng Anh phải điền đủ, nút hành động tiếng Anh không bắt buộc (dạng Nhiều thông điệp nhập thêm cho từng ảnh). Ảnh banner và deeplink dùng chung với bản tiếng Việt. Khung xem trước có công tắc <b>Tiếng Việt / English</b>.']],
     ['Web', ['Popup giữa màn hình hoặc thông báo góc màn hình trên website, ví dụ hiện khi khách cuộn tới 30% bài viết; đo được lượt hiển thị và lượt bấm nút.']],
     ['Soạn nội dung có định dạng (Email, Popup trong App, Web)', ['Khung soạn giống Word hoặc thư điện tử: chọn <b>cỡ chữ</b>, <b>màu chữ</b>, <b>màu nền chữ</b>, đậm, nghiêng, gạch chân, căn lề, danh sách và liên kết. Email có thêm <b>phông chữ</b>, kiểu đoạn văn (tiêu đề lớn, tiêu đề nhỏ) và gạch ngang.', 'Nút <b>emoji</b> chèn biểu tượng; nút <b>Thông tin khách</b> chèn dạng {Hạng hội viên|Thành viên}, chữ sau dấu | hiện khi khách chưa có dữ liệu. Khung xem trước cập nhật ngay khi gõ.', 'Dán từ Word hoặc trang web được giữ phần định dạng cơ bản; ảnh, bảng và mã lạ bị loại bỏ. Ảnh banner chọn riêng ở trường Ảnh banner.']],
     ['App push, SMS, Web push', ['Thiết bị và trình duyệt chỉ hiển thị văn bản thuần cho các kênh này nên không đổi được cỡ chữ hay màu chữ. Khung soạn chỉ có nút chèn <b>emoji</b> và <b>thông tin khách</b>.']],
@@ -10815,15 +10828,11 @@ function pvLang(o, tpl, ns, pers) {
   const v = tplEnView(tpl); return Object.assign({}, o, { title: pers ? pers(v.title) : v.title, body: pers ? pers(v.body) : v.body, cta: v.cta, slides: v.slides, hasEn: true, lang: 'en' });
 }
 const tplEnRows = t => tplHasEn(t) ? [['Tiêu đề (tiếng Anh)', esc(t.titleEn)], ['Nội dung (tiếng Anh)', esc(t.bodyEn)], ['Nút hành động (tiếng Anh)', t.ctaEn ? esc(t.ctaEn) : '<span class="muted">Không có</span>']] : [['Tiếng Anh', '<span class="muted">Chưa có bản tiếng Anh</span>']];
-const tplLangTab = d => F.field('Ngôn ngữ nội dung', F.seg('tpl', 'lang', d.lang || 'vi', [['vi', 'Tiếng Việt'], ['en', 'English · ' + (tplEnDraft(d).has ? 'đã điền' : 'chưa có')]]).replace(/data-bind/g, 'data-change="tpl.repaint" data-bind'), { help: d.lang === 'en' ? 'Bản tiếng Anh không bắt buộc. Ảnh banner và deeplink dùng chung với bản tiếng Việt; đã điền thì cần đủ tiêu đề và nội dung.' : 'Có thể thêm bản tiếng Anh cho khách dùng App tiếng Anh.' });
 const tplEnFields = (d, bad, car) => {
-  const T = String(d.titleEn || ''), B = String(d.bodyEn || '');
-  const sl = car ? `<div class="fl"><label>Nội dung tiếng Anh của từng ảnh<span class="hint">${d.slides.length} ảnh</span></label><div class="slds">${d.slides.map((x, i) => `<div class="sld"><div class="sldh"><b>Ảnh ${i + 1}</b></div><div class="sldb"><div class="sldi">${x.img ? `<img src="${x.img}" alt="">` : `<div class="tpimg0">${ic('file', 18)}<span>Chưa có ảnh</span></div>`}</div><div class="sldf">${F.field('Tiêu đề ảnh (tiếng Anh, tối đa ' + CAR_T + ' ký tự)', F.text('tpl', `slides.${i}.tEn`, x.tEn || '', { sm: true, bad: bad.has('sl' + i + 'tEn'), ph: 'e.g. 7-day free 5G trial' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Nội dung ảnh (tiếng Anh, tối đa ' + CAR_B + ' ký tự)', F.text('tpl', `slides.${i}.bEn`, x.bEn || '', { sm: true, bad: bad.has('sl' + i + 'bEn'), ph: 'Optional' }).replace('data-bind', 'data-slpv data-bind'))}</div></div></div>`).join('')}</div></div>` : '';
-  return F.field(`Tiêu đề (tiếng Anh) <span class="cnt ${T.length > PUSH_T ? 'late' : ''}" id="pv_ct">${T.length}/${PUSH_T}</span>`, rtePlain(F.text('tpl', 'titleEn', d.titleEn || '', { bad: bad.has('titleEn'), ph: 'e.g. 46GB of data for only 90,000 VND/month' }).replace('data-bind', 'data-pv data-bind'), true))
-    + F.field(`Nội dung (tiếng Anh) <span class="cnt ${B.length > PUSH_B ? 'late' : ''}" id="pv_cb">${B.length}/${PUSH_B}</span>`, rtePlain(`<textarea class="in ${bad.has('bodyEn') ? 'bad' : ''}" rows="3" data-pv data-bind="tpl:bodyEn" placeholder="Short text that tells the customer the benefit">${esc(B)}</textarea>`))
-    + sl + `<div class="g2">${F.field('Nút hành động (tiếng Anh)', F.text('tpl', 'ctaEn', d.ctaEn || '', { ph: 'e.g. Sign up now', bad: bad.has('ctaEn') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}<div></div></div>`;
+  const sl = car ? `<div class="fl"><label><span class="req">*</span>Nội dung tiếng Anh của từng ảnh<span class="hint">${d.slides.length} ảnh</span></label><div class="slds">${d.slides.map((x, i) => `<div class="sld"><div class="sldh"><b>Ảnh ${i + 1}</b></div><div class="sldb"><div class="sldi">${x.img ? `<img src="${x.img}" alt="">` : `<div class="tpimg0">${ic('file', 18)}<span>Chưa có ảnh</span></div>`}</div><div class="sldf">${F.field('Tiêu đề ảnh (tiếng Anh, tối đa ' + CAR_T + ' ký tự)', F.text('tpl', `slides.${i}.tEn`, x.tEn || '', { sm: true, bad: bad.has('sl' + i + 'tEn'), ph: 'e.g. 7-day free 5G trial' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Nội dung ảnh (tiếng Anh, tối đa ' + CAR_B + ' ký tự)', F.text('tpl', `slides.${i}.bEn`, x.bEn || '', { sm: true, bad: bad.has('sl' + i + 'bEn'), ph: 'Optional' }).replace('data-bind', 'data-slpv data-bind'))}</div></div></div>`).join('')}</div></div>` : '';
+  return sl;
 };
-const tplPreview = (t, os, ns) => t.channel === 'SMS' ? pvSms(t) : t.channel === 'Web' ? pvWeb(t) : t.channel === 'InApp' ? pvInApp(t) : t.channel === 'Email' ? pvEmail(t) : t.channel === 'WebPush' ? pvWebPush(t) : pvPush(ns === 'tpl' && t.lang === 'en' ? tplEnView(t) : pvLang({ title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides }, t, ns), os, ns);
+const tplPreview = (t, os, ns) => t.channel === 'SMS' ? pvSms(t) : t.channel === 'Web' ? pvWeb(t) : t.channel === 'InApp' ? pvInApp(t) : t.channel === 'Email' ? pvEmail(t) : t.channel === 'WebPush' ? pvWebPush(t) : pvPush(ns === 'tpl' ? Object.assign(t.lang === 'en' ? tplEnView(t) : { title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides, lang: 'vi' }, { hasEn: true }) : pvLang({ title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides }, t, ns), os, ns);
 const PgTemplates = {
   nav: 'templates', help: TPL_HELP,
   render(p, q) {
@@ -10889,9 +10898,17 @@ function tplForm(t, ed, cp) {
     const fmtF = C === 'Push' && Auth.t12() ? F.field('Dạng thông báo', F.seg('tpl', 'fmt', d.fmt, [['std', 'Tiêu chuẩn (1 ảnh)'], ['carousel', 'Nhiều thông điệp (3–6 ảnh)']]).replace(/data-bind/g, 'data-change="tpl.fmtc" data-bind'), { req: true, help: car ? 'Một thông báo kèm 3–6 ảnh khách vuốt xem; mỗi ảnh có tiêu đề, nội dung và deeplink riêng.' : '' }) : '';
     const slF = car ? `<div class="fl"><label><span class="req">*</span>Các ảnh trong thông báo<span class="hint">${d.slides.length}/${CAR_MAX} ảnh · tối thiểu ${CAR_MIN}</span></label><div class="slds">${d.slides.map((x, i) => `<div class="sld"><div class="sldh"><b>Ảnh ${i + 1}</b>${d.slides.length > CAR_MIN ? `<a data-act="tpl.sldel" data-i="${i}">Xóa ảnh</a>` : ''}</div><div class="sldb"><div class="sldi">${x.img ? `<img src="${x.img}" alt="">` : `<div class="tpimg0 ${bad.has('sl' + i + 'img') ? 'bad' : ''}">${ic('file', 18)}<span>Chưa có ảnh</span></div>`}<div class="sldbtn"><label class="btn sm">${ic('upload', 14)}<span>Tải ảnh</span><input type="file" accept="image/png,image/jpeg" data-slimg="${i}" style="display:none"></label><select class="in sm" data-change="tpl.slart" data-i="${i}" style="width:auto"><option value="">Ảnh mẫu…</option>${CAR_ART.map(a => `<option value="${a[0]}">${esc(a[1])}</option>`).join('')}</select></div></div><div class="sldf">${F.field('Tiêu đề ảnh (tối đa ' + CAR_T + ' ký tự)', F.text('tpl', `slides.${i}.t`, x.t, { sm: true, bad: bad.has('sl' + i + 't'), ph: 'Ví dụ: Gói 5G dùng thử 7 ngày' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Nội dung ảnh (tối đa ' + CAR_B + ' ký tự)', F.text('tpl', `slides.${i}.b`, x.b, { sm: true, bad: bad.has('sl' + i + 'b'), ph: 'Không bắt buộc' }).replace('data-bind', 'data-slpv data-bind'))}${F.field('Deeplink của ảnh', F.text('tpl', `slides.${i}.link`, x.link, { sm: true, mono: true, bad: bad.has('sl' + i + 'l'), ph: 'mymobifone://package/5G7' }))}</div></div></div>`).join('')}</div>${d.slides.length < CAR_MAX ? btn('Thêm ảnh', { sm: true, icon: 'plus', act: 'tpl.sladd' }) : ''}<div class="help">Ảnh JPG hoặc PNG tỉ lệ 2:1, tối thiểu 1024 × 512 px, tối đa 1 MB; có thể chọn ảnh mẫu để xem thử nhanh.</div></div>` : '';
     let fields = '';
-    if (C === 'Push') fields = tplLangTab(d) + (d.lang === 'en' ? tplEnFields(d, bad, car) : fmtF + F.field(`Tiêu đề <span class="cnt ${d.title.length > PUSH_T ? 'late' : ''}" id="pv_ct">${d.title.length}/${PUSH_T}</span>`, rtePlain(F.text('tpl', 'title', d.title, { bad: bad.has('title'), ph: 'Ví dụ: Data 46GB chỉ 90.000 đ/tháng' }).replace('data-bind', 'data-pv data-bind'), true), { req: true })
-      + F.field(`Nội dung <span class="cnt ${d.body.length > PUSH_B ? 'late' : ''}" id="pv_cb">${d.body.length}/${PUSH_B}</span>`, rtePlain(`<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="3" data-pv data-bind="tpl:body" placeholder="Nội dung ngắn gọn, nêu lợi ích cho khách">${esc(d.body)}</textarea>`), { req: true, help: 'App push chỉ nhận văn bản thuần. Chèn emoji hoặc thông tin khách từ thanh công cụ phía trên ô nhập.' })
-      + (car ? slF : imgF) + `<div class="g2">${F.field('Nút hành động (CTA)', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Đăng ký ngay', bad: bad.has('cta') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}${F.field('Deeplink · màn mở khi bấm', F.text('tpl', 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true })}</div>`);
+    if (C === 'Push') {
+      const EN = tplEnDraft(d); const cntC = (len, max, id) => `<span class="cnt ${len > max ? 'late' : ''}" id="${id}">${len}/${max}</span>`;
+      fields = fmtF
+        + `${F.field(`Tiêu đề (tiếng Việt) ${cntC(d.title.length, PUSH_T, 'pv_ct')}`, rtePlain(F.text('tpl', 'title', d.title, { bad: bad.has('title'), ph: 'Ví dụ: Data 46GB chỉ 90.000 đ/tháng' }).replace('data-bind', 'data-pv data-bind'), true), { req: true })}`
+        + `${F.field(`Nội dung (tiếng Việt) ${cntC(d.body.length, PUSH_B, 'pv_cb')}`, rtePlain(`<textarea class="in tpl-body ${bad.has('body') ? 'bad' : ''}" rows="5" data-pv data-bind="tpl:body" placeholder="Nội dung ngắn gọn, nêu lợi ích cho khách">${esc(d.body)}</textarea>`, true), { req: true })}`
+        + `${F.field(`Tiêu đề (tiếng Anh) ${cntC(String(d.titleEn || '').length, PUSH_T, 'pv_ctEn')}`, rtePlain(F.text('tpl', 'titleEn', d.titleEn || '', { bad: bad.has('titleEn'), ph: 'e.g. 46GB of data for only 90,000 VND/month' }).replace('data-bind', 'data-pv data-bind'), true), { req: true })}`
+        + `${F.field(`Nội dung (tiếng Anh) ${cntC(String(d.bodyEn || '').length, PUSH_B, 'pv_cbEn')}`, rtePlain(`<textarea class="in tpl-body ${bad.has('bodyEn') ? 'bad' : ''}" rows="5" data-pv data-bind="tpl:bodyEn" placeholder="Short text that tells the customer the benefit">${esc(d.bodyEn || '')}</textarea>`, true), { req: true })}`
+        + (car ? slF + tplEnFields(d, bad, car) : imgF)
+        + `<div class="g2 tplvi-en">${F.field('Nút hành động (CTA) · tiếng Việt', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Đăng ký ngay', bad: bad.has('cta') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}${F.field('Nút hành động (CTA) · tiếng Anh', F.text('tpl', 'ctaEn', d.ctaEn || '', { ph: 'e.g. Sign up now', bad: bad.has('ctaEn') }), { help: 'Không bắt buộc, tối đa 20 ký tự.' })}</div>`
+        + `<div class="g2">${F.field('Deeplink · màn mở khi bấm', F.text('tpl', 'param', d.param, { mono: true, bad: bad.has('param'), ph: 'mymobifone://package/MAX90' }), { req: true })}<div></div></div>`;
+    }
     else if (C === 'SMS') fields = `<div class="g2">${F.field('Brandname', F.select('tpl', 'brand', d.brand, ['MobiFone', 'MobiFone KM', 'MyMobiFone']), { req: true })}<div></div></div>`
       + F.field('Nội dung tin nhắn', rtePlain(`<textarea class="in ${bad.has('body') ? 'bad' : ''}" rows="5" data-pv data-bind="tpl:body" placeholder="Ví dụ: MobiFone tang ban goi MAX90...">${esc(d.body)}</textarea>`), { req: true, help: 'Có dấu: 70 ký tự/tin; không dấu: 160 ký tự/tin; tối đa 3 tin.' })
       + `<div class="row" style="gap:8px">${F.select('tpl', 'lk', d.lk, DB.all('links').filter(l => lkState(l) === 'on').map(l => [l.id, lkShort(l).replace('https://', '') + ' · ' + l.name]), { ph: 'Chọn liên kết rút gọn', style: 'max-width:360px' })}${btn('Chèn liên kết', { sm: true, icon: 'link', act: 'tpl.lk' })}</div>`;
@@ -10990,8 +11007,8 @@ act('tpl.save', () => {
   if (C === 'Push' && Auth.t12() && d.fmt === 'carousel') { const S = d.slides; if (S.length < CAR_MIN || S.length > CAR_MAX) return E('MN-12', [], { x: CAR_MIN, y: CAR_MAX }); for (let i = 0; i < S.length; i++) { const x = S[i]; if (!x.img) return E('MN-13', ['sl' + i + 'img'], { 'số': i + 1, 'trường': 'ảnh' }); if (!String(x.t || '').trim()) return E('MN-13', ['sl' + i + 't'], { 'số': i + 1, 'trường': 'tiêu đề' }); if (!String(x.link || '').trim()) return E('MN-13', ['sl' + i + 'l'], { 'số': i + 1, 'trường': 'deeplink' }); if (x.t.length > CAR_T || (x.b || '').length > CAR_B) return E('MN-14', ['sl' + i + (x.t.length > CAR_T ? 't' : 'b')], { 'số': i + 1, x: CAR_T, y: CAR_B }); const le = pushLinkErr({ screen: 'custom', param: x.link }); if (le) return E('AP-17', ['sl' + i + 'l'], { 'chi tiết': le }); } }
   if (C === 'Push') {
     const en = tplEnDraft(d); const EE = (code, ff, pp) => { d.lang = 'en'; return E(code, ff, pp); };
-    if (en.has) {
-      if (!en.t || !en.b) return EE('MN-15', [!en.t ? 'titleEn' : 'bodyEn']);
+    {
+      if (!en.t || !en.b) return EE('MN-15', [...(!en.t ? ['titleEn'] : []), ...(!en.b ? ['bodyEn'] : [])]);
       if (en.t.length > PUSH_T || en.b.length > PUSH_B) return EE('AP-04', [en.t.length > PUSH_T ? 'titleEn' : 'bodyEn'], { x: PUSH_T, y: PUSH_B });
       if (en.c.length > 20) return EE('MN-11', ['ctaEn']);
       if (Auth.t12() && d.fmt === 'carousel') for (let i = 0; i < d.slides.length; i++) { const x = d.slides[i]; const te = String(x.tEn || '').trim(), be = String(x.bEn || '').trim(); if (!te) return EE('MN-13', ['sl' + i + 'tEn'], { 'số': i + 1, 'trường': 'tiêu đề tiếng Anh' }); if (te.length > CAR_T || be.length > CAR_B) return EE('MN-14', ['sl' + i + (te.length > CAR_T ? 'tEn' : 'bEn')], { 'số': i + 1, x: CAR_T, y: CAR_B }); }
