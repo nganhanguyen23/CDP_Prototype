@@ -160,6 +160,7 @@ select.sel.set{border-color:var(--pri);color:var(--pri);background-color:var(--p
 .card>.bd.np>table th:first-child,.card>.bd.np>table td:first-child,.card>.bd.np>div>table th:first-child,.card>.bd.np>div>table td:first-child{padding-left:24px}
 .card>.bd.np>table th,.card>.bd.np>div>table th{border-radius:0!important}
 .card>.bd.np>.empty{margin:0}
+.card>.bd.np>.pager{padding:14px 24px}
 .cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
 .rtcols{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:stretch}
 .rtcols>.card{display:flex;flex-direction:column}
@@ -218,7 +219,11 @@ th.right,td.right{text-align:right} th.center,td.center{text-align:center}
 .mini th{background:var(--th)}
 .mini tr:last-child td{border-bottom:0}
 .foot{display:flex;align-items:center;gap:10px;padding:14px 4px 4px;font-size:13.5px;color:var(--ink-3)}
-.pager{display:flex;align-items:center;gap:6px;padding:14px 4px 4px;font-size:13.5px;color:var(--ink-3)}
+.pager{display:flex;align-items:center;gap:6px;padding:14px 4px 4px;font-size:13.5px;color:var(--ink-3);flex-wrap:wrap}
+.pager .pgsize{display:inline-flex;align-items:center;gap:8px;margin-right:14px;white-space:nowrap}
+.pager .pgsize select.sel{height:30px;min-width:68px}
+th.stt,td.stt{width:60px;white-space:nowrap}
+td.stt{color:var(--ink-3);font-variant-numeric:tabular-nums}
 .pager .pg{min-width:30px;height:30px;border-radius:6px;border:1px solid transparent;background:#fff;color:var(--ink-2);padding:0 6px}
 .pager .pg:hover:not(:disabled){border-color:var(--pri);color:var(--pri)}
 .pager .pg.on{border-color:var(--pri);color:var(--pri);font-weight:600}
@@ -4078,13 +4083,18 @@ const F = {
 const badSet = errs => new Set((errs || []).map(e => e.field).filter(Boolean));
 
 /* ---------- bảng dữ liệu ---------- */
+/* Số bản ghi mỗi trang: người dùng chọn trong thanh phân trang; mặc định lấy mức gần nhất với pageSize của từng bảng */
+const PS_OPTS = [5, 10, 20, 50, 100];
+const psNear = n => PS_OPTS.includes(n) ? n : PS_OPTS.reduce((a, b) => Math.abs(b - (n || 10)) < Math.abs(a - (n || 10)) ? b : a);
 function dtable(key, o) {
   const s = tstate(key, o.def);
   let rows = o.rows;
   (o.filters || []).forEach(f => { const v = s.f[f.k]; if (v) rows = rows.filter(r => f.fn(r, v)); });
   if (o.chips) { const v = s.f[o.chips.k]; if (v) rows = rows.filter(r => o.chips.fn(r, v)); }
   if (o.search && s.q) { const q = s.q.toLowerCase().trim(); rows = rows.filter(r => o.search.fn(r, q)); }
-  const total = rows.length, ps = o.pageSize || 12, pages = Math.max(1, Math.ceil(total / ps));
+  /* o.pager === false: danh sách trích gọn, hiện hết các dòng được truyền vào, không có thanh phân trang */
+  const total = rows.length, ps = o.pager === false ? Math.max(total, 1) : PS_OPTS.includes(s.ps) ? s.ps : psNear(o.pageSize), pages = Math.max(1, Math.ceil(total / ps));
+  const stt = o.stt !== false;
   if (s.page > pages) s.page = pages;
   const view = rows.slice((s.page - 1) * ps, s.page * ps);
   const selOn = !!o.select;
@@ -4101,16 +4111,18 @@ function dtable(key, o) {
   const thf = c => { const f = (o.filters || []).find(z => z.k === c.f); if (!f) return c.h; const v = s.f[f.k] || ''; const it = (ov, l) => `<div class="thf-i ${v === String(ov) ? 'on' : ''}" data-act="t.fset" data-key="${key}" data-f="${f.k}" data-v="${esc(ov)}"><span>${esc(l)}</span>${v === String(ov) ? ic('check', 14) : ''}</div>`; return `<span class="thh">${c.h}<details class="thf ${v ? 'set' : ''}"><summary title="Lọc theo ${esc(f.label)}">${ic('filter', 13)}</summary><div class="thf-m" data-lfbox>${f.opts.length >= 8 ? lfSearch('Tìm ' + f.label.toLowerCase() + '…', '.thf-i:not(.thf-all)') : ''}${it('', 'Tất cả').replace('class="thf-i', 'class="thf-i thf-all')}${f.opts.map(op => { const [ov, l] = Array.isArray(op) ? op : [op, op]; return it(ov, l); }).join('')}<div class="lf-e" data-lfempty hidden>Không có mục nào khớp</div></div></details></span>`; };
   /* độ rộng cột Thao tác theo số icon nhiều nhất trong bảng, để các dòng không bị cắt mà bảng cũng không rộng thừa */
   const actWidth = o.actions ? Math.max(2, ...(o.rows || []).map(r => (String(o.actions(r)).match(/class="ract/g) || []).length)) * 32 + 20 + 'px' : '';
-  const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || actWidth}">Thao tác</th>` : ''}</tr>`;
-  const body = view.map((r, i) => { const id = ids[i]; const can = selOn && (!o.select.can || o.select.can(r)); const g = o.rowGo ? o.rowGo(r) : null; const rc = o.rowCls ? o.rowCls(r) : ''; return `<tr class="${g ? 'click' : ''} ${rc || ''} ${selOn && s.sel.includes(id) ? 'sel' : ''}" ${g ? `data-go="${esc(g)}"` : ''}>${selOn ? `<td class="chk">${can ? `<input type="checkbox" class="cbx" data-change="t.sel" data-key="${key}" data-id="${esc(id)}" ${s.sel.includes(id) ? 'checked' : ''}>` : ''}</td>` : ''}${o.cols.map(c => `<td class="${c.cls || ''}">${c.r(r)}</td>`).join('')}${chev ? `<td class="chev">${ic('right', 16)}</td>` : ''}${o.actions ? `<td class="tact">${o.actions(r)}</td>` : ''}</tr>`; }).join('');
-  const pager = total > ps ? `<div class="pager"><span>Hiển thị ${(s.page - 1) * ps + 1}–${Math.min(s.page * ps, total)} trên ${fmtNum(total)}</span><div class="grow"></div><button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''}>${ic('left', 14)}</button>${pagesList(s.page, pages).map(p => p === '…' ? '<span>…</span>' : `<button class="pg ${p === s.page ? 'on' : ''}" data-act="t.page" data-key="${key}" data-p="${p}">${p}</button>`).join('')}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''}>${ic('right', 14)}</button></div>` : (total ? `<div class="pager"><span>${fmtNum(total)} bản ghi</span></div>` : '');
-  return `${o.above || ''}${bar}${total || o.cols.some(c => c.f) ? `<div style="overflow-x:auto"><table class="t">${head}${total ? body : ''}</table></div>` : ''}${total ? '' : emptyBox(o.empty || 'Không có dữ liệu phù hợp', o.emptyIcon || 'search')}${pager}`;
+  const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${stt ? '<th class="stt center">STT</th>' : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || actWidth}">Thao tác</th>` : ''}</tr>`;
+  const body = view.map((r, i) => { const id = ids[i]; const can = selOn && (!o.select.can || o.select.can(r)); const g = o.rowGo ? o.rowGo(r) : null; const rc = o.rowCls ? o.rowCls(r) : ''; return `<tr class="${g ? 'click' : ''} ${rc || ''} ${selOn && s.sel.includes(id) ? 'sel' : ''}" ${g ? `data-go="${esc(g)}"` : ''}>${selOn ? `<td class="chk">${can ? `<input type="checkbox" class="cbx" data-change="t.sel" data-key="${key}" data-id="${esc(id)}" ${s.sel.includes(id) ? 'checked' : ''}>` : ''}</td>` : ''}${stt ? `<td class="stt center">${(s.page - 1) * ps + i + 1}</td>` : ''}${o.cols.map(c => `<td class="${c.cls || ''}">${c.r(r)}</td>`).join('')}${chev ? `<td class="chev">${ic('right', 16)}</td>` : ''}${o.actions ? `<td class="tact">${o.actions(r)}</td>` : ''}</tr>`; }).join('');
+  const psSel = `<label class="pgsize"><span>Số bản ghi/trang</span><select class="sel" data-change="t.ps" data-key="${key}" title="Chọn số bản ghi hiển thị mỗi trang">${PS_OPTS.map(n => `<option value="${n}" ${n === ps ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const pager = o.pager === false ? '' : total > PS_OPTS[0] ? `<div class="pager"><span>Hiển thị ${(s.page - 1) * ps + 1}–${Math.min(s.page * ps, total)} trên ${fmtNum(total)}</span><div class="grow"></div>${psSel}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''}>${ic('left', 14)}</button>${pagesList(s.page, pages).map(p => p === '…' ? '<span>…</span>' : `<button class="pg ${p === s.page ? 'on' : ''}" data-act="t.page" data-key="${key}" data-p="${p}">${p}</button>`).join('')}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''}>${ic('right', 14)}</button></div>` : (total ? `<div class="pager"><span>${fmtNum(total)} bản ghi</span></div>` : '');
+  return `${o.above || ''}${bar}${total || o.cols.some(c => c.f) ? `<div style="overflow-x:auto"><table class="${o.tcls || 't'}">${head}${total ? body : ''}</table></div>` : ''}${total ? '' : emptyBox(o.empty || 'Không có dữ liệu phù hợp', o.emptyIcon || 'search')}${pager}`;
 }
 const pagesList = (c, n) => { if (n <= 7) return Array.from({ length: n }, (_, i) => i + 1); const s = new Set([1, n, c - 1, c, c + 1].filter(p => p >= 1 && p <= n)); const a = [...s].sort((x, y) => x - y); const out = []; a.forEach((p, i) => { if (i && p - a[i - 1] > 1) out.push('…'); out.push(p); }); return out; };
 act('t.filter', el => { const s = tstate(el.dataset.key); s.f[el.dataset.f] = el.value; s.page = 1; App.render(); });
 act('t.fclear', el => { const s = tstate(el.dataset.key); el.dataset.ks.split(',').forEach(k => delete s.f[k]); s.page = 1; App.render(); });
 act('t.chip', el => { const s = tstate(el.dataset.key); s.f[el.dataset.f] = el.dataset.v; s.page = 1; App.render(); });
 act('t.page', el => { tstate(el.dataset.key).page = +el.dataset.p; App.render(); });
+act('t.ps', el => { const s = tstate(el.dataset.key); const n = +el.value; if (PS_OPTS.includes(n)) { s.ps = n; s.page = 1; } App.render(); });
 act('t.sel', el => { const s = tstate(el.dataset.key); const id = el.dataset.id; s.sel = el.checked ? [...new Set([...s.sel, id])] : s.sel.filter(x => x !== id); App.render(); });
 act('t.selall', el => { const s = tstate(el.dataset.key); const ids = el.dataset.ids.split(',').filter(Boolean); s.sel = el.checked ? [...new Set([...s.sel, ...ids])] : s.sel.filter(x => !ids.includes(x)); App.render(); });
 
@@ -6808,7 +6820,7 @@ function p3List(x, k, cols, o = {}) {
   if (a.status === 'draft') return head + '<div class="p3e muted small">Chưa áp dụng</div>';
   if (!items.length) return head + '<div class="p3e muted small">—</div>';
   if (hidden) return head + '<div class="p3e muted small">*** Dữ liệu nhạy cảm, tài khoản không có quyền xem</div>';
-  return head + `<table class="mini p3l"><tr>${cols.map(c => `<th>${esc(c[0])}</th>`).join('')}</tr>${items.map(it => `<tr class="${o.hl && o.hl(it) ? 'hlw' : ''}">${cols.map(c => `<td>${c[1](it)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return head + `<table class="mini p3l"><tr><th class="stt center">STT</th>${cols.map(c => `<th>${esc(c[0])}</th>`).join('')}</tr>${items.map((it, i) => `<tr class="${o.hl && o.hl(it) ? 'hlw' : ''}"><td class="stt center">${i + 1}</td>${cols.map(c => `<td>${c[1](it)}</td>`).join('')}</tr>`).join('')}</table>`;
 }
 function p3Chart(L) {
   if (!L.length) return '<div class="p3e muted small">—</div>';
@@ -6870,8 +6882,11 @@ PgProfile.render = function (p, q) {
       + p3Tbl([p3Row('Màn hình xem nhiều nhất 30 ngày', P3.topScreen(x), { prop: true, src: 'CDP tính từ sự kiện Xem màn hình' }), p3Row('Số phiên App 30 ngày', fmtNum(P3.sess30(x)), { prop: true, src: 'CDP tính từ phiên đăng nhập' })]), { np: true });
     const S = P3.segs(x);
     const PR = DB.all('campaigns').flatMap(p => (p.res || []).filter(r => r.pid === x.id).map(r => ({ p, r }))).filter(o => Date.now() - new Date(o.r.at) <= 30 * P3.DAY).sort((a, b) => b.r.at.localeCompare(a.r.at));
-    const F = card(Auth.t12() ? 'Phân khúc và tin đã nhận' : 'Phân khúc và App push đã nhận', `<div class="p3h">Phân khúc đang thuộc<span class="muted small">${S.length} phân khúc</span></div>` + (S.length ? `<table class="mini p3l"><tr><th>Phân khúc</th><th>Trạng thái</th></tr>${S.map(s => `<tr class="click" data-go="/segments/${s.id}"><td><b>${esc(s.name)}</b><div class="s mono">${esc(s.code)}</div></td><td>${segSt(s)}</td></tr>`).join('')}</table>` : '<div class="p3e muted small">Không thuộc phân khúc nào</div>')
-      + `<div class="p3h">${Auth.t12() ? 'Tin chiến dịch 30 ngày' : 'App push 30 ngày'}<span class="muted small">${PR.filter(o => o.r.st === 'sent').length} đã gửi · ${PR.filter(o => o.r.open).length} đã mở</span></div>` + (PR.length ? `<table class="mini p3l"><tr><th>Chiến dịch</th><th>Thời điểm</th><th>Kết quả</th></tr>${PR.map(({ p, r }) => `<tr class="click" data-go="/campaigns/${p.id}"><td>${esc(p.name)}${p.channel && p.channel !== 'Push' ? ' ' + tag(chOf(p.channel).l, chOf(p.channel).tone) : ''}<div class="s">${esc(p.title || p.body || '')}</div></td><td class="nowrap">${fmtDT(r.at)}</td><td>${st(...PUSH_RES[r.st])}${r.open ? ' ' + tag('Đã mở', 'blue') : ''}${r.reason ? `<div class="s">${esc(r.reason)}</div>` : ''}</td></tr>`).join('')}</table>` : `<div class="p3e muted small">${Auth.t12() ? 'Chưa nhận tin nào' : 'Chưa nhận App push nào'}</div>`), { np: true });
+    const F = card(Auth.t12() ? 'Phân khúc và tin đã nhận' : 'Phân khúc và App push đã nhận', `<div class="p3h">Phân khúc đang thuộc<span class="muted small">${S.length} phân khúc</span></div>` + (S.length ? dtable('p3seg_' + x.id, { rows: S, rowGo: s => '/segments/' + s.id, chev: false, tcls: 'mini p3l', pageSize: 5, cols: [{ h: 'Phân khúc', r: s => `<b>${esc(s.name)}</b><div class="s mono">${esc(s.code)}</div>` }, { h: 'Trạng thái', r: s => segSt(s) }] }) : '<div class="p3e muted small">Không thuộc phân khúc nào</div>')
+      + `<div class="p3h">${Auth.t12() ? 'Tin chiến dịch 30 ngày' : 'App push 30 ngày'}<span class="muted small">${PR.filter(o => o.r.st === 'sent').length} đã gửi · ${PR.filter(o => o.r.open).length} đã mở</span></div>` + (PR.length ? dtable('p3pr_' + x.id, { rows: PR, rowGo: o => '/campaigns/' + o.p.id, chev: false, tcls: 'mini p3l', pageSize: 10, cols: [
+        { h: 'Chiến dịch', r: ({ p }) => `${esc(p.name)}${p.channel && p.channel !== 'Push' ? ' ' + tag(chOf(p.channel).l, chOf(p.channel).tone) : ''}<div class="s">${esc(p.title || p.body || '')}</div>` },
+        { h: 'Thời điểm', r: ({ r }) => `<span class="nowrap">${fmtDT(r.at)}</span>` },
+        { h: 'Kết quả', r: ({ r }) => `${st(...PUSH_RES[r.st])}${r.open ? ' ' + tag('Đã mở', 'blue') : ''}${r.reason ? `<div class="s">${esc(r.reason)}</div>` : ''}` }] }) : `<div class="p3e muted small">${Auth.t12() ? 'Chưa nhận tin nào' : 'Chưa nhận App push nào'}</div>`), { np: true });
     const warn = `<div class="mb16">${note('info', 'Hồ sơ rút gọn phục vụ kiểm tra khách trong phân khúc, chiến dịch. Thông tin chi tiết về cước, gói, giao dịch tra cứu trên hệ thống chăm sóc khách hàng hiện có.' + (others.length ? ` Số này còn ${others.length} hồ sơ khác: ${others.map(o => `<a data-go="/profiles/${o.id}">${o.id}</a> (${o.status === 'active' ? 'đang hoạt động' : 'đã đóng'})`).join(', ')}.` : ''))}</div>`;
     body = warn + `<div class="p3cols"><div>${A}</div><div>${B}${F}</div></div>`;
 
@@ -6973,8 +6988,18 @@ const Consent = {
     const cur = this.cur(pid); const P = DB.all('cPurposes'); const CH = ENUMS.kenh_tin;
     return `<table class="mini"><tr><th style="width:24%">Mục đích</th>${CH.map(c => `<th class="center">${esc(c)}</th>`).join('')}</tr>${P.map(pu => `<tr><td><b>${esc(pu.name)}</b>${pu.status !== 'on' ? '<div class="s">Dừng</div>' : ''}</td>${CH.map(c => { if (!pu.channels.includes(c)) return '<td class="center muted small">Không áp dụng</td>'; const r = cur[pu.name + '|' + c]; const ck = this.check(pid, pu.name, c); const k = pu.name + '|' + c; return `<td class="center click ${sel === k ? 'hl' : ''}" ${base ? `data-go="${esc(qs(base, 'c', k))}"` : ''}>${r ? csSt(r.status) : st('Chưa có', 'off')}<div class="s">${r ? fmtD(r.at) : '—'}</div><div class="s" style="color:${ck.ok ? 'var(--green-ink)' : 'var(--red-ink)'}">${ck.ok ? '✓ Được gửi' : '✗ Không gửi'}</div></td>`; }).join('')}</tr>`).join('')}</table>`;
   },
-  histTable(L) {
-    return L.length ? `<table class="mini"><tr><th>Khách thao tác lúc</th><th>Mục đích · kênh</th><th>Trạng thái</th><th>Nơi ghi nhận</th><th>Điều khoản</th></tr>${L.map(x => `<tr class="${x.older ? 'muted' : ''}"><td class="nowrap">${fmtDT(x.at)}<div class="s">Nhận ${fmtDT(x.recvAt)}</div></td><td>${esc(x.purpose)}<div class="s">${esc(x.channel)}</div></td><td>${csSt(x.status)}${x.older ? `<div class="s"><span class="code">CS-05</span>Cũ hơn trạng thái đang lưu</div>` : ''}</td><td class="small">${esc(x.where)}${x.agent ? `<div class="s">${esc(x.agent)}</div>` : ''}</td><td>${tag(x.terms)}</td></tr>`).join('')}</table>` : emptyBox('Chưa có lịch sử đồng ý', 'history');
+  /* key: có khóa thì phân trang và chọn số bản ghi; không có khóa là danh sách trích gọn (chỉ có STT) */
+  histTable(L, key) {
+    return L.length ? dtable(key || 'csh_snip', {
+      rows: L, pageSize: 10, pager: key ? undefined : false, rowCls: x => x.older ? 'muted' : '',
+      cols: [
+        { h: 'Khách thao tác lúc', r: x => `<span class="nowrap">${fmtDT(x.at)}</span><div class="s">Nhận ${fmtDT(x.recvAt)}</div>` },
+        { h: 'Mục đích · kênh', r: x => `${esc(x.purpose)}<div class="s">${esc(x.channel)}</div>` },
+        { h: 'Trạng thái', r: x => `${csSt(x.status)}${x.older ? `<div class="s"><span class="code">CS-05</span>Cũ hơn trạng thái đang lưu</div>` : ''}` },
+        { h: 'Nơi ghi nhận', r: x => `<span class="small">${esc(x.where)}</span>${x.agent ? `<div class="s">${esc(x.agent)}</div>` : ''}` },
+        { h: 'Điều khoản', r: x => tag(x.terms) }
+      ]
+    }) : emptyBox('Chưa có lịch sử đồng ý', 'history');
   },
   profileTab(x) {
     return card('Đồng ý nhận tin theo mục đích và kênh', this.matrix(x.id, null, null) + `<div class="mt12"><a data-go="/consent?pid=${x.id}">Xem lịch sử đồng ý nhận tin</a></div>`)
@@ -7002,9 +7027,18 @@ const PgConsent = {
     const search = `<form class="row" data-submit="cs.find" style="gap:8px"><label class="inp" style="width:340px">${ic('search', 15)}<input id="cs_m" data-bind="csq:m" placeholder="Nhập số thuê bao, ví dụ 0901234567" value="${esc(d.m)}"></label>${btn('Tra cứu', { kind: 'pri', type: 'submit', icon: 'search' })}${x ? btn('Bỏ chọn', { go: '/consent' }) : ''}</form>`;
     if (d.err) { const e = d.err; d.err = null; return panel(search + `<div class="mt16">${note('err', `<span class="code">CS-06</span>${esc(errMsg('CS-06', { 'số thuê bao': e }))}`)}</div>`); }
     if (!x) {
-      const L = DB.all('consents').slice().sort((a, b) => b.recvAt.localeCompare(a.recvAt)).slice(0, 14);
+      const L = DB.all('consents').slice().sort((a, b) => b.recvAt.localeCompare(a.recvAt));
       return panel(search + ``)
-        + card('', `<table><tr><th>Ngày nhận</th><th>Khách</th><th>Mục đích · kênh</th><th>Trạng thái</th><th>Nơi ghi nhận</th><th class="chev"></th></tr>${L.map(c => { const p = DB.get('profiles', c.pid); return `<tr class="click" data-go="/consent?pid=${c.pid}"><td class="nowrap">${fmtDT(c.recvAt)}</td><td class="mono">${p ? Mask.msisdn(p.msisdn) : '—'}</td><td>${esc(c.purpose)} · ${esc(c.channel)}</td><td>${csSt(c.status)}</td><td class="small">${esc(c.where)}</td><td class="chev">${ic('right', 16)}</td></tr>`; }).join('')}</table>`, { np: true });
+        + card('', dtable('csl', {
+          rows: L, rowGo: c => '/consent?pid=' + c.pid, pageSize: 10,
+          cols: [
+            { h: 'Ngày nhận', r: c => `<span class="nowrap">${fmtDT(c.recvAt)}</span>` },
+            { h: 'Khách', r: c => { const p = DB.get('profiles', c.pid); return `<span class="mono">${p ? Mask.msisdn(p.msisdn) : '—'}</span>`; } },
+            { h: 'Mục đích · kênh', r: c => `${esc(c.purpose)} · ${esc(c.channel)}` },
+            { h: 'Trạng thái', r: c => csSt(c.status) },
+            { h: 'Nơi ghi nhận', r: c => `<span class="small">${esc(c.where)}</span>` }
+          ], empty: 'Chưa có đồng ý nào được ghi nhận', emptyIcon: 'history'
+        }), { np: true });
     }
     const sel = q.c || ''; const [sp, sc] = sel.split('|'); const base = '/consent?pid=' + x.id;
     const H = Consent.hist(x.id); const HH = sel ? H.filter(h => h.purpose === sp && h.channel === sc) : H;
@@ -7012,7 +7046,7 @@ const PgConsent = {
     const ck = d.res && d.res.pid === x.id ? note(d.res.ok ? 'ok' : 'err', `<b>${d.res.ok ? 'Được gửi' : 'Không được gửi'}</b> · ${esc(d.res.purpose)} qua ${esc(d.res.channel)} · ${esc(d.res.reason)}`) : '';
     return `<div class="csstrip"><a data-go="/consent">‹ Tra cứu số khác</a><span class="sep"></span><b>Thuê bao ${Mask.phone(x.msisdn, 'Đồng ý nhận tin')}</b><span class="sep"></span>${tag(esc((x.vals.loai_thue_bao || {}).v || '—'), 'blue')}<span>${esc((x.vals.trang_thai_tb || {}).v || '—')}</span><span class="grow"></span><a data-go="/profiles/${x.id}">Xem hồ sơ 360 ›</a></div>`
       + card('Đồng ý theo mục đích và kênh <span class="muted small" style="font-weight:400">· bấm một ô để xem lịch sử</span>', Consent.matrix(x.id, sel, base))
-      + card(sel ? `Lịch sử · ${esc(sp)} · ${esc(sc)} ${btn('Xem tất cả', { sm: true, kind: 'link', go: base })}` : `Lịch sử thay đổi · ${H.length}`, Consent.histTable(HH), { np: true });
+      + card(sel ? `Lịch sử · ${esc(sp)} · ${esc(sc)} ${btn('Xem tất cả', { sm: true, kind: 'link', go: base })}` : `Lịch sử thay đổi · ${H.length}`, Consent.histTable(HH, 'csh_' + x.id + '_' + sel), { np: true });
   },
   stats() {
     const P = DB.all('profiles').filter(p => p.status === 'active' && p.vals.da_dung_app); const PU = DB.all('cPurposes'); const CH = ENUMS.kenh_tin;
@@ -11474,7 +11508,8 @@ const dxCols = (vals, o = {}) => {
   const mx = Math.max(1, ...vals); const av = vals.reduce((a, b) => a + b, 0) / Math.max(1, vals.length);
   return `<div class="dxc">${vals.map((v, i) => `<div title="${esc(o.tip ? o.tip(i, v) : v)}" style="height:${Math.max(3, v / mx * 100)}%;background:${v >= 3 && v >= av * 1.7 ? DX_COL.red : DX_COL.pri}"></div>`).join('')}</div><div class="row small muted mt8"><span>${esc(o.l0 || '')}</span><span class="grow"></span><span>${esc(o.l1 || '')}</span></div>`;
 };
-const dxTable = (head, rows) => `<div style="overflow-x:auto"><table class="t"><tr>${head.map(h => `<th class="${h[1] || ''}">${h[0]}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${head[i][1] || ''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+/* o.stt: thêm cột STT, dùng cho bảng liệt kê từng đối tượng (chiến dịch, phân khúc); bảng tổng hợp theo nhóm giữ nguyên */
+const dxTable = (head, rows, o = {}) => `<div style="overflow-x:auto"><table class="t"><tr>${o.stt ? '<th class="stt center">STT</th>' : ''}${head.map(h => `<th class="${h[1] || ''}">${h[0]}</th>`).join('')}</tr>${rows.map((r, n) => `<tr>${o.stt ? `<td class="stt center">${n + 1}</td>` : ''}${r.map((c, i) => `<td class="${head[i][1] || ''}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 const dxRate1 = (n, d) => `<div class="dxrate"><div class="prog"><span style="width:${Math.min(100, dxRate(n, d))}%"></span></div><b>${dxPct(n, d)}</b></div>`;
 const dxFoot = () => `<div class="dxfoot">${ic('info', 15)}<div>Dashboard bản MVP, số liệu tính trực tiếp từ dữ liệu trong CDP. Đo chuyển đổi, doanh thu tăng thêm (cần nhóm đối chứng), rời mạng và giá trị khách hàng thuộc giai đoạn sau.</div></div>`;
 
@@ -11567,7 +11602,7 @@ const PgDash = {
     const recentC = card('Chiến dịch gửi gần đây', dxTable([['Chiến dịch'], ['Gửi', 'right'], ['Chặn', 'right'], ['Lỗi', 'right'], ['Tỷ lệ mở', '']], recent.map(c => {
       const s = pushSum(c); const op = c.res.filter(r => r.st === 'sent' && r.open).length;
       return [`<a data-go="/campaigns/${c.id}"><b>${esc(c.name)}</b></a><div class="s">${esc(c.goal)} · ${fmtAgo(dxLastRun(c))}</div>`, `<span class="ok-ink">${fmtNum(s.sent)}</span>`, fmtNum(s.skip), s.err ? `<span class="late">${fmtNum(s.err)}</span>` : '0', dxRate1(op, s.sent)];
-    })) + (recent.length ? '' : emptyBox('Chưa có chiến dịch nào gửi', 'send')), { np: true, ex: `<a data-go="/dashboard/campaigns">Xem chiến dịch</a>` });
+    }), { stt: true }) + (recent.length ? '' : emptyBox('Chưa có chiến dịch nào gửi', 'send')), { np: true, ex: `<a data-go="/dashboard/campaigns">Xem chiến dịch</a>` });
 
     const byT = ENUMS.loai_tb.map(t => { const L = A.filter(x => pval(x, 'loai_thue_bao') === t); return { t, L, n: L.length, arpu: dxAvg(L.map(x => pval(x, arpuSel()[2]))), push: L.filter(x => dxReach(x).ok).length }; });
     const unk = A.length - byT.reduce((a, b) => a + b.n, 0);
@@ -11642,7 +11677,7 @@ const PgDash = {
       return [`<a data-go="/segments/${s.id}"><b>${esc(s.name)}</b></a><div class="s mono">${esc(s.code)}</div>`, fmtNum(L.length), dxRate1(L.length, act0), `${fmtNum(r)} <span class="muted small">${dxPct(r, L.length)}</span>`,
         `${fmtAgo(s.refreshedAt || s.createdAt)}${old ? ' ' + st('Cần làm mới', 'warn') : ''}`, fmtNum(camps.filter(c => c.target && c.target.segId === s.id).length)];
     });
-    const segC = card('Phân khúc hoạt động', dxTable([['Phân khúc'], ['Số khách', 'right'], ['Tỷ trọng hồ sơ hoạt động'], ['Gửi được push', 'right'], ['Làm mới'], ['Chiến dịch dùng', 'right']], segRows) + (segRows.length ? '' : emptyBox('Chưa có phân khúc hoạt động', 'users')), { np: true, ex: `<a data-go="/segments">Quản lý phân khúc</a>` });
+    const segC = card('Phân khúc hoạt động', dxTable([['Phân khúc'], ['Số khách', 'right'], ['Tỷ trọng hồ sơ hoạt động'], ['Gửi được push', 'right'], ['Làm mới'], ['Chiến dịch dùng', 'right']], segRows, { stt: true }) + (segRows.length ? '' : emptyBox('Chưa có phân khúc hoạt động', 'users')), { np: true, ex: `<a data-go="/segments">Quản lý phân khúc</a>` });
 
     const M = segs.map(s => new Set(s.members));
     const heat = segs.length > 1 ? card('Mức chồng lấn giữa các phân khúc',
