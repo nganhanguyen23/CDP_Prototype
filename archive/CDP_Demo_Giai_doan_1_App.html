@@ -1362,6 +1362,48 @@ table.t:has(th.tact) th:not(.tact):not(.chk),table.t:has(th.tact) td:not(.tact):
 .ssel-o.dis{opacity:.45;cursor:not-allowed}
 .ssel-g{padding:8px 10px 4px;font-size:12px;font-weight:600;color:var(--ink-3)}
 .ssel-e{padding:16px 10px;text-align:center;color:var(--ink-3);font-size:13px}
+/* ô chọn nguồn có tìm kiếm (Công cụ giả lập) */
+.scbx{position:relative}
+.scbx-in{display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 10px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--ink-3);cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.scbx-in:hover{border-color:var(--pri)}
+.scbx.open .scbx-in{border-color:var(--pri);box-shadow:0 0 0 2px rgba(43,101,197,.15);cursor:text}
+.scbx-q{flex:1;min-width:0;height:32px;border:0;outline:0;background:transparent;font-size:14px;color:var(--ink);text-overflow:ellipsis;cursor:inherit}
+.scbx.open .scbx-q::placeholder{color:var(--ink-2)}
+.scbx-st .st{height:20px;padding:0 7px;font-size:12px;border-radius:4px}
+.scbx-cv{display:flex;flex:none;color:var(--ink-3);transition:transform .15s}
+.scbx.open .scbx-cv{transform:rotate(180deg);cursor:pointer}
+.scbx-pop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;background:#fff;border:1px solid var(--bd);border-radius:8px;box-shadow:0 10px 30px rgba(16,24,40,.18);overflow:hidden}
+.scbx-h{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.scbx-l{position:relative;max-height:320px;overflow-y:auto;padding:4px}
+.scbx-g{display:flex;align-items:center;gap:6px;padding:8px 8px 4px;font-size:12px;color:var(--ink-3)}
+.scbx-g b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scbx-g span{flex:none;font-weight:400;background:#f5f5f5;border-radius:8px;padding:0 6px;line-height:16px}
+.scbx-o{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:14px;line-height:20px;color:var(--ink)}
+.scbx-o .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.scbx-o .nm small{display:block;font-size:12px;line-height:16px;color:var(--ink-3);font-weight:400;margin-top:1px}
+.scbx.ad-cbx{flex:1;min-width:0}
+#appdemo .scbx-q{font-size:13.5px}
+.scbx-o .ck{display:flex;width:14px;flex:none;color:var(--pri)}
+.scbx-o.act{background:var(--pri-50)}
+.scbx-o.on{color:var(--pri);font-weight:500}
+.scbx-c{flex:none;font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:#f5f5f5;color:var(--ink-2);font-weight:500;letter-spacing:.2px}
+.scbx-e{padding:18px 10px;text-align:center;color:var(--ink-3);font-size:13px}
+/* Hồ sơ 360 · Sự kiện gần đây */
+#p3evlog{scroll-margin-top:66px}
+table.mini.p3ev th{white-space:nowrap}
+table.mini.p3ev td{vertical-align:middle;padding-top:9px;padding-bottom:9px}
+table.mini.p3ev td .s{font-size:12px;color:var(--ink-3);margin-top:3px;white-space:nowrap}
+table.mini.p3ev td.p3evp{min-width:220px;max-width:380px;font-size:12.5px;color:var(--ink-2)}
+table.mini.p3ev td.p3evp>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+table.mini.p3ev tr.p3ev-new td{background:#f5f9ff}
+.tag.evk{height:24px;border-radius:7px;box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 38%,transparent);background-color:color-mix(in srgb,currentColor 6%,#fff)}
+.tag.evk:not(.blue):not(.purple):not(.orange):not(.cyan):not(.green){color:var(--ink-2)}
+.p3evk{cursor:pointer;display:inline-flex}
+.p3evk:hover .tag{box-shadow:inset 0 0 0 1px currentColor}
+.p3evw .pager{padding:10px 16px 14px}
+.p3evj{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--pri);cursor:pointer;white-space:nowrap}
+.p3evj b{font-weight:600}
+.p3evj:hover{text-decoration:underline}
 .lfs{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);border-radius:6px;padding:0 10px;height:32px;background:#fff;color:var(--ink-3);margin-bottom:8px}
 .lfs:focus-within{border-color:var(--pri)}
 .lfs input{border:0;outline:0;flex:1;min-width:0;height:30px;background:transparent;font-size:13.5px;color:var(--ink);-webkit-appearance:none;appearance:none}
@@ -6465,6 +6507,7 @@ const PROF_HELP = {
   items: [
     ['Danh sách hồ sơ', ['Màn hình hiển thị tất cả hồ sơ thuê bao; số thuê bao luôn ở dạng che.', 'Bấm một dòng để mở hồ sơ.']],
     ['Xem một hồ sơ', ['Mở từ danh sách khách của phân khúc hoặc danh sách người nhận của chiến dịch, để kiểm tra khách mẫu trước khi gửi.', 'Hồ sơ rút gọn: thông tin chính, dữ liệu đặc thù trên App (quà, voucher đối tác, đơn hàng, nhiệm vụ), phân khúc đang thuộc và App push đã nhận.']],
+    ['Sự kiện gần đây', ['Nhật ký sự kiện của hồ sơ, mới nhất trước: tên sự kiện, nguồn (mobile, web hoặc tên hệ thống), Mini App, điểm chạm, thời điểm và tham số.', 'Sự kiện trong 10 phút gần nhất được đánh dấu Mới. Bấm tên sự kiện để xem đầy đủ tham số.']],
   ]
 };
 const PgProfiles = {
@@ -6830,6 +6873,68 @@ function p3Chart(L) {
 }
 const money = v => v == null ? null : fmtNum(v) + ' đ';
 
+/* ---------- Hồ sơ 360 · Sự kiện gần đây: nhật ký sự kiện của hồ sơ, mới nhất trước ----------
+   Nguồn: App SDK hiện "mobile", Web SDK hiện "web", nguồn file/API hiện tên hệ thống.
+   Mini App, Điểm chạm lấy từ tham số của sự kiện (không có thì để trống).
+   Bỏ qua mức sử dụng theo ngày (su_dung_ngay) và bản tương thích mà demo App ghi kèm. */
+const P3EV = {
+  TONE: { 'Giao dịch': 'green', 'Hành vi trên App, Web': 'blue', 'Thuê bao': 'cyan', 'Loyalty': 'purple', 'Quyền riêng tư': 'orange', 'Tương tác thông điệp': '' },
+  PAL: ['blue', 'purple', 'orange', 'cyan', 'green'],
+  TOUCH: ['screen_name', 'man_hinh', 'entry_point', 'placement', 'open_source', 'kenh'],
+  NEW_MIN: 10,
+  rows(x) { return DB.all('events').filter(e => e.pid === x.id && e.type !== 'su_dung_ngay' && !e.compatOf).sort((a, b) => b.at.localeCompare(a.at)); },
+  type(e) { return DB.all('eventTypes').find(t => t.key === e.type) || { key: e.type, label: e.type, group: '', fields: [] }; },
+  tone(g) {
+    g = g || ''; if (g in this.TONE) return this.TONE[g];
+    const sub = g.replace(/^App · /, ''); if (sub in this.TONE && this.TONE[sub]) return this.TONE[sub];
+    let h = 0; for (const c of g) h = (h * 31 + c.charCodeAt(0)) >>> 0; return g ? this.PAL[h % this.PAL.length] : '';
+  },
+  src(id) { return id === 's_app' ? 'mobile' : id === 's_web' || id === 's_travel' ? 'web' : (srcName(id) || '').split(' – ')[0]; },
+  mini(p) { return p.mini_app || p.mini_app_id || p.mini_app_name || (String(p.deeplink || '').match(/miniapp\/([\w-]+)/) || [])[1] || ''; },
+  touch(p) { const v = this.TOUCH.map(k => p[k]).find(v => v != null && v !== ''); return v == null ? '' : String(v); },
+  isNew(e) { return Date.now() - new Date(e.at).getTime() <= this.NEW_MIN * 60000; },
+  dts(iso) { const d = new Date(iso); return `${fmtDT(iso)}:${pad(d.getSeconds())}`; },
+  val(k, v) { return k === 'so_tien' || k === 'gia' ? fmtNum(v) + ' đ' : Array.isArray(v) ? v.join(', ') : typeof v === 'object' && v ? JSON.stringify(v) : String(v); },
+  sens(et, k) { const f = (et.fields || []).find(z => z.k === k); return !!(f && f.sens && !Auth.can('view_sensitive')); },
+  params(e, et) {
+    const skip = new Set([...this.TOUCH, 'mini_app', 'mini_app_id', 'mini_app_name']);
+    return Object.entries(e.props || {}).filter(([k, v]) => !skip.has(k) && v != null && v !== '').map(([k, v]) => `${esc(k)}: ${this.sens(et, k) ? '***' : esc(this.val(k, v))}`).join(' · ');
+  },
+  card(x) {
+    const L = this.rows(x); const nNew = L.filter(e => this.isNew(e)).length;
+    const cols = [
+      { h: 'Sự kiện', r: e => { const et = this.type(e); return `<a class="p3evk" data-act="p3ev.view" data-id="${esc(e.id)}" title="Bấm để xem đầy đủ tham số">${tag(e.type, this.tone(et.group) + ' evk')}</a>${et.label && et.label !== e.type ? `<div class="s">${esc(et.label)}</div>` : ''}`; } },
+      { h: 'Nguồn', cls: 'nowrap', r: e => `<span title="${esc(srcName(e.src))}">${esc(this.src(e.src))}</span>` },
+      { h: 'Mini App', cls: 'nowrap', r: e => { const m = this.mini(e.props || {}); return m ? esc(m) : '<span class="muted">—</span>'; } },
+      { h: 'Điểm chạm', cls: 'nowrap', r: e => { const t = this.touch(e.props || {}); return t ? tag(t) : '<span class="muted">—</span>'; } },
+      { h: 'Thời điểm', cls: 'nowrap', r: e => `${this.dts(e.at)}${this.isNew(e) ? ' ' + tag('Mới', 'blue sm') : ''}` },
+      { h: 'Tham số', cls: 'p3evp', r: e => { const s = this.params(e, this.type(e)); return s ? `<span title="${s.replace(/"/g, '&quot;')}">${s}</span>` : '<span class="muted">—</span>'; } }
+    ];
+    const t = dtable('p3ev_' + x.id, {
+      rows: L, stt: false, pageSize: 10, tcls: 'mini p3l p3ev', cols, rowCls: e => this.isNew(e) ? 'p3ev-new' : '',
+      empty: 'Không có sự kiện phù hợp', emptyIcon: 'n_bolt'
+    });
+    return `<div id="p3evlog">${card('Sự kiện gần đây', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Hồ sơ chưa có sự kiện nào', 'n_bolt'), { np: true, ex: `<span class="muted">${fmtNum(L.length)} sự kiện${nNew ? ` · <b style="color:var(--pri)">${nNew} mới trong ${this.NEW_MIN} phút</b>` : ''}</span>` })}</div>`;
+  }
+};
+act('p3ev.jump', () => { const el = document.getElementById('p3evlog'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+act('p3ev.view', el => {
+  const e = DB.get('events', el.dataset.id); if (!e) return; const et = P3EV.type(e);
+  const P = Object.entries(e.props || {});
+  const rows = P.map(([k, v]) => { const f = (et.fields || []).find(z => z.k === k); return `<tr><td>${kbd(k)}</td><td>${esc(f && f.l !== k ? f.l : '')}</td><td style="word-break:break-word">${P3EV.sens(et, k) ? '<span class="muted">***</span>' : esc(P3EV.val(k, v))}</td></tr>`; }).join('');
+  const known = DB.all('eventTypes').some(t => t.key === e.type);
+  Modal.open({ render: () => ({ title: 'Chi tiết sự kiện', icon: 'n_bolt', body: kv([
+      ['Sự kiện', `${tag(e.type, P3EV.tone(et.group) + ' evk')}${et.label !== e.type ? ` <span class="muted">${esc(et.label)}</span>` : ''}`],
+      ['Nhóm sự kiện', esc(et.group || '—')],
+      ['Nguồn', `${esc(P3EV.src(e.src))} <span class="muted">· ${esc(srcName(e.src))}</span>`],
+      ['Mini App', esc(P3EV.mini(e.props || {}) || '—')],
+      ['Điểm chạm', esc(P3EV.touch(e.props || {}) || '—')],
+      ['Thời điểm', P3EV.dts(e.at)],
+      ['Mã sự kiện trên CDP', kbd(e.id)]
+    ]) + `<div><div class="b mb8">Tham số (${P.length})</div>${P.length ? `<table class="mini"><tr><th style="width:32%">Tham số</th><th style="width:30%">Ý nghĩa</th><th>Giá trị</th></tr>${rows}</table>` : '<div class="muted small">Sự kiện không có tham số riêng</div>'}</div>`,
+    foot: (known ? btn('Mở trong danh mục sự kiện', { go: '/events/' + et.id, icon: 'right' }) : '') + btn('Đóng', { act: 'modal.close', kind: 'pri' }) }) });
+});
+
 PgProfile.render = function (p, q) {
   const x = prof(p.id); if (!x) return NotFound.render();
   const tab = 'info';
@@ -6862,7 +6967,7 @@ PgProfile.render = function (p, q) {
     + kpi('Thuộc phân khúc', fmtNum(P3.segs(x).length), 'phân khúc')
     + kpi('Nạp 30 ngày', sv(nap.length ? nap.length + ' lần' : '0 lần', true), '')
     + `</div></div>`;
-  const strip = `<div class="reach"><b>Liên hệ được qua kênh</b><span class="muted small">mục đích Quảng cáo</span>${P3.CH.map(c => { const r = P3.reach(x, 'Quảng cáo', c); return `<span class="rch ${r.na ? 'na' : r.ok ? (r.warn ? 'wn' : 'ok') : 'no'}" title="${esc(r.reason || '')}">${r.na ? '–' : r.ok ? '✓' : '✗'} ${esc(c)}</span>`; }).join('')}<span class="grow"></span></div>`;
+  const strip = `<div class="reach"><b>Liên hệ được qua kênh</b><span class="muted small">mục đích Quảng cáo</span>${P3.CH.map(c => { const r = P3.reach(x, 'Quảng cáo', c); return `<span class="rch ${r.na ? 'na' : r.ok ? (r.warn ? 'wn' : 'ok') : 'no'}" title="${esc(r.reason || '')}">${r.na ? '–' : r.ok ? '✓' : '✗'} ${esc(c)}</span>`; }).join('')}<span class="grow"></span>${tab === 'info' ? `<a class="p3evj" data-act="p3ev.jump">${ic('n_bolt', 14)}Sự kiện gần đây <b>${fmtNum(P3EV.rows(x).length)}</b>${ic('down', 13)}</a>` : ''}</div>`;
 
   let body = '';
   if (tab === 'info') {
@@ -6887,8 +6992,8 @@ PgProfile.render = function (p, q) {
         { h: 'Chiến dịch', r: ({ p }) => `${esc(p.name)}${p.channel && p.channel !== 'Push' ? ' ' + tag(chOf(p.channel).l, chOf(p.channel).tone) : ''}<div class="s">${esc(p.title || p.body || '')}</div>` },
         { h: 'Thời điểm', r: ({ r }) => `<span class="nowrap">${fmtDT(r.at)}</span>` },
         { h: 'Kết quả', r: ({ r }) => `${st(...PUSH_RES[r.st])}${r.open ? ' ' + tag('Đã mở', 'blue') : ''}${r.reason ? `<div class="s">${esc(r.reason)}</div>` : ''}` }] }) : `<div class="p3e muted small">${Auth.t12() ? 'Chưa nhận tin nào' : 'Chưa nhận App push nào'}</div>`), { np: true });
-    const warn = `<div class="mb16">${note('info', 'Hồ sơ rút gọn phục vụ kiểm tra khách trong phân khúc, chiến dịch. Thông tin chi tiết về cước, gói, giao dịch tra cứu trên hệ thống chăm sóc khách hàng hiện có.' + (others.length ? ` Số này còn ${others.length} hồ sơ khác: ${others.map(o => `<a data-go="/profiles/${o.id}">${o.id}</a> (${o.status === 'active' ? 'đang hoạt động' : 'đã đóng'})`).join(', ')}.` : ''))}</div>`;
-    body = warn + `<div class="p3cols"><div>${A}</div><div>${B}${F}</div></div>`;
+    const warn = others.length ? `<div class="mb16">${note('info', `Số này còn ${others.length} hồ sơ khác: ${others.map(o => `<a data-go="/profiles/${o.id}">${o.id}</a> (${o.status === 'active' ? 'đang hoạt động' : 'đã đóng'})`).join(', ')}.`)}</div>` : '';
+    body = warn + `<div class="p3cols"><div>${A}</div><div>${B}${F}</div></div>` + P3EV.card(x);
 
   } else if (tab === 'reach') {
     const PU = ['Quảng cáo', 'Chăm sóc khách hàng'];
@@ -8601,7 +8706,7 @@ const Sim = {
   on: false,
   toggle() { this.on ? this.close() : this.open(); },
   open() { this.on = true; if (!UI.drafts.sim) { const p = DB.all('profiles').find(x => x.status === 'active'); UI.drafts.sim = { src: 's_pay', oeType: 'doi_chu', oeMsisdn: p ? '0' + p.msisdn.slice(2) : '', oeSub: '', calcA: 'at_nhom_gia_tri_nap', loginP: p ? p.id : '' }; } this.paint(); },
-  close() { this.on = false; const el = $('#simdr'); if (el) el.parentNode.removeChild(el); },
+  close() { this.on = false; Cbx.reset(SimSrc); const el = $('#simdr'); if (el) el.parentNode.removeChild(el); },
   paint() {
     if (!this.on) return; const d = UI.drafts.sim; const s = srcOf(d.src) || {};
     let el = $('#simdr'); if (!el) { el = document.createElement('aside'); el.id = 'simdr'; el.className = 'drawer'; el.style.cssText = 'width:470px;z-index:95;top:0'; document.body.appendChild(el); }
@@ -8609,7 +8714,7 @@ const Sim = {
     const sec = (t, b) => `<div class="box"><h4>${t}</h4>${b}</div>`;
     const row = h => `<div class="row wrap mt8" style="gap:6px">${h}</div>`;
     el.innerHTML = `<div class="dh nt"><div class="row1"><div class="ib orange">${ic('flask', 20)}</div><div style="flex:1"><h2>Công cụ giả lập</h2><div class="sub">Chỉ dùng khi trình diễn · Ctrl + Shift + D để đóng/mở</div></div><button class="x" data-act="sim.close">${ic('close', 16)}</button></div></div><div class="db" style="gap:14px;background:#fafafa">
-      ${sec('Nguồn dữ liệu', `${F.select('sim', 'src', d.src, DB.all('sources').map(x => [x.id, `${x.name} · ${SRC_ST[x.status][0]}`]), { sm: true, rerender: true })}
+      ${sec('Nguồn dữ liệu', `${Cbx.box(SimSrc)}
         ${row(btn('Nhận một lô dữ liệu', { act: 'sim.recv', sm: true, icon: 'download' }) + btn('Nhận lô có nhiều lỗi', { act: 'sim.recvBad', sm: true }) + btn('Làm nguồn quá SLA', { act: 'sim.late', sm: true, icon: 'clock' }))}
         ${row(btn(s.connReady === false ? 'Kết nối: chưa sẵn sàng → bật lại' : 'Kết nối: sẵn sàng → làm mất kết nối', { act: 'sim.conn', sm: true }) + btn(s.simErr > 5 ? 'Tỷ lệ lỗi chạy thử: cao → bình thường' : 'Tỷ lệ lỗi chạy thử: bình thường → cao', { act: 'sim.errRate', sm: true }))}
         ${row(btn('Chủ nguồn đã sửa dữ liệu lỗi', { act: 'sim.fixed', sm: true, icon: 'tick' }) + btn('Phát sinh lỗi tạm thời', { act: 'sim.temp', sm: true }))}
@@ -8627,9 +8732,88 @@ const Sim = {
       ${sec('Dữ liệu trình diễn', `<div class="small muted">Đưa toàn bộ dữ liệu về trạng thái ban đầu trước mỗi buổi demo.</div>${row(btn('Khôi phục dữ liệu mẫu', { act: 'sim.reset', sm: true, kind: 'danger', icon: 'undo' }))}`)}
     </div>`;
     if (keep) $('.db', el).scrollTop = keep;
+    Cbx.afterPaint();
   },
   done(msg, kind) { DB.save(); toast(msg, kind); App.render(); this.paint(); }
 };
+
+/* Ô chọn có tìm kiếm dùng chung (Công cụ giả lập, Demo App): ô tìm kiếm kèm danh sách thả xuống.
+   Gõ để lọc, không cần gõ dấu. ↑ ↓ để di chuyển, Enter để chọn, Esc để đóng danh sách.
+   Khai báo: Cbx.def(id, { items, value, onPick, ph, unit, show, badge, max, cls }); vẽ bằng Cbx.box(x);
+   màn chứa ô vẽ lại thì gọi Cbx.afterPaint() để giữ con trỏ trong ô đang mở. */
+const Cbx = {
+  reg: {},
+  Z: () => ({ open: false, q: '', act: 0 }),
+  def(id, cfg) { const x = Object.assign({ id, st: this.Z(), unit: 'mục', max: 300 }, cfg); this.reg[id] = x; return x; },
+  of(el) { const r = el && el.closest && el.closest('[data-cbx]'); return r ? this.reg[r.dataset.cbx] || null : null; },
+  root(x) { return document.getElementById('cbx_' + x.id); },
+  all(x) { return x.items().map(it => Object.assign({ key: vnNorm([it.label, it.sub, it.meta, it.grp, it.id, it.k].filter(Boolean).join(' ')) }, it)); },
+  vis(x) { const q = vnNorm(x.st.q).split(/\s+/).filter(Boolean); return this.all(x).filter(it => q.every(w => it.key.includes(w))); },
+  head(x, L) { const t = x.items().length; return x.st.q.trim() ? `<span>${fmtNum(L.length)} / ${fmtNum(t)} ${esc(x.unit)} khớp</span>` : `<span>${fmtNum(t)} ${esc(x.unit)}</span><span>↑ ↓ chọn · Enter · Esc</span>`; },
+  list(x, L) {
+    const cur = x.value(), V = L.slice(0, x.max); let last = null, html = '';
+    V.forEach((it, i) => {
+      if (it.grp && it.grp !== last) html += `<div class="scbx-g" title="${esc(it.grp)}"><b>${esc(it.grp)}</b><span>${L.filter(z => z.grp === it.grp).length}</span></div>`;
+      last = it.grp;
+      html += `<div class="scbx-o ${it.id === cur ? 'on' : ''} ${i === x.st.act ? 'act' : ''}" role="option" aria-selected="${it.id === cur}" data-i="${i}" data-id="${esc(it.id)}"><span class="nm">${esc(it.label)}${it.sub ? `<small>${esc(it.sub)}</small>` : ''}</span>${it.meta ? `<span class="scbx-c">${esc(it.meta)}</span>` : ''}<span class="ck">${it.id === cur ? ic('check', 14) : ''}</span></div>`;
+    });
+    if (L.length > V.length) html += `<div class="scbx-e">Còn ${fmtNum(L.length - V.length)} ${esc(x.unit)} nữa · gõ thêm để thu hẹp</div>`;
+    return html || `<div class="scbx-e">Không có ${esc(x.unit)} nào khớp “${esc(x.st.q.trim())}”</div>`;
+  },
+  box(x) {
+    const o = x.st.open, cur = x.value(), it = cur == null || cur === '' ? null : x.items().find(z => z.id === cur);
+    const lbl = it ? (x.show ? x.show(it) : it.label) : '', ph = x.ph || 'Tìm kiếm', L = o ? this.vis(x) : [];
+    return `<div class="scbx ${o ? 'open' : ''} ${x.cls || ''}" id="cbx_${esc(x.id)}" data-cbx="${esc(x.id)}"><label class="scbx-in" title="${esc(o ? '' : lbl)}">${ic('search', 15)}<input class="scbx-q" type="text" role="combobox" aria-expanded="${o}" autocomplete="off" spellcheck="false" placeholder="${esc(o && lbl ? lbl : ph)}" value="${esc(o ? x.st.q : lbl)}">${!o && it && x.badge ? `<span class="scbx-st">${x.badge(it)}</span>` : ''}<span class="scbx-cv" data-cbx-tg>${ic('down', 14)}</span></label>${o ? `<div class="scbx-pop" role="listbox"><div class="scbx-h">${this.head(x, L)}</div><div class="scbx-l">${this.list(x, L)}</div></div>` : ''}</div>`;
+  },
+  repaint(x, focus) { const el = this.root(x); if (!el) return; el.outerHTML = this.box(x); if (focus) this.focus(x); },
+  focus(x) { const r = this.root(x), i = r && r.querySelector('.scbx-q'); if (!i) return; i.focus({ preventScroll: true }); const n = i.value.length; try { i.setSelectionRange(n, n); } catch (e) { } this.scrollAct(x); },
+  paintList(x) { const r = this.root(x); if (!r) return; const L = this.vis(x), h = r.querySelector('.scbx-h'), l = r.querySelector('.scbx-l'); if (h) h.innerHTML = this.head(x, L); if (l) { l.innerHTML = this.list(x, L); this.scrollAct(x); } },
+  scrollAct(x) { const r = this.root(x), l = r && r.querySelector('.scbx-l'), a = l && l.querySelector('.scbx-o.act'); if (!a) return; const t = a.offsetTop, b = t + a.offsetHeight; if (t < l.scrollTop + 28) l.scrollTop = Math.max(0, t - 28); else if (b > l.scrollTop + l.clientHeight) l.scrollTop = b - l.clientHeight; },
+  open(x) { if (x.st.open) return; Object.values(this.reg).forEach(y => { if (y !== x && y.st.open) this.close(y); }); x.st = { open: true, q: '', act: 0 }; x.st.act = Math.max(0, Math.min(x.max - 1, this.vis(x).findIndex(it => it.id === x.value()))); this.repaint(x, true); },
+  close(x) { if (!x.st.open) return; x.st = this.Z(); this.repaint(x, false); },
+  pick(x, id) { x.st = this.Z(); x.onPick(id); const r = this.root(x); if (r && r.classList.contains('open')) this.repaint(x, false); },
+  reset(x) { x.st = this.Z(); },
+  afterPaint() { Object.values(this.reg).forEach(x => { if (x.st.open && this.root(x)) this.focus(x); }); }
+};
+document.addEventListener('mousedown', ev => {
+  const t = ev.target; if (!t || !t.closest) return;
+  const x = Cbx.of(t);
+  Object.values(Cbx.reg).forEach(y => { if (y !== x && y.st.open) Cbx.close(y); });
+  if (!x) return;
+  const o = t.closest('.scbx-o'); if (o) { ev.preventDefault(); Cbx.pick(x, o.dataset.id); return; }
+  if (t.closest('.scbx-pop')) { ev.preventDefault(); return; }
+  if (!x.st.open) { ev.preventDefault(); Cbx.open(x); }
+  else if (t.closest('[data-cbx-tg]')) { ev.preventDefault(); Cbx.close(x); }
+});
+document.addEventListener('mousemove', ev => {
+  const o = ev.target && ev.target.closest && ev.target.closest('.scbx-o'); if (!o) return; const x = Cbx.of(o); if (!x || +o.dataset.i === x.st.act) return;
+  x.st.act = +o.dataset.i; const r = Cbx.root(x); if (r) r.querySelectorAll('.scbx-o.act').forEach(z => z.classList.remove('act')); o.classList.add('act');
+});
+document.addEventListener('focusin', ev => { const t = ev.target; if (!t || !t.matches || !t.matches('.scbx-q')) return; const x = Cbx.of(t); if (x && !x.st.open) Cbx.open(x); });
+document.addEventListener('input', ev => {
+  const t = ev.target; if (!t || !t.matches || !t.matches('.scbx-q')) return; const x = Cbx.of(t); if (!x) return;
+  x.st.open = true; x.st.q = t.value; x.st.act = 0; Cbx.paintList(x);
+});
+document.addEventListener('keydown', ev => {
+  const t = ev.target; if (!t || !t.matches || !t.matches('.scbx-q')) return; const x = Cbx.of(t); if (!x) return;
+  const k = ev.key;
+  if (!x.st.open) { if (k === 'ArrowDown' || k === 'ArrowUp' || k === 'Enter') { ev.preventDefault(); Cbx.open(x); } return; }
+  const n = Math.min(Cbx.vis(x).length, x.max);
+  if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); if (n) { x.st.act = (x.st.act + (k === 'ArrowDown' ? 1 : -1) + n) % n; Cbx.paintList(x); } }
+  else if (k === 'PageDown' || k === 'PageUp') { ev.preventDefault(); if (n) { x.st.act = Math.min(n - 1, Math.max(0, x.st.act + (k === 'PageDown' ? 6 : -6))); Cbx.paintList(x); } }
+  else if (k === 'Enter') { ev.preventDefault(); const it = Cbx.vis(x)[x.st.act]; if (it) Cbx.pick(x, it.id); }
+  else if (k === 'Escape') { ev.preventDefault(); ev.stopPropagation(); Cbx.close(x); }
+  else if (k === 'Tab') setTimeout(() => Cbx.close(x), 0);
+}, true); /* bắt ở pha capture để Esc chỉ đóng danh sách, không đóng cả bảng chứa ô */
+
+/* Công cụ giả lập · chọn nguồn dữ liệu: nhóm theo trạng thái nguồn, kèm loại kết nối */
+const SimSrc = Cbx.def('simSrc', {
+  unit: 'nguồn', ph: 'Tìm nguồn dữ liệu',
+  items: () => { const ORD = ['active', 'paused', 'inactive']; return DB.all('sources').slice().sort((a, b) => ORD.indexOf(a.status) - ORD.indexOf(b.status)).map(s => ({ id: s.id, label: s.name, meta: s.conn, grp: (SRC_ST[s.status] || [s.status])[0] })); },
+  value: () => UI.drafts.sim && UI.drafts.sim.src,
+  badge: it => { const S = SRC_ST[(srcOf(it.id) || {}).status] || ['', '']; return st(S[0], S[1]); },
+  onPick: id => { if (srcOf(id)) UI.drafts.sim.src = id; Sim.paint(); }
+});
 const _origRender = App.render.bind(App);
 App.render = function (s) { _origRender(s); if (Sim.on) Sim.paint(); };
 act('sim.close', () => Sim.close());
@@ -13024,9 +13208,6 @@ function simExtraFix() {
   #appdemo .ad-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   #appdemo select,#appdemo .ad-btn{font:inherit;border:1px solid #cfd7e4;border-radius:6px;background:#fff;padding:5px 9px;cursor:pointer}
   #appdemo .ad-btn.pri{background:#2b65c5;border-color:#2b65c5;color:#fff;font-weight:600}#appdemo .ad-btn:disabled{opacity:.45;cursor:default}
-  #appdemo .ad-chips{display:flex;flex-wrap:wrap;gap:6px}
-  #appdemo .ad-chip{border:1px solid #cfd7e4;background:#fff;border-radius:16px;padding:4px 10px;cursor:pointer;font-size:12.5px}
-  #appdemo .ad-chip.on{background:#2b65c5;color:#fff;border-color:#2b65c5}
   #appdemo .ad-card{background:#fff;border:1px solid #e1e6ef;border-radius:10px;padding:10px 12px}
   #appdemo .ad-card h4{margin:0 0 6px;font-size:13px;font-weight:600;color:#1d3f82;display:flex;align-items:center;gap:6px}
   #appdemo .ad-steps{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
@@ -13107,11 +13288,37 @@ function simExtraFix() {
     return `<div class="ad-phone"><div class="ad-scr"><div class="ad-sb">My MobiFone<small>${esc(ph.scr)}</small></div><div class="ad-sl">${ph.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div>${ph.tap ? `<div class="ad-tap">${esc(ph.tap)}</div>` : ''}</div>${push}</div>`;
   }
 
-  function freeOptions() {
-    const by = {};
-    Object.entries(CAT.events).forEach(([n, e]) => { (by[e.g] = by[e.g] || []).push(n); });
-    return Object.entries(by).map(([g, L]) => `<optgroup label="${esc(g + ' · ' + (CAT.groups[g] || '').slice(0, 60))}">${L.map(n => `<option value="${n}" ${D.free === n ? 'selected' : ''}>${n}</option>`).join('')}</optgroup>`).join('');
-  }
+  /* ô chọn có tìm kiếm (Cbx dùng chung với Công cụ giả lập): khách demo và event tự chọn */
+  const PickCbx = Cbx.def('adPick', {
+    unit: 'khách', ph: 'Tìm khách theo số, sub_id, mã hồ sơ, hạng', cls: 'ad-cbx',
+    items: () => {
+      const L = DB.all('profiles').filter(x => x.status === 'active' && pval(x, 'da_dung_app')); const c = P(); if (c && !L.includes(c)) L.unshift(c);
+      const lt = x => pval(x, 'loai_thue_bao') || 'Chưa rõ loại thuê bao', ORD = ['Trả trước', 'Trả sau'];
+      return L.slice().sort((a, b) => (ORD.indexOf(lt(a)) + 1 || 9) - (ORD.indexOf(lt(b)) + 1 || 9)).map(x => ({ id: x.id, label: `${Mask.msisdn(x.msisdn)} · ${x.id}`, sub: `sub_id ${x.subId}`, meta: pval(x, 'hang_hoi_vien') || '', grp: lt(x), lt: pval(x, 'loai_thue_bao') || '' }));
+    },
+    show: it => `${it.label.split(' · ')[0]} · ${it.lt ? it.lt + ' · ' : ''}${it.id}`,
+    value: () => D.pid,
+    onPick: id => { D.pid = id; D.loggedIn = true; paint(); }
+  });
+  const ScenCbx = Cbx.def('adScen', {
+    unit: 'kịch bản', ph: 'Tìm kịch bản theo tên, UC, bước', cls: 'ad-cbx',
+    items: () => SCEN.map((s, i) => {
+      const nd = s.steps.filter((_, k) => D.done && D.done[s.id + ':' + k]).length;
+      return { id: s.id, label: `${i + 1}. ${s.title}`, sub: s.uc, meta: nd === s.steps.length ? 'Đã xong' : nd ? `${nd}/${s.steps.length} bước` : `${s.steps.length} bước`, grp: 'Kịch bản có sẵn', k: s.steps.map(x => x.t).join(' ') };
+    }).concat([{ id: 'free', label: 'Tự chọn event', sub: 'Gửi bất kỳ event nào trong sheet Events App', meta: Object.keys(CAT.events).length + ' event', grp: 'Tự chọn' }]),
+    show: it => it.id === 'free' ? `Tự chọn event (${Object.keys(CAT.events).length})` : it.label,
+    value: () => D.scen,
+    onPick: id => setScen(id)
+  });
+  const FreeCbx = Cbx.def('adFree', {
+    unit: 'event', ph: 'Chọn hoặc gõ tên event, ý nghĩa, nhóm', cls: 'ad-cbx', max: 400,
+    items: () => {
+      const by = {}; Object.entries(CAT.events).forEach(([n, e]) => { (by[e.g] = by[e.g] || []).push([n, e]); });
+      return Object.entries(by).flatMap(([g, L]) => { const gt = (g + ' · ' + (CAT.groups[g] || '')).replace(/ · $/, ''); return L.map(([n, e]) => ({ id: n, label: n, sub: e.l || '', grp: gt.length > 90 ? gt.slice(0, 89) + '…' : gt, k: CAT.groups[g] || '' })); });
+    },
+    value: () => D.free || null,
+    onPick: id => { D.free = id; paint(); }
+  });
 
   function paint() {
     if (!D.on) return;
@@ -13121,20 +13328,19 @@ function simExtraFix() {
     const p = P(); const sc = scen(); const free = D.scen === 'free';
     const st = !free && sc.steps[Math.min(D.step, sc.steps.length - 1)];
     const cur = !free && sc.steps[D.step];
-    const profs = DB.all('profiles').filter(x => x.status === 'active' && pval(x, 'da_dung_app')).slice(0, 40);
     const outs = (D.out || []);
     el.innerHTML = `
       <div class="ad-h"><div style="width:34px;height:34px;border-radius:9px;background:#eef4fd;display:flex;align-items:center;justify-content:center;color:#2b65c5">${ic('phone', 18)}</div>
         <h3>Điện thoại khách hàng<small>App gửi event qua SDK → CDP ghi gì · Ctrl + Shift + A</small></h3><button class="ad-x" data-act="ad.close" title="Đóng">✕</button></div>
       <div class="ad-b">
-        <div class="ad-card"><div class="ad-row"><span class="ad-muted">Khách demo</span>
-          <select data-change="ad.pick">${profs.map(x => `<option value="${x.id}" ${x.id === D.pid ? 'selected' : ''}>${esc(Mask.msisdn(x.msisdn))} · ${esc(pval(x, 'loai_thue_bao') || '')} · ${x.id}</option>`).join('')}</select>
+        <div class="ad-card"><div class="ad-row" style="justify-content:space-between;margin-bottom:6px"><span class="ad-muted">Khách demo</span>
           <button class="ad-btn" data-act="ad.go" data-to="/profiles/${p.id}">Hồ sơ 360</button></div>
+          <div class="ad-row">${Cbx.box(PickCbx)}</div>
           <div class="ad-muted" style="margin-top:6px">sub_id ${esc(p.subId)} · ${D.loggedIn ? 'đã đăng nhập App' : 'chưa đăng nhập (ẩn danh ' + esc(D.anon) + ')'}</div></div>
-        <div class="ad-chips">${SCEN.map((s, i) => `<button class="ad-chip ${D.scen === s.id ? 'on' : ''}" data-act="ad.scen" data-id="${s.id}">${i + 1}. ${esc(s.title)}</button>`).join('')}<button class="ad-chip ${free ? 'on' : ''}" data-act="ad.scen" data-id="free">Tự chọn event (${Object.keys(CAT.events).length})</button></div>
+        <div class="ad-card"><div class="ad-muted" style="margin-bottom:6px">Kịch bản demo</div><div class="ad-row">${Cbx.box(ScenCbx)}</div></div>
         ${free ? `
         <div class="ad-card"><h4>Gửi bất kỳ event nào trong sheet</h4>
-          <div class="ad-row"><select data-change="ad.free" style="max-width:100%;flex:1"><option value="">— chọn event —</option>${freeOptions()}</select></div>
+          <div class="ad-row">${Cbx.box(FreeCbx)}</div>
           <div class="ad-row" style="margin-top:8px"><button class="ad-btn pri" data-act="ad.sendfree" ${D.free ? '' : 'disabled'}>Gửi bằng giá trị mẫu của sheet</button></div>
           <div class="ad-muted" style="margin-top:6px">Đủ 329 event đã khai báo trong Danh mục sự kiện của CDP theo sheet. Event có cột Luồng tự gửi kèm tham số luồng; nhóm Dùng chung gửi trong luồng mua gói.</div></div>
         ${D.last ? `<div class="ad-card"><h4>Kết quả</h4>${evCard(D.last)}</div>` : ''}` : `
@@ -13148,17 +13354,19 @@ function simExtraFix() {
         <div class="ad-row"><button class="ad-btn" data-act="sim.reset">Khôi phục dữ liệu mẫu</button><span class="ad-muted">Sheet ${esc(CAT.sheetId.slice(0, 8))}… xuất ${esc(fmtDT(CAT.generatedAt))}</span></div>
       </div>`;
     el.querySelector('.ad-b').scrollTop = keep;
+    Cbx.afterPaint();
   }
 
   function open() { D.on = true; if (!D.pid || !P()) D.pid = pickProfile(); document.body.classList.add('appdemo-on'); paint(); const b = document.getElementById('appdemo-btn'); if (b) b.style.display = 'none'; }
-  function close() { D.on = false; const el = document.getElementById('appdemo'); if (el) el.remove(); document.body.classList.remove('appdemo-on'); const b = document.getElementById('appdemo-btn'); if (b) b.style.display = ''; }
+  function close() { D.on = false; Cbx.reset(PickCbx); Cbx.reset(FreeCbx); Cbx.reset(ScenCbx); const el = document.getElementById('appdemo'); if (el) el.remove(); document.body.classList.remove('appdemo-on'); const b = document.getElementById('appdemo-btn'); if (b) b.style.display = ''; }
 
   act('ad.close', close);
   act('ad.go', el => go(el.dataset.to));
   // kịch bản bắt đầu từ lúc chưa đăng nhập: mã ẩn danh, phiên mới (s7: thêm máy mới)
   function freshAnon(newDevice) { D.loggedIn = false; D.anon = 'anon-' + rid(); D.sess = 's-' + rid(); D.pending = []; D.flows = {}; if (newDevice) D.dev = 'dev-' + rid(); }
   function randomNum() { return '09' + ['1', '4', '8'][Math.floor(Math.random() * 3)] + String(Math.floor(1000000 + Math.random() * 8999999)); }
-  act('ad.scen', el => { D.scen = el.dataset.id; D.step = 0; D.out = []; D.push = null; if (D.scen === 's1') freshAnon(false); if (D.scen === 's7') { freshAnon(true); if (!D.newNum) D.newNum = randomNum(); } paint(); });
+  function setScen(id) { D.scen = id; D.step = 0; D.out = []; D.push = null; if (D.scen === 's1') freshAnon(false); if (D.scen === 's7') { freshAnon(true); if (!D.newNum) D.newNum = randomNum(); } paint(); }
+  act('ad.scen', el => setScen(el.dataset.id));
   act('ad.num', el => { D.newNum = el.value.trim(); });
   act('ad.numrand', () => { D.newNum = randomNum(); paint(); });
   act('ad.next', runStep);
