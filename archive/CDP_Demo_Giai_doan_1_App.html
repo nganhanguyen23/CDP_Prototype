@@ -707,6 +707,7 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 .sgdel{color:#8a92a3;cursor:pointer;display:inline-flex;padding:2px}
 .sgdel:hover{color:#e14f62}
 .sgr{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sgwarn{flex-basis:100%;display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--orange-ink)}
 .sgr:first-of-type{margin-top:0}
 .sgtime{background:#f5f7fb;border-radius:6px;padding:6px 8px;color:#4a5363;margin-top:8px}
 .sgpar{padding-left:12px;border-left:2px solid #e3d6f6}
@@ -1580,7 +1581,7 @@ const DB = {
 ['audit', 'segments', 'notifs', 'notifications'].forEach(k => { if (Array.isArray(this.d[k])) RN(this.d[k]); });
     } catch (e) { }
   },
-  fixUsers() { const U = this.all('users'); EXTRA_USERS.forEach(x => { const c = U.find(u => u.id === x.id); if (!c) U.push(Object.assign({}, x)); else Object.assign(c, x); }); let ch = false; if (typeof znsPurge === 'function') ch = znsPurge() || ch; if (typeof tplExtraFix === 'function') ch = tplExtraFix() || ch; if (typeof consExtraFix === 'function') ch = consExtraFix() || ch; if (typeof cmpExtraFix === 'function') ch = cmpExtraFix() || ch; if (typeof abExtraFix === 'function') ch = abExtraFix() || ch; if (typeof termExtraFix === 'function') ch = termExtraFix() || ch; if (typeof simExtraFix === 'function') ch = simExtraFix() || ch; if (typeof statusExtraFix === 'function') ch = statusExtraFix() || ch; if (typeof arpuExtraFix === 'function') ch = arpuExtraFix() || ch; if (ch) this.save(); },
+  fixUsers() { const U = this.all('users'); EXTRA_USERS.forEach(x => { const c = U.find(u => u.id === x.id); if (!c) U.push(Object.assign({}, x)); else Object.assign(c, x); }); let ch = false; if (typeof znsPurge === 'function') ch = znsPurge() || ch; if (typeof tplExtraFix === 'function') ch = tplExtraFix() || ch; if (typeof consExtraFix === 'function') ch = consExtraFix() || ch; if (typeof csAutoFix === 'function') ch = csAutoFix() || ch; if (typeof cmpExtraFix === 'function') ch = cmpExtraFix() || ch; if (typeof abExtraFix === 'function') ch = abExtraFix() || ch; if (typeof termExtraFix === 'function') ch = termExtraFix() || ch; if (typeof simExtraFix === 'function') ch = simExtraFix() || ch; if (typeof statusExtraFix === 'function') ch = statusExtraFix() || ch; if (typeof arpuExtraFix === 'function') ch = arpuExtraFix() || ch; if (ch) this.save(); },
   save() { try { localStorage.setItem(APP.key, JSON.stringify(this.d)); } catch (e) { } },
   reset() { R = rng(20261103); this.d = Seed.build(); if (Seed.post) Seed.post(this.d); this.fixUsers(); this.save(); },
   all(c) { const a = this.d[c] || (this.d[c] = []); if (Auth.user && Auth.user.t12) return a; if (c === 'campaigns') { const T = this.d.templates || []; return a.filter(x => (!x.channel || x.channel === 'Push') && !(x.trg && x.trg.geo) && !(T.find(t => t.id === x.tplId) || {}).slides && !(x.ab && x.ab.on)); } if (c === 'segments') return a.filter(x => !x.t12); if (c === 'imports') return []; if (c === 'notifs') return a.filter(x => !/^NL-/.test(x.code || '')); return c === 'templates' ? a.filter(x => !x.slides) : a; },
@@ -4390,8 +4391,8 @@ const ENUMS = {
   kenh_nap: ['App', 'USSD', 'Thẻ cào', 'Ví điện tử', 'Ngân hàng'],
   kenh_mua: ['App', 'SMS', 'USSD', 'Cửa hàng', 'Đại lý'],
   ket_qua: ['Thành công', 'Thất bại'],
-  muc_dich: ['Quảng cáo', 'Chăm sóc khách hàng', 'Khảo sát', 'Cá nhân hóa nội dung'],
-  kenh_tin: ['SMS', 'App push', 'Web push', 'Email', 'In-app'],
+  muc_dich: ['Quảng cáo', 'Chăm sóc khách hàng', 'Khảo sát'],
+  kenh_tin: ['SMS', 'App push', 'Email'], /* kênh cần khách đồng ý; In-app, Web push tự đẩy tin (CS_AUTO_CH) */
   dong_y: ['Đồng ý', 'Từ chối'],
   tt_qua: ['Đã cấp', 'Đã nhận', 'Đã đổi', 'Đã dùng'],
   tt_don: ['Đang giữ số', 'Chờ thanh toán', 'Đã thanh toán', 'Đã hủy', 'Hết hạn'],
@@ -4855,8 +4856,7 @@ const SeedT6 = {
     d.cPurposes = [
       { code: 'QC', name: 'Quảng cáo', desc: 'Giới thiệu gói cước, khuyến mại, sản phẩm, dịch vụ mới của MobiFone và đối tác.', basis: 'optin', channels: ch.slice(), terms: 'v2.1', minTerms: 'v2.0', dnc: true, status: 'on', ver: 3, hist: [{ at: minsAgo(60 * 24 * 300), by: 'Phạm Quốc Huy', what: 'Khai báo mục đích, điều khoản v1.0' }, { at: minsAgo(60 * 24 * 120), by: 'Phạm Quốc Huy', what: 'Điều khoản v2.0 theo Luật Bảo vệ dữ liệu cá nhân; yêu cầu khách đồng ý lại' }, { at: minsAgo(60 * 24 * 20), by: 'Phạm Quốc Huy', what: 'Điều khoản v2.1 (sửa câu chữ); giữ đồng ý v2.0' }] },
       { code: 'CSKH', name: 'Chăm sóc khách hàng', desc: 'Nhắc gói sắp hết hạn, sắp hết data, nhắc thanh toán, hướng dẫn sử dụng dịch vụ đang dùng.', basis: 'optout', channels: ch.slice(), terms: 'v1.2', minTerms: 'v1.0', dnc: false, status: 'on', ver: 2, hist: [{ at: minsAgo(60 * 24 * 300), by: 'Phạm Quốc Huy', what: 'Khai báo mục đích, điều khoản v1.0' }, { at: minsAgo(60 * 24 * 60), by: 'Phạm Quốc Huy', what: 'Điều khoản v1.2; giữ đồng ý cũ' }] },
-      { code: 'KS', name: 'Khảo sát', desc: 'Mời khách đánh giá dịch vụ, tham gia khảo sát ý kiến.', basis: 'optin', channels: ['SMS', 'App push', 'In-app'], terms: 'v1.0', minTerms: 'v1.0', dnc: true, status: 'on', ver: 1, hist: [{ at: minsAgo(60 * 24 * 200), by: 'Phạm Quốc Huy', what: 'Khai báo mục đích, điều khoản v1.0' }] },
-      { code: 'CNH', name: 'Cá nhân hóa nội dung', desc: 'Dùng hành vi trên App để sắp xếp nội dung, gợi ý gói phù hợp ngay trên App.', basis: 'optout', channels: ['In-app'], terms: 'v1.0', minTerms: 'v1.0', dnc: false, status: 'on', ver: 1, hist: [{ at: minsAgo(60 * 24 * 90), by: 'Phạm Quốc Huy', what: 'Khai báo mục đích, điều khoản v1.0' }] }
+      { code: 'KS', name: 'Khảo sát', desc: 'Mời khách đánh giá dịch vụ, tham gia khảo sát ý kiến.', basis: 'optin', channels: ['SMS', 'App push'], terms: 'v1.0', minTerms: 'v1.0', dnc: true, status: 'on', ver: 1, hist: [{ at: minsAgo(60 * 24 * 200), by: 'Phạm Quốc Huy', what: 'Khai báo mục đích, điều khoản v1.0' }] }
     ];
     d.consents = [];
     const P = d.profiles.filter(p => p.status === 'active');
@@ -4870,7 +4870,6 @@ const SeedT6 = {
       const reconsent = i % 5 !== 2;
       (p.arr.dong_y_nhan_tin || []).forEach(e => { if (e.muc_dich === 'Quảng cáo' && !reconsent) return; rec(e.muc_dich, e.kenh, e.trang_thai, e.thoi_diem, e.trang_thai === 'Từ chối' && i % 3 === 0 ? { src: 'tong_dai', where: 'Tổng đài CSKH', agent: 'TĐV ' + pick(['Lan', 'Hùng', 'Mai', 'Tú']) } : {}); });
       if (i % 4 === 0) rec('Khảo sát', 'App push', 'Đồng ý', minsAgo(60 * 24 * ri(5, 60)));
-      if (i % 6 === 1) rec('Cá nhân hóa nội dung', 'In-app', 'Từ chối', minsAgo(60 * 24 * ri(2, 30)));
       if (i === 0) { rec('Quảng cáo', 'SMS', 'Từ chối', minsAgo(60 * 26), { src: 'tong_dai', where: 'Tổng đài CSKH', agent: 'TĐV Lan' }); rec('Quảng cáo', 'Email', 'Đồng ý', minsAgo(60 * 24 * 9), { terms: 'v2.1' }); }
     });
     // đồng bộ thuộc tính cấu trúc theo trạng thái hiện tại
@@ -4880,9 +4879,9 @@ const SeedT6 = {
     const trD = d.attributes.find(a => a.key === 'trong_dnc'); if (trD) { P[2].vals.trong_dnc = { v: true, src: 'cdp', at: minsAgo(60 * 24 * 40) }; P[7].vals.trong_dnc = { v: true, src: 'cdp', at: minsAgo(60 * 24 * 3) }; }
     d.cChecks = [];
     for (let k = 0; k < 90; k++) {
-      const p = pick(P); const md = pick(['Quảng cáo', 'Quảng cáo', 'Chăm sóc khách hàng', 'Khảo sát', 'Cá nhân hóa nội dung']); const pu = d.cPurposes.find(x => x.name === md); const kn = pick(pu.channels);
+      const p = pick(P); const md = pick(['Quảng cáo', 'Quảng cáo', 'Chăm sóc khách hàng', 'Khảo sát']); const pu = d.cPurposes.find(x => x.name === md); const kn = pick(pu.channels);
       const prev = DB.d; DB.d = d; const r = Consent.check(p.id, md, kn); DB.d = prev;
-      d.cChecks.push({ id: uid('ck'), at: minsAgo(ri(1, 60 * 23)), sys: md === 'Cá nhân hóa nội dung' ? 'App – cá nhân hóa' : kn === 'SMS' ? 'Cổng SMS brandname' : kn === 'App push' ? 'Cổng thông báo đẩy' : pick(['CMP – chiến dịch', 'App – hộp thư']), pid: p.id, purpose: md, channel: kn, ok: r.ok, reason: r.reason, ms: ri(8, 60) });
+      d.cChecks.push({ id: uid('ck'), at: minsAgo(ri(1, 60 * 23)), sys: kn === 'SMS' ? 'Cổng SMS brandname' : kn === 'App push' ? 'Cổng thông báo đẩy' : pick(['CMP – chiến dịch', 'App – hộp thư']), pid: p.id, purpose: md, channel: kn, ok: r.ok, reason: r.reason, ms: ri(8, 60) });
     }
     d.cChecks.push({ id: uid('ck'), at: minsAgo(60 * 6 + 3), sys: 'Cổng SMS brandname', pid: P[1].id, purpose: 'Quảng cáo', channel: 'SMS', ok: false, reason: 'Hệ thống kiểm tra không phản hồi trong 300 ms; hệ thống thực thi không gửi (CS-08)', ms: 300, timeout: true });
     d.cChecks.sort((a, b) => b.at.localeCompare(a.at));
@@ -5752,8 +5751,7 @@ const EV_HELP = {
   title: 'Từ điển sự kiện', intro: 'Danh sách các sự kiện (hành động, giao dịch) mà App, Web và các hệ thống nguồn được phép gửi về CDP. Mỗi sự kiện có tên kỹ thuật duy nhất, định nghĩa thống nhất, danh sách tham số, nguồn gửi, đầu mối và quy tắc chất lượng.',
   items: [
     ['Tra cứu', ['Bấm thẻ thống kê để lọc nhanh; bấm một dòng để xem định nghĩa, tham số, mẫu dữ liệu gửi, chất lượng 24 giờ, nơi đang dùng và lịch sử phiên bản.', 'Dòng viền đỏ là sự kiện có tỷ lệ bản ghi lỗi vượt ngưỡng cảnh báo.']],
-    ['Ai làm gì', ['Từ điển sự kiện do <b>quản trị viên CDP</b> (bộ phận kỹ thuật) cấu hình cùng đội App, Web và các hệ thống nguồn, theo các use case cần theo dõi.', 'Người dùng nghiệp vụ tra cứu định nghĩa, tham số, chất lượng và nơi đang dùng của từng sự kiện; cần theo dõi hành vi chưa có, liên hệ quản trị viên CDP.']],
-    ['Khai báo sự kiện (quản trị viên CDP)', ['Nhấn <b>Khai báo sự kiện</b>: nhập tên, định nghĩa (phát sinh khi nào), nhóm, nguồn gửi, đầu mối → khai báo tham số → kiểm tra & áp dụng (hoặc lưu nháp).', 'Hệ thống báo khi sự kiện mới gần giống sự kiện đã có để tránh hai tên cùng nghĩa.', 'Chỉ sau khi áp dụng, nguồn được chọn mới gửi được sự kiện này.']],
+    ['Chỉ xem', ['Màn hình này chỉ để tra cứu định nghĩa, tham số, mẫu dữ liệu gửi và lịch sử phiên bản của từng sự kiện.', 'Không khai báo, sửa, dừng hay xóa sự kiện tại đây. Cần theo dõi hành vi chưa có, liên hệ quản trị viên CDP.']],
   ]
 };
 const PgEvents = {
@@ -5761,7 +5759,7 @@ const PgEvents = {
   render(p, q) {
     const M = Auth.can('manage'); const tab = p.id ? 'list' : (q.tab || 'list');
     const UK = DB.all('unknownEvents').filter(u => u.status === 'new');
-    const acts = M ? btn('Khai báo sự kiện', { kind: 'pri', icon: 'plus', act: 'ev.new' }) : '';
+    const acts = ''; /* từ điển sự kiện chỉ để xem: không khai báo, sửa, dừng, xóa trên màn này */
     const body = this.list(q);
     const e = p.id ? evById(p.id) : null;
     if (e) return evDrawer(e, q);
@@ -5815,6 +5813,7 @@ function evPayload(e) {
 }
 const paramTable = (fields, o = {}) => `<table class="mini"><tr><th>Tham số</th><th>Kiểu</th><th class="center">Bắt buộc</th><th>Giá trị cho phép</th>${o.st ? '<th>Trạng thái</th>' : ''}</tr>${fields.map(f => `<tr class="${f.on === false ? 'muted' : ''}"><td><span class="mono">${esc(f.k)}</span><div class="s">${esc(f.l)}</div></td><td>${esc(f.t)}${f.sens ? ' ' + tag('Nhạy cảm', 'orange') : ''}</td><td class="center">${f.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td><td class="small">${f.enum && f.enum.length ? f.enum.map(v => tag(v)).join(' ') : '<span class="muted">—</span>'}</td>${o.st ? `<td>${f.on === false ? st('Dừng', 'off') : st('Hoạt động', 'ok')}</td>` : ''}</tr>`).join('')}</table>`;
 function evActs(e) {
+  return ''; /* chỉ xem: bỏ các thao tác Sửa, Dừng, Kích hoạt lại, Xóa, Áp dụng */
   const M = Auth.can('manage');
   let acts = '';
   if (M) {
@@ -6033,7 +6032,7 @@ const PgEvEdit = {
       + `<div class="cwbar"><div class="cwbari"><span class="small muted">${v.left || ''}</span><span class="grow"></span>${/data-act="modal\.close"/.test(v.foot) ? '' : btn('Hủy', { act: 'modal.close' })}${v.foot}</div></div>`;
   }
 };
-registerModule({ key: 'events', routes: { '/events': PgEvents, '/events/:id/edit': PgEvEdit, '/events/:id': PgEvents } });
+registerModule({ key: 'events', routes: { '/events': PgEvents, '/events/:id/edit': redirect(p => '/events/' + p.id), '/events/:id': PgEvents } });
 
 /* =========================================================
    Giám sát thời gian thực – cập nhật realtime qua SDK/API (CDP_007)
@@ -6819,7 +6818,7 @@ const P3 = {
   CH: ['App push', 'SMS', 'Email', 'In-app'],
   reach(x, purpose, ch) {
     const pu = Consent.purpose(purpose);
-    if (pu && !pu.channels.includes(ch)) return { na: true, reason: `Kênh ${ch} không áp dụng cho mục đích ${purpose}` };
+    if (pu && !csAuto(ch) && !pu.channels.includes(ch)) return { na: true, reason: `Kênh ${ch} không áp dụng cho mục đích ${purpose}` };
     const r = Consent.check(x.id, purpose, ch);
     if (!r.ok) return r;
     const tt = pval(x, 'trang_thai_tb');
@@ -7062,6 +7061,21 @@ document.addEventListener('click', ev => { if (!ev.target.isConnected) return; d
    ========================================================= */
 const termsNum = t => { const m = String(t || '').match(/(\d+)(?:\.(\d+))?/); return m ? +m[1] * 1000 + +(m[2] || 0) : 0; };
 const csSt = s => s === 'Đồng ý' ? st('Đồng ý', 'ok') : s === 'Từ chối' ? st('Từ chối', 'err') : st(s, 'off');
+/* In-app (popup trong App, popup trên Web) và Web push: tự đẩy tin, không cần khách đồng ý, CDP không lưu đồng ý cho hai kênh này */
+const CS_AUTO_CH = ['In-app', 'Web push'];
+const csAuto = ch => CS_AUTO_CH.includes(ch);
+/* dữ liệu đã lưu trên trình duyệt từ bản trước: bỏ In-app, Web push khỏi kênh của mục đích, xóa bản ghi và lượt kiểm tra đồng ý của hai kênh này;
+   mục đích chỉ còn áp dụng cho hai kênh này (Cá nhân hóa nội dung) không còn kênh cần đồng ý nên bỏ khỏi danh mục */
+function csAutoFix() {
+  const D = DB.d; if (!D || !D.cPurposes) return false; let ch = false;
+  D.cPurposes.forEach(pu => { const L = (pu.channels || []).filter(c => !csAuto(c)); if (L.length !== (pu.channels || []).length) { pu.channels = L; ch = true; } });
+  const gone = D.cPurposes.filter(pu => !pu.channels.length).map(pu => pu.name);
+  if (gone.length) { D.cPurposes = D.cPurposes.filter(pu => pu.channels.length); ch = true; }
+  const drop = x => csAuto(x.channel) || gone.includes(x.purpose);
+  ['consents', 'cChecks'].forEach(k => { if (D[k] && D[k].some(drop)) { D[k] = D[k].filter(x => !drop(x)); ch = true; } });
+  (D.profiles || []).forEach(p => { const L = p.arr && p.arr.dong_y_nhan_tin; if (L && L.some(e => csAuto(e.kenh) || gone.includes(e.muc_dich))) { p.arr.dong_y_nhan_tin = L.filter(e => !csAuto(e.kenh) && !gone.includes(e.muc_dich)); ch = true; } });
+  return ch;
+}
 const Consent = {
   purpose: name => DB.all('cPurposes').find(x => x.name === name),
   hist: pid => DB.all('consents').filter(x => x.pid === pid).sort((a, b) => b.at.localeCompare(a.at)),
@@ -7069,6 +7083,7 @@ const Consent = {
   check(pid, purpose, channel) {
     const p = DB.get('profiles', pid); const pu = this.purpose(purpose);
     if (!p || p.status !== 'active') return { ok: false, code: 'CS-07', reason: 'Không có hồ sơ đang hoạt động' };
+    if (csAuto(channel)) { if (p.vals.danh_sach && p.vals.danh_sach.v === 'Danh sách đen') return { ok: false, reason: 'Thuê bao trong danh sách đen' }; return { ok: true, auto: true, reason: `Kênh ${channel} tự đẩy tin, không cần khách đồng ý` }; }
     if (!pu || pu.status !== 'on') return { ok: false, code: 'CS-04', reason: 'Mục đích không có trong danh mục hoặc đã dừng' };
     if (!pu.channels.includes(channel)) return { ok: false, code: 'CS-04', reason: `Kênh ${channel} không áp dụng cho mục đích ${purpose}` };
     if (p.vals.danh_sach && p.vals.danh_sach.v === 'Danh sách đen') return { ok: false, reason: 'Thuê bao trong danh sách đen' };
@@ -7081,6 +7096,7 @@ const Consent = {
   },
   apply(o) {
     const pu = this.purpose(o.purpose); const p = DB.get('profiles', o.pid);
+    if (o.channel && csAuto(o.channel)) return { auto: true }; /* In-app, Web push: không lưu đồng ý */
     if (!o.purpose || !o.channel || !o.status || !o.terms || !o.where || !o.at) return { err: 'CS-03' };
     if (!pu || !pu.channels.includes(o.channel)) return { err: 'CS-04' };
     const cur = this.cur(o.pid)[o.purpose + '|' + o.channel];
@@ -7091,7 +7107,7 @@ const Consent = {
   },
   matrix(pid, sel, base) {
     const cur = this.cur(pid); const P = DB.all('cPurposes'); const CH = ENUMS.kenh_tin;
-    return `<table class="mini"><tr><th style="width:24%">Mục đích</th>${CH.map(c => `<th class="center">${esc(c)}</th>`).join('')}</tr>${P.map(pu => `<tr><td><b>${esc(pu.name)}</b>${pu.status !== 'on' ? '<div class="s">Dừng</div>' : ''}</td>${CH.map(c => { if (!pu.channels.includes(c)) return '<td class="center muted small">Không áp dụng</td>'; const r = cur[pu.name + '|' + c]; const ck = this.check(pid, pu.name, c); const k = pu.name + '|' + c; return `<td class="center click ${sel === k ? 'hl' : ''}" ${base ? `data-go="${esc(qs(base, 'c', k))}"` : ''}>${r ? csSt(r.status) : st('Chưa có', 'off')}<div class="s">${r ? fmtD(r.at) : '—'}</div><div class="s" style="color:${ck.ok ? 'var(--green-ink)' : 'var(--red-ink)'}">${ck.ok ? '✓ Được gửi' : '✗ Không gửi'}</div></td>`; }).join('')}</tr>`).join('')}</table>`;
+    return `<table class="mini"><tr><th style="width:24%">Mục đích</th>${CH.map(c => `<th class="center">${esc(c)}</th>`).join('')}</tr>${P.map(pu => `<tr><td><b>${esc(pu.name)}</b>${pu.status !== 'on' ? '<div class="s">Dừng</div>' : ''}</td>${CH.map(c => { if (!pu.channels.includes(c)) return '<td class="center muted small">Không áp dụng</td>'; const r = cur[pu.name + '|' + c]; const ck = this.check(pid, pu.name, c); const k = pu.name + '|' + c; return `<td class="center click ${sel === k ? 'hl' : ''}" ${base ? `data-go="${esc(qs(base, 'c', k))}"` : ''}>${r ? csSt(r.status) : st('Chưa có', 'off')}<div class="s">${r ? fmtD(r.at) : '—'}</div><div class="s" style="color:${ck.ok ? 'var(--green-ink)' : 'var(--red-ink)'}">${ck.ok ? '✓ Được gửi' : '✗ Không gửi'}</div></td>`; }).join('')}</tr>`).join('')}</table><div class="small muted mt8">${CS_AUTO_CH.join(', ')} tự đẩy tin, không cần khách đồng ý nên không có trong bảng.</div>`;
   },
   /* key: có khóa thì phân trang và chọn số bản ghi; không có khóa là danh sách trích gọn (chỉ có STT) */
   histTable(L, key) {
@@ -7116,6 +7132,7 @@ const CS_HELP = {
   items: [
     ['Tra cứu khách hàng', ['Nhập số thuê bao để xem bảng đồng ý theo mục đích × kênh và lịch sử thay đổi; bấm “Tra cứu số khác” ở màn chi tiết để quay lại.', 'Bấm một ô trong bảng để xem lịch sử của đúng mục đích, kênh đó.', 'Xuất lịch sử đồng ý (bằng chứng) chỉ dành cho tài khoản được cấp quyền và được ghi nhật ký.']],
     ['Kiểm tra trước khi gửi', ['Mọi hệ thống gửi tin (chiến dịch, cổng SMS, cổng thông báo đẩy, App) gọi kiểm tra ngay trước khi gửi.', 'Không có kết quả trong thời gian cho phép thì hệ thống gửi tin không gửi (CS-08).']],
+    ['Kênh không cần đồng ý', ['<b>In-app</b> (popup trong App, popup trên Web) và <b>Web push</b> tự đẩy tin: không cần khách đồng ý, CDP không lưu và không kiểm tra đồng ý cho hai kênh này.', 'Chỉ áp dụng điều kiện kỹ thuật của kênh (khách đã dùng App, trình duyệt đã đăng ký nhận thông báo) và loại trừ thuê bao trong danh sách đen.']],
   ]
 };
 const PgConsent = {
@@ -8871,7 +8888,8 @@ document.addEventListener('DOMContentLoaded', () => App.start());
    ========================================================= */
 const SEG_DAY = 86400000;
 const SEG_OPS = {
-  cat: [['in', '= là một trong'], ['nin', '≠ không là một trong'], ['has', 'có giá trị'], ['none', 'chưa có giá trị']],
+  /* thuộc tính danh mục: contain all = khách có đủ mọi giá trị đã chọn; contain none = khách không có giá trị nào đã chọn (kể cả khách chưa có dữ liệu) */
+  cat: [['in', '= is one of'], ['nin', '≠ is not one of'], ['all', 'contain all'], ['cnone', 'contain none']],
   txt: [['~', 'có chứa'], ['=', 'là'], ['has', 'có giá trị'], ['none', 'chưa có giá trị']],
   num: [['>=', '≥ từ … trở lên'], ['<=', '≤ tối đa'], ['>', '> lớn hơn'], ['<', '< nhỏ hơn'], ['=', '= bằng'], ['has', 'có giá trị'], ['none', 'chưa có giá trị']],
   bool: [['true', 'là Có'], ['false', 'là Không']],
@@ -8905,7 +8923,9 @@ const segGroupsOf = (conds, logic, glog) => {
   const B = segBlocks(conds, logic); return { groups: B, inner: B.map(() => 'and'), gid: B.map((_, k) => k), outer: B.length > 1 ? 'or' : 'and' };
 };
 const segNorm = d => {
-  d.conds.forEach(c => { if (c.k === 'attr' && segT(attrByKey(c.a)) === 'cat' && (c.op === '=' || c.op === '!=')) { c.vs = c.v ? [c.v] : []; c.op = c.op === '=' ? 'in' : 'nin'; } if (c.k === 'ev') { if (c.op === 'has') c.op = '>='; c.tw = c.tw || 'last'; c.par = c.par || []; } });
+  d.conds.forEach(c => { if (c.k === 'attr' && segT(attrByKey(c.a)) === 'cat' && (c.op === '=' || c.op === '!=')) { c.vs = c.v ? [c.v] : []; c.op = c.op === '=' ? 'in' : 'nin'; }
+    /* bỏ "có giá trị"/"chưa có giá trị" ở thuộc tính danh mục: có giá trị = là một trong mọi giá trị; chưa có giá trị = contain none mọi giá trị */
+    if (c.k === 'attr' && segT(attrByKey(c.a)) === 'cat' && (c.op === 'has' || c.op === 'none')) { c.vs = segOptsOf(attrByKey(c.a)); c.op = c.op === 'has' ? 'in' : 'cnone'; } if (c.k === 'ev') { if (c.op === 'has') c.op = '>='; c.tw = c.tw || 'last'; c.par = c.par || []; } });
   if (d.conds.length && d.conds.some(c => c.g == null)) { const G = segGroupsOf(d.conds, d.logic, d.glog); G.groups.forEach((idx, k) => idx.forEach(i => { d.conds[i].g = k; delete d.conds[i].j; })); d.glog = G.inner; d.logic = G.outer; }
   d.glog = d.glog || []; return d;
 };
@@ -8930,6 +8950,7 @@ const Seg = {
     const a = attrByKey(c.a); const v = pval(x, c.a); const t = segT(a);
     const empty = v == null || v === '';
     if (c.op === 'has') return !empty; if (c.op === 'none') return empty;
+    if (c.op === 'all' || c.op === 'cnone') { const have = Array.isArray(v) ? v.map(String) : empty ? [] : [String(v)]; const S = c.vs || []; return c.op === 'all' ? S.length > 0 && S.every(z => have.includes(z)) : !S.some(z => have.includes(z)); }
     if (c.op === 'in') return !empty && (c.vs || []).includes(String(v));
     if (c.op === 'nin') return empty || !(c.vs || []).includes(String(v));
     if (t === 'bool') return (v === true) === (c.op === 'true');
@@ -8955,7 +8976,7 @@ const Seg = {
     if (c.k === 'seg') return !!c.seg && !!DB.get('segments', c.seg);
     if (!c.a || !c.op) return false; const t = segT(attrByKey(c.a));
     if (['has', 'none', 'true', 'false'].includes(c.op)) return true;
-    if ((c.op === 'in' || c.op === 'nin') && t !== 'date') return (c.vs || []).length > 0;
+    if (['in', 'nin', 'all', 'cnone'].includes(c.op) && t !== 'date') return (c.vs || []).length > 0;
     if (t === 'num' || t === 'date') return c.v !== '' && c.v != null && !isNaN(+c.v);
     return c.v != null && String(c.v).trim() !== '';
   },
@@ -8976,6 +8997,8 @@ const Seg = {
     if (c.k === 'fun') { const S = (c.steps || []).map(k => esc(evL(k))); return `Phễu <b>${S.join(' → ') || '…'}</b> trong ${c.days} ngày gần nhất: khách <b>${esc((SEG_FUN_OPS.find(o => o[0] === c.op) || ['', ''])[1])}${c.op === 'stop' ? ' ' + c.at + ' (' + (S[+c.at - 1] || '…') + ')' : ''}</b>`; }
     if (c.k === 'seg') { const s = DB.get('segments', c.seg); return `${c.op === 'nin' ? '<b>Không thuộc</b>' : '<b>Thuộc</b>'} phân khúc <b>${esc(s ? s.name : '…')}</b>`; }
     const a = attrByKey(c.a); const t = segT(a);
+    if (t === 'cat' && (c.op === '=' || c.op === '!=')) c = Object.assign({}, c, { op: c.op === '=' ? 'in' : 'nin', vs: c.v ? [String(c.v)] : [] }); /* phân khúc cũ lưu = / != */
+    if (t === 'cat' && ['in', 'nin', 'all', 'cnone'].includes(c.op)) { const L = c.vs || []; const ol = (SEG_OPS.cat.find(o => o[0] === c.op) || [0, c.op])[1].replace(/^[=≠]\s*/, ''); return `<b>${esc(a ? a.label : c.a)}</b> ${esc(ol)} <b>${esc(L.join(', ') || '…')}</b>`; }
     if (c.op === 'in' || c.op === 'nin') { const L = c.vs || []; return `<b>${esc(a ? a.label : c.a)}</b> ${c.op === 'nin' ? 'không ' : ''}là ${L.length > 1 ? 'một trong ' : ''}<b>${esc(L.join(', ') || '…')}</b>`; }
     const op = (SEG_OPS[t].find(o => o[0] === c.op) || [0, c.op === '=' ? 'là' : c.op === '!=' ? 'không là' : c.op])[1];
     const val = ['has', 'none', 'true', 'false'].includes(c.op) ? '' : t === 'date' ? ` ${esc(c.v)} ngày` : t === 'num' ? ` ${fmtNum(+c.v)}${a && a.unit ? ' ' + esc(a.unit) : ''}` : ` <b>${esc(c.v)}</b>`;
@@ -9118,7 +9141,7 @@ function segCard(c, i, isBad) {
     const sel = `<select class="in" style="width:220px" data-bind="seg:conds.${i}.a" data-change="seg.attr" data-i="${i}">${Object.entries(grp).map(([g, L]) => `<optgroup label="${esc(g)}">${L.map(optOf).join('')}</optgroup>`).join('')}</select>`
       + (isAr && !dev ? `<select class="in" style="width:120px" data-bind="seg:conds.${i}.a" data-change="seg.per" data-i="${i}" title="Kỳ tính ARPU" aria-label="Kỳ tính ARPU">${ARPU_P.map(([n, l, k]) => `<option value="${k}" ${k === c.a ? 'selected' : ''}>${l}</option>`).join('')}</select>` : '');
     const needV = !['has', 'none', 'true', 'false'].includes(c.op);
-    const vIn = !needV ? '' : t === 'cat' ? segChips(i, c.vs || [], segOptsOf(a), `conds.${i}`)
+    const vIn = !needV ? '' : t === 'cat' ? segChips(i, c.vs || [], segOptsOf(a), `conds.${i}`) + (c.op === 'all' && (c.vs || []).length > 1 ? `<div class="sgwarn">${ic('alert', 14)}Mỗi khách chỉ có một giá trị ${esc(a ? a.label : '')}, nên contain all với từ 2 giá trị trở lên sẽ không khớp khách nào.</div>` : '')
       : t === 'num' ? `${F.text('seg', `conds.${i}.v`, c.v, { type: 'number', ph: 'Nhập số' }).replace('class="in', w('150px'))}${a.unit ? `<span class="small muted">${esc(a.unit)}</span>` : ''}`
         : t === 'date' ? `${F.text('seg', `conds.${i}.v`, c.v, { type: 'number', min: 1, ph: 'Số ngày' }).replace('class="in', w('110px'))}<span class="small muted">ngày</span>`
           : F.text('seg', `conds.${i}.v`, c.v, { ph: 'Nhập giá trị' }).replace('class="in', w('200px'));
@@ -9460,7 +9483,7 @@ const CMP_EXCL_DEF = [
   { k: 'kn', label: 'Thuê bao đang có khiếu nại chưa xử lý', attr: 'dang_khieu_nai', v: [true], on: true },
   { k: 'rm', label: 'Thuê bao đang chuyển vùng quốc tế', attr: 'dang_roaming', v: [true], on: false }
 ];
-const CMP_EXCL_FIXED = ['Thuê bao trong danh sách đen', 'Thuê bao trong danh sách từ chối quảng cáo (DNC)', 'Khách từ chối hoặc chưa đồng ý nhận tin theo mục đích'];
+const CMP_EXCL_FIXED = ['Thuê bao trong danh sách đen', 'Thuê bao trong danh sách từ chối quảng cáo (DNC)', 'Khách từ chối hoặc chưa đồng ý nhận tin theo mục đích (không áp dụng cho In-app, Web push: tự đẩy tin)'];
 const cmpCfg = () => { const c = DB.cfg(); if (!c.cmp) c.cmp = {}; if (!c.cmp.excl) c.cmp.excl = clone(CMP_EXCL_DEF); if (!c.cmp.testList) c.cmp.testList = []; return c.cmp; };
 const cmpExclHit = x => cmpCfg().excl.find(r => r.on && r.v.some(v => pval(x, r.attr) === v));
 const cmpPrioHit = (o, x) => { if (!x) return null; const pr = +(o.prio || 3); const since = Date.now() - 86400000; return DB.all('campaigns').find(c => c.id !== o.id && +(c.prio || 3) < pr && (c.res || []).some(r => r.pid === x.id && r.st === 'sent' && new Date(r.at) >= since)) || null; };
@@ -9499,19 +9522,19 @@ const CHN = {
   Email: { l: 'Email', ic: 'mail', tone: 'orange', desc: 'Thư điện tử tới email đã xác thực của khách', reach: 'Email', gw: 'Cổng email (SMTP)', title: true, lk: 'url', rcv: 244, opn: 72, rcvL: 'Đã chuyển tới hộp thư', opnL: 'Đã mở thư', opnS: 'Đã mở', fail: 'Máy chủ thư của người nhận từ chối (hộp thư đầy hoặc địa chỉ không tồn tại)' },
   InApp: { l: 'Popup trên App', ic: 'grid', tone: 'purple', desc: 'Hiện popup, banner khi khách mở App My MobiFone', reach: 'In-app', gw: 'Dịch vụ tin trong App (In-app)', title: true, lk: 'deep', rcv: 250, opn: 46, rcvL: 'Đã hiển thị', opnL: 'Đã bấm', opnS: 'Đã bấm', fail: 'App không tải được nội dung popup (khách dùng phiên bản App cũ chưa hỗ trợ)' },
   Web: { l: 'Popup trên Web', ic: 'globe', tone: 'cyan', desc: 'Popup hoặc thông báo góc màn hình khi khách đăng nhập website', reach: 'In-app', gw: 'Dịch vụ tin trên website', title: true, lk: 'url', rcv: 252, opn: 20, rcvL: 'Đã hiển thị', opnL: 'Đã bấm', opnS: 'Đã bấm', fail: 'Website không hiển thị được popup (khách đã đóng trang trước khi tải xong)' },
-  WebPush: { l: 'Web push', ic: 'bell', tone: 'cyan', desc: 'Thông báo trên trình duyệt cho khách đã cho phép nhận thông báo', reach: 'Web push', gw: 'Cổng Web push (trình duyệt)', title: true, lk: 'url', rcv: 228, opn: 16, rcvL: 'Đã nhận trên trình duyệt', opnL: 'Đã bấm', opnS: 'Đã bấm', fail: 'Trình duyệt trả lỗi: đăng ký nhận thông báo đã hết hạn' }
+  WebPush: { l: 'Web push', ic: 'bell', tone: 'cyan', desc: 'Thông báo trên trình duyệt, tự đẩy tin, không cần khách đồng ý nhận tin', reach: 'Web push', gw: 'Cổng Web push (trình duyệt)', title: true, lk: 'url', rcv: 228, opn: 16, rcvL: 'Đã nhận trên trình duyệt', opnL: 'Đã bấm', opnS: 'Đã bấm', fail: 'Trình duyệt trả lỗi: đăng ký nhận thông báo đã hết hạn' }
 };
 const CHN_ORDER = ['Push', 'SMS', 'Email', 'InApp', 'Web', 'WebPush'];
 const chOf = c => CHN[c] || CHN.Push;
 const chLim = c => c === 'Push' || !c ? { t: PUSH_T, b: PUSH_B } : ({ Email: { t: 100, b: 5000 }, InApp: { t: 50, b: 150 }, Web: { t: 60, b: 200 }, WebPush: { t: 50, b: 130 } }[c] || { t: 65, b: 400 });
 const chTagH = (c, sm) => `<span class="tag ${chOf(c).tone}${sm ? ' sm' : ''}">${esc(chOf(c).l)}</span>`;
 const tplLk = t => t && (t.link || { screen: 'custom', param: t.url || '' });
-/* khách có nhận được qua kênh không: đồng ý theo kênh, rồi tới điều kiện riêng của kênh */
+/* khách có nhận được qua kênh không: đồng ý theo kênh (In-app, Web push không cần), rồi tới điều kiện riêng của kênh */
 const chReach = (x, purpose, c) => {
   c = c || 'Push'; const k = chOf(c); const h = (s, lim) => parseInt(hashCCCD(x.msisdn + s).slice(1, 3), 16) < lim;
   if (c === 'Web') { const r0 = Consent.check(x.id, purpose, 'In-app'); if (!r0.ok) return r0; return h('web', 150) ? r0 : { ok: false, reason: 'Khách không đăng nhập website trong 30 ngày qua' }; }
   const r = P3.reach(x, purpose, k.reach); if (!r.ok) return r;
-  if (c === 'WebPush' && !h('wp', 120)) return { ok: false, reason: 'Khách chưa cho phép nhận thông báo trên trình duyệt' };
+  if (c === 'WebPush' && !h('wp', 120)) return { ok: false, reason: 'Trình duyệt của khách chưa đăng ký nhận Web push' };
   return r;
 };
 
@@ -9541,7 +9564,7 @@ const Push = {
       const o = fail ? { m: r.m, pid: r.pid, st: 'err', at: now, reason: C.fail, code: 'AP-11' } : { m: r.m, pid: r.pid, st: 'sent', at: now, recv: parseInt(hashCCCD(r.m + 'rv' + p.id).slice(2, 4), 16) < C.rcv, open: C.opn ? parseInt(hashCCCD(r.m + p.id).slice(3, 5), 16) < C.opn + bonus : false };
       if (v) { o.v = v; if (rest) o.rest = true; }
       if (p.channel === 'Push' && o.open) { const T0 = ((DB.d || {}).templates || []).find(z => z.id === p.tplId); if (T0 && T0.slides) o.slide = Math.min(T0.slides.length - 1, Math.floor(Math.pow(parseInt(hashCCCD(r.m + 'slide' + p.id).slice(1, 3), 16) / 256, 1.7) * T0.slides.length)); }
-      if (!fail) DB.add('cChecks', { id: uid('ck'), at: now, sys: chOf(p.channel).gw, pid: r.pid, purpose: p.purpose, channel: chOf(p.channel).reach, ok: true, reason: 'Khách đã đồng ý nhận tin', ms: 30 + (i % 40) });
+      if (!fail && !csAuto(chOf(p.channel).reach)) DB.add('cChecks', { id: uid('ck'), at: now, sys: chOf(p.channel).gw, pid: r.pid, purpose: p.purpose, channel: chOf(p.channel).reach, ok: true, reason: 'Khách đã đồng ý nhận tin', ms: 30 + (i % 40) });
       return o;
     };
     plan.forEach((r, i) => {
@@ -9907,7 +9930,7 @@ function cmpPage(p, q) {
   else if (tab === 'hist') body = `<div class="tl">${p.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else body = `<div class="pdw"><div>${sec('1. Nội dung', kv([['Kênh', esc(chOf(p.channel).l)], ['Mẫu nội dung', tpl ? `<a data-go="/templates/${tpl.id}">${esc(tpl.name)}</a> · ${esc(tpl.code)}` : '—'], ...cmpCfgRows(p), ['Thử nghiệm A/B', p.ab && p.ab.on ? `Đang bật · ${p.ab.vars.length + 1} phiên bản, nhóm đối chứng ${+p.ab.ctl || 0}%` : Auth.t12() ? '<span class="muted">Không bật</span>' : PHASE2]]))}
       ${p.ab && p.ab.on ? sec('Thử nghiệm A/B và nhóm đối chứng', abCfg(p)) : ''}
-      ${sec('2. Phân khúc', kv([['Phân khúc', esc(pushTarget(p)) + ` · <a data-go="/segments/${p.target.segId}">Xem phân khúc</a>`], ['Mục đích đồng ý nhận tin', esc(p.purpose)], ['Loại trừ mặc định', cmpCfg().excl.filter(r => r.on).map(r => esc(r.label)).join(', ')]]))}
+      ${sec('2. Phân khúc', kv([['Phân khúc', esc(pushTarget(p)) + ` · <a data-go="/segments/${p.target.segId}">Xem phân khúc</a>`], ['Mục đích đồng ý nhận tin', csAuto(chOf(p.channel).reach) ? `${esc(p.purpose)} <span class="muted">· ${esc(chOf(p.channel).l)} tự đẩy tin, không kiểm tra đồng ý</span>` : esc(p.purpose)], ['Loại trừ mặc định', cmpCfg().excl.filter(r => r.on).map(r => esc(r.label)).join(', ')]]))}
       ${sec('3. Tùy chọn gửi', kv([['Cách gửi', esc(cmpKindL(p))], [p.type === 'recurring' ? 'Lịch lặp' : p.type === 'triggered' ? 'Quy tắc gửi' : 'Thời điểm gửi', p.type === 'recurring' ? `${esc(cmpRecText(p.rec))} · mỗi khách: ${esc(cmpCapL(p.rec.cap || 'none').toLowerCase())} · từ ${fmtD(p.rec.start)}${p.rec.end ? ' đến ' + fmtD(p.rec.end) : ''}` : p.type === 'triggered' ? `${esc(cmpTrgText(p.trg))} · mỗi khách: ${esc(cmpCapL(p.trg.cap).toLowerCase())} · từ ${fmtD(p.trg.start)}${p.trg.end ? ' đến ' + fmtD(p.trg.end) : ''}` : p.sentAt ? fmtDT(p.sentAt) : p.sendAt ? 'Hẹn ' + fmtDT(p.sendAt) : p.intent === 'now' ? 'Gửi ngay sau khi duyệt' : '—'], ...(Auth.t12() ? [['Mức ưu tiên', esc(cmpPrioL(p.prio))]] : []), ['Thời gian chờ gửi tối đa', `${p.ttl || 2} ngày`], ['Mục tiêu đo lường', cmpGoals(p).length ? `${esc(cmpGoals(p).map(evL).join(', '))} · ghi nhận trong ${p.cw || 24} giờ` : '<span class="muted">Không đặt</span>']]))}
       ${sec('4. Thông tin chiến dịch', kv([['Mã', `<span class="mono">${esc(p.code)}</span>`], ['Người phụ trách', esc(p.owner || '—')], ['Mô tả', esc(p.desc || '—')], ['Người tạo', `${esc(p.createdBy)} · ${fmtDT(p.createdAt)}`], ['Người duyệt', p.approval ? `${esc(p.approval.by)} · ${fmtDT(p.approval.at)}` : '<span class="muted">Chưa duyệt</span>']]))}</div><div>${!p.channel || p.channel === 'Push' ? pvPush(pvLang({ ...cmpPv(p), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: p.link }, tpl, 'cmpview', t => cmpPers(t, cmpSample({ segId: p.target ? p.target.segId : p.segId }))), (UI.drafts.cmpview || {}).os || 'ios', 'cmpview') : tplPreview(Object.assign({ channel: p.channel }, tpl || {}, cmpPv(p)), 'ios', null)}</div></div>`;
   const T = [['cfg', 'Cấu hình'], ['res', 'Kết quả'], ['rcp', 'Người nhận', R.length, 'gr'], ['test', 'Chạy thử', tests.length, 'gr'], ['hist', 'Lịch sử']];
@@ -10385,7 +10408,7 @@ const jPanelBase = d => {
         + (c.kind === 'ev' ? F.field('Hành vi', F.select('jr', P + '.ev', c.ev, evs, { ph: 'Chọn hành vi', rerender: true }), { req: true, help: 'Thỏa: khách đã có hành vi này kể từ lúc vào hành trình. Thường dùng để kiểm tra khách đã đạt mục tiêu chưa.' }) : '')
         + (c.kind === 'attr' ? F.field('Thông tin', F.select('jr', P + '.a', c.a, SEG_ATTRS().filter(z => z.type === 'Danh mục').map(z => [z.key, z.label]), { ph: 'Chọn thông tin', rerender: true }).replace('data-bind', `data-change="j.areset" data-p="${P}" data-bind`), { req: true }) + (a ? F.field('Là một trong', jChips(c.vs, segOptsOf(a), P + '.vs')) : '') : '')
         + (c.kind === 'seg' ? F.field('Phân khúc', F.select('jr', P + '.segId', c.segId, segs, { ph: 'Chọn phân khúc', rerender: true }), { req: true }) : '')
-        + (c.kind === 'reach' ? F.field('Kênh', F.select('jr', P + '.ch', c.ch, ['App push', 'SMS', 'In-app'], { rerender: true }), { help: 'Thỏa: khách đã đồng ý và có thể nhận kênh này. Dùng để chọn kênh thay thế, ví dụ không nhận được App push thì gửi SMS.' }) : '')
+        + (c.kind === 'reach' ? F.field('Kênh', F.select('jr', P + '.ch', c.ch, ['App push', 'SMS', 'In-app'], { rerender: true }), { help: c.ch === 'In-app' ? 'In-app tự đẩy tin, không cần khách đồng ý. Thỏa khi khách đã dùng App và không trong danh sách đen.' : 'Thỏa: khách đã đồng ý và có thể nhận kênh này. Dùng để chọn kênh thay thế, ví dụ không nhận được App push thì gửi SMS.' }) : '')
         + `<div class="jbrs">${n.br.map((b, k) => `<div class="row" style="gap:8px"><span class="jbl ${k ? 'n' : 'y'}">${esc(b.label)}</span><span class="small muted">${b.steps.length} bước</span></div>`).join('')}</div>`;
     }
     if (n.t === 'split') {
@@ -10395,7 +10418,7 @@ const jPanelBase = d => {
     if (JN_MSG.includes(n.t)) {
       body += F.field('Kênh', `<div class="jtype">${JN_MSG.map(t => `<a class="${n.t === t ? 'on' : ''}" data-act="j.ttype" data-id="${n.id}" data-t="${t}">${ic(JN[t][1], 13)} ${JN_CH[t] === 'In-app' ? 'Popup' : JN_CH[t]}</a>`).join('')}</div>`, { help: 'Đổi kênh giữ nguyên vị trí bước; cần chọn lại mẫu nội dung.' });
       const tp = DB.all('templates').filter(t => t.status === 'on' && t.channel === JN_TPLCH[n.t]); const t = c.tplId && DB.get('templates', c.tplId);
-      body += F.field('Mẫu nội dung', F.select('jr', P + '.tplId', c.tplId, tp.map(x => [x.id, `${x.name} · ${x.code}`]), { ph: 'Chọn mẫu đã duyệt', rerender: true }), { req: true, help: `Kênh ${JN_CH[n.t] === 'In-app' ? 'popup trong App/Web' : JN_CH[n.t]}; khách không đồng ý nhận kênh này sẽ rơi khỏi hành trình. Muốn gửi kênh khác thay thế, đặt bước Điều kiện “Khách nhận được kênh” phía trước.` })
+      body += F.field('Mẫu nội dung', F.select('jr', P + '.tplId', c.tplId, tp.map(x => [x.id, `${x.name} · ${x.code}`]), { ph: 'Chọn mẫu đã duyệt', rerender: true }), { req: true, help: JN_CH[n.t] === 'In-app' ? 'Popup trong App/Web tự đẩy tin, không cần khách đồng ý; khách chưa dùng App sẽ không thấy popup.' : `Kênh ${JN_CH[n.t]}; khách không đồng ý nhận kênh này sẽ rơi khỏi hành trình. Muốn gửi kênh khác thay thế, đặt bước Điều kiện “Khách nhận được kênh” phía trước.` })
         + (t ? (n.t === 'push' ? `<div class="jpv">${pvPush({ title: t.title, body: t.body, img: t.img, cta: t.cta, link: t.link, slides: t.slides }, (UI.drafts.jpv || {}).os, 'jpv')}</div>` : n.t === 'sms' ? `<div class="jpv">${pvSms(t)}</div>` : `<div class="jpop"><b>${esc(t.title || '')}</b><div>${esc(t.body || '')}</div>${t.cta ? `<span class="tag blue">${esc(t.cta)}</span>` : ''}</div>`) : '');
     }
     if (n.t === 'action') body = F.field('Hành động', F.seg('jr', P + '.kind', c.kind, [['tag', 'Gắn nhãn chăm sóc'], ['seg', 'Thêm vào phân khúc']], { rerender: true }))
@@ -10912,14 +10935,14 @@ function tplExtraFix() {
   Object.keys(BH).forEach(k => { const t = T.find(z => z.code === k); if (t && !t.bodyHtml && rteText(BH[k]) === t.body) { t.bodyHtml = BH[k]; add = true; } });
   return add;
 }
-/* đồng ý nhận tin quảng cáo qua Email, In-app, Web push (dữ liệu gốc chỉ có SMS và App push), để chiến dịch các kênh này có người nhận */
+/* đồng ý nhận tin quảng cáo qua Email (dữ liệu gốc chỉ có SMS và App push), để chiến dịch Email có người nhận. In-app, Web push tự đẩy tin nên không cần bản ghi đồng ý */
 function consExtraFix() {
   const D = DB.d; if (!D || !D.consents || !D.profiles || D.consents.some(c => c.seedx)) return false;
   const pu = (D.cPurposes || []).find(x => x.name === 'Quảng cáo'); if (!pu) return false;
   const P = D.profiles.filter(p => p.status === 'active' && p.vals && p.vals.da_dung_app); let add = false;
   const pv = (p, k) => p.vals[k] && typeof p.vals[k] === 'object' && 'v' in p.vals[k] ? p.vals[k].v : p.vals[k];
   P.forEach(p => {
-    [['Email', 205, 24], ['In-app', 180, 22], ['Web push', 140, 26]].forEach(([ch, yes, no]) => {
+    [['Email', 205, 24]].forEach(([ch, yes, no]) => {
       if (!pu.channels.includes(ch) || (ch === 'Email' && !pv(p, 'email'))) return;
       const h = parseInt(hashCCCD(p.msisdn + 'cx' + ch).slice(1, 3), 16); if (h >= yes + no) return;
       const st = h < yes ? 'Đồng ý' : 'Từ chối'; const at = minsAgo(60 * 24 * (3 + h % 50));
@@ -11728,7 +11751,7 @@ const DX_HELP = {
     items: [
       ['Khoảng thời gian', ['Khoảng chọn ở góc trên bên phải áp dụng cho lượt rút đồng ý và số lần nhận push; phễu tiếp cận và bảng đồng ý luôn là hiện trạng. Khoảng 90 ngày hiển thị theo tuần.']],
       ['Khả năng tiếp cận', ['Phễu đi từ hồ sơ hoạt động đến khách <b>gửi được</b>: đã dùng App → có mã nhận thông báo → bật quyền thông báo → đồng ý theo mục đích Quảng cáo.', 'Mỗi bước rớt có lý do riêng, đúng với kiểm tra mà chiến dịch áp dụng trước khi gửi; lý do <b>Cần đồng ý lại theo điều khoản mới</b> và <b>Tắt quyền thông báo</b> nằm ở thẻ “Vì sao chưa gửi được”.']],
-      ['Đồng ý nhận tin', ['Bảng mục đích × kênh cho thấy tỷ lệ đồng ý, từ chối và chưa có dữ liệu trên các hồ sơ đang hoạt động.', '<b>Rút đồng ý</b> tăng đột biến (cột đỏ) là dấu hiệu nên xem lại tần suất hoặc nội dung gửi.', 'SMS, Email, In-app thuộc giai đoạn sau; trần tần suất liên hệ theo khách cũng vậy.']]
+      ['Đồng ý nhận tin', ['Bảng mục đích × kênh cho thấy tỷ lệ đồng ý, từ chối và chưa có dữ liệu trên các hồ sơ đang hoạt động.', '<b>Rút đồng ý</b> tăng đột biến (cột đỏ) là dấu hiệu nên xem lại tần suất hoặc nội dung gửi.', 'SMS, Email thuộc giai đoạn sau; trần tần suất liên hệ theo khách cũng vậy. In-app, Web push tự đẩy tin, không cần đồng ý nên không có số liệu đồng ý.']]
     ]
   },
   health: {
@@ -12029,7 +12052,7 @@ const SEG_IMP_MAX_SEG = 100, SEG_IMP_MAX_ROWS = 500, SEG_IMP_NG = 10;
 const SEG_IMP_KINDS = [['attr', 'Thuộc tính'], ['ev', 'Hành vi'], ['list', 'Gói cước, quà, đơn hàng'], ['cmp', 'Lịch sử chiến dịch']];
 const SEG_CMP_ANY = 'Chiến dịch App push bất kỳ';
 /* bộ toán tử theo loại điều kiện: [mã, nhãn trong template, kiểu giá trị] — khớp với sheet Tham_chieu của template */
-const SEG_IMP_OPS = {"attr_cat":[["in","Là một trong","list"],["nin","Không là một trong","list"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"attr_txt":[["~","Có chứa","text"],["=","Là","text"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"attr_num":[[">=","Từ … trở lên (≥)","num"],["<=","Tối đa (≤)","num"],[">","Lớn hơn (>)","num"],["<","Nhỏ hơn (<)","num"],["=","Bằng (=)","num"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"attr_bool":[["true","Là Có","none"],["false","Là Không","none"]],"attr_date":[["in","Trong số ngày gần đây","int1"],["before","Cách đây hơn số ngày","int1"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"ev":[[">=","Ít nhất (≥)","int1"],[">","Nhiều hơn (>)","int0"],["=","Đúng (=)","int0"],["<=","Nhiều nhất (≤)","int0"],["<","Ít hơn (<)","int1"],["not","Chưa thực hiện","none"]],"list":[["any","Có ít nhất một mục","none"],["none","Không có mục nào","none"],["atleast","Có ít nhất N mục","int1"]],"cmp":[["recv","Đã nhận","none"],["open","Đã mở (bấm)","none"],["notopen","Đã nhận nhưng chưa mở","none"],["notrecv","Chưa nhận","none"]],"par_cat":[["in","Là một trong","list"],["nin","Không là một trong","list"]],"par_num":[[">=","Từ … trở lên (≥)","num"],["<=","Tối đa (≤)","num"],["=","Bằng (=)","num"]],"par_txt":[["~","Có chứa","text"],["=","Là","text"]],"li_bool":[["=","Là","bool"]],"li_date":[["next","Trong … ngày tới","int1"],["past","Trong … ngày qua","int1"],["over","Đã qua (quá hạn)","none"]],"li_num":[["=","Bằng (=)","num"],["!=","Khác (≠)","num"],[">","Lớn hơn (>)","num"],[">=","Từ … trở lên (≥)","num"],["<","Nhỏ hơn (<)","num"],["<=","Tối đa (≤)","num"]],"li_cat":[["=","Là","enum"],["!=","Không là","enum"]],"li_txt":[["=","Là","text"],["!=","Không là","text"]]};
+const SEG_IMP_OPS = {"attr_cat":[["in","is one of","list"],["nin","is not one of","list"],["all","contain all","list"],["cnone","contain none","list"]],"attr_txt":[["~","Có chứa","text"],["=","Là","text"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"attr_num":[[">=","Từ … trở lên (≥)","num"],["<=","Tối đa (≤)","num"],[">","Lớn hơn (>)","num"],["<","Nhỏ hơn (<)","num"],["=","Bằng (=)","num"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"attr_bool":[["true","Là Có","none"],["false","Là Không","none"]],"attr_date":[["in","Trong số ngày gần đây","int1"],["before","Cách đây hơn số ngày","int1"],["has","Có giá trị","none"],["none","Chưa có giá trị","none"]],"ev":[[">=","Ít nhất (≥)","int1"],[">","Nhiều hơn (>)","int0"],["=","Đúng (=)","int0"],["<=","Nhiều nhất (≤)","int0"],["<","Ít hơn (<)","int1"],["not","Chưa thực hiện","none"]],"list":[["any","Có ít nhất một mục","none"],["none","Không có mục nào","none"],["atleast","Có ít nhất N mục","int1"]],"cmp":[["recv","Đã nhận","none"],["open","Đã mở (bấm)","none"],["notopen","Đã nhận nhưng chưa mở","none"],["notrecv","Chưa nhận","none"]],"par_cat":[["in","Là một trong","list"],["nin","Không là một trong","list"]],"par_num":[[">=","Từ … trở lên (≥)","num"],["<=","Tối đa (≤)","num"],["=","Bằng (=)","num"]],"par_txt":[["~","Có chứa","text"],["=","Là","text"]],"li_bool":[["=","Là","bool"]],"li_date":[["next","Trong … ngày tới","int1"],["past","Trong … ngày qua","int1"],["over","Đã qua (quá hạn)","none"]],"li_num":[["=","Bằng (=)","num"],["!=","Khác (≠)","num"],[">","Lớn hơn (>)","num"],[">=","Từ … trở lên (≥)","num"],["<","Nhỏ hơn (<)","num"],["<=","Tối đa (≤)","num"]],"li_cat":[["=","Là","enum"],["!=","Không là","enum"]],"li_txt":[["=","Là","text"],["!=","Không là","text"]]};
 const SEG_IMP_PK = [['code', 'Mã phân khúc', 1], ['name', 'Tên phân khúc', 1], ['desc', 'Mô tả'], ['outer', 'Nối giữa các nhóm']];
 const SEG_IMP_DK = [['code', 'Mã phân khúc', 1], ['g', 'Nhóm', 1], ['j', 'Nối trong nhóm'], ['kind', 'Loại điều kiện', 1], ['name', 'Thuộc tính / hành vi', 1], ['op', 'Toán tử', 1], ['v', 'Giá trị / số lần'], ['days', 'Số ngày gần nhất'], ['from', 'Từ ngày'], ['to', 'Đến ngày'],
   ['p1f', 'Lọc thêm 1: thông tin'], ['p1o', 'Lọc thêm 1: toán tử'], ['p1v', 'Lọc thêm 1: giá trị'], ['p2f', 'Lọc thêm 2: thông tin'], ['p2o', 'Lọc thêm 2: toán tử'], ['p2v', 'Lọc thêm 2: giá trị'], ['p3f', 'Lọc thêm 3: thông tin'], ['p3o', 'Lọc thêm 3: toán tử'], ['p3v', 'Lọc thêm 3: giá trị']];
@@ -12927,6 +12950,7 @@ function simExtraFix() {
     },
     consent_update: (x, p) => {
       const purpose = V.purpose[x.consent_purpose] || x.consent_purpose; const channel = V.channel[x.consent_channel] || x.consent_channel; const status = V.action[x.consent_action] || x.consent_action;
+      if (csAuto(channel)) return { effects: [[`Kênh ${channel} tự đẩy tin, không cần khách đồng ý: CDP không lưu bản ghi đồng ý này`, '/consent']] };
       const r = Consent.apply({ pid: p.id, purpose, channel, status, at: nowISO(), src: 's_app', where: 'Màn Quyền riêng tư – App', terms: (Consent.purpose(purpose) || {}).terms || x.terms_version });
       if (r.err) return { reject: `CDP từ chối bản ghi đồng ý (${r.err}): mục đích "${x.consent_purpose}" hoặc kênh "${x.consent_channel}" không có trong danh mục. Sheet còn để mã giữ chỗ — cần MobiFone ban hành mã mục đích.`, effects: [['Danh mục mục đích nhận tin', '/consent']] };
       return { type: 'consent_thay_doi', props: { muc_dich: purpose, kenh: channel, trang_thai: status, phien_ban_dieu_khoan: (Consent.purpose(purpose) || {}).terms || x.terms_version, noi_ghi_nhan: 'Màn Quyền riêng tư – App' }, effects: r.err ? [[`CDP từ chối bản ghi (${r.err})`, '/consent']] : [
