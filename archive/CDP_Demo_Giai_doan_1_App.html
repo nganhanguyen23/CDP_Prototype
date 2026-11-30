@@ -4933,10 +4933,10 @@ const mapState = m => { if (!m.target) return st('Cần bạn chọn', 'warn'); 
    Trang Nguồn dữ liệu (gom 3 tab) + ngăn chi tiết nguồn
    ========================================================= */
 const SRC_HELP = {
-  title: 'Nguồn dữ liệu', intro: 'Màn hình quản lý các hệ thống gửi dữ liệu khách hàng về CDP và theo dõi việc tiếp nhận dữ liệu.',
+  title: 'Nguồn dữ liệu', intro: 'Màn hình theo dõi các hệ thống gửi dữ liệu khách hàng về CDP và việc tiếp nhận dữ liệu (chỉ xem).',
   items: [
     ['Danh sách nguồn', ['Bấm vào thẻ thống kê để lọc nhanh danh sách theo trạng thái; bấm lại để bỏ lọc.', 'Bấm vào một dòng để mở chi tiết nguồn: tổng quan, data mapping, chạy thử, cảnh báo SLA, tiếp nhận và lịch sử.', 'Dòng viền đỏ là nguồn đang quá thời hạn SLA; viền cam là nguồn đang tạm dừng.']],
-    ['Sửa cấu hình nguồn', ['Mở chi tiết nguồn rồi nhấn <b>Sửa cấu hình</b> để đi qua 3 bước: Thông tin chung → Cấu hình nguồn (data mapping, lịch giao và SLA) → Kiểm tra & lưu.', 'Sửa cấu hình nguồn đang hoạt động sẽ tạo phiên bản chờ áp dụng; nguồn vẫn nhận dữ liệu theo phiên bản cũ cho tới khi áp dụng.', 'Nguồn chưa kích hoạt cần chạy thử đạt (tỷ lệ lỗi không vượt ngưỡng) rồi mới kích hoạt.']]
+    ['Chỉ xem', ['Màn hình này chỉ để theo dõi nguồn: thông tin chung, kết nối, data mapping, cam kết SLA, cảnh báo, các lần tiếp nhận và lịch sử phiên bản.', 'Không sửa cấu hình, tạm dừng hay kích hoạt nguồn tại đây.']]
   ]
 };
 const PgSourceHub = {
@@ -5021,6 +5021,7 @@ const testFor = (s, ver) => s.tests.find(t => t.ver === ver);
 const latestTest = s => s.tests[0];
 const tbl = h => `<div class="tbl">${h}</div>`;
 function srcActs(s) {
+  return ''; /* nguồn dữ liệu chỉ để xem: bỏ Sửa cấu hình, Tạm dừng, Kích hoạt, Kích hoạt lại, Áp dụng phiên bản */
   const M = Auth.can('manage');
   let acts = '';
   if (M) {
@@ -5042,8 +5043,8 @@ function srcDrawer(s, q) {
   const banners = [];
   if (slaOver(s)) banners.push(note('err', `<span class="code">SL-01</span>${esc(errMsg('SL-01', { 'tên nguồn': s.name, 'SLA': slaLabel(s.schedule), 'thời điểm': fmtDT(s.lastRecvAt) }))}<div class="mt8">${btn('Xem cảnh báo SLA', { sm: true, icon: 'history', go: qs(base, 'dt', 'sla') })}</div>`));
   if (s.status === 'paused') banners.push(note('warn', `Nguồn đang <b>tạm dừng</b> từ ${fmtDT(s.pausedAt)}${s.pauseNote ? ' · ' + esc(s.pauseNote) : ''}. Dữ liệu gửi đến bị từ chối (mã lỗi ${s.conn === 'SDK' ? 'SDK-01' : 'KF-01'}).`));
-  if (s.status === 'inactive') banners.push(note('warn', 'Nguồn <b>chưa kích hoạt</b>. Kiểm tra lại data mapping rồi nhấn <b>Kích hoạt</b> để bắt đầu nhận dữ liệu.'));
-  if (s.pending) banners.push(note('warn', `Phiên bản <b>v${s.pending.ver}</b> do ${esc(s.pending.by)} lưu lúc ${fmtDT(s.pending.at)} đang chờ áp dụng. Nhấn <b>Áp dụng v${s.pending.ver}</b> để dùng phiên bản mới. Trong thời gian chờ, nguồn vẫn nhận dữ liệu theo phiên bản v${s.ver}.`));
+  if (s.status === 'inactive') banners.push(note('warn', 'Nguồn <b>chưa kích hoạt</b>, chưa nhận dữ liệu.'));
+  if (s.pending) banners.push(note('warn', `Phiên bản <b>v${s.pending.ver}</b> do ${esc(s.pending.by)} lưu lúc ${fmtDT(s.pending.at)} đang chờ áp dụng. Trong thời gian chờ, nguồn vẫn nhận dữ liệu theo phiên bản v${s.ver}.`));
   const T = [['ov', 'Tổng quan'], ['map', 'Data mapping'], ['sla', 'Cảnh báo SLA', s.alerts.length], ['in', 'Tiếp nhận'], ['log', 'Lịch sử']];
   let body = '';
   const own = owner(s.ownerId);
@@ -5053,7 +5054,7 @@ function srcDrawer(s, q) {
     const chart = B.length ? `<div style="display:flex;align-items:flex-end;gap:6px;height:96px">${B.map(b => `<div title="${fmtDT(b.at)} · ${fmtNum(b.rows)} bản ghi" style="flex:1;height:${Math.max(6, b.rows / mx * 96)}px;border-radius:3px 3px 0 0;background:${b.status === 'rejected' || b.status === 'late' ? '#e14f62' : b.status === 'partial' ? '#e9a23b' : '#2a6ddb'}"></div>`).join('')}</div><div class="row small muted mt8"><span>${fmtDT(B[0].at)}</span><span class="grow"></span><span>${fmtDT(B[B.length - 1].at)}</span></div>` : emptyBox('Chưa có lần tiếp nhận nào', 'inbox');
     body = (banners.length ? `<div class="notes" style="margin:0">${banners.join('')}</div>` : '')
       + sec('Thông tin chung', kv([['Loại kết nối', connTag(s.conn)], ['Chủ sở hữu', `${esc(own.name)}<div class="small muted" style="font-weight:400">${esc(own.unit)} · ${esc(own.email)}</div>`], ['Mô tả', esc(s.desc) || '—'], ['Phiên bản đang áp dụng', 'v' + s.ver], ['Khai báo', `${fmtDT(s.createdAt)} · ${esc(s.createdBy)}`], ['Kích hoạt', s.activatedAt ? fmtDT(s.activatedAt) : '—']]))
-      + sec('Kết nối', connKv(s), M && (s.conn === 'API' || s.conn === 'SDK') ? btn('Cấp lại khóa', { sm: true, icon: 'refresh', act: 'src.rekey', data: { id: s.id } }) : '')
+      + sec('Kết nối', connKv(s))
       + sec('Cam kết cập nhật (SLA)', kv([['Lịch giao', schedShort(s.schedule)], ['Thời hạn SLA', esc(slaLabel(s.schedule))], ['Dữ liệu mới nhất', s.lastRecvAt ? `<span class="${slaOver(s) ? 'late' : ''}">${fmtDT(s.lastRecvAt)} (${fmtAgo(s.lastRecvAt)})</span>` : 'Chưa nhận']]))
       + sec('Số bản ghi các lần tiếp nhận gần đây', chart)
       + (s.pending ? sec(`Thay đổi ở phiên bản v${s.pending.ver} (chờ áp dụng)`, diffCfg(s, s.pending)) : '');
@@ -6815,7 +6816,7 @@ const P3 = {
     const L = Object.entries(by).sort((a, b) => b[1].localeCompare(a[1])).map(([id, last], i) => ({ id, last, may: pval(x, 'loai_may') || 'Smartphone', hdh: pval(x, 'he_dieu_hanh') || '—', app: pval(x, 'phien_ban_app') || '—', allow: pval(x, 'cho_phep_thong_bao') !== false, token: i === 0 && pval(x, 'push_token') ? 'Còn hiệu lực' : 'Chưa có', shared: id === 'dev_shared01' }));
     return L;
   },
-  CH: ['App push', 'SMS', 'Email', 'In-app'],
+  CH: ['App push', 'SMS', 'Email'], /* chỉ kênh cần khách đồng ý; In-app tự đẩy tin nên không hiện */
   reach(x, purpose, ch) {
     const pu = Consent.purpose(purpose);
     if (pu && !csAuto(ch) && !pu.channels.includes(ch)) return { na: true, reason: `Kênh ${ch} không áp dụng cho mục đích ${purpose}` };
@@ -8733,7 +8734,7 @@ const Sim = {
     el.innerHTML = `<div class="dh nt"><div class="row1"><div class="ib orange">${ic('flask', 20)}</div><div style="flex:1"><h2>Công cụ giả lập</h2><div class="sub">Chỉ dùng khi trình diễn · Ctrl + Shift + D để đóng/mở</div></div><button class="x" data-act="sim.close">${ic('close', 16)}</button></div></div><div class="db" style="gap:14px;background:#fafafa">
       ${sec('Nguồn dữ liệu', `${Cbx.box(SimSrc)}
         ${row(btn('Nhận một lô dữ liệu', { act: 'sim.recv', sm: true, icon: 'download' }) + btn('Nhận lô có nhiều lỗi', { act: 'sim.recvBad', sm: true }) + btn('Làm nguồn quá SLA', { act: 'sim.late', sm: true, icon: 'clock' }))}
-        ${row(btn(s.connReady === false ? 'Kết nối: chưa sẵn sàng → bật lại' : 'Kết nối: sẵn sàng → làm mất kết nối', { act: 'sim.conn', sm: true }) + btn(s.simErr > 5 ? 'Tỷ lệ lỗi chạy thử: cao → bình thường' : 'Tỷ lệ lỗi chạy thử: bình thường → cao', { act: 'sim.errRate', sm: true }))}
+        
         ${row(btn('Chủ nguồn đã sửa dữ liệu lỗi', { act: 'sim.fixed', sm: true, icon: 'tick' }) + btn('Phát sinh lỗi tạm thời', { act: 'sim.temp', sm: true }))}
         ${row(btn('Đối chiếu SLA ngay', { act: 'sim.sla', sm: true, icon: 'refresh' }) + btn('Chạy vòng gửi lại ngay', { act: 'sim.retry', sm: true, icon: 'refresh' }))}`)}
       ${sec('TCQLKH gửi sự kiện', `<div class="g2" style="gap:8px">${F.select('sim', 'oeType', d.oeType, Object.entries(OE_T), { sm: true })}${F.text('sim', 'oeMsisdn', d.oeMsisdn, { sm: true, ph: 'Số thuê bao' })}${F.text('sim', 'oeSub', d.oeSub, { sm: true, ph: 'sub_id mới (không bắt buộc)' })}${btn('Gửi sự kiện', { act: 'sim.oe', sm: true, kind: 'pri', icon: 'send' })}</div>`)}
