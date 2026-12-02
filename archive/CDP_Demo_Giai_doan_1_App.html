@@ -653,6 +653,17 @@ details.thf[open]>summary{background:#e6efff;color:#2b5fb4}
 .lkh2{margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
 .tbk{display:flex;flex-direction:column;gap:6px;margin:8px 0}.tbk a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink);background:#fff}.tbk a:hover{border-color:var(--pri);background:var(--pri-50)}.tbk a>span{display:flex;align-items:center;gap:8px;min-width:0}.tbk a>span .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tuse{display:flex;align-items:center;gap:8px;margin:2px 0}
+.msel{position:relative}.msel-box{display:flex;align-items:center;gap:6px;min-height:42px;padding:5px 10px 5px 8px;border:1px solid var(--bd);border-radius:8px;background:#fff;cursor:pointer}.msel-box>.ic{flex:none;color:var(--ink-3)}.msel.open .msel-box,.msel-box:focus{border-color:var(--pri);box-shadow:0 0 0 2px rgba(43,101,197,.15);outline:0}.msel.bad .msel-box{border-color:#ff4d4f}
+.msel-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}.msel-ph{color:var(--ink-2);font-size:14px;padding:4px 2px}
+.msel-pop{display:none;position:fixed;z-index:1200;background:#fff;border:1px solid var(--bd);border-radius:10px;box-shadow:0 8px 24px rgba(20,30,50,.18);padding:10px}.msel.open .msel-pop{display:block}
+.msel-tools{display:flex;align-items:center;gap:14px;font-size:12.5px;margin:8px 2px 6px}.msel-tools a{cursor:pointer;color:var(--pri)}
+.msel-list{max-height:260px;overflow:auto;border-top:1px solid var(--line);padding-top:4px}.mck{display:flex;align-items:center;gap:10px;padding:7px 6px;border-radius:6px;cursor:pointer;font-size:13.5px}.mck:hover{background:var(--pri-50)}.mck input{width:16px;height:16px;flex:none;accent-color:var(--pri);margin:0}.mck .tag{flex:none}.msel-none{padding:8px 6px}
+.msel [hidden]{display:none !important}
+.apk .msel-box{min-height:34px;padding:3px 10px}.apk-v{display:flex;align-items:baseline;gap:8px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px}.apk .msel-ph{flex:1;font-size:13.5px;padding:2px 0}
+.apk-it{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13.5px}.apk-it:hover{background:var(--pri-50)}.apk-it.on{background:var(--pri-100)}.apk-it.dis{opacity:.45;cursor:not-allowed}.apk-it .tag{flex:none}.apk-new{color:var(--pri);border-top:1px dashed var(--line);margin-top:4px}
+.mchip{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 4px 3px 10px;border-radius:999px;background:var(--pri-50);color:var(--pri);font-size:13px;line-height:1.3}.mchip a{display:inline-flex;padding:2px;border-radius:50%;cursor:pointer;color:inherit}.mchip a:hover{background:rgba(31,95,214,.15)}
+.rvbox{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;min-height:42px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--th)}.rvi{display:inline-flex;align-items:center;gap:6px;font-size:13.5px}.rvi>.ic{color:var(--ink-3)}
+.kv .rvbox{border:0;background:none;padding:0;min-height:0}
 .lkpre{display:flex;align-items:stretch}.lkpre>span{display:flex;align-items:center;padding:0 10px;border:1px solid var(--bd);border-right:0;border-radius:8px 0 0 8px;background:var(--th);color:var(--ink-2);font-size:13.5px;white-space:nowrap}.lkpre .in{border-top-left-radius:0;border-bottom-left-radius:0;flex:1;min-width:0}
 .cl1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .nav .it{letter-spacing:-.1px}
@@ -4418,6 +4429,9 @@ const ENUMS = {
   tt_nv: ['Đang thực hiện', 'Hoàn thành']
 };
 const TYPES = ['Văn bản', 'Số nguyên', 'Số thập phân', 'Đúng/Sai', 'Ngày', 'Ngày giờ', 'Danh mục'];
+/* tên kiểu dữ liệu hiển thị tiếng Anh; giá trị lưu và logic vẫn dùng tên gốc */
+const TYPE_EN = { 'Văn bản': 'Text', 'Số nguyên': 'Integer', 'Số thập phân': 'Decimal', 'Đúng/Sai': 'Boolean', 'Ngày': 'Date', 'Ngày giờ': 'Datetime', 'Danh mục': 'Enum', 'Danh sách': 'List', 'Mảng đối tượng': 'Array of objects' };
+const tyL = t => TYPE_EN[t] || t; const tyO = L => L.map(t => [t, tyL(t)]);
 const GROUPS = ['Định danh', 'Thông tin thuê bao', 'Thiết bị và App', 'Liên hệ', 'Loại trừ', 'Chuyển vùng quốc tế', 'Gói cước', 'Giá trị thuê bao', 'Mức sử dụng', 'Sử dụng App', 'Loyalty', 'Mua hàng', 'Đồng ý nhận tin', 'Chỉ số tính toán'];
 const SENS = { TT: 'Thông thường', NC: 'Nhạy cảm' };
 const CONN = { SDK: 'SDK', API: 'API', FILE: 'File theo lô' };
@@ -5095,7 +5109,7 @@ function srcDrawer(s, q) {
   }
   return drawer({ closeTo: back, base, icon: CONN_IC[s.conn][0], iconCls: CONN_IC[s.conn][1], title: esc(s.name), sub: `${CONN[s.conn]} · ${schedShort(s.schedule)} · Chủ sở hữu: ${esc(own.name)}`, badge: `<div class="tags" style="margin-top:3px">${srcStatus(s)}${slaOver(s) ? st('Quá SLA', 'err') : ''}</div>`, tabs: T, tab, body, foot: acts, footLeft: s.pending ? `Có phiên bản v${s.pending.ver} chờ áp dụng` : `Phiên bản v${s.ver}` });
 }
-function mapTable(map) { return `<table class="mini"><tr><th>Trường của nguồn</th><th>Kiểu</th><th>Định dạng / quy đổi</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th></tr>${map.map(m => `<tr><td>${tag(m.f, 'cyan')}</td><td>${esc(m.type)}</td><td class="small">${m.fmt ? esc(DATEF_L[m.fmt] || m.fmt) : m.vmap && m.vmap.length ? m.vmap.map(x => `<span class="mono">${esc(x.s)}</span>→${esc(x.c)}`).join(', ') : '<span class="muted">—</span>'}</td><td>${esc(targetLabel(m.target))}</td><td class="center">${m.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`; }
+function mapTable(map) { return `<table class="mini"><tr><th>Trường của nguồn</th><th>Kiểu</th><th>Định dạng / quy đổi</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th></tr>${map.map(m => `<tr><td>${tag(m.f, 'cyan')}</td><td>${esc(tyL(m.type))}</td><td class="small">${m.fmt ? esc(DATEF_L[m.fmt] || m.fmt) : m.vmap && m.vmap.length ? m.vmap.map(x => `<span class="mono">${esc(x.s)}</span>→${esc(x.c)}`).join(', ') : '<span class="muted">—</span>'}</td><td>${esc(targetLabel(m.target))}</td><td class="center">${m.req ? `<span style="color:var(--green-ink)">${ic('tick', 16)}</span>` : '<span class="muted">—</span>'}</td></tr>`).join('')}</table>`; }
 function diffCfg(s, p) {
   const ch = [];
   const a = s.cfg, b = p.cfg;
@@ -5168,7 +5182,7 @@ function srcWizard() {
   } else if (w.step === 2) {
     const M = d.cfg.mapping; const ok = M.filter(m => m.target && targetInfo(m.target) && typeOk(m.type, targetInfo(m.target).type)).length;
     const php = d.conn === 'FILE' ? 'tên_cột' : d.conn === 'SDK' ? 'tên_trường' : 'tên hoặc đường dẫn, vd data.msisdn';
-    const rows = M.map((m, i) => `<tr class="${!m.target ? 'warnrow' : ''}"><td>${F.text('src', `cfg.mapping.${i}.f`, m.f, { sm: true, mono: true, ph: php, bad: bad.has('map.' + i + '.f') })}</td><td style="width:150px">${F.select('src', `cfg.mapping.${i}.type`, m.type, SRC_TYPES, { sm: true, rerender: true, bad: bad.has('map.' + i + '.type') })}</td><td style="width:175px">${mapFmtCell(m, i, bad)}</td><td>${targetSelect('src', `cfg.mapping.${i}.target`, m.target, bad.has('map.' + i + '.target'))}</td><td class="center" style="width:84px">${F.check('src', `cfg.mapping.${i}.req`, m.req, '')}</td><td style="width:120px">${mapState(m)}${otherSrcNote(m, w.id)}</td><td style="width:48px">${btn('', { act: 'src.maprm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>${mapVmRow(m, i, bad)}${mapNaRow(m, i)}`).join('');
+    const rows = M.map((m, i) => `<tr class="${!m.target ? 'warnrow' : ''}"><td>${F.text('src', `cfg.mapping.${i}.f`, m.f, { sm: true, mono: true, ph: php, bad: bad.has('map.' + i + '.f') })}</td><td style="width:150px">${F.select('src', `cfg.mapping.${i}.type`, m.type, tyO(SRC_TYPES), { sm: true, rerender: true, bad: bad.has('map.' + i + '.type') })}</td><td style="width:175px">${mapFmtCell(m, i, bad)}</td><td>${targetSelect('src', `cfg.mapping.${i}.target`, m.target, bad.has('map.' + i + '.target'))}</td><td class="center" style="width:84px">${F.check('src', `cfg.mapping.${i}.req`, m.req, '')}</td><td style="width:120px">${mapState(m)}${otherSrcNote(m, w.id)}</td><td style="width:48px">${btn('', { act: 'src.maprm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>${mapVmRow(m, i, bad)}${mapNaRow(m, i)}`).join('');
     body += note('info', 'Khai báo từng trường trong dữ liệu của nguồn và chọn trường tương ứng trên CDP (trường hệ thống, thuộc tính, thuộc tính cấu trúc hoặc sự kiện). Bản ghi thiếu trường bắt buộc hoặc sai kiểu sẽ bị từ chối.')
       + `<div class="row"><div class="chips"><span class="chip on">Tất cả <b>${M.length}</b></span><span class="chip">Đã khớp <b>${ok}</b></span><span class="chip">Cần bạn chọn <b>${M.filter(m => !m.target).length}</b></span></div><div class="grow"></div>${btn('Thêm trường', { act: 'src.mapadd', icon: 'plus' })}</div>`
       + tbl(`<table><tr><th>Trường ở nguồn</th><th>Kiểu</th><th>Định dạng / quy đổi</th><th>Đưa vào CDP thành</th><th class="center">Bắt buộc</th><th>Trạng thái</th><th></th></tr>${rows}</table>`)
@@ -5499,7 +5513,7 @@ function targetEnum(t) {
 }
 /* các nguồn đang ánh xạ vào thuộc tính / sự kiện */
 const srcMaps = s => [...s.cfg.mapping, ...(s.pending ? s.pending.cfg.mapping : [])];
-function attrSrcs(key) { const a = attrByKey(key); return DB.all('sources').filter(s => (a && a.source === s.id) || srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.'))); }
+function attrSrcs(key) { const a = attrByKey(key); return DB.all('sources').filter(s => (a && (a.source === s.id || (a.sources || []).includes(s.id))) || srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.'))); }
 function evMapSrcs(key) { return DB.all('sources').filter(s => srcMaps(s).some(m => (m.target || '').startsWith('evt:' + key + '.'))); }
 const srcLinks = L => L.length ? L.map(s => `<a class="lnk" data-go="/sources/${s.id}?dt=map">${esc(s.name)}</a>`).join(', ') : '<span class="muted">Chưa có nguồn nào ánh xạ</span>';
 
@@ -5655,31 +5669,80 @@ function srcAddMap(sid, row, why) {
 const mapRowFor = (f, type, target, fmt) => { const o = { f, type, target, req: false }; if (isDateT(type)) o.fmt = fmt || 'iso'; if (type === 'Danh mục') o.vmap = []; return o; };
 /* chiều 1: tạo thuộc tính thường kèm nguồn + trường ở nguồn */
 const attrMapEditable = (d, a) => (d.kind === 'custom' || d.kind === 'std') && (!a || a.status === 'draft');
+const attrMapList = m => { if (!m.list) m.list = m.src ? [{ src: m.src, f: m.f || '', fmt: m.fmt || 'iso' }] : []; m.list = m.list.filter(r => r && r.src); m.src = m.list[0] ? m.list[0].src : ''; return m.list; };
+/* chọn nhiều nguồn bằng ô tích: bấm vào ô để mở danh sách, tìm nhanh, chọn tất cả / bỏ chọn; nguồn đã chọn hiện thành thẻ */
+const attrSrcChips = L => L.length ? L.map(r => { const x = srcOf(r.src); return `<span class="mchip">${esc(x ? x.name : r.src)}<a data-srcdel="${esc(r.src)}" title="Bỏ nguồn này">${ic('close', 12)}</a></span>`; }).join('') : '<span class="msel-ph">— Chọn nguồn —</span>';
+const attrSrcHelpTxt = L => L.length > 1 ? 'Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất. Khai báo trường ở data mapping của từng nguồn.' : 'Tích chọn được nhiều nguồn. Trường ở nguồn khai báo ở Nguồn dữ liệu › Cấu hình nguồn (data mapping).';
 function attrMapFields(d, a, bad) {
   if (!attrMapEditable(d, a)) return { src: F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) + ' Thêm nguồn khác ở Nguồn dữ liệu › Cấu hình nguồn.' }), row: '' };
-  const m = d.map; if (m.src) d.source = m.src; const S = DB.all('sources').filter(s => !s.noMsisdn);
-  const s = srcOf(m.src);
-  const ph = !s ? 'tên_cột' : s.conn === 'FILE' ? 'tên_cột, ví dụ due_date' : s.conn === 'SDK' ? 'tên_trường' : 'tên hoặc đường dẫn, ví dụ data.due_date';
-  const src = F.field('Nguồn dữ liệu', F.select('attr', 'map.src', m.src, S.map(x => [x.id, x.name]), { ph: '— Chọn nguồn —', bad: bad.has('map.src'), rerender: true }), { req: true });
-  const row = !m.src ? '' : `<div>${F.field('Trường ở nguồn', F.text('attr', 'map.f', m.f, { mono: true, ph, bad: bad.has('map.f') }), { req: true, help: 'Khi áp dụng, CDP tự thêm trường này vào data mapping của nguồn.' })}</div>`
-    + (isDateT(d.type) ? `<div>${F.field('Định dạng ở nguồn', F.select('attr', 'map.fmt', m.fmt || 'iso', DATEF.filter(x => d.type === 'Ngày giờ' || !/HH/.test(x[0]))))}</div>` : '<div></div>')
-    + `<div class="small muted" style="align-self:center">${s ? `${connTag(s.conn)} ${s.status === 'active' ? 'Nguồn đang chạy: áp dụng thuộc tính sẽ cập nhật ngay data mapping thành phiên bản mới.' : ''}` : ''}</div>`;
-  return { src, row };
+  const m = d.map; const L = attrMapList(m); if (m.src) d.source = m.src; const S = DB.all('sources').filter(s => !s.noMsisdn);
+  const list = S.map(x => `<label class="mck" data-q="${esc((x.name + ' ' + CONN[x.conn]).toLowerCase())}"><input type="checkbox" data-srcck="${esc(x.id)}" ${L.some(r => r.src === x.id) ? 'checked' : ''}><span class="grow">${esc(x.name)}</span>${connTag(x.conn)}</label>`).join('');
+  const pop = `<div class="msel-pop"><input class="in sm" type="text" data-msel-q placeholder="Tìm nguồn" autocomplete="off"><div class="msel-tools"><a data-srcall="1">Chọn tất cả</a><a data-srcall="0">Bỏ chọn tất cả</a><span class="grow"></span><span class="muted" data-msel-n>Đã chọn ${L.length}/${S.length}</span></div><div class="msel-list">${list}<div class="small muted msel-none" hidden>Không có nguồn phù hợp</div></div></div>`;
+  const src = F.field('Nguồn dữ liệu', `<div class="msel ${bad.has('map.src') ? 'bad' : ''}" data-msel><div class="msel-box" data-msel-tg tabindex="0"><div class="msel-chips" data-msel-chips>${attrSrcChips(L)}</div>${ic('down', 14)}</div>${pop}</div>`, { req: true, help: `<span data-msel-help>${attrSrcHelpTxt(L)}</span>` });
+  return { src, row: '' };
 }
+function mselPlace(box) {
+  const pop = box.querySelector('.msel-pop'); const r = box.querySelector('.msel-box').getBoundingClientRect(); const w = Math.max(r.width, 360); const h = pop.offsetHeight;
+  const top = innerHeight - r.bottom >= h + 8 ? r.bottom + 4 : r.top >= h + 8 ? r.top - h - 4 : Math.max(8, innerHeight - h - 8);
+  Object.assign(pop.style, { top: top + 'px', left: Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px', width: w + 'px' });
+}
+/* cập nhật tại chỗ (không vẽ lại cả form) để danh sách tích chọn vẫn mở */
+function attrSrcRefresh() {
+  const d = UI.drafts.attr; const box = document.querySelector('[data-msel]'); if (!d || !d.map || !box) return;
+  const L = attrMapList(d.map); d.source = d.map.src || ''; const S = box.querySelectorAll('[data-srcck]');
+  box.querySelector('[data-msel-chips]').innerHTML = attrSrcChips(L); box.classList.remove('bad');
+  S.forEach(c => { c.checked = L.some(r => r.src === c.dataset.srcck); });
+  const n = box.querySelector('[data-msel-n]'); if (n) n.textContent = `Đã chọn ${L.length}/${S.length}`;
+  const h = document.querySelector('[data-msel-help]'); if (h) h.textContent = attrSrcHelpTxt(L);
+  const rv = document.querySelector('[data-attr-ret]'); if (rv) rv.innerHTML = attrRetView(L.map(r => srcOf(r.src)).filter(Boolean));
+  if (box.classList.contains('open')) mselPlace(box);
+}
+const attrSrcSet = (id, on) => { const d = UI.drafts.attr; if (!d || !d.map) return; const L = attrMapList(d.map); const i = L.findIndex(r => r.src === id); if (on && i < 0) L.push({ src: id }); if (!on && i >= 0) L.splice(i, 1); attrMapList(d.map); };
+document.addEventListener('click', ev => {
+  const t = ev.target; if (!t.closest) return; const box = t.closest('[data-msel]');
+  document.querySelectorAll('[data-msel].open').forEach(x => { if (x !== box) x.classList.remove('open'); });
+  if (!box) return;
+  const del = t.closest('[data-srcdel]'); if (del) { ev.preventDefault(); ev.stopPropagation(); attrSrcSet(del.dataset.srcdel, false); attrSrcRefresh(); return; }
+  const all = t.closest('[data-srcall]'); if (all) { ev.preventDefault(); const on = all.dataset.srcall === '1'; box.querySelectorAll('.mck').forEach(l => { if (!l.hidden) attrSrcSet(l.querySelector('[data-srcck]').dataset.srcck, on); }); attrSrcRefresh(); return; }
+  if (t.closest('[data-msel-tg]')) {
+    const open = !box.classList.contains('open'); box.classList.toggle('open', open);
+    if (open) {
+      /* đặt cố định theo màn hình để không bị khung cuộn của hộp thoại che */
+      mselPlace(box);
+      setTimeout(() => { const q = box.querySelector('[data-msel-q]'); if (q) q.focus(); }, 0);
+    }
+  }
+}, true);
+document.addEventListener('change', ev => { const c = ev.target; if (!c.matches || !c.matches('[data-srcck]')) return; attrSrcSet(c.dataset.srcck, c.checked); attrSrcRefresh(); });
+document.addEventListener('input', ev => {
+  const q = ev.target; if (!q.matches || !q.matches('[data-msel-q]')) return; const v = q.value.trim().toLowerCase(); const box = q.closest('[data-msel]'); let k = 0;
+  box.querySelectorAll('.mck').forEach(l => { const on = !v || l.dataset.q.includes(v); l.hidden = !on; if (on) k++; }); const no = box.querySelector('.msel-none'); if (no) no.hidden = k > 0;
+});
+const mselShut = ev => { const b = document.querySelector('.msel.open'); if (!b) return; const t = ev && ev.target; if (t && t.closest && t.closest('.msel-pop')) return; b.classList.remove('open'); };
+document.addEventListener('scroll', mselShut, true); addEventListener('resize', () => mselShut());
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { const b = document.querySelector('.msel.open'); if (b) { b.classList.remove('open'); ev.stopPropagation(); } } }, true);
+/* giá trị trả về: cách từng nguồn đưa giá trị về CDP, tự lấy theo kiểu kết nối của nguồn (SDK, API, File theo lô…) */
+const attrRetView = L => L.length ? `<div class="rvbox">${L.map(x => `<span class="rvi"><span>${esc(x.name)}</span>${ic('arrow', 13)}${connTag(x.conn)}</span>`).join('')}</div>` : '<span class="muted">Chọn nguồn dữ liệu để xem</span>';
+const attrRetText = L => L.map(x => `${x.name}: ${CONN[x.conn] || x.conn}`).join('; ');
+const attrRetSrcs = (d, a) => d && d.map && (d.kind === 'custom' || d.kind === 'std') && attrMapEditable(d, a) ? attrMapList(d.map).map(r => srcOf(r.src)).filter(Boolean) : a ? attrSrcs(a.key) : [];
+const attrMapSumm = d => d.map && d.map.list && d.map.list.length && (d.kind === 'custom' || d.kind === 'std') ? d.map.list.map(r => srcName(r.src)).join(', ') : srcName(d.kind === 'calc' ? 'calc' : d.source);
 function validateAttrMap(d, a, need, L, B, miss) {
   if (d.kind === 'struct') return validateStructMap(d, a, need, miss, L, B);
   if (!attrMapEditable(d, a) || !d.map) return;
-  need(d.map.src, 'Nguồn dữ liệu', 'map.src');
-  if (!d.map.src) return;
-  const f = (d.map.f || '').trim(); need(f, 'Trường ở nguồn', 'map.f');
-  const s = srcOf(d.map.src); if (!f || !s) return;
-  const ex = srcMaps(s).find(m => m.f === f && m.target !== 'attr:' + d.key.trim());
-  if (ex) { L.push({ code: 'TT-10', msg: errMsg('TT-10', { 'tên trường': f, 'tên nguồn': s.name }) + ` (đang đưa vào ${targetLabel(ex.target)}).` }); B.push('map.f'); }
+  const ML = attrMapList(d.map);
+  need(ML.length, 'Nguồn dữ liệu', 'map.src');
+
 }
 function attrLinkPend(a) {
   const p = a.pendMap; if (!p || !p.src) return false;
   let s = null, names = '';
   if (p.rows) { if (!p.rows.length) { a.pendMap = null; return false; } const ss = srcOf(p.src); if (ss) srcNorm(ss); const why = 'Thêm ánh xạ khi áp dụng thuộc tính ' + a.label; p.rows.forEach((r, i) => { const f = a.struct.fields.find(x => x.key === r.fk); if (!f) return; const row = mapRowFor(r.f, f.type, `arr:${a.key}.${r.fk}`, r.fmt); if (i === 0) s = srcAddMap(p.src, row, why); else if (s) { const add = c => { if (!c.mapping.some(m => m.f === row.f)) c.mapping.push(clone(row)); }; add(s.cfg); add(s.versions[0].cfg); if (s.pending) add(s.pending.cfg); } }); names = p.rows.map(r => r.f).join(', '); }
+  else if (p.list && p.list.length > 1) {
+    const why = 'Thêm ánh xạ khi áp dụng thuộc tính ' + a.label; const done = p.list.map(r => { const x = srcAddMap(r.src, mapRowFor(r.f, a.type, 'attr:' + a.key, r.fmt), why); return x ? `${x.name} (trường ${r.f}, v${x.ver})` : ''; }).filter(Boolean);
+    a.pendMap = null; a.source = p.list[0].src;
+    if (done.length) setTimeout(() => toast(`Đã thêm vào data mapping của ${done.length} nguồn: ${esc(done.join('; '))} · áp dụng ngay.`), 700);
+    return done.length > 0;
+  }
   else { s = srcAddMap(p.src, mapRowFor(p.f, a.type, 'attr:' + a.key, p.fmt), 'Thêm ánh xạ khi áp dụng thuộc tính ' + a.label); names = p.f; }
   a.pendMap = null; a.source = p.src;
   if (s) setTimeout(() => toast(`Đã thêm ${esc(names)} vào data mapping của nguồn “${esc(s.name)}” (phiên bản v${s.ver}, áp dụng ngay).`), 700);
@@ -5692,9 +5755,9 @@ function mapNaRow(m, i) {
   if (!m._na) m._na = { label: '', def: '', group: '', sens: false, enumTxt: '', err: '' };
   const n = m._na; const bad = new Set(n.bad || []);
   const okType = TYPES.includes(m.type);
-  return `<tr class="vmrow"><td colspan="7" style="background:#f6f9ff"><div class="small b mb8">${ic('plus', 14)} Tạo thuộc tính mới cho trường <span class="mono">${esc(m.f || 'dòng ' + (i + 1))}</span> · kiểu ${esc(m.type)}</div>
+  return `<tr class="vmrow"><td colspan="7" style="background:#f6f9ff"><div class="small b mb8">${ic('plus', 14)} Tạo thuộc tính mới cho trường <span class="mono">${esc(m.f || 'dòng ' + (i + 1))}</span> · kiểu ${esc(tyL(m.type))}</div>
     ${n.err ? `<div class="mb8">${note('err', n.err)}</div>` : ''}
-    ${!okType ? note('warn', 'Kiểu Danh sách không dùng cho thuộc tính thường. Đổi kiểu của trường hoặc ánh xạ vào sự kiện, thuộc tính cấu trúc.') : `<div class="g3">${F.field('Tên hiển thị', F.text('src', `cfg.mapping.${i}._na.label`, n.label, { sm: true, ph: naLabel(m.f) || 'Ví dụ: Hạn thanh toán', bad: bad.has('label') }), { req: true })}${F.field('Nhóm thuộc tính', F.select('src', `cfg.mapping.${i}._na.group`, n.group, GROUPS, { sm: true, ph: '— Chọn nhóm —' }))}<div>${F.field('Tên kỹ thuật', `<div class="mono small" style="min-height:32px;display:flex;align-items:center">${esc(cwKey(n.label || naLabel(m.f) || 'thuoc_tinh'))}</div>`)}</div>
+    ${!okType ? note('warn', 'Kiểu List không dùng cho thuộc tính thường. Đổi kiểu của trường hoặc ánh xạ vào sự kiện, thuộc tính cấu trúc.') : `<div class="g3">${F.field('Tên hiển thị', F.text('src', `cfg.mapping.${i}._na.label`, n.label, { sm: true, ph: naLabel(m.f) || 'Ví dụ: Hạn thanh toán', bad: bad.has('label') }), { req: true })}${F.field('Nhóm thuộc tính', F.select('src', `cfg.mapping.${i}._na.group`, n.group, GROUPS, { sm: true, ph: '— Chọn nhóm —' }))}<div>${F.field('Tên kỹ thuật', `<div class="mono small" style="min-height:32px;display:flex;align-items:center">${esc(cwKey(n.label || naLabel(m.f) || 'thuoc_tinh'))}</div>`)}</div>
       <div class="span2">${F.field('Định nghĩa nghiệp vụ', F.text('src', `cfg.mapping.${i}._na.def`, n.def, { sm: true, ph: 'Ý nghĩa thống nhất của thuộc tính', bad: bad.has('def') }), { req: true })}</div>
       <div>${m.type === 'Danh mục' ? F.field('Giá trị cho phép', F.text('src', `cfg.mapping.${i}._na.enumTxt`, n.enumTxt, { sm: true, ph: 'Cách nhau dấu phẩy', bad: bad.has('enum') }), { req: true }) : ''}</div></div>
       <div class="row mt8" style="gap:10px">${F.check('src', `cfg.mapping.${i}._na.sens`, n.sens, 'Dữ liệu nhạy cảm')}<span class="grow"></span>${btn('Hủy', { act: 'src.naCancel', data: { i }, sm: true })}${btn('Tạo và gắn vào dòng này', { act: 'src.naSave', data: { i }, sm: true, kind: 'pri', icon: 'tick' })}</div>`}
@@ -5715,8 +5778,9 @@ act('src.naSave', el => {
 });
 
 /* ---------- thuộc tính cấu trúc: chọn nguồn + cột ở nguồn cho từng thông tin ---------- */
-const structMapEditable = (d, a) => d.kind === 'struct' && Auth.can('manage') && (!a || a.status === 'draft');
-const pendOf = d => d.kind === 'struct' ? { src: d.map.src, rows: d.struct.fields.filter(f => f.on !== false && (f.srcF || '').trim()).map(f => ({ fk: f.key, f: f.srcF.trim(), fmt: isDateT(f.type) ? (f.srcFmt || 'iso') : null })) } : { src: d.map.src, f: d.map.f.trim(), fmt: d.map.fmt };
+/* thuộc tính cấu trúc không chọn nguồn khi tạo, sửa: các nguồn ánh xạ vào danh sách ở Nguồn dữ liệu › Cấu hình nguồn (data mapping) */
+const structMapEditable = () => false;
+const pendOf = d => d.kind === 'struct' ? { src: d.map.src, rows: d.struct.fields.filter(f => f.on !== false && (f.srcF || '').trim()).map(f => ({ fk: f.key, f: f.srcF.trim(), fmt: isDateT(f.type) ? (f.srcFmt || 'iso') : null })) } : null;
 function swSrcField(d, a, bad) {
   if (!structMapEditable(d, a)) return F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) + ' Thêm nguồn khác ở Nguồn dữ liệu › Cấu hình nguồn.' });
   if (!d.map) d.map = { src: srcOf(d.source) ? d.source : '' };
@@ -5919,7 +5983,7 @@ function evWizard() {
       + (nomap.length ? note('warn', `Nguồn ${nomap.map(s => `<b>${esc(s.name)}</b>`).join(', ')} chưa ánh xạ cột nào vào sự kiện này. Sau khi áp dụng, vào Nguồn dữ liệu › Cấu hình nguồn để ánh xạ.`) : '')
       + simNote;
   } else if (w.step === 2) {
-    const rows = d.fields.map((f, i) => { const old = !f._new && live; return `<tr class="${f.on === false ? 'muted' : ''}"><td>${F.text('ev', `fields.${i}.k`, f.k, { sm: true, mono: true, ph: 'ten_tham_so', bad: bad.has('f.' + i + '.k'), disabled: old })}</td><td>${F.text('ev', `fields.${i}.l`, f.l, { sm: true, ph: 'Tên hiển thị', bad: bad.has('f.' + i + '.l') })}</td><td style="width:140px">${F.select('ev', `fields.${i}.t`, f.t, EV_TYPES, { sm: true, rerender: true, bad: bad.has('f.' + i + '.t') })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.req`, f.req, '', { disabled: old || (live && f._new) })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.sens`, f.sens, '')}</td><td>${f.t === 'Danh mục' ? F.text('ev', `fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị cách nhau dấu phẩy', bad: bad.has('f.' + i + '.enum') }) : '<span class="muted small">—</span>'}</td><td style="width:96px">${old ? btn(f.on === false ? 'Kích hoạt lại' : 'Dừng', { sm: true, kind: 'ghost', act: 'ev.fOn', data: { i } }) : btn('', { act: 'ev.frm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>`; }).join('');
+    const rows = d.fields.map((f, i) => { const old = !f._new && live; return `<tr class="${f.on === false ? 'muted' : ''}"><td>${F.text('ev', `fields.${i}.k`, f.k, { sm: true, mono: true, ph: 'ten_tham_so', bad: bad.has('f.' + i + '.k'), disabled: old })}</td><td>${F.text('ev', `fields.${i}.l`, f.l, { sm: true, ph: 'Tên hiển thị', bad: bad.has('f.' + i + '.l') })}</td><td style="width:140px">${F.select('ev', `fields.${i}.t`, f.t, tyO(EV_TYPES), { sm: true, rerender: true, bad: bad.has('f.' + i + '.t') })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.req`, f.req, '', { disabled: old || (live && f._new) })}</td><td class="center" style="width:76px">${F.check('ev', `fields.${i}.sens`, f.sens, '')}</td><td>${f.t === 'Danh mục' ? F.text('ev', `fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị cách nhau dấu phẩy', bad: bad.has('f.' + i + '.enum') }) : '<span class="muted small">—</span>'}</td><td style="width:96px">${old ? btn(f.on === false ? 'Kích hoạt lại' : 'Dừng', { sm: true, kind: 'ghost', act: 'ev.fOn', data: { i } }) : btn('', { act: 'ev.frm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa dòng' })}</td></tr>`; }).join('');
     body += note('info', 'Trường chung (mã sự kiện, thời điểm phát sinh, số thuê bao hoặc mã ẩn danh, mã thiết bị, mã phiên) hệ thống tự kiểm tra; chỉ khai báo các tham số riêng của sự kiện. Tên kỹ thuật tham số chỉ gồm chữ thường không dấu, chữ số, dấu gạch dưới.')
       + (live ? note('warn', 'Sự kiện đang hoạt động: được thêm tham số <b>không bắt buộc</b>, sửa tên hiển thị, thêm giá trị cho phép, dừng tham số, mở rộng kiểu (Số nguyên → Số thập phân, Ngày → Ngày giờ, Danh mục → Văn bản). Không được xóa tham số, đổi tên kỹ thuật, bỏ giá trị cho phép đã có, chuyển tham số thành bắt buộc.') : '')
       + `<div class="row"><div class="chips"><span class="chip on">Tham số <b>${d.fields.length}</b></span><span class="chip">Bắt buộc <b>${d.fields.filter(f => f.req).length}</b></span></div><div class="grow"></div>${btn('Thêm tham số', { act: 'ev.fadd', icon: 'plus' })}</div>`
@@ -7431,13 +7495,13 @@ function attrDraft(kind, id) {
     const base = { _k: k, kind: kind === 'normal' ? 'custom' : kind, label: '', key: '', def: '', group: kind === 'calc' ? 'Chỉ số tính toán' : '', level: 'tb', type: kind === 'struct' ? 'Mảng đối tượng' : kind === 'calc' ? 'Số nguyên' : 'Văn bản', source: kind === 'calc' ? 'calc' : '', sens: 'TT', unit: '', rules: { req: false, maxLen: '', pattern: '', min: '', max: '', from: '', to: '', enum: [] }, newEnum: '', reason: '' };
     if (kind === 'calc') base.calc = { tpl: 'agg', src: 'evt:nap_tien', fn: 'count', field: '', n: '30', filter: { f: '', op: '=', v: '' }, rows: [{ a: '', op: '>=', v: '', r: '' }], def: '', x: '', op: '+', y: '', d1: '', d2: 'today', unit: 'day', anchor: 'evt:mua_goi', dir: 'since', schedule: { time: C.calc.time, onChange: false } };
     if (kind === 'struct') base.struct = { fields: [{ key: '', label: '', type: 'Văn bản', req: true, isKey: true, on: true, enumTxt: '', _new: true }], mode: 'replace', max: String(C.struct.items), sort: '' };
-    if (kind === 'normal') base.map = { src: '', f: '', fmt: 'iso' };
+    if (kind === 'normal') base.map = { src: '', f: '', fmt: 'iso', list: [] };
     if (kind === 'struct') base.map = { src: '' };
     return UI.drafts.attr = base;
   }
   const a = attr(id); const d = clone(a); d._k = k;
   d.rules = Object.assign({ req: false, maxLen: '', pattern: '', min: '', max: '', from: '', to: '', enum: [] }, d.rules || {}); ['maxLen', 'min', 'max'].forEach(x => d.rules[x] = d.rules[x] == null ? '' : String(d.rules[x])); d.rules.enum = (d.rules.enum || []).map(e => ({ ...e, _old: true }));
-  d.newEnum = ''; d.reason = ''; d.map = Object.assign({ src: '', f: '', fmt: 'iso' }, clone(a.pendMap || {}));
+  d.newEnum = ''; d.reason = ''; d.map = Object.assign({ src: '', f: '', fmt: 'iso' }, clone(a.pendMap || {})); if (d.kind === 'custom' || d.kind === 'std') { if (!d.map.list && a.sources && a.sources.length) d.map.list = a.sources.map(x => ({ src: x })); attrMapList(d.map); }
   if (d.kind === 'calc') { const c = clone(a.pendingCalc ? a.pendingCalc.calc : a.calc); d.calc = Object.assign({ fn: 'count', field: '', n: '30', filter: { f: '', op: '=', v: '' }, rows: [{ a: '', op: '>=', v: '', r: '' }], def: '', x: '', op: '+', y: '', d1: '', d2: 'today', unit: 'day', anchor: 'evt:mua_goi', dir: 'since' }, c); d.calc.filter = d.calc.filter || { f: '', op: '=', v: '' }; d.calc.n = String(d.calc.n || 30); }
   if (d.kind === 'struct') { d.struct.fields = d.struct.fields.map(f => ({ ...f, enumTxt: (f.enum || []).join(', '), _new: false })); d.struct.max = String(d.struct.max); if (a.pendMap && a.pendMap.rows) d.struct.fields.forEach(f => { const r = a.pendMap.rows.find(x => x.fk === f.key); if (r) { f.srcF = r.f; f.srcFmt = r.fmt; } }); }
   return UI.drafts.attr = d;
@@ -7483,13 +7547,13 @@ const PgAttrHub = {
         rows: A, rowGo: a => '/attributes/' + a.id + (k ? '?k=' + k : ''), actions: a => rowIcons('/attributes/' + a.id + (k ? '?k=' + k : ''), attrActs(a), 'thuộc tính'), pageSize: 12,
         rowCls: a => a.pendingCalc ? 'hl' : '',
         search: { ph: 'Tìm theo tên hiển thị, tên kỹ thuật, định nghĩa', fn: (a, qq) => (a.label + ' ' + a.key + ' ' + a.def).toLowerCase().includes(qq) },
-        filters: [{ k: 'kind', label: 'Loại', opts: [['normal', 'Thường'], ['calc', 'Tính toán'], ['struct', 'Cấu trúc']], fn: (a, v) => kindOf(a) === v }, { k: 'g', label: 'Nhóm', opts: GROUPS, fn: (a, v) => a.group === v }, { k: 't', label: 'Kiểu', opts: [...TYPES, 'Mảng đối tượng'], fn: (a, v) => a.type === v }, { k: 'sens', label: 'Nhạy cảm', opts: Object.entries(SENS), fn: (a, v) => a.sens === v }, { k: 'st', label: 'Trạng thái', opts: ['draft', 'on', 'off'].map(x => [x, ATTR_ST[x][0]]), fn: (a, v) => a.status === v },
+        filters: [{ k: 'kind', label: 'Loại', opts: [['normal', 'Thường'], ['calc', 'Tính toán'], ['struct', 'Cấu trúc']], fn: (a, v) => kindOf(a) === v }, { k: 'g', label: 'Nhóm', opts: GROUPS, fn: (a, v) => a.group === v }, { k: 't', label: 'Kiểu', opts: tyO([...TYPES, 'Mảng đối tượng']), fn: (a, v) => a.type === v }, { k: 'sens', label: 'Nhạy cảm', opts: Object.entries(SENS), fn: (a, v) => a.sens === v }, { k: 'st', label: 'Trạng thái', opts: ['draft', 'on', 'off'].map(x => [x, ATTR_ST[x][0]]), fn: (a, v) => a.status === v },
           { k: 'src', label: 'Nguồn', opts: [...new Set(A.flatMap(a => a.kind === 'calc' ? ['CDP tính toán'] : attrSrcs(a.key).map(s => s.name)))].sort(), fn: (a, v) => attrSrcNames(a).split(', ').includes(v) },],
         cols: [
           { h: 'Thuộc tính', r: a => nameCell(KIND_IC[a.kind][0], esc(a.label), kbd(a.key), KIND_IC[a.kind][1]) },
           { h: 'Loại', f: 'kind', r: a => kindTag(a) },
           { h: 'Nhóm', f: 'g', r: a => esc(a.group) },
-          { h: 'Kiểu dữ liệu', f: 't', r: a => esc(a.type) },
+          { h: 'Kiểu dữ liệu', f: 't', r: a => esc(tyL(a.type)) },
           { h: 'Nguồn', f: 'src', r: a => { const n = attrSrcNames(a); const L = n.split(', '); return `<span class="small ell" style="max-width:136px" title="${esc(n)}">${esc(L[0])}${L.length > 1 ? ` <span class="muted">+${L.length - 1}</span>` : ''}</span>`; } },
           { h: 'Mức nhạy cảm', f: 'sens', r: a => sensTag(a.sens) },
           { h: 'Trạng thái', f: 'st', r: a => attrSt(a) + (a.pendingCalc ? `<div class="s">Có phiên bản v${a.pendingCalc.ver} chờ áp dụng</div>` : '') + (() => { if (a.kind !== 'calc' || a.status !== 'on') return ''; const r = DB.all('calcRuns').filter(x => x.attrId === a.id).sort((x, y) => String(y.at).localeCompare(String(x.at)))[0]; return r ? `<div class="s" style="color:${r.status === 'ok' ? 'var(--ink-3)' : r.status === 'fail' ? 'var(--red-ink)' : 'var(--orange-ink, #b26a00)'}">Tính ${fmtDT(r.at)} · ${esc(RUN_ST[r.status][0])}</div>` : ''; })() }
@@ -7549,9 +7613,9 @@ function attrWizard() {
     let spec = '';
     if (kind === 'normal') { const r = normRules(d); spec = r.enum ? `<div class="tags">${r.enum.map(e => tag(e.v, e.on ? 'blue' : '')).join('')}</div>` : '<div class="small muted">CDP tự kiểm tra giá trị theo kiểu dữ liệu đã chọn.</div>'; }
     if (kind === 'calc') { const c = normCalc(d.calc); spec = `<div class="mb12">${tag(TPL[c.tpl][0], 'cyan')}</div><div class="formula">${esc(Calc.text(c))}</div><div class="small muted mt12">Lịch tính hằng ngày lúc ${esc(c.schedule.time)}${c.schedule.onChange ? '; tính lại khi dữ liệu đầu vào thay đổi' : ''}.</div>`; }
-    if (kind === 'struct') { const s = d.struct; spec = `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th></tr>${s.fields.map(f => `<tr style="${f.on ? '' : 'opacity:.55'}"><td>${kbd(f.key || '—')}</td><td>${esc(f.label)}</td><td>${esc(f.type)}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td></tr>`).join('')}</table><div class="small muted mt12">Cách cập nhật: <b>${s.mode === 'replace' ? 'Thay toàn bộ' : 'Theo phần tử'}</b> · Tối đa ${esc(s.max)} phần tử mỗi hồ sơ · Sắp xếp theo ${esc(s.sort || '—')}</div>`; }
+    if (kind === 'struct') { const s = d.struct; spec = `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th></tr>${s.fields.map(f => `<tr style="${f.on ? '' : 'opacity:.55'}"><td>${kbd(f.key || '—')}</td><td>${esc(f.label)}</td><td>${esc(tyL(f.type))}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td></tr>`).join('')}</table><div class="small muted mt12">Cách cập nhật: <b>${s.mode === 'replace' ? 'Thay toàn bộ' : 'Theo phần tử'}</b> · Tối đa ${esc(s.max)} phần tử mỗi hồ sơ · Sắp xếp theo ${esc(s.sort || '—')}</div>`; }
     const stateNote = !a ? (kind === 'calc' ? (Auth.can('manage') ? 'Thuộc tính được lưu ở trạng thái <b>Nháp</b>. Chọn <b>Lưu & chạy thử</b> để tính thử trên 1.000 hồ sơ mẫu; đạt thì áp dụng ngay.' : 'Thuộc tính được lưu ở trạng thái <b>Nháp</b>. Chọn <b>Lưu & chạy thử</b> để tính thử trên 1.000 hồ sơ mẫu; đạt thì <b>gửi duyệt</b> tới quản trị viên CDP.') : 'Thuộc tính được lưu ở trạng thái <b>Nháp</b>, phiên bản 1. Mở chi tiết thuộc tính và nhấn <b>Áp dụng</b> để bắt đầu nhận dữ liệu.') : !live ? 'Thuộc tính Nháp: lưu trực tiếp, không tạo phiên bản mới.' : kind === 'calc' ? `Lưu thành <b>phiên bản v${a.ver + 1} chờ áp dụng</b>; chạy thử đạt rồi ${Auth.can('manage') ? 'mới áp dụng' : 'gửi duyệt để quản trị viên CDP áp dụng'}.` : `Lưu thành <b>phiên bản v${a.ver + 1}</b>; áp dụng cho dữ liệu nhận từ thời điểm lưu.`;
-    body += note('info', stateNote) + `<div class="sumgrid"><div class="box"><h4>${ic(KIND_IC[d.kind][0], 17)}Thông tin chung${ed(2)}</h4>${kv([['Tên hiển thị', esc(d.label)], ['Tên kỹ thuật', kbd(d.key)], ['Loại', esc(KIND[d.kind])], ['Nhóm', esc(d.group || 'Thông tin thuê bao')], ['Kiểu dữ liệu', esc(d.type)], ['Nguồn', esc(srcName(d.kind === 'calc' ? 'calc' : d.source))], d.unit ? ['Đơn vị', esc(d.unit)] : null, d.kind === 'calc' && d.purpose ? ['Mục đích sử dụng', esc(d.purpose)] : null], 'sm')}<div class="small muted mt12">${esc(d.def)}</div></div>
+    body += note('info', stateNote) + `<div class="sumgrid"><div class="box"><h4>${ic(KIND_IC[d.kind][0], 17)}Thông tin chung${ed(2)}</h4>${kv([['Tên hiển thị', esc(d.label)], ['Tên kỹ thuật', kbd(d.key)], ['Loại', esc(KIND[d.kind])], ['Nhóm', esc(d.group || 'Thông tin thuê bao')], ['Kiểu dữ liệu', esc(tyL(d.type))], ['Nguồn', esc(attrMapSumm(d))], d.kind === 'custom' || d.kind === 'std' ? ['Giá trị trả về', esc(attrRetText(attrRetSrcs(d, a))) || '—'] : null, d.unit ? ['Đơn vị', esc(d.unit)] : null, d.kind === 'calc' && d.purpose ? ['Mục đích sử dụng', esc(d.purpose)] : null], 'sm')}<div class="small muted mt12">${esc(d.def)}</div></div>
       <div class="box"><h4>${ic(kind === 'calc' ? 'fx' : kind === 'struct' ? 'cols_f' : 'sliders', 17)}${kind === 'calc' ? 'Công thức' : kind === 'struct' ? 'Cấu trúc phần tử' : 'Kiểm tra dữ liệu'}${ed(2)}</h4>${spec}</div></div>`
       + (live ? `<div class="box"><h4>${ic('history', 17)}Thay đổi so với phiên bản v${a.ver}</h4>${(() => { const ch = attrChanges(a, d); return ch.length ? `<table class="mini"><tr><th>Thông tin</th><th>Giá trị cũ</th><th>Giá trị mới</th></tr>${ch.map(c => `<tr><td>${esc(c[0])}</td><td class="muted">${esc(c[1])}</td><td>${esc(c[2])}</td></tr>`).join('')}</table>` : '<span class="muted">Chưa có thay đổi.</span>'; })()}<div class="small mt12"><span class="muted">Lý do:</span> ${esc(d.reason)}</div></div>` : '');
   }
@@ -7570,9 +7634,10 @@ function commonSec(d, a, bad) {
     ${F.field('Tên kỹ thuật', F.text('attr', 'key', d.key, { mono: true, ph: 'vi_du_ten_ky_thuat', disabled: !!a, bad: bad.has('key') }), { req: true, help: a ? 'Không sửa được sau khi lưu.' : 'Chữ thường không dấu, chữ số, dấu gạch dưới; bắt đầu bằng chữ; tối đa 64 ký tự.' })}
     ${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}
     <div class="span3">${F.field('Định nghĩa nghiệp vụ', F.area('attr', 'def', d.def, { rows: 2, ph: 'Ý nghĩa thống nhất của thuộc tính', bad: bad.has('def') }), { req: true })}</div>
-    ${F.field('Kiểu dữ liệu', F.select('attr', 'type', d.type, typeOpts, { rerender: true, disabled: typeOpts.length === 1, bad: bad.has('type') }), { req: true, help: live && d.kind !== 'struct' && d.kind !== 'calc' ? (WIDEN[a.type] ? 'Chỉ đổi được theo hướng không làm mất dữ liệu.' : 'Kiểu dữ liệu này không đổi được.') : '' })}
+    ${F.field('Kiểu dữ liệu', F.select('attr', 'type', d.type, tyO(typeOpts), { rerender: true, disabled: typeOpts.length === 1, bad: bad.has('type') }), { req: true, help: live && d.kind !== 'struct' && d.kind !== 'calc' ? (WIDEN[a.type] ? 'Chỉ đổi được theo hướng không làm mất dữ liệu.' : 'Kiểu dữ liệu này không đổi được.') : '' })}
     ${d.kind === 'calc' ? F.field('Nguồn dữ liệu', F.text('attr', 'x', 'CDP tính toán', { disabled: true }), { req: true }) : d.kind === 'struct' ? F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) }) : MF.src}
     ${d.kind !== 'struct' ? F.field('Đơn vị', F.text('attr', 'unit', d.unit, { ph: 'Ví dụ: đ, MB, ngày' })) : ''}
+    ${d.kind === 'std' || d.kind === 'custom' ? `<div class="span3">${F.field('Giá trị trả về', `<div data-attr-ret>${attrRetView(attrRetSrcs(d, a))}</div>`, { help: 'Tự lấy theo nguồn đã chọn: mỗi nguồn trả giá trị về CDP qua SDK, API hoặc File theo lô.' })}</div>` : ''}
     ${d.kind === 'std' || d.kind === 'custom' ? MF.row : ''}
     ${d.kind === 'std' || d.kind === 'custom' ? `<div class="span3"><label class="chkl"><input type="checkbox" data-act="attr.nc" ${d.sens !== 'TT' ? 'checked' : ''} ${a && a.masked ? 'disabled' : ''}><span><b>Dữ liệu nhạy cảm</b> <span class="muted">· che giá trị với tài khoản không có quyền xem dữ liệu nhạy cảm (tiền, số liên hệ, thông tin tài chính)</span></span></label></div>` : ''}
   </div></div>`;
@@ -7637,7 +7702,7 @@ act('calc.rowRm', el => { UI.drafts.attr.calc.rows.splice(+el.dataset.i, 1); Mod
 /* cấu trúc */
 function structSec(d, a, bad) {
   const s = d.struct; const live = isLive(a); const C = DB.cfg().struct;
-  const rows = s.fields.map((f, i) => `<tr style="${f.on ? '' : 'opacity:.55'}"><td>${F.text('attr', `struct.fields.${i}.key`, f.key, { sm: true, mono: true, disabled: !f._new, bad: bad.has(`sf.${i}.key`), ph: 'ten_truong' })}</td><td>${F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, bad: bad.has(`sf.${i}.label`), ph: 'Tên hiển thị' })}</td><td>${F.select('attr', `struct.fields.${i}.type`, f.type, live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : [...TYPES, 'Mảng đối tượng'], { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị, cách nhau dấu phẩy' })}</div>` : ''}</td><td class="center">${F.check('attr', `struct.fields.${i}.req`, f.req, '', { disabled: live && !f._new })}</td><td class="center">${F.check('attr', `struct.fields.${i}.isKey`, f.isKey, '', { disabled: live })}</td><td>${live && !f._new ? (f.on ? btn('Dừng', { act: 'sf.off', data: { i }, sm: true, disabled: f.isKey, title: f.isKey ? 'Không dừng được trường khóa' : '' }) : btn('Kích hoạt lại', { act: 'sf.on', data: { i }, sm: true })) : btn('', { act: 'sf.rm', data: { i }, icon: 'trash', sm: true, kind: 'ghost', title: 'Xóa trường' })}</td></tr>`).join('');
+  const rows = s.fields.map((f, i) => `<tr style="${f.on ? '' : 'opacity:.55'}"><td>${F.text('attr', `struct.fields.${i}.key`, f.key, { sm: true, mono: true, disabled: !f._new, bad: bad.has(`sf.${i}.key`), ph: 'ten_truong' })}</td><td>${f._new ? sfPick(d, f, i, bad.has(`sf.${i}.label`)) : F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, bad: bad.has(`sf.${i}.label`), ph: 'Tên hiển thị' })}</td><td>${F.select('attr', `struct.fields.${i}.type`, f.type, tyO(live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : [...TYPES, 'Mảng đối tượng']), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Giá trị, cách nhau dấu phẩy' })}</div>` : ''}</td><td class="center">${F.check('attr', `struct.fields.${i}.req`, f.req, '', { disabled: live && !f._new })}</td><td class="center">${F.check('attr', `struct.fields.${i}.isKey`, f.isKey, '', { disabled: live })}</td><td>${live && !f._new ? (f.on ? btn('Dừng', { act: 'sf.off', data: { i }, sm: true, disabled: f.isKey, title: f.isKey ? 'Không dừng được trường khóa' : '' }) : btn('Kích hoạt lại', { act: 'sf.on', data: { i }, sm: true })) : btn('', { act: 'sf.rm', data: { i }, icon: 'trash', sm: true, kind: 'ghost', title: 'Xóa trường' })}</td></tr>`).join('');
   const dateF = s.fields.filter(f => f.key && (f.type === 'Ngày' || f.type === 'Ngày giờ')).map(f => [f.key, f.label || f.key]);
   return `<div class="box"><h4>${ic('cols_f', 17)}Cấu trúc phần tử<span class="grow"></span>${btn('Thêm trường', { act: 'sf.add', icon: 'plus', sm: true })}</h4><div class="tbl"><table><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th style="width:220px">Kiểu dữ liệu</th><th class="center">Bắt buộc</th><th class="center">Khóa phần tử</th><th style="width:130px"></th></tr>${rows}</table></div>
     <div class="small muted mt12">${s.fields.length}/${C.fields} trường · chỉ một cấp, không lồng mảng trong phần tử${live ? ' · thuộc tính đang hoạt động chỉ được thêm trường không bắt buộc' : ''}</div></div>
@@ -7646,6 +7711,42 @@ function structSec(d, a, bad) {
       ${tile({ act: 'sf.mode', data: { k: 'element' }, on: s.mode === 'element', dis: live && s.mode !== 'element', disTitle: 'Không đổi được cách cập nhật', icon: 'cols_f', cls: 'orange', title: 'Theo phần tử', desc: 'Mỗi bản ghi là một phần tử kèm thao tác thêm/cập nhật hoặc xóa, tìm theo khóa. Ví dụ: đơn hàng mua SIM, quà đã nhận.' })}</div>
       <div class="g3">${F.field('Số phần tử tối đa mỗi hồ sơ', F.text('attr', 'struct.max', s.max, { type: 'number', min: 1, max: C.maxItems, bad: bad.has('struct.max') }), { req: true, help: `Mặc định ${C.items}; tối đa ${C.maxItems}.` })}${F.field('Trường sắp xếp', F.select('attr', 'struct.sort', s.sort, dateF, { ph: '— Chọn trường ngày —', bad: bad.has('struct.sort') }), { req: true, help: 'Khi vượt số phần tử tối đa, giữ các phần tử mới nhất theo trường này.' })}</div>${live ? `<div class="mt12">${note('warn', 'Không đổi được cách cập nhật, khóa phần tử; không xóa được trường hoặc thêm trường bắt buộc với thuộc tính đang hoạt động.')}</div>` : ''}</div>`;
 }
+/* ---------- chọn thông tin của phần tử từ danh sách thuộc tính thường (kèm ô tìm) ----------
+   Chọn thuộc tính: điền tên hiển thị, tên kỹ thuật, kiểu dữ liệu, danh mục giá trị theo thuộc tính đó.
+   Chưa có thuộc tính phù hợp: gõ tên rồi chọn "Dùng tên … làm thông tin mới". */
+const sfAttrs = () => DB.all('attributes').filter(a => (a.kind === 'std' || a.kind === 'custom') && a.status === 'on' && TYPES.includes(a.type)).sort((x, y) => x.label.localeCompare(y.label, 'vi'));
+function sfPick(d, f, i, bad) {
+  const used = new Set(d.struct.fields.filter((x, j) => j !== i && x.attr).map(x => x.attr));
+  const items = sfAttrs().map(a => `<div class="apk-it ${used.has(a.key) ? 'dis' : ''} ${f.attr === a.key ? 'on' : ''}" data-apk-pick="${esc(a.key)}" data-q="${esc((a.label + ' ' + a.key + ' ' + (a.group || '')).toLowerCase())}" title="${used.has(a.key) ? 'Đã dùng ở thông tin khác' : esc(a.def || '')}"><div class="grow"><b>${esc(a.label)}</b><div class="small muted"><span class="mono">${esc(a.key)}</span> · ${esc(a.group || '')}</div></div>${tag(tyL(a.type))}</div>`).join('');
+  const box = f.label ? `<span class="apk-v"><span>${esc(f.label)}</span><span class="small muted">${f.attr ? `<span class="mono">${esc(f.attr)}</span>` : '· thông tin mới'}</span></span>` : '<span class="msel-ph">Chọn thuộc tính thường…</span>';
+  return `<div class="msel apk ${bad ? 'bad' : ''}" data-apk="${i}"><div class="msel-box" data-apk-tg tabindex="0">${box}${ic('down', 14)}</div><div class="msel-pop"><input class="in sm" type="text" data-apk-q placeholder="Tìm theo tên, tên kỹ thuật, nhóm" autocomplete="off"><div class="small muted" style="margin:8px 2px 6px">Thuộc tính thường đang hoạt động · ${sfAttrs().length}</div><div class="msel-list">${items}<div class="apk-it apk-new" data-apk-new hidden></div><div class="small muted msel-none" hidden>Không có thuộc tính phù hợp</div></div></div></div>`;
+}
+function sfApply(i, a, label) {
+  const d = UI.drafts.attr; const f = d && d.struct.fields[i]; if (!f) return;
+  if (a) { Object.assign(f, { label: a.label, attr: a.key, key: a.key, _ak: '__attr', type: a.type }); f.enumTxt = a.type === 'Danh mục' ? ((a.rules || {}).enum || []).filter(e => e.on !== false).map(e => e.v).join(', ') : ''; }
+  else { Object.assign(f, { label, attr: null, key: '', _ak: '' }); }
+  if (Array.isArray(UI.errs.attr)) UI.errs.attr = UI.errs.attr.filter(e => e.field !== `sf.${i}.label` && e.field !== `sf.${i}.key`);
+  Modal.paint(true);
+}
+document.addEventListener('click', ev => {
+  const t = ev.target; if (!t.closest) return; const box = t.closest('[data-apk]');
+  document.querySelectorAll('[data-apk].open').forEach(x => { if (x !== box) x.classList.remove('open'); });
+  if (!box) return; const i = +box.dataset.apk;
+  const pk = t.closest('[data-apk-pick]'); if (pk) { ev.preventDefault(); ev.stopPropagation(); if (!pk.classList.contains('dis')) sfApply(i, DB.all('attributes').find(a => a.key === pk.dataset.apkPick), ''); return; }
+  const nw = t.closest('[data-apk-new]'); if (nw) { ev.preventDefault(); ev.stopPropagation(); sfApply(i, null, nw.dataset.v || ''); return; }
+  if (t.closest('[data-apk-tg]')) { const open = !box.classList.contains('open'); box.classList.toggle('open', open); if (open) { mselPlace(box); setTimeout(() => { const q = box.querySelector('[data-apk-q]'); if (q) q.focus(); }, 0); } }
+}, true);
+document.addEventListener('input', ev => {
+  const q = ev.target; if (!q.matches || !q.matches('[data-apk-q]')) return; const raw = q.value.replace(/\s+/g, ' ').trim(); const v = raw.toLowerCase(); const box = q.closest('[data-apk]'); let k = 0, exact = false;
+  box.querySelectorAll('[data-apk-pick]').forEach(l => { const on = !v || l.dataset.q.includes(v); l.hidden = !on; if (on) k++; if (on && l.querySelector('b').textContent.toLowerCase() === v) exact = true; });
+  const nw = box.querySelector('[data-apk-new]'); if (nw) { nw.hidden = !raw || exact; nw.dataset.v = raw; nw.innerHTML = `${ic('plus', 14)}<span>Dùng tên “<b>${esc(raw)}</b>” làm thông tin mới</span>`; }
+  const no = box.querySelector('.msel-none'); if (no) no.hidden = k > 0 || !!raw;
+});
+document.addEventListener('keydown', ev => {
+  const q = ev.target; if (ev.key !== 'Enter' || !q.matches || !q.matches('[data-apk-q]')) return; ev.preventDefault();
+  const box = q.closest('[data-apk]'); const it = [...box.querySelectorAll('[data-apk-pick]')].find(l => !l.hidden && !l.classList.contains('dis')); const nw = box.querySelector('[data-apk-new]');
+  if (it) it.click(); else if (nw && !nw.hidden) nw.click();
+}, true);
 act('sf.add', () => { const s = UI.drafts.attr.struct; s.fields.push({ key: '', label: '', type: 'Văn bản', req: false, isKey: false, on: true, enumTxt: '', _new: true }); Modal.paint(); });
 act('sf.rm', el => { UI.drafts.attr.struct.fields.splice(+el.dataset.i, 1); Modal.paint(); });
 act('sf.off', el => { UI.drafts.attr.struct.fields[+el.dataset.i].on = false; Modal.paint(); });
@@ -7722,7 +7823,7 @@ function validateStruct(d, a, L, B) {
 }
 function attrChanges(a, d) {
   const ch = []; const cmp = (l, x, y) => { if (JSON.stringify(x ?? '') !== JSON.stringify(y ?? '')) ch.push([l, x === '' || x == null ? '—' : String(x), y === '' || y == null ? '—' : String(y)]); };
-  cmp('Tên hiển thị', a.label, d.label.trim()); cmp('Định nghĩa', a.def, d.def.trim()); cmp('Nhóm', a.group, d.group); cmp('Kiểu dữ liệu', a.type, d.type); cmp('Nguồn', srcName(a.source), srcName(d.source)); cmp('Mức nhạy cảm', SENS[a.sens], SENS[d.sens]); cmp('Đơn vị', a.unit, d.unit);
+  cmp('Tên hiển thị', a.label, d.label.trim()); cmp('Định nghĩa', a.def, d.def.trim()); cmp('Nhóm', a.group, d.group); cmp('Kiểu dữ liệu', tyL(a.type), tyL(d.type)); cmp('Nguồn', srcName(a.source), srcName(d.source)); cmp('Mức nhạy cảm', SENS[a.sens], SENS[d.sens]); cmp('Đơn vị', a.unit, d.unit);
   if (a.kind === 'std' || a.kind === 'custom') { const r0 = a.rules || {}, r1 = d.rules; cmp('Bắt buộc', r0.req ? 'Có' : 'Không', r1.req ? 'Có' : 'Không'); cmp('Độ dài tối đa', r0.maxLen ?? '', r1.maxLen); cmp('Mẫu định dạng', r0.pattern || '', r1.pattern); cmp('Giá trị nhỏ nhất', r0.min ?? '', r1.min); cmp('Giá trị lớn nhất', r0.max ?? '', r1.max); const en = l => (l || []).map(e => e.v + (e.on ? '' : ' (dừng)')).join(', '); cmp('Danh mục', en(r0.enum), en(r1.enum)); }
   if (a.kind === 'calc') cmp('Công thức', Calc.text(a.calc), Calc.text(normCalc(d.calc)));
   if (a.kind === 'struct') { const fs = l => l.map(f => `${f.key}:${f.type}${f.on ? '' : '(dừng)'}`).join(', '); cmp('Trường phần tử', fs(a.struct.fields), fs(d.struct.fields)); cmp('Số phần tử tối đa', a.struct.max, +d.struct.max); cmp('Trường sắp xếp', a.struct.sort, d.struct.sort); }
@@ -7730,7 +7831,7 @@ function attrChanges(a, d) {
 }
 const normCalc = c => { const o = clone(c); delete o._xs; delete o._ys; o.n = +o.n || 30; if (o.filter && !o.filter.f) o.filter = null; return o; };
 const normRules = (d) => { const r = d.rules; const o = { req: !!r.req }; if (d.type === 'Văn bản') { if (r.maxLen !== '') o.maxLen = +r.maxLen; if (r.pattern) o.pattern = r.pattern; } if (NUM.includes(d.type)) { if (r.min !== '') o.min = +r.min; if (r.max !== '') o.max = +r.max; } if (d.type === 'Ngày' || d.type === 'Ngày giờ') { if (r.from) o.from = r.from; if (r.to) o.to = r.to; } if (d.type === 'Danh mục' || (d.type === 'Văn bản' && r.enum.length)) o.enum = r.enum.map(e => ({ v: e.v, on: e.on })); return o; };
-const normStruct = s => ({ delKey: s.mode === 'element' ? (s.delKey || '') : '', fields: s.fields.map(f => ({ key: f.key.trim(), label: f.label.trim(), type: f.type, req: !!f.req, isKey: !!f.isKey, on: f.on !== false, enum: f.type === 'Danh mục' ? f.enumTxt.split(',').map(x => x.trim()).filter(Boolean) : null })), mode: s.mode, max: +s.max, sort: s.sort });
+const normStruct = s => ({ delKey: s.mode === 'element' ? (s.delKey || '') : '', fields: s.fields.map(f => Object.assign({ key: f.key.trim(), label: f.label.trim(), type: f.type, req: !!f.req, isKey: !!f.isKey, on: f.on !== false, enum: f.type === 'Danh mục' ? f.enumTxt.split(',').map(x => x.trim()).filter(Boolean) : null }, f.attr ? { attr: f.attr } : {})), mode: s.mode, max: +s.max, sort: s.sort });
 act('attr.save', el => {
   const w = UI.wiz; const id = w.id; const a = id ? attr(id) : null; const d = UI.drafts.attr; const then = el.dataset.then;
   const { L, B } = validateAttr(d, a);
@@ -7744,14 +7845,14 @@ act('attr.save', el => {
       const n = Object.assign({ id: 'at_' + d.key.trim(), key: d.key.trim(), kind: d.kind, level: d.level, status: 'draft', ver: 1, identity: false, createdAt: now, createdBy: Auth.name(), ownerUid: Auth.user.id, purpose: (d.purpose || '').trim(), req: null, applied: false, rules: d.kind === 'struct' || d.kind === 'calc' ? (d.type === 'Danh mục' ? { req: false, enum: [...new Set(d.calc.rows.map(r => r.r).concat(d.calc.def))].filter(Boolean).map(v => ({ v, on: true })) } : { req: false }) : normRules(d), versions: [{ v: 1, at: now, by: Auth.name(), reason: 'Tạo thuộc tính', changes: [] }] }, common);
       if (d.kind === 'calc') n.calc = Object.assign(normCalc(d.calc), UI.cwTest ? { testedVer: 1, lastTest: UI.cwTest } : { testedVer: 0 });
       if (d.kind === 'struct') n.struct = normStruct(d.struct);
-      if (d.map && d.map.src && (attrMapEditable(d, null) || structMapEditable(d, null))) { n.pendMap = pendOf(d); n.source = d.map.src; }
+      if (d.map && d.map.src && (attrMapEditable(d, null) || structMapEditable(d, null))) { n.pendMap = pendOf(d); n.source = d.map.src; } if (attrMapEditable(d, null) && d.map) n.sources = attrMapList(d.map).map(r => r.src);
       DB.add('attributes', n); Audit.log('Tạo thuộc tính', n.label, `${KIND[n.kind]} · Nháp · phiên bản 1`);
       if (!then) toast(n.kind === 'calc' ? (UI.cwTest ? 'Đã lưu ở trạng thái Nháp. Mở thuộc tính và nhấn ' + (Auth.can('manage') ? 'Áp dụng' : 'Gửi duyệt') + ' khi sẵn sàng.' : 'Đã lưu ở trạng thái Nháp. Chọn Chạy thử để tính thử trên 1.000 hồ sơ mẫu.') : 'Đã lưu thuộc tính ở trạng thái Nháp, phiên bản 1.');
       finish(n.id, ''); return;
     }
     const changes = attrChanges(a, d);
     if (!live) {
-      Object.assign(a, common); if (a.status === 'rejected') { a.status = 'draft'; } if ((attrMapEditable(d, a) || structMapEditable(d, a)) && d.map && d.map.src) { a.pendMap = pendOf(d); a.source = d.map.src; } if (a.kind === 'std' || a.kind === 'custom') a.rules = normRules(d);
+      Object.assign(a, common); if (a.status === 'rejected') { a.status = 'draft'; } if ((attrMapEditable(d, a) || structMapEditable(d, a)) && d.map && d.map.src) { a.pendMap = pendOf(d); a.source = d.map.src; } if (attrMapEditable(d, a) && d.map) a.sources = attrMapList(d.map).map(r => r.src); if (a.kind === 'std' || a.kind === 'custom') a.rules = normRules(d);
       if (a.kind === 'calc') { a.calc = Object.assign(normCalc(d.calc), UI.cwTest ? { testedVer: a.ver, lastTest: UI.cwTest } : { testedVer: 0 }, { schedule: d.calc.schedule }); if (d.type === 'Danh mục') a.rules = { req: false, enum: [...new Set(a.calc.rows.map(r => r.r).concat(a.calc.def))].filter(Boolean).map(v => ({ v, on: true })) }; }
       if (a.kind === 'struct') a.struct = normStruct(d.struct);
       Audit.log('Sửa thuộc tính (Nháp)', a.label, changes.map(c => c[0]).join(', ') || 'Không thay đổi'); if (!then) toast('Đã lưu. Thuộc tính Nháp không tạo phiên bản mới.');
@@ -7846,13 +7947,13 @@ function attrDrawer(a, q) {
     if (a.status === 'draft' && !Auth.can('manage') && canEditAttr(a)) notes.push(note('warn', 'Thuộc tính <b>Nháp</b> chưa được tính và chưa dùng được khi phân khúc. Kiểm tra kết quả xem trước bên dưới rồi nhấn <b>Gửi duyệt</b>.'));
     else if (a.status === 'draft') notes.push(note('warn', a.kind === 'calc' ? 'Thuộc tính <b>Nháp</b> chưa được tính và chưa dùng được khi phân khúc. Nhấn <b>Áp dụng</b> để tính lần đầu cho toàn bộ khách hàng.' : 'Thuộc tính <b>Nháp</b> chưa nhận dữ liệu và chưa dùng được khi phân khúc. Nhấn <b>Áp dụng</b> để chuyển sang Hoạt động.'));
     if (a.pendingCalc) notes.push(note('warn', `Phiên bản <b>v${a.pendingCalc.ver}</b> do ${esc(a.pendingCalc.by)} lưu lúc ${fmtDT(a.pendingCalc.at)} đang chờ áp dụng. Nhấn <b>Áp dụng v${a.pendingCalc.ver}</b> để dùng phiên bản mới.`));
-    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nhóm', esc(a.group)], ['Cấp hồ sơ', a.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'], ['Kiểu dữ liệu', esc(a.type)], ['Nguồn dữ liệu', attrSrcInfo(a)], ['Mức nhạy cảm', sensTag(a.sens) + `<div class="small muted mt8" style="font-weight:400">${a.sens === 'TT' ? 'Mọi tài khoản xem được; dùng được khi phân khúc; xuất theo quyền xuất dữ liệu.' : a.masked ? 'Luôn hiển thị dạng che; không xuất; không dùng làm điều kiện lọc khi phân khúc.' : 'Chỉ tài khoản có quyền xem dữ liệu nhạy cảm thấy giá trị; dùng được khi phân khúc; chỉ xuất khi có quyền xuất dữ liệu nhạy cảm.'}</div>`], ['Đơn vị', esc(a.unit) || '—'], ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`]]);
+    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nhóm', esc(a.group)], ['Cấp hồ sơ', a.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'], ['Kiểu dữ liệu', esc(tyL(a.type))], ['Nguồn dữ liệu', attrSrcInfo(a)], ...(a.kind === 'calc' ? [] : [['Giá trị trả về', attrRetView(attrSrcs(a.key))]]), ['Mức nhạy cảm', sensTag(a.sens) + `<div class="small muted mt8" style="font-weight:400">${a.sens === 'TT' ? 'Mọi tài khoản xem được; dùng được khi phân khúc; xuất theo quyền xuất dữ liệu.' : a.masked ? 'Luôn hiển thị dạng che; không xuất; không dùng làm điều kiện lọc khi phân khúc.' : 'Chỉ tài khoản có quyền xem dữ liệu nhạy cảm thấy giá trị; dùng được khi phân khúc; chỉ xuất khi có quyền xuất dữ liệu nhạy cảm.'}</div>`], ['Đơn vị', esc(a.unit) || '—'], ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`]]);
     let extra = '';
     if (a.kind === 'std' || a.kind === 'custom') { const r = a.rules || {}; extra = sec('Quy tắc kiểm tra', kv([['Bắt buộc có giá trị', r.req ? 'Có' : 'Không'], r.maxLen ? ['Độ dài tối đa', r.maxLen] : null, r.pattern ? ['Mẫu định dạng', kbd(r.pattern)] : null, r.min != null ? ['Giá trị nhỏ nhất', fmtNum(r.min)] : null, r.max != null ? ['Giá trị lớn nhất', fmtNum(r.max)] : null, r.enum ? ['Danh mục giá trị', `<div class="tags">${r.enum.map(e => tag(e.v + (e.on ? '' : ' · dừng'), e.on ? 'blue' : '')).join('')}</div>`] : null]) + `<div class="mt12 small muted">Bản ghi không đạt bị từ chối vào hàng chờ lỗi kèm tên thuộc tính và quy tắc không đạt (mã lỗi SDK-02 hoặc KF-02).</div>`); }
     if (a.kind === 'calc' && reqPending(a) && M) { const sm = cwSame(a.pendingCalc && a.req.type === 'version' ? a.pendingCalc.calc : a.calc, a.id), nr = sm.length ? [] : cwNear(a.calc, a.id); if (sm.length) notes.push(note('err', `<b>Trùng công thức</b> với thuộc tính đã có: ${sm.map(x => `<a data-go="/attributes/${x.id}">${esc(x.label)}</a>`).join(', ')}. Cân nhắc từ chối và đề nghị dùng lại.`)); else if (nr.length) notes.push(note('warn', `Gần giống thuộc tính đã có: ${nr.slice(0, 3).map(x => `<a data-go="/attributes/${x.id}">${esc(x.label)}</a>`).join(', ')}.`)); }
     if (a.kind === 'calc') { const c = a.calc; extra = sec('Công thức', `<div class="mb12">${tag((CQ.find(x => x[0] === qOf(c)) || [, TPL[c.tpl][0]])[1], 'cyan')}</div><div class="formula mb16">${esc(Calc.text(c))}</div>` + kv([['Lịch tính', `Hằng ngày lúc ${c.schedule.time}${c.schedule.onChange ? '; tính lại khi dữ liệu đầu vào thay đổi' : ''}`], ['Dữ liệu đầu vào', Calc.deps(c).map(k => `<a data-go="/attributes/at_${k}">${esc((attrByKey(k) || {}).label || k)}</a>`).join(', ') || [c.src, c.anchor].filter(x => x && x.startsWith('evt:')).map(x => `Sự kiện “${esc(evLabel(x.slice(4)))}”`).join(', ') || '—'], ['Tình trạng tính', calcRunLine(a)], a.ownerUid && a.ownerUid !== 'u_qtv' ? ['Người đề xuất', esc((DB.get('users', a.ownerUid) || {}).name || a.createdBy)] : null])) + (a.status === 'on' ? attrUseHint(a) : '') + (a.status !== 'on' && a.status !== 'off' ? `<div class="sec">${cwPreviewView({ calc: clone(c), label: a.label, unit: a.unit, sens: a.sens, key: '' })}</div>` : '') + (a.pendingCalc ? sec(`Phiên bản v${a.pendingCalc.ver} chờ áp dụng`, `<div class="formula mb16">${esc(Calc.text(a.pendingCalc.calc))}</div>` + kv([['Lưu bởi', `${esc(a.pendingCalc.by)} · ${fmtDT(a.pendingCalc.at)}`], ['Lý do', esc(a.pendingCalc.reason)], ['Chạy thử', a.pendingCalc.test ? (a.pendingCalc.test.slow ? st('Không đạt', 'err') : st('Đạt', 'ok')) : 'Chưa chạy thử']])) : ''); }
     if (a.kind === 'struct' && !M) extra = structBizView(a);
-    else if (a.kind === 'struct') { const s = a.struct; extra = structBizView(a) + sec('Cấu trúc kỹ thuật (quản trị viên)', `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${kbd(f.key)}</td><td>${esc(f.label)}${f.enum ? `<div class="s">${esc(f.enum.join(', '))}</div>` : ''}</td><td>${esc(f.type)}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td><td>${f.on ? st('Hoạt động', 'ok') : st('Dừng', 'warn')}</td></tr>`).join('')}</table><div class="mt16">${kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ danh sách mỗi lần nguồn gửi' : 'Theo phần tử' + (s.delKey ? ` · xóa phần tử khi ${kbd(s.delKey)} = Đúng` : ' · phần tử chỉ bị loại khi vượt số tối đa')], ['Số phần tử tối đa mỗi hồ sơ', s.max], ['Trường sắp xếp', kbd(s.sort)], ['Cách truy vấn khi phân khúc', '<span style="font-weight:400">Có ít nhất một phần tử thỏa · Không có phần tử nào thỏa · Số phần tử thỏa so với một giá trị; điều kiện trên nhiều trường xét trên cùng một phần tử</span>']])}</div>`); }
+    else if (a.kind === 'struct') { const s = a.struct; extra = structBizView(a) + sec('Cấu trúc kỹ thuật (quản trị viên)', `<table class="mini"><tr><th>Tên kỹ thuật</th><th>Tên hiển thị</th><th>Kiểu</th><th class="center">Bắt buộc</th><th class="center">Khóa</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${kbd(f.key)}</td><td>${esc(f.label)}${f.enum ? `<div class="s">${esc(f.enum.join(', '))}</div>` : ''}</td><td>${esc(tyL(f.type))}</td><td class="center">${f.req ? ic('tick', 15) : '—'}</td><td class="center">${f.isKey ? ic('tick', 15) : '—'}</td><td>${f.on ? st('Hoạt động', 'ok') : st('Dừng', 'warn')}</td></tr>`).join('')}</table><div class="mt16">${kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ danh sách mỗi lần nguồn gửi' : 'Theo phần tử' + (s.delKey ? ` · xóa phần tử khi ${kbd(s.delKey)} = Đúng` : ' · phần tử chỉ bị loại khi vượt số tối đa')], ['Số phần tử tối đa mỗi hồ sơ', s.max], ['Trường sắp xếp', kbd(s.sort)], ['Cách truy vấn khi phân khúc', '<span style="font-weight:400">Có ít nhất một phần tử thỏa · Không có phần tử nào thỏa · Số phần tử thỏa so với một giá trị; điều kiện trên nhiều trường xét trên cùng một phần tử</span>']])}</div>`); }
     const V = attrInfoView(a, M);
     const idv = (p, k) => k === 'sub_id' ? p.subId : k === 'msisdn' ? p.msisdn : k === 'so_cccd' ? p.cccd : null;
     const filled = DB.all('profiles').filter(p => p.status === 'active' && (a.kind === 'struct' ? (p.arr[a.key] || []).length : (idv(p, a.key) || p.vals[a.key]))).length, tot = DB.all('profiles').filter(p => p.status === 'active').length;
@@ -7866,7 +7967,7 @@ function attrDrawer(a, q) {
   } else if (tab === 'use') body = sec('Phân khúc đang dùng thuộc tính này', segUseTable(a.key), `${segsUsing(a.key).length} phân khúc`);
   else if (tab === 'runs') body = runsTable('runs_' + a.id, DB.all('calcRuns').filter(r => r.attrId === a.id), false);
   else body = dtable('slog_' + a.id, { rows: DB.all('structLogs').filter(r => r.attrId === a.id), pageSize: 10, cols: [{ h: 'Thời điểm', r: l => `<span class="nowrap">${fmtDT(l.at)}</span>` }, { h: 'Hồ sơ', r: l => `<a data-go="/profiles/${l.pid}">${Mask.msisdn((prof(l.pid) || {}).msisdn)}</a>` }, { h: 'Thao tác', r: l => esc(l.action) }, { h: 'Chi tiết', r: l => `<span class="small">${esc(l.detail)}</span>` }], empty: 'Chưa có cập nhật' });
-  return drawer({ closeTo: back, base, icon: KIND_IC[a.kind][0], iconCls: KIND_IC[a.kind][1], title: esc(a.label), sub: `${esc(a.key)} · ${esc(a.type)} · ${esc(a.group)}`, badge: `<div style="margin-top:3px">${attrSt(a)}</div>`, tags: kindTag(a) + sensTag(a.sens) + tag('Phiên bản v' + a.ver, 'blue') + (a.identity ? tag('Thuộc tính định danh', 'purple') : '') + (a.pendingCalc ? tag(`v${a.pendingCalc.ver} chờ áp dụng`, 'orange') : ''), tabs: T, tab, body, foot: acts });
+  return drawer({ closeTo: back, base, icon: KIND_IC[a.kind][0], iconCls: KIND_IC[a.kind][1], title: esc(a.label), sub: `${esc(a.key)} · ${esc(tyL(a.type))} · ${esc(a.group)}`, badge: `<div style="margin-top:3px">${attrSt(a)}</div>`, tags: kindTag(a) + sensTag(a.sens) + tag('Phiên bản v' + a.ver, 'blue') + (a.identity ? tag('Thuộc tính định danh', 'purple') : '') + (a.pendingCalc ? tag(`v${a.pendingCalc.ver} chờ áp dụng`, 'orange') : ''), tabs: T, tab, body, foot: acts });
 }
 
 act('attr.del', el => { const a = attr(el.dataset.id); Modal.confirm({ title: `Xóa thuộc tính “${esc(a.label)}”?`, icon: 'trash', danger: true, ok: 'Xóa', body: 'Thuộc tính Nháp chưa từng được dùng sẽ bị xóa hẳn.', onOk: () => { DB.del('attributes', a.id); Audit.log('Xóa thuộc tính (Nháp)', a.label, ''); DB.save(); toast('Đã xóa thuộc tính.'); go('/attributes'); } }); });
@@ -8021,16 +8122,17 @@ registerModule({
    Chi tiết thuộc tính: hiển thị đúng các trường đã khai báo trên form tạo/sửa
    ========================================================= */
 function attrSrcFieldView(a) {
-  const key = a.key; const hit = s => srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.')); const A0 = attrSrcs(key); const L = A0.some(hit) ? A0.filter(hit) : A0;
+  const key = a.key; const hit = s => srcMaps(s).some(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.')); const pend = new Set(a.pendMap ? (a.pendMap.list || [{ src: a.pendMap.src }]).map(r => r.src) : []); const A0 = attrSrcs(key).filter(s => hit(s) || !pend.has(s.id)); const L = A0.some(hit) ? A0.filter(hit) : A0;
   const rows = L.map(s => {
     const ms = srcMaps(s).filter(m => m.target === 'attr:' + key || m.target === 'sys:' + key || (m.target || '').startsWith('arr:' + key + '.'));
     const uniq = [...new Map(ms.map(m => [m.f, m])).values()];
     const fs = uniq.map(m => `<span class="mono">${esc(m.f)}</span>${m.fmt && a.kind !== 'struct' ? ` <span class="muted">(${esc(DATEF_L[m.fmt] || m.fmt)})</span>` : ''}`).join(', ');
-    return `<div style="margin-bottom:4px"><a class="lnk" data-go="/sources/${s.id}?dt=map">${esc(s.name)}</a>${fs ? ` <span class="small muted">· trường</span> ${fs}` : ' <span class="small muted">· chưa ánh xạ trường</span>'}</div>`;
+    return `<div style="margin-bottom:4px"><a class="lnk" data-go="/sources/${s.id}?dt=map">${esc(s.name)}</a>${fs ? ` <span class="small muted">· trường</span> ${fs}` : ' <span class="small muted">· chưa ánh xạ trường, khai báo ở data mapping của nguồn</span>'}</div>`;
   });
-  if (a.pendMap && a.pendMap.src) { const s = srcOf(a.pendMap.src); rows.push(`<div>${esc(s ? s.name : a.pendMap.src)} <span class="small muted">· trường</span> <span class="mono">${esc(a.pendMap.f)}</span> <span class="small muted">· thêm vào data mapping khi áp dụng</span></div>`); }
+  if (a.pendMap && a.pendMap.list && a.pendMap.list.length) a.pendMap.list.forEach(r => { const s = srcOf(r.src); rows.push(`<div style="margin-bottom:4px">${esc(s ? s.name : r.src)} <span class="small muted">· trường</span> <span class="mono">${esc(r.f)}</span> <span class="small muted">· thêm vào data mapping khi áp dụng</span></div>`); });
+  else if (a.pendMap && a.pendMap.src) { const s = srcOf(a.pendMap.src); rows.push(`<div>${esc(s ? s.name : a.pendMap.src)} <span class="small muted">· trường</span> <span class="mono">${esc(a.pendMap.f)}</span> <span class="small muted">· thêm vào data mapping khi áp dụng</span></div>`); }
   if (!rows.length) return a.source === 'cdp' ? 'Quản lý trên CDP' : '<span class="muted">Chưa có nguồn</span>';
-  return rows.join('') + (L.length > 1 ? '<div class="small muted mt8" style="font-weight:400">Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất.</div>' : '');
+  return rows.join('') + (rows.length > 1 ? '<div class="small muted mt8" style="font-weight:400">Nhiều nguồn cùng ghi: CDP lấy giá trị có thời điểm phát sinh mới nhất.</div>' : '');
 }
 const sensView = a => a.sens === 'TT' ? 'Không' : sensTag(a.sens) + `<span class="small muted" style="margin-left:6px">${a.masked ? 'luôn che, không xuất' : 'che với tài khoản không có quyền xem dữ liệu nhạy cảm'}</span>`;
 const createdRow = a => ['Tạo lúc', `${fmtDT(a.createdAt)} · ${esc(a.createdBy)}`];
@@ -8042,7 +8144,7 @@ function attrInfoView(a, M) {
       ['Tên kỹ thuật', kbd(a.key)],
       ['Tính gì', `${tag(t4 || (CQ.find(x => x[0] === qOf(c)) || [, TPL[c.tpl][0]])[1], 'cyan')}<div class="formula mt8">${esc(Calc.text(c))}</div>`],
       ['Dữ liệu đầu vào', input],
-      ['Kiểu kết quả', esc(a.type) + (a.unit ? ` · đơn vị ${esc(a.unit)}` : '')],
+      ['Kiểu kết quả', esc(tyL(a.type)) + (a.unit ? ` · đơn vị ${esc(a.unit)}` : '')],
       ['Tính lại', `Hằng đêm lúc ${esc((c.schedule && c.schedule.time) || '01:00')}${c.schedule && c.schedule.onChange ? ' và ngay khi có dữ liệu mới' : ''}`],
       ['Mức nhạy cảm', sensTag(a.sens) + '<span class="small muted" style="margin-left:6px">tự theo dữ liệu đầu vào</span>'],
       ['Định nghĩa', esc(a.def) || '—'],
@@ -8054,8 +8156,8 @@ function attrInfoView(a, M) {
   }
   if (a.kind === 'struct') {
     const s = a.struct;
-    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nguồn dữ liệu', attrSrcFieldView(a)], ['Mức nhạy cảm', sensTag(a.sens)], createdRow(a)]);
-    const tbl = `<table class="mini"><tr><th>Thông tin</th><th>Tên kỹ thuật</th><th>Kiểu dữ liệu</th><th>Giá trị cho phép</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${esc(f.label)}${f.isKey ? ' ' + tag('Mã phần tử', 'blue') : ''}</td><td>${kbd(f.key)}</td><td>${esc(f.type)}</td><td class="small">${f.enum && f.enum.length ? esc(f.enum.join(', ')) : '<span class="muted">—</span>'}</td><td>${f.on ? st('Hoạt động', 'ok') : st('Dừng', 'warn')}</td></tr>`).join('')}</table><div class="small muted mt8">Hai bản ghi trùng mã phần tử được coi là một phần tử: CDP cập nhật phần tử đó thay vì thêm mới.</div>`;
+    const info = kv([['Tên kỹ thuật', kbd(a.key)], ['Định nghĩa nghiệp vụ', esc(a.def) || '—'], ['Nguồn dữ liệu', attrSrcFieldView(a)], ['Giá trị trả về', attrRetView(attrSrcs(a.key))], ['Mức nhạy cảm', sensTag(a.sens)], createdRow(a)]);
+    const tbl = `<table class="mini"><tr><th>Thông tin</th><th>Tên kỹ thuật</th><th>Kiểu dữ liệu</th><th>Giá trị cho phép</th><th>Trạng thái</th></tr>${s.fields.map(f => `<tr><td>${esc(f.label)}${f.isKey ? ' ' + tag('Mã phần tử', 'blue') : ''}</td><td>${kbd(f.key)}</td><td>${esc(tyL(f.type))}</td><td class="small">${f.enum && f.enum.length ? esc(f.enum.join(', ')) : '<span class="muted">—</span>'}</td><td>${f.on ? st('Hoạt động', 'ok') : st('Dừng', 'warn')}</td></tr>`).join('')}</table><div class="small muted mt8">Hai bản ghi trùng mã phần tử được coi là một phần tử: CDP cập nhật phần tử đó thay vì thêm mới.</div>`;
     const del = s.delKey ? (s.fields.find(f => f.key === s.delKey) || {}).label || s.delKey : '';
     const upd = kv([['Cách cập nhật', s.mode === 'replace' ? 'Thay toàn bộ danh sách mỗi lần nguồn gửi' : 'Cập nhật từng phần tử theo mã phần tử'], s.mode === 'element' ? ['Trường đánh dấu xóa', del ? `${esc(del)} = Đúng thì xóa phần tử` : '<span class="muted">Không dùng · phần tử chỉ bị loại khi vượt số tối đa</span>'] : null]);
     let use = '';
@@ -8068,9 +8170,10 @@ function attrInfoView(a, M) {
     ['Tên kỹ thuật', kbd(a.key)],
     ['Nhóm thuộc tính', esc(a.group) || '—'],
     ['Định nghĩa nghiệp vụ', esc(a.def) || '—'],
-    ['Kiểu dữ liệu', esc(a.type)],
+    ['Kiểu dữ liệu', esc(tyL(a.type))],
     r.enum && r.enum.length ? ['Danh mục giá trị', `<div class="tags">${r.enum.map(e => tag(e.v + (e.on ? '' : ' · dừng'), e.on ? 'blue' : '')).join('')}</div>`] : null,
     ['Nguồn dữ liệu', attrSrcFieldView(a)],
+    ['Giá trị trả về', attrRetView(attrSrcs(a.key))],
     ['Đơn vị', esc(a.unit) || '—'],
     ['Dữ liệu nhạy cảm', sensView(a)],
     createdRow(a)]);
@@ -8427,7 +8530,7 @@ function structBizView(a) {
       <li>Nhiều điều kiện được xét <b>trên cùng một phần tử</b> (cùng một gói, cùng một đơn…).</li>
       <li>Cần con số tổng hợp (đếm, tổng, lớn nhất, nhỏ nhất trên các phần tử) thì tạo <b>thuộc tính tính toán</b> từ danh sách này.</li>
       <li>Giới hạn: mỗi phần tử ${s.fields.filter(f => f.on).length}/${C.fields} thông tin (hệ thống tối đa ${C.maxFields}); mỗi khách tối đa ${s.max} phần tử (hệ thống tối đa ${C.maxItems}), vượt thì giữ phần tử mới nhất; chỉ một cấp, không lồng danh sách.</li></ul>`)
-    + sec('Thông tin có trong mỗi phần tử', `<table class="mini"><tr><th>Thông tin</th><th>Kiểu</th><th>Giá trị có thể có</th></tr>${s.fields.filter(f => f.on).map(f => `<tr><td>${esc(f.label)}${f.isKey ? ' 🔑' : ''}</td><td class="muted">${esc(f.type)}</td><td class="small">${f.enum ? esc(f.enum.join(', ')) : '—'}</td></tr>`).join('')}</table>`);
+    + sec('Thông tin có trong mỗi phần tử', `<table class="mini"><tr><th>Thông tin</th><th>Kiểu</th><th>Giá trị có thể có</th></tr>${s.fields.filter(f => f.on).map(f => `<tr><td>${esc(f.label)}${f.isKey ? ' 🔑' : ''}</td><td class="muted">${esc(tyL(f.type))}</td><td class="small">${f.enum ? esc(f.enum.join(', ')) : '—'}</td></tr>`).join('')}</table>`);
 }
 
 /* =========================================================
@@ -8481,8 +8584,8 @@ function openStructWizard(id, step, review, noNav) {
 act('sw.preset', el => {
   const d = UI.drafts.attr; const id = el.dataset.id; d._picked = id;
   if (id === 'blank') { Object.assign(d, { label: '', def: '', source: '', sens: 'TT', group: '' }); d.struct = { fields: [sfx('', 'Văn bản', { req: true, isKey: true })], mode: 'replace', max: String(DB.cfg().struct.items), sort: '' }; d._rows = null; d._sortLabel = null; }
-  else { const p = SPRESET.find(x => x.id === id); Object.assign(d, { label: p.label, def: p.def, source: p.source, sens: p.sens, group: p.group }); d.struct = { fields: clone(p.fields), mode: p.mode, max: String(DB.cfg().struct.items), sort: '' }; d._rows = p.rows.map(r => Object.fromEntries(p.fields.map((f, j) => [f.label, r[j]]))); d._sortLabel = p.sort; }
-  d.map = { src: srcOf(d.source) ? d.source : '' };
+  else { const p = SPRESET.find(x => x.id === id); Object.assign(d, { label: p.label, def: p.def, source: '', sens: p.sens, group: p.group }); d.struct = { fields: clone(p.fields), mode: p.mode, max: String(DB.cfg().struct.items), sort: '' }; d._rows = p.rows.map(r => Object.fromEntries(p.fields.map((f, j) => [f.label, r[j]]))); d._sortLabel = p.sort; }
+  d.map = { src: '' };
   d._autoKey = d.key = ''; UI.drafts.tr = null; UI.errs.attr = null; UI.wiz.step = 2; Modal.paint(true);
 });
 act('sw.goto', el => { const w = UI.wiz; const n = +el.dataset.s; if (n > w.step || (w.id && n === 1)) return; UI.errs.attr = null; w.step = n; Modal.paint(true); });
@@ -8538,7 +8641,7 @@ function structWizardFull() {
   const tryKey = a && (a.status === 'on' || a.status === 'off') ? a.key : '__d';
   const tryBox = () => `<div class="cwp">${tryView(Object.assign({}, d, { struct: d.struct, label: d.label || 'phần tử', wantTry: a && a.wantTry }), tryKey, { real: tryKey !== '__d' })}</div>`;
   let body = errBox(errs);
-  if (RV && a && a.req) body += `<div class="mb16">${note('warn', `<b>Đề xuất của ${esc(a.req.by)}</b> · ${fmtDT(a.req.at)}. Mục đích: ${esc(a.purpose || '—')}. Nguồn có thể cung cấp: ${esc(a.srcHint || 'chưa rõ')}.${a.wantTry && a.wantTry.conds.length ? ` Điều kiện lọc mong muốn: ${esc(a.wantTry.conds.map(c => condText(c, tryFields(a))).join(' và '))}.` : ''} Hãy chọn thông tin nhận biết, cách cập nhật, giới hạn và nguồn dữ liệu rồi <b>Duyệt & áp dụng</b>.`)}</div>`;
+  if (RV && a && a.req) body += `<div class="mb16">${note('warn', `<b>Đề xuất của ${esc(a.req.by)}</b> · ${fmtDT(a.req.at)}. Mục đích: ${esc(a.purpose || '—')}. Nguồn có thể cung cấp: ${esc(a.srcHint || 'chưa rõ')}.${a.wantTry && a.wantTry.conds.length ? ` Điều kiện lọc mong muốn: ${esc(a.wantTry.conds.map(c => condText(c, tryFields(a))).join(' và '))}.` : ''} Hãy chọn thông tin nhận biết, cách cập nhật, giới hạn rồi <b>Duyệt & áp dụng</b>; nguồn ánh xạ vào danh sách ở data mapping của nguồn.`)}</div>`;
   if (w.step === 1) {
     const ex = DB.all('attributes').filter(x => x.kind === 'struct');
     body += `<div class="cwh">Khách có thể có nhiều cái gì cùng lúc?</div><div class="small mb16" style="color:var(--ink-2)">Thuộc tính cấu trúc dùng khi một khách có <b>nhiều mục cùng loại</b>, mỗi mục có nhiều thông tin. Ví dụ: một thuê bao dùng 3 gói, mỗi gói có tên, loại gói, ngày hết hạn. Thông tin chỉ có một giá trị (ví dụ hạng hội viên) thì dùng thuộc tính thông thường.</div>
@@ -8547,8 +8650,8 @@ function structWizardFull() {
       <div class="cwpre">${ex.map(x => `<div class="pre" data-act="cw.useExisting" data-id="${x.id}"><b>${esc(x.label)}</b><span>${esc(x.struct.fields.filter(f => f.on).slice(0, 4).map(f => f.label).join(', '))}…</span><em class="ok">${esc(ATTR_ST[x.status][0])}</em></div>`).join('')}</div>`;
   } else if (w.step === 2) {
     if (a && !RV) body += note(live ? 'warn' : 'info', live ? `Danh sách đang hoạt động: chỉ thêm được thông tin <b>không bắt buộc</b>, dừng thông tin cũ; không đổi được thông tin nhận biết và cách cập nhật. Lưu thành phiên bản v${a.ver + 1}.` : 'Thuộc tính chưa áp dụng: sửa trực tiếp, không tạo phiên bản mới.');
-    const typeOpts = f => live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : TYPES;
-    const rows = s.fields.map((f, i) => `<div class="sfrow ${f.on ? '' : 'off'}"><div class="g">${F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}
+    const typeOpts = f => tyO(live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : TYPES);
+    const rows = s.fields.map((f, i) => `<div class="sfrow ${f.on ? '' : 'off'}"><div class="g">${f._new ? sfPick(d, f, i, bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`)) : F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}
         ${NVM ? '' : `<label class="chkl" title="Phần tử không có thông tin này sẽ bị từ chối"><input type="checkbox" data-bind="attr:struct.fields.${i}.req" data-rerender ${f.req ? 'checked' : ''} ${live && !f._new ? 'disabled' : ''}><span>Bắt buộc</span></label>
         <label class="chkl" title="Dùng để nhận biết phần tử: hai bản ghi trùng thông tin này là cùng một phần tử"><input type="checkbox" data-bind="attr:struct.fields.${i}.isKey" data-rerender ${f.isKey ? 'checked' : ''} ${live ? 'disabled' : ''}><span>🔑 Nhận biết</span></label>`}
         ${f._new || NVM ? btn('', { act: 'sf.rm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa thông tin' }) : f.on ? btn('Dừng', { act: 'sf.off', data: { i }, sm: true }) : btn('Kích hoạt lại', { act: 'sf.on', data: { i }, sm: true })}</div>
@@ -8572,14 +8675,14 @@ function structWizardFull() {
         <div class="mt16">${F.field('Mục đích sử dụng', F.area('attr', 'purpose', d.purpose, { rows: 2, bad: bad.has('purpose'), ph: 'Chiến dịch, phân khúc sẽ dùng; ví dụ: giữ chân khách trả sau sắp hết cam kết' }), { req: true })}</div>
         <div class="mt16">${F.field('Hệ thống có thể cung cấp dữ liệu (nếu biết)', F.text('attr', 'srcHint', d.srcHint || '', { ph: 'Ví dụ: PNE, hệ thống quản lý hợp đồng trả sau' }), { help: 'Giúp quản trị viên CDP tìm đúng nguồn để kết nối.' })}</div>
         <div class="mt16">${F.field('Mức nhạy cảm (đề xuất)', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { help: 'Chọn Nhạy cảm nếu có tiền, số liên hệ, thông tin tài chính.' })}</div></div></div>
-      <div>${tryBox()}<div class="mt16">${note('info', '<b>Gửi duyệt</b>: quản trị viên CDP xem nhu cầu, chọn nguồn dữ liệu và hoàn thiện cấu trúc rồi duyệt. Được duyệt thì danh sách nhận dữ liệu từ nguồn và dùng được khi phân khúc; kết quả được gửi qua thông báo.')}</div></div></div>`;
+      <div>${tryBox()}<div class="mt16">${note('info', '<b>Gửi duyệt</b>: quản trị viên CDP xem nhu cầu, hoàn thiện cấu trúc rồi duyệt. Được duyệt thì danh sách chọn được trong data mapping của nguồn và dùng được khi phân khúc; kết quả được gửi qua thông báo.')}</div></div></div>`;
   } else {
     const adv = `<div class="g2">${F.field('Tên kỹ thuật thuộc tính', F.text('attr', 'key', d.key, { mono: true, disabled: !!a, bad: bad.has('key') }), { req: true, help: a ? 'Không sửa được sau khi lưu.' : 'Tự tạo từ tên hiển thị.' })}${F.field('Cấp hồ sơ', F.seg('attr', 'level', d.level, [['tb', 'Hồ sơ thuê bao'], ['nguoi', 'Hồ sơ người']], { disabled: !!a }))}</div>
       <table class="mini mt16"><tr><th>Thông tin</th><th>Tên kỹ thuật</th></tr>${s.fields.map((f, i) => `<tr><td>${esc(f.label)}</td><td>${F.text('attr', `struct.fields.${i}.key`, f.key, { sm: true, mono: true, disabled: !f._new, bad: bad.has(`sf.${i}.key`) })}</td></tr>`).join('')}</table>`;
-    body += `<div class="cwgrid r"><div><div class="box"><h4>${ic('edit', 17)}Đặt tên và nguồn dữ liệu</h4>
+    body += `<div class="cwgrid r"><div><div class="box"><h4>${ic('edit', 17)}${a ? 'Đặt tên và nguồn dữ liệu' : 'Đặt tên'}</h4>
         ${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}
         <div class="mt16">${F.field('Định nghĩa nghiệp vụ', F.area('attr', 'def', d.def, { rows: 2, bad: bad.has('def') }), { req: true })}</div>
-        <div class="g2 mt16">${F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) })}${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}</div>
+        <div class="g2 mt16">${a ? F.field('Nguồn dữ liệu', attrSrcView(a), { help: attrSrcHelp(a) }) : ''}${F.field('Nhóm thuộc tính', F.select('attr', 'group', d.group, GROUPS, { ph: '— Chọn nhóm —' }))}</div>
         <div class="mt16">${F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { req: true, help: 'Chọn Nhạy cảm nếu danh sách chứa tiền, số liên hệ, thông tin tài chính.' })}</div>
         ${live ? `<div class="mt16">${F.field('Lý do thay đổi', F.area('attr', 'reason', d.reason, { rows: 2, bad: bad.has('reason') }), { req: true })}</div>` : ''}</div>
       <div class="box mt16"><h4 class="click" data-act="sw.adv">${ic('gear', 17)}Thiết lập nâng cao <span class="muted" style="font-weight:400;font-size:13px">· hệ thống đã tự điền</span><span class="grow"></span>${ic(d._adv ? 'up' : 'down', 16)}</h4>${d._adv ? adv : `<div class="small muted">${esc(d.key || '—')} · ${s.fields.length} thông tin · ${d.level === 'nguoi' ? 'Hồ sơ người' : 'Hồ sơ thuê bao'}</div>`}</div></div>
@@ -8604,16 +8707,16 @@ function structWizardSimple() {
   if (!a && (!d.def || d.def === d._autoDef)) { d.def = autoDef; d._autoDef = autoDef; }
   let body = errBox(errs);
   if (a && live) body += `<div class="mb16">${note('warn', `Danh sách đang hoạt động: thêm được thông tin mới, dừng thông tin cũ; không đổi được mã phần tử. Lưu thành phiên bản v${a.ver + 1}.`)}</div>`;
-  const typeOpts = f => live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : TYPES;
+  const typeOpts = f => tyO(live && !f._new ? [f.type, ...(WIDEN[f.type] || [])] : TYPES);
   const hs = swHasSrc(d, a);
-  const rows = (hs ? '<div class="sfrow sfrow2 wsrc sfhead"><div class="g small muted"><span>Thông tin</span><span>Kiểu dữ liệu</span><span>Cột ở nguồn</span><span></span></div></div>' : '') + s.fields.map((f, i) => `<div class="sfrow sfrow2 ${hs ? 'wsrc' : ''} ${f.on ? '' : 'off'}"><div class="g">${F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}${hs ? swSrcCell(f, i, bad) : ''}<span>${f._new ? btn('', { act: 'sf.rm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa thông tin' }) : f.isKey ? '' : f.on ? btn('Dừng', { act: 'sf.off', data: { i }, sm: true }) : btn('Kích hoạt lại', { act: 'sf.on', data: { i }, sm: true })}</span></div>${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Các giá trị cho phép, cách nhau dấu phẩy. Ví dụ: Chưa dùng, Đã dùng, Hết hạn' })}</div>` : ''}${hs ? swSrcFmt(f, i) : ''}</div>`).join('');
+  const rows = (hs ? '<div class="sfrow sfrow2 wsrc sfhead"><div class="g small muted"><span>Thông tin</span><span>Kiểu dữ liệu</span><span>Cột ở nguồn</span><span></span></div></div>' : '') + s.fields.map((f, i) => `<div class="sfrow sfrow2 ${hs ? 'wsrc' : ''} ${f.on ? '' : 'off'}"><div class="g">${f._new ? sfPick(d, f, i, bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`)) : F.text('attr', `struct.fields.${i}.label`, f.label, { sm: true, ph: 'Tên thông tin, ví dụ: Mã voucher', bad: bad.has(`sf.${i}.label`) || bad.has(`sf.${i}.key`) })}${F.select('attr', `struct.fields.${i}.type`, f.type, typeOpts(f), { sm: true, rerender: true, bad: bad.has(`sf.${i}.type`) })}${hs ? swSrcCell(f, i, bad) : ''}<span>${f._new ? btn('', { act: 'sf.rm', data: { i }, icon: 'trash', kind: 'ghost', sm: true, title: 'Xóa thông tin' }) : f.isKey ? '' : f.on ? btn('Dừng', { act: 'sf.off', data: { i }, sm: true }) : btn('Kích hoạt lại', { act: 'sf.on', data: { i }, sm: true })}</span></div>${f.type === 'Danh mục' ? `<div class="mt8">${F.text('attr', `struct.fields.${i}.enumTxt`, f.enumTxt, { sm: true, ph: 'Các giá trị cho phép, cách nhau dấu phẩy. Ví dụ: Chưa dùng, Đã dùng, Hết hạn' })}</div>` : ''}${hs ? swSrcFmt(f, i) : ''}</div>`).join('');
   const ki = s.fields.findIndex(f => f.isKey);
   const keySel = `<div class="swkey"><b style="font-size:13.5px">Mã phần tử</b><select class="in sm" data-change="sw.key" style="width:auto;min-width:200px" ${live ? 'disabled' : ''}>${ki < 0 ? '<option value="">— chọn —</option>' : ''}${s.fields.map((f, i) => `<option value="${i}" ${i === ki ? 'selected' : ''}>${esc(f.label || 'Thông tin ' + (i + 1))}</option>`).join('')}</select><span class="small muted">Hai bản ghi trùng mã được coi là một phần tử: CDP cập nhật phần tử đó thay vì thêm mới.</span></div>`;
   const pre = a ? '' : `<select class="in sm" data-change="sw.preset2" style="width:auto"><option value="">Bắt đầu từ mẫu…</option>${SPRESET.map(p => `<option value="${p.id}" ${d._picked === p.id ? 'selected' : ''}>${esc(p.t)}</option>`).join('')}<option value="blank" ${d._picked === 'blank' ? 'selected' : ''}>Tự khai báo</option></select>`;
   body += `<div class="cw1"><div>
       <div class="box"><div class="row mb12" style="gap:12px"><b>Thông tin chung</b><span class="grow"></span>${pre}</div>
-        <div class="g2">${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label') || bad.has('key'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}${swSrcField(d, a, bad)}</div>
-        <div class="mt12">${F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { help: 'Chọn Nhạy cảm nếu danh sách có tiền, số liên hệ, thông tin tài chính.' })}</div></div>
+        <div class="g2">${F.field('Tên hiển thị', F.text('attr', 'label', d.label, { bad: bad.has('label') || bad.has('key'), ph: 'Ví dụ: Voucher đang có' }), { req: true })}${a ? swSrcField(d, a, bad) : F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { help: 'Chọn Nhạy cảm nếu danh sách có tiền, số liên hệ, thông tin tài chính.' })}</div>
+        ${a ? `<div class="mt12">${F.field('Mức nhạy cảm', F.seg('attr', 'sens', d.sens, [['TT', 'Thông thường'], ['NC', 'Nhạy cảm']]), { help: 'Chọn Nhạy cảm nếu danh sách có tiền, số liên hệ, thông tin tài chính.' })}</div>` : `<div class="small muted mt12">Các nguồn ánh xạ dữ liệu vào danh sách này ở <b>Nguồn dữ liệu › Cấu hình nguồn</b> (data mapping) sau khi áp dụng.</div>`}</div>
       <div class="box mt16"><h4>${ic('cols_f', 17)}Mỗi phần tử gồm những thông tin gì?</h4>${rows}<div class="mt12">${btn('Thêm thông tin', { act: 'sf.add', icon: 'plus', sm: true })}</div>${keySel}</div>
       ${swModeBox(s, live)}
     </div></div>`;
@@ -12837,7 +12940,7 @@ function tplStopBanner(t) {
   const adm = Auth.isAdmin();
   if (t.status === 'on' && t.stopReq) {
     const r = t.stopReq; const B = tplBlock(t); const n = tplBlockN(B);
-    const blk = n ? `<div class="small mt8">Mẫu đang dùng trong <b>${n}</b> chiến dịch, hành trình đang chạy nên ${adm ? 'chưa dừng được. Dừng các chiến dịch, hành trình này hoặc đổi sang mẫu khác trước.' : 'Quản trị viên chỉ dừng được sau khi các chiến dịch, hành trình này dừng hoặc đổi sang mẫu khác.'}</div>${tplBlockList(B)}` : '';
+    const blk = n ? `<div class="small mt8">Mẫu đang dùng trong <b>${n}</b> chiến dịch, hành trình đang chạy (xem mục Dùng trong chiến dịch, hành trình bên dưới) nên ${adm ? 'chưa dừng được. Dừng các chiến dịch, hành trình này hoặc đổi sang mẫu khác trước.' : 'Quản trị viên chỉ dừng được sau khi các chiến dịch, hành trình này dừng hoặc đổi sang mẫu khác.'}</div>` : '';
     return note('warn', `<b>Có yêu cầu dừng mẫu</b> · ${esc(r.by)} lúc ${fmtDT(r.at)}: ${esc(r.reason)}<div class="small mt8">${adm ? 'Bấm <b>Dừng theo yêu cầu</b> để dừng, hoặc <b>Từ chối yêu cầu dừng</b> kèm lý do.' : 'Đang chờ Quản trị viên xử lý; bấm <b>Rút yêu cầu dừng</b> nếu không cần nữa.'} Mẫu vẫn dùng bình thường cho tới khi được xử lý.</div>${blk}`);
   }
   if (t.status === 'off' && t.stopInfo) { const i = t.stopInfo; return note('info', `<b>Đã dừng mẫu</b> · ${esc(i.by)} lúc ${fmtDT(i.at)}${i.req ? ` theo yêu cầu của ${esc(i.req)}` : ''}${i.reason ? ': ' + esc(i.reason) : ''}<div class="small mt8">Mẫu không chọn được khi tạo chiến dịch, hành trình. Chỉ Quản trị viên kích hoạt lại được.</div>`); }
