@@ -1731,7 +1731,7 @@ const App = {
     if (page.redirect) { go(page.redirect(params, q)); return; }
     if (page.perm && !Auth.can(page.perm)) page = Forbidden;
     if (page.roles && !page.roles.includes(Auth.user.role)) page = Forbidden;
-    if (page.t12Only && !Auth.t12()) page = T12Only;
+    if (page.t12Only && !Auth.t12()) page = page.t12Page || T12Only;
     this.page = page; this.params = params;
     let body;
     try { body = page.render(params, q); } catch (e) { console.error(e); body = Forbidden.render({}, {}, 'Không tải được trang. ' + e.message); }
@@ -4311,7 +4311,7 @@ const BG_DECO = `<svg class="bgdeco" width="1300" height="1400" viewBox="0 0 130
 const Shell = {
   frame() { return `<div class="app"><aside class="side" id="side"></aside><div class="main"><header class="top" id="top"></header><div class="bgwrap">${BG_DECO}</div><main class="content" id="content"></main></div></div><div id="pops"></div><div class="toasts" id="toasts"></div>`; },
   side(active) {
-    const role = Auth.user.role; const okRole = i => !i.roles || i.roles.includes(role);
+    const role = Auth.user.role; const okRole = i => (!i.roles || i.roles.includes(role)) && (!i.t12 || Auth.t12());
     const closed = UI.navClosed || {};
     const DIS = 'Chức năng thuộc giai đoạn sau, chưa có trong bản demo';
     const item = i => {
@@ -4348,7 +4348,8 @@ act('auth.logout', () => { UI.open = null; Auth.logout(); DB.save(); Mask.reveal
 
 /* ---------- trợ giúp từng màn ---------- */
 act('help.open', () => {
-  const h = App.page && App.page.help; if (!h) return; const H = typeof h === 'function' ? h(App.params, App.q) : h;
+  const h = App.page && App.page.help; if (!h) return; let H = typeof h === 'function' ? h(App.params, App.q) : h;
+  if (!Auth.t12() && H.items) { const isAI = t => /(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)|Gói gợi ý/.test(t); H = Object.assign({}, H, { items: H.items.filter(([t]) => !isAI(t)).map(([t, L]) => [t, L.filter(x => !isAI(x))]).filter(([, L]) => L.length) }); }
   Modal.open({ size: '', render: () => ({ title: 'Hướng dẫn · ' + esc(H.title), icon: 'help', body: `<div class="helpbody">${H.intro ? `<div>${H.intro}</div>` : ''}${(H.items || []).map(([t, list]) => `<div><h4>${esc(t)}</h4><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, foot: btn('Đã hiểu', { kind: 'pri', act: 'modal.close' }) }) });
 });
 
@@ -10317,7 +10318,7 @@ Object.assign(JN, {
   aitime: ['Giờ gửi tối ưu (AI)', 'clock', 'purple', 'Chờ đến giờ từng khách hay mở App nhất rồi mới đi tiếp']
 });
 const JN_GRPX = () => Auth.t12() ? JN_GRP.concat([['Thông minh và tích hợp', ['aich', 'aitime', 'api']]]) : JN_GRP;
-const JN_OFFX = () => Auth.t12() ? JN_OFF.filter(([l]) => /Email|ZNS/.test(l)) : JN_OFF;
+const JN_OFFX = () => Auth.t12() ? JN_OFF.filter(([l]) => /Email|ZNS/.test(l)) : JN_OFF.filter(([l]) => !/\(AI\)/.test(l));
 const JN_MSG = ['push', 'sms', 'popup'];
 const JN_CH = { push: 'App push', sms: 'SMS', popup: 'In-app' };
 const JN_TPLCH = { push: 'Push', sms: 'SMS', popup: 'Web' };
@@ -13256,7 +13257,9 @@ X.plain = plain; X.ymd = ymd; X.dlCsv = dlCsv; X.vnd = vnd; X.xnotif = xnotif; X
 /* thông báo NL- của lần nạp T+12 mới: hiện cho cả tài khoản chuẩn */
 const _all = DB.all.bind(DB);
 DB.all = function (c) {
-  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => !/^NL-/.test(x.code || '') || x.x12);
+  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => (!/^NL-/.test(x.code || '') || x.x12) && !/^GY-/.test(x.code || ''));
+  /* gợi ý AI chỉ hiện cho tài khoản T+12: ẩn nhật ký thao tác liên quan AI với tài khoản khác */
+  if (c === 'audit' && !(Auth.user && Auth.user.t12)) return _all(c).filter(a => !/(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)/.test(a.action || '') && a.target !== 'Gợi ý gói cước');
   return _all(c);
 };
 
@@ -13551,37 +13554,36 @@ act('x12.gouse', el => { Modal.close(); go('/segments/' + el.dataset.id + '?dt=u
 
 /* ===== chi tiết phân khúc ===== */
 segPage = function (s, q) {
-  const tab = q.dt || 'info'; const base = '/segments/' + s.id;
+  const dt0 = q.dt || 'info'; const tab = (dt0 === 'pkg' && !Auth.t12()) || dt0 === 'members' || dt0 === 'flux' ? 'info' : dt0; const base = '/segments/' + s.id;
   const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
   const auto = !s.imported && !s.fixed;
-  const U = X.uses(s.id); const nUse = U.cmps.length + U.segs.length + (DB.d.segDest || []).filter(x => x.segId === s.id).length;
+  const U = X.uses(s.id); const nUse = U.cmps.length + (DB.d.segDest || []).filter(x => x.segId === s.id).length;
   let body;
-  if (tab === 'members') body = `<div class="small muted mb12">Danh sách cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che.</div>` + dtable('segm_' + s.id, {
+  const memT = () => dtable('segm_' + s.id, {
     rows: M, pageSize: 10, rowGo: x => '/profiles/' + x.id, chev: false,
     filters: [{ k: 'lt', label: 'Loại thuê bao', opts: ENUMS.loai_tb, fn: (x, v) => pval(x, 'loai_thue_bao') === v }, { k: 'rc', label: 'App push', opts: [['y', 'Nhận được'], ['n', 'Không nhận được']], fn: (x, v) => P3.reach(x, 'Quảng cáo', 'App push').ok === (v === 'y') }],
     cols: [{ h: 'Số thuê bao', r: x => `<span class="mono">${Mask.msisdn(x.msisdn)}</span>` }, { h: 'Loại thuê bao', f: 'lt', r: x => esc(pval(x, 'loai_thue_bao') || '—') }, { h: 'App push', f: 'rc', r: x => { const r = P3.reach(x, 'Quảng cáo', 'App push'); return r.ok ? '<span class="rc ok">✓ Nhận được</span>' : '<span class="rc no">✗ Không nhận được</span>'; } }]
   });
-  else if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
+  if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else if (tab === 'ana') body = X.ana(s, M);
-  else if (tab === 'pkg') body = X.pkg(s, M);
-  else if (tab === 'flux' && auto) body = X.flux(s);
+  else if (tab === 'pkg' && Auth.t12()) body = X.pkg(s, M);
   else if (tab === 'use') body = X.use(s, U);
   else {
     const fromS = s.fixed ? DB.get('segments', s.fixed.from) : null;
     body = (s.imported ? segImpSec(s) : s.fixed
       ? sec('Điều kiện', `<div class="small mb12">Danh sách chụp lúc <b>${fmtDT(s.fixed.at)}</b> từ phân khúc ${fromS ? `<a data-go="/segments/${fromS.id}">${esc(fromS.name)}</a>` : '(đã xóa)'}; không tự cập nhật. Điều kiện tại thời điểm chụp:</div><div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`)
       : sec('Điều kiện', `<div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`))
-      + sec('Số khách', mstats([['Số khách trong phân khúc', fmtNum(M.length)]]))
-      + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : s.fixed ? 'Danh sách cố định · chụp từ phân khúc khác' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : s.fixed ? 'Chụp lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : s.fixed ? null : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], auto ? ['Phiên bản điều kiện', 'v' + s.ver] : null, auto && X.level(s.id) ? ['Cấp lồng phân khúc', `${X.level(s.id)} / tối đa 3`] : null]));
+      + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : s.fixed ? 'Danh sách cố định · chụp từ phân khúc khác' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : s.fixed ? 'Chụp lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : s.fixed ? null : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], auto ? ['Phiên bản điều kiện', 'v' + s.ver] : null, auto && X.level(s.id) ? ['Cấp lồng phân khúc', `${X.level(s.id)} / tối đa 3`] : null]))
+      + sec('Danh sách khách', `<div class="small muted mb12">Cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che; bấm một dòng để mở hồ sơ 360.</div>` + memT(), `${fmtNum(M.length)} thuê bao`);
   }
   const on = s.status === 'Hoạt động';
   const acts = btn(on ? 'Dừng' : 'Kích hoạt lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
     + (auto ? btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }) + btn('Chụp bản cố định', { icon: 'copy', act: 'x12.snap', data: { id: s.id } }) : '')
     + (on ? btn('Cấp tập cho hệ thống', { kind: 'pri', icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '');
-  const T = [['info', 'Tổng quan'], ['members', 'Danh sách khách', M.length, 'gr'], ['ana', 'Phân tích'], ['pkg', 'Gói gợi ý'], ...(auto ? [['flux', 'Vào/ra']] : []), ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
+  const T = [['info', 'Tổng quan'], ['ana', 'Phân tích'], ...(Auth.t12() ? [['pkg', 'Gói gợi ý']] : []), ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
   return pageHead(esc(s.name), '', acts, `<span class="mono small muted">${esc(s.code)}</span>` + segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : s.fixed ? tag('Bản cố định', 'blue') : tag('Tự cập nhật', 'blue')), { crumb: [['Phân khúc', '/segments'], s.name] })
     + tabs(T, tab, base, 'dt')
-    + panel(tab === 'members' ? body : `<div class="dpg">${body}</div>`);
+    + panel(`<div class="dpg">${body}</div>`);
 };
 
 /* ===== CDP_010 · Phân tích ===== */
@@ -13665,12 +13667,10 @@ X.use = function (s, U) {
   const on = s.status === 'Hoạt động';
   const dT = D.length ? `<table class="mini"><tr><th>Hệ thống nhận</th><th>Cách cấp</th><th>Lần gửi gần nhất</th><th class="right">Gửi</th><th class="right">Nhận</th><th class="right">Từ chối</th><th>Lý do từ chối chính</th><th>Trạng thái</th><th></th></tr>${D.map(x => { const r = (x.runs || [])[0] || {}; const w = (r.why || [])[0]; return `<tr><td>${nameCell(X.SYS[x.sys][1], esc(X.SYS[x.sys][0]), `Cấp lúc ${fmtD(x.createdAt)} · ${esc(x.by)}`, 'blue')}</td><td>${x.mode === 'cycle' ? 'Theo chu kỳ cập nhật' : 'Một lần'}</td><td class="nowrap">${fmtDT(r.at)}</td><td class="right">${fmtNum(r.sent)}</td><td class="right">${fmtNum(r.recv)}</td><td class="right">${r.rej ? `<b style="color:#c43a3a">${fmtNum(r.rej)}</b>` : '0'}</td><td>${w ? `${esc(w[0])} <span class="muted">· ${fmtNum(w[1])}</span>` : '<span class="muted">—</span>'}</td><td>${x.status === 'on' ? st('Đang cấp', 'ok') : x.status === 'done' ? st('Đã gửi', 'info') : st('Đã ngừng', 'off')}</td><td>${x.status === 'on' && x.mode === 'cycle' ? btn('Ngừng cấp', { sm: true, act: 'x12.dstop', data: { id: x.id } }) : ''}</td></tr>`; }).join('')}</table>` : emptyBox('Chưa cấp phân khúc cho hệ thống nào', 'send');
   const cT = U.cmps.length ? `<table class="mini"><tr><th>Chiến dịch</th><th>Trạng thái</th><th>Người tạo</th></tr>${U.cmps.map(p => `<tr class="click" data-go="/campaigns/${p.id}"><td><b>${esc(p.name)}</b><div class="small muted mono">${esc(p.code || '')}</div></td><td>${pushSt(p)}</td><td>${esc(p.createdBy || '—')}</td></tr>`).join('')}</table>` : emptyBox('Chưa có chiến dịch dùng phân khúc này', 'send');
-  const sT = U.segs.length ? `<table class="mini"><tr><th>Phân khúc</th><th>Cách dùng</th><th>Trạng thái</th></tr>${U.segs.map(x => { const c = x.conds.find(c => c.k === 'seg' && c.seg === s.id); return `<tr class="click" data-go="/segments/${x.id}"><td><b>${esc(x.name)}</b><div class="small muted mono">${esc(x.code)}</div></td><td>${c.op === 'nin' ? 'Không thuộc (loại trừ)' : 'Thuộc'}</td><td>${segSt(x)}</td></tr>`; }).join('')}</table>` : emptyBox('Chưa có phân khúc nào dùng lại phân khúc này', 'users');
   return note('info', 'Khi sửa điều kiện, các nơi dưới đây dùng danh sách mới từ lần chạy tiếp theo. Không dừng được phân khúc khi còn chiến dịch đang chạy, phân khúc khác hoặc hệ thống đang dùng.')
     + `<div class="mt16"></div>`
     + sec('Hệ thống nhận tập', dT + `<div class="small muted mt8">CDP chỉ xác định tập thuê bao. Hệ thống nhận tự kiểm tra điều kiện, hạn mức rồi thực hiện (đưa vào hành trình, cộng điểm, cấp quà) và trả lại số nhận, số từ chối.</div>`, on ? btn('Cấp tập cho hệ thống', { sm: true, icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '')
-    + sec('Chiến dịch', cT, `${fmtNum(U.cmps.length)} chiến dịch`)
-    + sec('Phân khúc khác dùng lại phân khúc này', sT);
+    + sec('Chiến dịch', cT, `${fmtNum(U.cmps.length)} chiến dịch`);
 };
 act('x12.dest', el => {
   const s = DB.get('segments', el.dataset.id); const fixed = !!(s.imported || s.fixed);
@@ -13766,7 +13766,8 @@ try {
   SEG_HELP.items.push(
     ['Phân tích', ['Tab <b>Phân tích</b>: số thuê bao, tỷ lệ trên tổng, ARPU 3 tháng trung bình, thời điểm tính; số thuê bao liên hệ được theo từng kênh và lý do bị loại; cơ cấu theo loại thuê bao, hệ điều hành, gói, tỉnh/thành (vạch đậm là tỷ lệ trên toàn bộ); biến động 30 ngày.', 'Quản trị viên có quyền xuất danh sách thì thấy nút <b>Xuất danh sách</b>; mỗi lần xuất được ghi nhật ký.', 'Ở danh sách phân khúc, tick 2–3 phân khúc rồi bấm <b>So sánh</b> để xem chỉ số cạnh nhau và số thuê bao trùng.']],
     ['Gói gợi ý', ['Bấm <b>Gửi dữ liệu cho AI</b>: CDP gửi dữ liệu của phân khúc theo cấu hình của quản trị viên; AI trả về các gói phù hợp kèm điểm, số thuê bao phù hợp và lý do. Bấm <b>Tạo chiến dịch</b> ở một gói để mở chiến dịch App push đã điền sẵn phân khúc và gói.']],
-    ['Vào/ra và nơi sử dụng', ['Tab <b>Vào/ra</b> hiện 7 lần cập nhật gần nhất, bấm một dòng để xem lý do thuê bao vào, ra.', 'Tab <b>Nơi sử dụng</b> liệt kê chiến dịch, phân khúc khác và hệ thống đang dùng phân khúc. Sửa phân khúc đang dùng có cảnh báo; dừng phân khúc bị chặn khi còn nơi dùng.', '<b>Cấp tập cho hệ thống</b> gửi danh sách cho Journey, Loyalty, Gamification hoặc Quà tặng tập trung, theo chu kỳ hoặc một lần. <b>Chụp bản cố định</b> lưu danh sách hiện tại thành phân khúc không tự cập nhật.']]
+    ['Danh sách khách', ['Tab <b>Tổng quan</b> có điều kiện, thông tin và <b>danh sách khách</b> của phân khúc (lọc theo loại thuê bao, khả năng nhận App push; bấm một dòng để mở hồ sơ 360).']],
+    ['Nơi sử dụng', ['Tab <b>Nơi sử dụng</b> liệt kê hệ thống nhận tập và chiến dịch đang dùng phân khúc. Sửa phân khúc đang dùng có cảnh báo; dừng phân khúc bị chặn khi còn nơi dùng.', '<b>Cấp tập cho hệ thống</b> gửi danh sách cho Journey, Loyalty, Gamification hoặc Quà tặng tập trung, theo chu kỳ hoặc một lần. <b>Chụp bản cố định</b> lưu danh sách hiện tại thành phân khúc không tự cập nhật.']]
   );
 } catch (e) { }
 })();
@@ -14002,7 +14003,7 @@ act('x12.nl.main', el => { const x = (DB.d.histLoads || []).find(z => z.id === e
 const X = window.X12;
 
 const kh = NAV.find(g => g.gk === 'kh');
-if (kh && !kh.items.some(i => i.k === 'aipkg')) { const i = kh.items.findIndex(z => z.k === 'segments'); kh.items.splice(i + 1, 0, { k: 'aipkg', l: 'Gợi ý gói cước', i: 'gift', go: '/ai-goi', roles: ['qtv'] }); }
+if (kh && !kh.items.some(i => i.k === 'aipkg')) { const i = kh.items.findIndex(z => z.k === 'segments'); kh.items.splice(i + 1, 0, { k: 'aipkg', l: 'Gợi ý gói cước', i: 'gift', go: '/ai-goi', roles: ['qtv'], t12: true }); }
 
 const RQ_ST = { wait: ['Đang chờ AI', 'info'], done: ['Đã nhận kết quả', 'ok'], err: ['Quá hạn, chưa có kết quả', 'err'] };
 const chips = L => `<div class="x12chips">${L.map(t => tag(t, 'blue')).join('')}</div>`;
@@ -14010,7 +14011,8 @@ const AI_ATTRS = () => DB.all('attributes').filter(a => a.status === 'on' && !a.
 const AI_EVS = () => DB.all('eventTypes').filter(e => e.status !== 'off');
 
 const PgAiPkg = {
-  nav: 'aipkg', roles: ['qtv'],
+  nav: 'aipkg', roles: ['qtv'], t12Only: true,
+  t12Page: { nav: 'segments', render: () => oosBox('lock', 'Chức năng chưa mở cho tài khoản này', 'Gợi ý gói cước bằng AI chỉ mở cho tài khoản quản trị T+12.') },
   help: { title: 'Gợi ý gói cước', items: [['Cách hoạt động', ['CDP gửi dữ liệu của phân khúc (các thuộc tính, sự kiện chọn ở đây) cho AI. AI phân tích rồi trả về danh sách gói phù hợp kèm điểm, số thuê bao phù hợp, lý do và độ chính xác kỳ trước. Kết quả hiển thị ở tab <b>Gói gợi ý</b> của từng phân khúc.', 'Dữ liệu gửi không gồm số CCCD và thông tin định danh; số thuê bao được mã hóa trước khi gửi.', 'Lịch gửi lại áp dụng cho các phân khúc đã từng gửi và đang hoạt động.']]] },
   render() {
     const c = DB.d.aiCfg; const R = (DB.d.aiReqs || []).slice().sort((a, b) => b.at.localeCompare(a.at));
@@ -14303,6 +14305,7 @@ act('x12.am', el => { UI.x12am = el.dataset.m; App.render(); });
 
 /* ===== biểu đồ thanh ngang (phân bố hiện tại) ===== */
 const BAR_C = '#2f6fed', GRAY_C = '#c9ced8';
+const BAR_PAL = ['#3b82f6', '#f97316', '#10b981', '#8b5cf6', '#f43f5e', '#06b6d4', '#f59e0b', '#d946ef'];
 const barPath = (x, y, w, h) => { const r = Math.min(4, w, h / 2); return `M${x.toFixed(1)},${y.toFixed(1)} H${(x + w - r).toFixed(1)} A${r},${r} 0 0 1 ${(x + w).toFixed(1)},${(y + r).toFixed(1)} V${(y + h - r).toFixed(1)} A${r},${r} 0 0 1 ${(x + w - r).toFixed(1)},${(y + h).toFixed(1)} H${x.toFixed(1)} Z`; };
 /* rows: [nhãn, số thuê bao, màu]; n: số thuê bao phân khúc; cntA/NA: số liệu toàn bộ thuê bao đang hoạt động để so trong tooltip */
 X.hbar = function (rows, n, pm, cntA, NA) {
@@ -14341,7 +14344,7 @@ document.addEventListener('mousemove', e => {
 X.excl = function (M) {
   const nD = M.filter(EX_DNC).length, nB = M.filter(EX_BL).length, nO = M.filter(x => EX_OPT(x).length).length;
   const dncA = attrByKey('trong_dnc');
-  return `<div class="x12bx"><div class="hd">Kiểm tra loại trừ sơ bộ</div><div class="bd"><div class="x12chips">`
+  return `<div class="x12bx"><div class="hd">Kiểm tra loại trừ sơ bộ</div><div class="bd"><div class="x12exc">`
     + `<span${dncA && dncA.source ? '' : ' title="Chưa có nguồn dữ liệu DNC (đang làm rõ)"'}>DNC <b>${fmtNum(nD)}</b></span>`
     + `<span>Danh sách đen <b>${fmtNum(nB)}</b></span>`
     + `<span title="Từ chối nhận tin Quảng cáo ở ít nhất một kênh">Đã rút đồng ý quảng cáo <b>${fmtNum(nO)}</b></span>`
@@ -14353,7 +14356,7 @@ X.dist = function (s, M, ALL) {
     const c = tally(M, f), cA = tally(ALL, f);
     const known = Object.keys(c).filter(k => !(o.gray || []).includes(k));
     const keys = o.order ? o.order.filter(k => c[k]).concat(known.filter(k => !o.order.includes(k)).sort((a, b) => c[b] - c[a])) : known.sort((a, b) => c[b] - c[a]);
-    let rows = keys.map(k => [k, c[k], BAR_C, cA[k] || 0]);
+    let rows = keys.map((k, i) => [k, c[k], BAR_PAL[i % BAR_PAL.length], cA[k] || 0]);
     if (o.top && rows.length > o.top + 1) { const rest = rows.slice(o.top); rows = rows.slice(0, o.top).concat([['Khác', rest.reduce((a, r) => a + r[1], 0), GRAY_C, rest.reduce((a, r) => a + r[3], 0)]]); }
     (o.gray || []).forEach(k => { if (c[k]) rows.push([k, c[k], GRAY_C, cA[k] || 0]); });
     const unk = n - Object.values(c).reduce((a, b) => a + b, 0), unkA = NA - Object.values(cA).reduce((a, b) => a + b, 0);
@@ -14466,9 +14469,9 @@ const css = `
 .x12bx{background:#fff;border:1px solid #e7ebf3;border-radius:12px;min-width:0}
 .x12bx>.hd{padding:12px 16px;border-bottom:1px solid #eef1f6;font-size:14px;font-weight:600;color:#101828}
 .x12bx>.bd{padding:14px 16px}
-.x12chips{display:flex;flex-wrap:wrap;gap:8px}
-.x12chips span{background:#f2f4f7;border-radius:6px;padding:3px 9px;font-size:12.5px;color:#344054}
-.x12chips b{font-weight:600;margin-left:2px}
+.x12exc{display:flex;flex-wrap:wrap;gap:8px}
+.x12exc span{background:#f2f4f7;border-radius:6px;padding:3px 9px;font-size:12.5px;color:#344054}
+.x12exc b{font-weight:600;margin-left:2px}
 .x12sh{font-size:16px;font-weight:600;color:#101828;margin:6px 0 -4px}
 `;
 const styleEl = document.createElement('style'); styleEl.id = 'x12-ana-css'; styleEl.textContent = css; document.head.appendChild(styleEl);
