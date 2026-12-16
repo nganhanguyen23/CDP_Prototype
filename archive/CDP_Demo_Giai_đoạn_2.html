@@ -525,7 +525,7 @@ details.tech{margin-top:4px} details.tech>summary{cursor:pointer;color:var(--pri
 .tl .e i.red{background:#e14f62;box-shadow:0 0 0 3px #fde3e6}
 td.hl{background:#f4f8fe;box-shadow:inset 0 0 0 2px var(--pri)}
 .chips.bad .chip{border-color:#ff7875}
-/* ---------- Hồ sơ 360 v3.0 ---------- */
+/* ---------- Hồ sơ khách hàng v3.0 ---------- */
 .hero.h360{display:block;padding:18px 24px 16px}
 .hero.h360 .hl{display:flex;gap:18px;align-items:center}
 .hero .kp6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
@@ -1401,7 +1401,7 @@ table.t:has(th.tact) th:not(.tact):not(.chk),table.t:has(th.tact) td:not(.tact):
 .scbx-o.on{color:var(--pri);font-weight:500}
 .scbx-c{flex:none;font-size:11px;line-height:18px;padding:0 6px;border-radius:4px;background:#f5f5f5;color:var(--ink-2);font-weight:500;letter-spacing:.2px}
 .scbx-e{padding:18px 10px;text-align:center;color:var(--ink-3);font-size:13px}
-/* Hồ sơ 360 · Sự kiện gần đây */
+/* Hồ sơ khách hàng · Sự kiện gần đây */
 #p3evlog{scroll-margin-top:66px}
 table.mini.p3ev th{white-space:nowrap}
 table.mini.p3ev td{vertical-align:middle;padding-top:9px;padding-bottom:9px}
@@ -4198,7 +4198,7 @@ act('t.sel', el => { const s = tstate(el.dataset.key); const id = el.dataset.id;
 act('t.selall', el => { const s = tstate(el.dataset.key); const ids = el.dataset.ids.split(',').filter(Boolean); s.sel = el.checked ? [...new Set([...s.sel, ...ids])] : s.sel.filter(x => !ids.includes(x)); App.render(); });
 
 /* ---------- trang chi tiết (thay cho ngăn kéo): tiêu đề, nút thao tác, tab, nội dung ---------- */
-const DRW_LIST = { '/sources': 'Nguồn dữ liệu', '/events': 'Sự kiện', '/imports': 'Nạp dữ liệu lịch sử', '/attributes': 'Thuộc tính', '/links': 'Liên kết rút gọn & QR', '/identity': 'Hồ sơ 360' };
+const DRW_LIST = { '/sources': 'Nguồn dữ liệu', '/events': 'Sự kiện', '/imports': 'Nạp dữ liệu lịch sử', '/attributes': 'Thuộc tính', '/links': 'Liên kết rút gọn & QR', '/identity': 'Hồ sơ khách hàng' };
 const htmlText = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return (d.textContent || '').trim(); };
 function drawer(o) {
   const path = String(o.closeTo || '').split('?')[0];
@@ -4275,7 +4275,7 @@ const toast = (msg, kind = 'ok') => { let box = $('#toasts'); if (!box) { box = 
 const NAV = [
   { k: 'dash', l: 'CDP Dashboard', i: 'n_dash', go: '/dashboard', roles: ['qtv'] },
   { grp: 'Khách hàng & Dữ liệu', gk: 'kh', i: 'n_users', items: [
-    { k: 'profiles', l: 'Hồ sơ 360', i: 'n_prof', go: '/profiles' },
+    { k: 'profiles', l: 'Hồ sơ khách hàng', i: 'n_prof', go: '/profiles' },
     { k: 'segments', l: 'Phân khúc', en: 'Segment', i: 'n_seg', go: '/segments' },
     { k: 'consent', l: 'Consent & Quyền riêng tư', i: 'n_shield', go: '/consent' },
     { sub: 'Dữ liệu', gk: 'dl', i: 'n_db', items: [
@@ -4380,7 +4380,7 @@ const Login = {
   render() {
     const d = UI.drafts.login || (UI.drafts.login = { u: '', p: '' });
     const e = UI.errs.login;
-    return `<div class="login">${LOGIN_DECO}<div class="lside"><img src="${LOGO}" alt="MobiFone"><h1>Nền tảng dữ liệu khách hàng (CDP)</h1><p>Hợp nhất dữ liệu khách hàng từ các hệ thống của MobiFone thành hồ sơ 360 độ, sẵn sàng cho phân khúc và cá nhân hóa trên App My MobiFone.</p><div class="fe"><div><span class="i">${ic('n_db', 18)}</span>Thu thập dữ liệu</div><div><span class="i">${ic('n_prof', 18)}</span>Hồ sơ 360</div><div><span class="i">${ic('n_tag', 18)}</span>Thuộc tính</div></div><div class="cp">© ${new Date().getFullYear()} Tổng Công ty Viễn thông MobiFone</div></div>
+    return `<div class="login">${LOGIN_DECO}<div class="lside"><img src="${LOGO}" alt="MobiFone"><h1>Nền tảng dữ liệu khách hàng (CDP)</h1><p>Hợp nhất dữ liệu khách hàng từ các hệ thống của MobiFone thành hồ sơ khách hàng toàn diện, sẵn sàng cho phân khúc và cá nhân hóa trên App My MobiFone.</p><div class="fe"><div><span class="i">${ic('n_db', 18)}</span>Thu thập dữ liệu</div><div><span class="i">${ic('n_prof', 18)}</span>Hồ sơ khách hàng</div><div><span class="i">${ic('n_tag', 18)}</span>Thuộc tính</div></div><div class="cp">© ${new Date().getFullYear()} Tổng Công ty Viễn thông MobiFone</div></div>
       <div class="lbox"><form novalidate data-submit="auth.login"><h2>Đăng nhập</h2><div class="muted mt8 mb20">Sử dụng tài khoản được cấp để truy cập hệ thống quản trị CDP.</div>
       ${e ? `<div class="mb16">${note('err', esc(e))}</div>` : ''}
       <div class="fl mb16"><label>Tên đăng nhập</label>${F.text('login', 'u', d.u, { id: 'lg_u', ph: 'Nhập tên đăng nhập' })}</div>
@@ -6565,7 +6565,7 @@ registerModule({ key: 'imp', routes: { '/imports': PgImports, '/imports/:id': Pg
 
 /* =========================================================
    Phân hệ Hồ sơ khách hàng (CDP_002)
-   Hồ sơ 360 · Định danh khách hàng (Cần xem xét · Đổi chủ · Quy tắc nhận diện)
+   Hồ sơ khách hàng · Định danh khách hàng (Cần xem xét · Đổi chủ · Quy tắc nhận diện)
    ========================================================= */
 const prof = id => DB.get('profiles', id);
 const attrByKey = k => DB.all('attributes').find(a => a.key === k);
@@ -6579,15 +6579,26 @@ act('arpu.set', el => { const inPdd = !!el.closest('details.pdd'); UI.arpuP = el
 const profSt = p => p.status === 'active' ? st('Đang hoạt động', 'ok') : st('Đã đóng', 'off');
 const evLabel = t => (DB.all('eventTypes').find(e => e.key === t) || { label: t }).label;
 const OE_T = { doi_chu: 'Đổi chủ', thu_hoi: 'Thu hồi số', cap_lai: 'Cấp lại số', doi_sim: 'Đổi SIM', chuyen_di: 'Chuyển mạng đi', chuyen_den: 'Chuyển mạng đến' };
+/* Tìm hồ sơ trong danh sách: số thuê bao, sub_id, loại hoặc trạng thái thuê bao.
+   Số thuê bao đang che 4 số cuối, nên nhập dở chỉ so với phần đầu đang hiển thị; nhập đủ số (0901234567, 84901234567) thì ra đúng hồ sơ. */
+const profFind = (x, q) => {
+  const ph = /^[\d\s+().-]+$/.test(q) ? q.replace(/\D/g, '') : '';
+  if (ph) {
+    const full = normMsisdn(ph); const vis = String(x.msisdn || '').slice(0, 6);
+    if (full.length >= 11) { if (x.msisdn === full) return true; }
+    else { const n = ph.startsWith('0') ? '84' + ph.slice(1) : ph; if ((n.length <= vis.length ? vis.startsWith(n) : n.startsWith(vis)) || (ph.length <= vis.length && vis.includes(ph))) return true; }
+  }
+  return [x.subId, pval(x, 'loai_thue_bao'), pval(x, 'trang_thai_tb')].some(v => v != null && String(v).toLowerCase().includes(q));
+};
 const histAdd = (p, action, detail, undo) => p.hist.unshift({ id: uid('hs'), at: nowISO(), by: Auth.user ? Auth.user.name : 'Hệ thống CDP', action, detail, undo: undo || null });
 
 /* =========================================================
-   Hồ sơ 360
+   Hồ sơ khách hàng
    ========================================================= */
 const PROF_HELP = {
-  title: 'Hồ sơ 360', intro: 'Xem hồ sơ khách hàng hợp nhất từ các nguồn dữ liệu của MobiFone.',
+  title: 'Hồ sơ khách hàng', intro: 'Xem hồ sơ khách hàng hợp nhất từ các nguồn dữ liệu của MobiFone.',
   items: [
-    ['Danh sách hồ sơ', ['Màn hình hiển thị tất cả hồ sơ thuê bao; số thuê bao luôn ở dạng che.', 'Bấm một dòng để mở hồ sơ.']],
+    ['Danh sách hồ sơ', ['Màn hình hiển thị tất cả hồ sơ thuê bao; số thuê bao luôn ở dạng che.', 'Ô tìm kiếm: nhập đủ số thuê bao (ví dụ 0901234567) hoặc sub_id để tìm nhanh hồ sơ; cũng tìm được theo loại, trạng thái thuê bao.', 'Bấm một dòng để mở hồ sơ.']],
     ['Xem một hồ sơ', ['Mở từ danh sách khách của phân khúc hoặc danh sách người nhận của chiến dịch, để kiểm tra khách mẫu trước khi gửi.', 'Hồ sơ rút gọn: thông tin chính, dữ liệu đặc thù trên App (quà, voucher đối tác, đơn hàng, nhiệm vụ), phân khúc đang thuộc và App push đã nhận.']],
     ['Sự kiện gần đây', ['Nhật ký sự kiện của hồ sơ, mới nhất trước: tên sự kiện, nguồn (mobile, web hoặc tên hệ thống), Mini App, điểm chạm, thời điểm và tham số.', 'Sự kiện trong 10 phút gần nhất được đánh dấu Mới. Bấm tên sự kiện để xem đầy đủ tham số.']],
   ]
@@ -6602,9 +6613,10 @@ const PgProfiles = {
     const lastEv = x => (EVI[x.id] || {}).last || null; const evAge = x => { const l = lastEv(x); return l ? (now - new Date(l.at)) / 86400000 : 1e9; };
     const pn = {}; P.forEach(x => { if (x.personId) pn[x.personId] = (pn[x.personId] || 0) + 1; }); const gsz = x => x.personId && pn[x.personId] > 1 ? pn[x.personId] : 0;
     const rows = P.slice().sort((a, b) => (a.status === b.status ? 0 : a.status === 'active' ? -1 : 1) || evAge(a) - evAge(b) || lastAt(b).localeCompare(lastAt(a)));
-    return pageHead('Hồ sơ 360', 'Hồ sơ của khách hàng đã hợp nhất trên CDP: hồ sơ thuê bao, các số cùng chủ, phiên đăng nhập App và lịch sử hồ sơ')
+    return pageHead('Hồ sơ khách hàng', 'Hồ sơ của khách hàng đã hợp nhất trên CDP: hồ sơ thuê bao, các số cùng chủ, phiên đăng nhập App và lịch sử hồ sơ')
       + panel(dtable('profs', {
         rows, rowGo: x => '/profiles/' + x.id, pageSize: 12, noClear: true,
+        search: { ph: 'Tìm theo số thuê bao hoặc sub_id', w: 340, fn: profFind },
         filters: [{ k: 'st', hidden: true, fn: (x, v) => v === 'active' ? x.status === 'active' : v === 'closed' ? x.status !== 'active' : v === 'hold' ? x.hold && x.status === 'active' : v === 'person' ? !!x.personId : true }],
         cols: [
           { h: 'Số thuê bao', r: x => nameCell('n_prof', esc(Mask.msisdn(x.msisdn)), `<span class="nowrap">sub_id ${esc(x.subId)}</span>`, x.status === 'active' ? '' : 'gray') },
@@ -6613,7 +6625,7 @@ const PgProfiles = {
           { h: 'Sự kiện', r: x => { const n = (EVI[x.id] || {}).n || 0; return n ? `<b>${fmtNum(n)}</b>` : '<span class="muted">0</span>'; } },
           { h: 'Cập nhật gần nhất', r: x => `<div>${fmtAgo(lastAt(x))}</div><div class="s">${fmtDT(lastAt(x))}</div>` },
           { h: 'Trạng thái hồ sơ', r: x => `<div class="tags">${profSt(x)}</div>` }
-        ], empty: 'Chưa có hồ sơ', emptyIcon: 'users'
+        ], empty: String(s0.q || '').trim() ? 'Không tìm thấy hồ sơ phù hợp với từ khóa' : 'Chưa có hồ sơ', emptyIcon: String(s0.q || '').trim() ? 'search' : 'users'
       }));
   }
 };
@@ -6698,7 +6710,7 @@ const PgIdentity = {
     const body = tab === 'owner' ? this.owner() : tab === 'rules' ? this.rules() : this.cases(q);
     const H = { cases: ['Hồ sơ cần xem xét', 'Các trường hợp CDP chưa đủ chắc để tự gộp: so sánh hai hồ sơ và quyết định gộp, giữ riêng hoặc xác nhận đổi chủ'], owner: ['Đổi chủ, thu hồi, cấp lại', 'Sự kiện đổi chủ, thu hồi, cấp lại số, đổi SIM, chuyển mạng từ TCQLKH và kết quả xử lý hồ sơ'], rules: ['Quy tắc nhận diện', 'Thứ tự ưu tiên các mã nhận diện khi tạo, gộp hồ sơ khách hàng'] }[tab];
     const dr = '';
-    return pageHead('Hồ sơ 360', H[0] + ': ' + H[1].charAt(0).toLowerCase() + H[1].slice(1)) + body + dr;
+    return pageHead('Hồ sơ khách hàng', H[0] + ': ' + H[1].charAt(0).toLowerCase() + H[1].slice(1)) + body + dr;
   },
   cases(q) {
     const Rv = DB.all('reviews'); const f = q.f || 'pending'; const sg = k => '/identity?f=' + k;
@@ -6878,7 +6890,7 @@ registerModule({
 });
 
 /* =========================================================
-   Hồ sơ 360 – bố cục theo 7 khối A–G (v3.0)
+   Hồ sơ khách hàng – bố cục theo 7 khối A–G (v3.0)
    Đầu trang chỉ số nghiệp vụ · Liên hệ được qua kênh · Kênh liên hệ và thiết bị · Hoạt động
    ========================================================= */
 const P3 = {
@@ -6955,7 +6967,7 @@ function p3Chart(L) {
 }
 const money = v => v == null ? null : fmtNum(v) + ' đ';
 
-/* ---------- Hồ sơ 360 · Sự kiện gần đây: nhật ký sự kiện của hồ sơ, mới nhất trước ----------
+/* ---------- Hồ sơ khách hàng · Sự kiện gần đây: nhật ký sự kiện của hồ sơ, mới nhất trước ----------
    Nguồn: App SDK hiện "mobile", Web SDK hiện "web", nguồn file/API hiện tên hệ thống.
    Mini App, Điểm chạm lấy từ tham số của sự kiện (không có thì để trống).
    Bỏ qua mức sử dụng theo ngày (su_dung_ngay). */
@@ -7109,7 +7121,7 @@ PgProfile.render = function (p, q) {
   } else {
     body = card('Lịch sử hồ sơ', `<div class="tl">${x.hist.map(h => `<div class="e"><i class="${h.undone ? 'gr' : ''}"></i><div class="c"><div class="row"><b>${esc(h.action)}</b>${h.undone ? tag('Đã hoàn tác') : ''}<span class="grow"></span></div>${h.detail ? `<div class="small" style="color:var(--ink-2)">${esc(h.detail)}</div>` : ''}<div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`);
   }
-  return pageHead('Hồ sơ 360', '', acts, '', { crumb: [['Hồ sơ 360', '/profiles'], Mask.msisdn(x.msisdn)] }) + hero + strip + `<div class="mt16"></div>` + body;
+  return pageHead('Hồ sơ khách hàng', '', acts, '', { crumb: [['Hồ sơ khách hàng', '/profiles'], Mask.msisdn(x.msisdn)] }) + hero + strip + `<div class="mt16"></div>` + body;
 };
 
 /* ---------- dữ liệu minh họa: thiết bị cũ, chiến dịch đã nhận ---------- */
@@ -7249,7 +7261,7 @@ const PgConsent = {
     const H = Consent.hist(x.id); const HH = sel ? H.filter(h => h.purpose === sp && h.channel === sc) : H;
     const flags = [x.vals.trong_dnc && x.vals.trong_dnc.v ? st('Trong danh sách DNC', 'err') : st('Không trong DNC', 'ok'), x.vals.danh_sach && x.vals.danh_sach.v === 'Danh sách đen' ? st('Danh sách đen', 'err') : '', x.vals.cho_phep_thong_bao ? (x.vals.cho_phep_thong_bao.v ? st('Cho phép thông báo đẩy', 'ok') : st('Tắt thông báo đẩy', 'warn')) : st('Chưa có quyền thông báo', 'off')].filter(Boolean).join(' ');
     const ck = d.res && d.res.pid === x.id ? note(d.res.ok ? 'ok' : 'err', `<b>${d.res.ok ? 'Được gửi' : 'Không được gửi'}</b> · ${esc(d.res.purpose)} qua ${esc(d.res.channel)} · ${esc(d.res.reason)}`) : '';
-    return `<div class="csstrip"><a data-go="/consent">‹ Tra cứu số khác</a><span class="sep"></span><b>Thuê bao ${Mask.phone(x.msisdn, 'Đồng ý nhận tin')}</b><span class="sep"></span>${tag(esc((x.vals.loai_thue_bao || {}).v || '—'), 'blue')}<span>${esc((x.vals.trang_thai_tb || {}).v || '—')}</span><span class="grow"></span><a data-go="/profiles/${x.id}">Xem hồ sơ 360 ›</a></div>`
+    return `<div class="csstrip"><a data-go="/consent">‹ Tra cứu số khác</a><span class="sep"></span><b>Thuê bao ${Mask.phone(x.msisdn, 'Đồng ý nhận tin')}</b><span class="sep"></span>${tag(esc((x.vals.loai_thue_bao || {}).v || '—'), 'blue')}<span>${esc((x.vals.trang_thai_tb || {}).v || '—')}</span><span class="grow"></span><a data-go="/profiles/${x.id}">Xem hồ sơ khách hàng ›</a></div>`
       + card('Đồng ý theo mục đích và kênh <span class="muted small" style="font-weight:400">· bấm một ô để xem lịch sử</span>', Consent.matrix(x.id, sel, base))
       + card(sel ? `Lịch sử · ${esc(sp)} · ${esc(sc)} ${btn('Xem tất cả', { sm: true, kind: 'link', go: base })}` : `Lịch sử thay đổi · ${H.length}`, Consent.histTable(HH, 'csh_' + x.id + '_' + sel), { np: true });
   },
@@ -12538,7 +12550,7 @@ act('seg.impdo', () => {
 }
 
 /* =========================================================
-   v5.5 · Hồ sơ 360, khối B: hiện trạng thuê bao và lý do chặn (2 dòng trong bảng thông tin)
+   v5.5 · Hồ sơ khách hàng, khối B: hiện trạng thuê bao và lý do chặn (2 dòng trong bảng thông tin)
    ========================================================= */
 P3.LYDO = {
   'Nợ cước quá hạn': 'Chưa trả cước đúng hạn',
@@ -12607,7 +12619,7 @@ function p3StatusRows(x) {
   const render0 = App.render;
   App.render = function () {
     document.body.classList.toggle('is-login', !Auth.user);
-    /* màn hình đầu tiên sau đăng nhập: quản trị viên vào CDP Dashboard (tổng quan), người dùng nghiệp vụ vào Hồ sơ 360 */
+    /* màn hình đầu tiên sau đăng nhập: quản trị viên vào CDP Dashboard (tổng quan), người dùng nghiệp vụ vào Hồ sơ khách hàng */
     if (Auth.user && !Router.parse().path) { go(Auth.isAdmin() ? '/dashboard' : '/profiles'); return; }
     return render0.apply(this, arguments);
   };
@@ -12627,7 +12639,7 @@ function p3StatusRows(x) {
   }
 
   /* trang báo lỗi: nút quay về đúng màn hình đầu của từng vai trò */
-  const homeBtn = () => Auth.isAdmin() ? undefined : `<button class="btn pri" data-go="/profiles">${ic('arrow', 15)}Về Hồ sơ 360</button>`;
+  const homeBtn = () => Auth.isAdmin() ? undefined : `<button class="btn pri" data-go="/profiles">${ic('arrow', 15)}Về Hồ sơ khách hàng</button>`;
   Forbidden.render = (p, q, msg) => oosBox('lock', 'Không có quyền truy cập', msg || 'Tài khoản của bạn không được cấp quyền sử dụng chức năng này.', homeBtn());
   NotFound.render = () => oosBox('search', 'Không tìm thấy trang', 'Đường dẫn không tồn tại hoặc dữ liệu đã bị xóa.', homeBtn());
 
@@ -12635,7 +12647,7 @@ function p3StatusRows(x) {
     const d = UI.drafts.login || (UI.drafts.login = { u: '', p: '' });
     const e = UI.errs.login;
     if (!window.matchMedia || !window.matchMedia('(max-width:860px)').matches) UI.focus = !d.u ? 'lg_u' : (!d.p ? 'lg_p' : 'lg_u');
-    return `<div class="login">${LOGIN_DECO}<div class="lside"><img src="${LOGO}" alt="MobiFone"><h1>Nền tảng dữ liệu khách hàng (CDP)</h1><p>Hợp nhất dữ liệu khách hàng từ các hệ thống của MobiFone thành hồ sơ 360 độ, sẵn sàng cho phân khúc và cá nhân hóa trên App My MobiFone.</p><div class="fe"><div><span class="i">${ic('n_db', 18)}</span>Thu thập dữ liệu</div><div><span class="i">${ic('n_prof', 18)}</span>Hồ sơ 360</div><div><span class="i">${ic('n_tag', 18)}</span>Thuộc tính</div></div><div class="cp">© ${new Date().getFullYear()} Tổng Công ty Viễn thông MobiFone</div></div>
+    return `<div class="login">${LOGIN_DECO}<div class="lside"><img src="${LOGO}" alt="MobiFone"><h1>Nền tảng dữ liệu khách hàng (CDP)</h1><p>Hợp nhất dữ liệu khách hàng từ các hệ thống của MobiFone thành hồ sơ khách hàng toàn diện, sẵn sàng cho phân khúc và cá nhân hóa trên App My MobiFone.</p><div class="fe"><div><span class="i">${ic('n_db', 18)}</span>Thu thập dữ liệu</div><div><span class="i">${ic('n_prof', 18)}</span>Hồ sơ khách hàng</div><div><span class="i">${ic('n_tag', 18)}</span>Thuộc tính</div></div><div class="cp">© ${new Date().getFullYear()} Tổng Công ty Viễn thông MobiFone</div></div>
       <div class="lbox"><form novalidate data-submit="auth.login"><h2>Đăng nhập</h2><div class="muted small mt8 mb20">Dùng tài khoản <b>CMS My MobiFone</b> (đăng nhập một lần · SSO). Tài khoản và phân quyền được quản lý tập trung trên CMS.</div>
       ${e ? `<div class="mb16">${note('err', esc(e))}</div>` : ''}
       <div class="fl mb16"><label for="lg_u">Tên đăng nhập</label>${F.text('login', 'u', d.u, { id: 'lg_u', ph: 'Nhập tên đăng nhập' })}</div>
@@ -12789,7 +12801,7 @@ function termExtraFix() {
   try { DB.d = JSON.parse(n); } catch (e) { return false; }
   return true;
 }
-/* Hồ sơ 360: xóa ô tra cứu hoặc rời màn hình thì bỏ kết quả/lỗi tra cứu cũ */
+/* Hồ sơ khách hàng: xóa ô tra cứu hoặc rời màn hình thì bỏ kết quả/lỗi tra cứu cũ */
 function profReset() { const s = tstate('profs'); s.m = null; s.page = 1; UI.drafts.lookup = { q: '' }; if (UI.errs) UI.errs.lookup = null; }
 function profNavReset(ev) { const lst = u => /#\/profiles(\?|$)/.test(u || ''); if (ev && lst(ev.oldURL) && !lst(ev.newURL)) profReset(); }
 document.addEventListener('input', ev => {
@@ -13574,7 +13586,7 @@ segPage = function (s, q) {
       ? sec('Điều kiện', `<div class="small mb12">Danh sách chụp lúc <b>${fmtDT(s.fixed.at)}</b> từ phân khúc ${fromS ? `<a data-go="/segments/${fromS.id}">${esc(fromS.name)}</a>` : '(đã xóa)'}; không tự cập nhật. Điều kiện tại thời điểm chụp:</div><div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`)
       : sec('Điều kiện', `<div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`))
       + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : s.fixed ? 'Danh sách cố định · chụp từ phân khúc khác' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : s.fixed ? 'Chụp lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : s.fixed ? null : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], auto ? ['Phiên bản điều kiện', 'v' + s.ver] : null, auto && X.level(s.id) ? ['Cấp lồng phân khúc', `${X.level(s.id)} / tối đa 3`] : null]))
-      + sec('Danh sách khách', `<div class="small muted mb12">Cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che; bấm một dòng để mở hồ sơ 360.</div>` + memT(), `${fmtNum(M.length)} thuê bao`);
+      + sec('Danh sách khách', `<div class="small muted mb12">Cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che; bấm một dòng để mở hồ sơ khách hàng.</div>` + memT(), `${fmtNum(M.length)} thuê bao`);
   }
   const on = s.status === 'Hoạt động';
   const acts = btn(on ? 'Dừng' : 'Kích hoạt lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
@@ -13766,7 +13778,7 @@ try {
   SEG_HELP.items.push(
     ['Phân tích', ['Tab <b>Phân tích</b>: số thuê bao, tỷ lệ trên tổng, ARPU 3 tháng trung bình, thời điểm tính; số thuê bao liên hệ được theo từng kênh và lý do bị loại; cơ cấu theo loại thuê bao, hệ điều hành, gói, tỉnh/thành (vạch đậm là tỷ lệ trên toàn bộ); biến động 30 ngày.', 'Quản trị viên có quyền xuất danh sách thì thấy nút <b>Xuất danh sách</b>; mỗi lần xuất được ghi nhật ký.', 'Ở danh sách phân khúc, tick 2–3 phân khúc rồi bấm <b>So sánh</b> để xem chỉ số cạnh nhau và số thuê bao trùng.']],
     ['Gói gợi ý', ['Bấm <b>Gửi dữ liệu cho AI</b>: CDP gửi dữ liệu của phân khúc theo cấu hình của quản trị viên; AI trả về các gói phù hợp kèm điểm, số thuê bao phù hợp và lý do. Bấm <b>Tạo chiến dịch</b> ở một gói để mở chiến dịch App push đã điền sẵn phân khúc và gói.']],
-    ['Danh sách khách', ['Tab <b>Tổng quan</b> có điều kiện, thông tin và <b>danh sách khách</b> của phân khúc (lọc theo loại thuê bao, khả năng nhận App push; bấm một dòng để mở hồ sơ 360).']],
+    ['Danh sách khách', ['Tab <b>Tổng quan</b> có điều kiện, thông tin và <b>danh sách khách</b> của phân khúc (lọc theo loại thuê bao, khả năng nhận App push; bấm một dòng để mở hồ sơ khách hàng).']],
     ['Nơi sử dụng', ['Tab <b>Nơi sử dụng</b> liệt kê hệ thống nhận tập và chiến dịch đang dùng phân khúc. Sửa phân khúc đang dùng có cảnh báo; dừng phân khúc bị chặn khi còn nơi dùng.', '<b>Cấp tập cho hệ thống</b> gửi danh sách cho Journey, Loyalty, Gamification hoặc Quà tặng tập trung, theo chu kỳ hoặc một lần. <b>Chụp bản cố định</b> lưu danh sách hiện tại thành phân khúc không tự cập nhật.']]
   );
 } catch (e) { }
@@ -15054,7 +15066,7 @@ J.who = (j, S) => {
     const WI = W.map((r, i) => (r.n.t === 'wait' || r.n.t === 'waitev') ? i : -1).filter(i => i >= 0); const hh = X.hashN(x.msisdn + 'stop'); const stopAt = WI.length && hh % 10 < 6 ? WI[hh % WI.length] + 1 : W.length; const cur = W[stopAt - 1];
     const rows = W.slice(0, stopAt).map((r, i) => { if (i) t += (r.n.t === 'wait' ? 86400000 : 600000); const isCur = i === stopAt - 1 && (r.n.t === 'wait' || r.n.t === 'waitev'); return `<div class="e ${r.st === 'err' ? 'err' : ''}"><i></i><div class="c"><b>${esc(J.name(g, r.n))}</b>${isCur ? ' ' + tag('Đang ở bước này', 'orange') : ''}<div class="small">${esc(r.txt)}</div><div class="w">${fmtDT(new Date(t).toISOString())}</div></div></div>`; }).join('');
     const status = cur && (cur.n.t === 'wait' || cur.n.t === 'waitev') ? `Đang ở bước <b>${esc(J.name(g, cur.n))}</b>` : cur && cur.n.t === 'end' ? 'Đã thoát hành trình' : `Đã đi qua ${stopAt} bước`;
-    res = `<div class="mt16"></div>` + kv([['Số thuê bao', `<span class="mono">${Mask.msisdn(x.msisdn)}</span> · <a data-go="/profiles/${x.id}">Hồ sơ 360</a>`], ['Vào hành trình', `${fmtDT(t0.toISOString())} · phiên bản v${Math.max(1, j.ver - (X.hashN(x.msisdn) % 2))}${j.ver > 1 ? `, hiện theo phiên bản v${j.ver}` : ''}`], ['Trạng thái', status]]) + `<div class="tl mt16">${rows}</div>`;
+    res = `<div class="mt16"></div>` + kv([['Số thuê bao', `<span class="mono">${Mask.msisdn(x.msisdn)}</span> · <a data-go="/profiles/${x.id}">Hồ sơ khách hàng</a>`], ['Vào hành trình', `${fmtDT(t0.toISOString())} · phiên bản v${Math.max(1, j.ver - (X.hashN(x.msisdn) % 2))}${j.ver > 1 ? `, hiện theo phiên bản v${j.ver}` : ''}`], ['Trạng thái', status]]) + `<div class="tl mt16">${rows}</div>`;
   } else if (m) res = `<div class="mt16">${emptyBox('Khách này không có trong hành trình', 'search')}</div>`;
   return `<div class="row" style="gap:8px;align-items:flex-end"><div style="width:380px">${F.field('Số thuê bao', F.select('jrwho', 'm', m, P.map(p => [p.msisdn, Mask.msisdn(p.msisdn) + (p.name ? ' · ' + p.name : '')]), { ph: 'Chọn số thuê bao' }).replace('data-bind', 'data-change="jr.whoSel" data-bind'))}</div></div>` + res;
 };
