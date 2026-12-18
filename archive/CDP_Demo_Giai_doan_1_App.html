@@ -1685,6 +1685,7 @@ table.ummx tr.tot td{background:#fafafa;font-weight:600;font-size:13px}
 .umall input{width:16px;height:16px;accent-color:var(--pri);cursor:pointer}
 .umall input:disabled{cursor:not-allowed}
 .umall.sm{font-size:13px}
+.t12pill{display:none !important} /* bỏ nhãn "Đầy đủ T+12" ở thanh trên */
 
 </style></head>
 <body><div id="root"></div>
@@ -13798,20 +13799,20 @@ srcActs = function (s) {
 /* =========================================================
    PHẦN 2 · QUẢN LÝ NGƯỜI DÙNG, VAI TRÒ, MA TRẬN PHÂN QUYỀN
    ========================================================= */
-const UM_ACT = [['view', 'Xem'], ['create', 'Tạo'], ['edit', 'Sửa'], ['delete', 'Xóa'], ['approve', 'Duyệt'], ['export', 'Xuất']];
+const UM_ACT = [['view', 'Xem'], ['create', 'Tạo'], ['edit', 'Sửa'], ['delete', 'Xóa'], ['approve', 'Duyệt'], ['pause', 'Dừng, kích hoạt lại'], ['export', 'Xuất']];
 const UM_ACT_L = Object.fromEntries(UM_ACT);
 const UM_FN = [
-  ['Tổng quan', 'dash', 'CDP Dashboard', 'cdp.dashboard', { view: 'Xem dashboard', export: 'Xuất báo cáo dashboard' }],
-  ['Khách hàng & Dữ liệu', 'profiles', 'Hồ sơ khách hàng', 'cdp.profile', { view: 'Xem hồ sơ khách hàng', edit: 'Tách, gộp hồ sơ', export: 'Xuất danh sách hồ sơ' }],
+  ['Tổng quan', 'dash', 'CDP Dashboard', 'cdp.dashboard', { view: 'Xem dashboard', create: 'Tạo báo cáo', export: 'Xuất báo cáo' }],
+  ['Khách hàng & Dữ liệu', 'profiles', 'Hồ sơ khách hàng', 'cdp.profile', { view: 'Xem hồ sơ khách hàng', export: 'Xuất danh sách hồ sơ' }],
   ['Khách hàng & Dữ liệu', 'msisdn', 'Số thuê bao đầy đủ', 'cdp.profile.msisdn', { view: 'Xem số thuê bao không che' }],
   ['Khách hàng & Dữ liệu', 'sens', 'Dữ liệu nhạy cảm', 'cdp.sensitive', { view: 'Xem dữ liệu nhạy cảm', export: 'Xuất dữ liệu nhạy cảm' }],
   ['Khách hàng & Dữ liệu', 'segments', 'Phân khúc', 'cdp.segment', { view: 'Xem phân khúc', create: 'Tạo, nhập phân khúc từ Excel', edit: 'Sửa phân khúc', delete: 'Dừng, xóa phân khúc', export: 'Xuất danh sách khách' }],
-  ['Khách hàng & Dữ liệu', 'consent', 'Consent & Quyền riêng tư', 'cdp.consent', { view: 'Xem thông tin consent', edit: 'Cập nhật mục đích, consent' }],
-  ['Dữ liệu', 'sources', 'Nguồn dữ liệu', 'cdp.source', { view: 'Xem nguồn dữ liệu', create: 'Thêm nguồn', edit: 'Sửa khai báo, kích hoạt, tạm dừng', delete: 'Xóa nguồn' }],
-  ['Dữ liệu', 'attrs', 'Thuộc tính', 'cdp.attribute', { view: 'Xem thuộc tính', create: 'Tạo, đề xuất thuộc tính', edit: 'Sửa thuộc tính', approve: 'Duyệt đề xuất thuộc tính' }],
+  ['Khách hàng & Dữ liệu', 'consent', 'Consent & Quyền riêng tư', 'cdp.consent', { view: 'Xem thông tin consent' }],
+  ['Dữ liệu', 'sources', 'Nguồn dữ liệu', 'cdp.source', { view: 'Xem nguồn dữ liệu', create: 'Thêm nguồn', edit: 'Sửa khai báo, dừng nguồn, kích hoạt lại' }],
+  ['Dữ liệu', 'attrs', 'Thuộc tính', 'cdp.attribute', { view: 'Xem thuộc tính', create: 'Thêm thuộc tính', edit: 'Sửa thuộc tính' }],
   ['Dữ liệu', 'events', 'Sự kiện', 'cdp.event', { view: 'Xem từ điển sự kiện' }],
-  ['Kích hoạt & Truyền thông', 'campaigns', 'Chiến dịch', 'cm.campaign', { view: 'Xem chiến dịch', create: 'Tạo và sao chép chiến dịch', edit: 'Sửa chiến dịch', delete: 'Dừng, xóa chiến dịch', approve: 'Duyệt chiến dịch', export: 'Xuất báo cáo chiến dịch' }],
-  ['Kích hoạt & Truyền thông', 'journey', 'Hành trình', 'cm.journey', { view: 'Xem hành trình', create: 'Tạo hành trình', edit: 'Sửa hành trình', approve: 'Duyệt hành trình' }],
+  ['Kích hoạt & Truyền thông', 'campaigns', 'Chiến dịch', 'cm.campaign', { view: 'Xem chiến dịch', create: 'Tạo, sao chép chiến dịch', edit: 'Sửa chiến dịch', approve: 'Duyệt chiến dịch', pause: 'Dừng, kích hoạt lại chiến dịch', export: 'Xuất báo cáo chiến dịch' }],
+  ['Kích hoạt & Truyền thông', 'journey', 'Hành trình', 'cm.journey', { view: 'Xem hành trình', create: 'Tạo, sao chép hành trình', edit: 'Sửa hành trình', approve: 'Duyệt hành trình', pause: 'Dừng, kích hoạt lại hành trình', export: 'Xuất báo cáo hành trình' }],
   ['Kích hoạt & Truyền thông', 'templates', 'Mẫu nội dung', 'cm.template', { view: 'Xem mẫu nội dung', create: 'Tạo mẫu nội dung', edit: 'Sửa mẫu nội dung', approve: 'Duyệt mẫu nội dung' }],
   ['Kích hoạt & Truyền thông', 'links', 'Liên kết rút gọn & QR', 'cm.link', { view: 'Xem liên kết', create: 'Tạo liên kết, mã QR', edit: 'Sửa liên kết' }],
   ['Quản trị hệ thống', 'users', 'Người dùng', 'sys.user', { view: 'Xem người dùng', create: 'Thêm người dùng', edit: 'Sửa, gán vai trò', delete: 'Khóa, mở khóa tài khoản' }],
@@ -13820,19 +13821,22 @@ const UM_FN = [
 ].map(([mod, k, l, code, pl]) => ({ mod, k, l, code, pl, acts: Object.keys(pl) }));
 const UM_FNO = Object.fromEntries(UM_FN.map(f => [f.k, f]));
 const umMods = () => [...new Set(UM_FN.map(f => f.mod))];
-const UM_KIND = { admin: 'Quản trị', biz: 'Nghiệp vụ' };
+const UM_KIND = { admin: 'Admin', biz: 'User' };
 const UM_ST = { active: ['Hoạt động', 'ok'], locked: ['Đã khóa', 'err'], pending: ['Chờ gán vai trò', 'warn'] };
 const UM_LOCKED_FN = { r_admin: ['users', 'roles'] }; /* Admin luôn đủ quyền quản trị người dùng, vai trò */
-const UM_FIXED = true; /* chỉ 2 vai trò cố định: Admin, Nghiệp vụ (đặt false để mở lại Thêm, Nhân bản, Xóa vai trò) */
+const UM_FIXED = true; /* chỉ 2 vai trò cố định: Admin, User (đặt false để mở lại Thêm, Nhân bản, Xóa vai trò) */
 const UM_FIXED_KIND = { r_admin: 'admin', r_biz: 'biz' };
 
+const UM_BIZ_PERMS = () => ({ profiles: ['view', 'export'], segments: UM_FNO.segments.acts.slice(), consent: ['view'], sources: ['view'], attrs: ['view', 'create'], events: ['view'],
+  campaigns: ['view', 'create', 'edit', 'pause', 'export'], journey: ['view', 'create', 'edit', 'pause', 'export'], templates: ['view', 'create', 'edit'], links: ['view', 'create', 'edit'] });
+const UM_V = 3; /* phiên bản dữ liệu phân quyền: 3 = Admin, User theo ma trận 18/12/2026 */
 function umSeedRoles() {
   const at = minsAgo(60 * 24 * 40);
   const all = Object.fromEntries(UM_FN.map(f => [f.k, f.acts.slice()]));
   const R = [
-    { id: 'r_admin', code: 'ADMIN', name: 'Admin', kind: 'admin', level: 100, desc: 'Quản trị viên CDP: cấu hình nguồn, thuộc tính; duyệt chiến dịch, mẫu nội dung; quản lý người dùng, quyền.', perms: all },
-    { id: 'r_biz', code: 'NGHIEP_VU', name: 'Nghiệp vụ', kind: 'biz', level: 50, desc: 'Người dùng nghiệp vụ: tạo phân khúc, chiến dịch, mẫu nội dung và gửi duyệt; không xem dữ liệu nhạy cảm.',
-      perms: { profiles: ['view', 'export'], segments: all.segments.slice(), consent: ['view'], sources: ['view'], attrs: ['view', 'create'], events: ['view'], campaigns: ['view', 'create', 'edit', 'delete', 'export'], templates: ['view', 'create', 'edit'], links: ['view', 'create', 'edit'] } }
+    { id: 'r_admin', code: 'ADMIN', name: 'Admin', kind: 'admin', level: 100, desc: 'Quản trị viên CDP: cấu hình nguồn, thuộc tính; duyệt chiến dịch, hành trình, mẫu nội dung; quản lý người dùng, quyền.', perms: all },
+    { id: 'r_biz', code: 'USER', name: 'User', kind: 'biz', level: 50, desc: 'Người dùng nghiệp vụ: tạo phân khúc, chiến dịch, hành trình, mẫu nội dung và gửi duyệt; tự dừng, kích hoạt lại chiến dịch, hành trình; không xem dữ liệu nhạy cảm.',
+      perms: UM_BIZ_PERMS() }
   ];
   return R.map(r => Object.assign({ createdAt: at, createdBy: 'Hệ thống CDP', updatedAt: at, updatedBy: 'Hệ thống CDP', system: true, status: 'on' }, r));
 }
@@ -13840,36 +13844,46 @@ function umSeedAudit(d) {
   const A = d.audit || (d.audit = []);
   const log = (h, by, action, target, detail) => A.push({ id: uid('au'), at: minsAgo(h * 60), by, action, target, detail, kind: 'um' });
   log(3, 'Hệ thống CDP', 'Đồng bộ tài khoản từ SSO', 'Nguyễn Văn Đức', 'Tài khoản CMS My MobiFone mới · chờ gán vai trò');
-  log(24 * 5, 'Phạm Quốc Huy', 'Sửa quyền vai trò', 'Nghiệp vụ', '+ Liên kết rút gọn & QR: Tạo liên kết, mã QR, Sửa liên kết');
+  log(24 * 5, 'Phạm Quốc Huy', 'Sửa quyền vai trò', 'User', '+ Liên kết rút gọn & QR: Tạo liên kết, mã QR, Sửa liên kết');
   log(24 * 9, 'Phạm Quốc Huy', 'Thêm người dùng', 'Trần Thu Bình', 'Vai trò: Admin');
   log(24 * 16, 'Phạm Quốc Huy', 'Khóa tài khoản', 'Hoàng Phương Thảo', 'Chuyển công tác từ 01/12/2026');
-  log(24 * 20, 'Phạm Quốc Huy', 'Thêm người dùng', 'Lê Văn Khoa', 'Vai trò: Nghiệp vụ');
+  log(24 * 20, 'Phạm Quốc Huy', 'Thêm người dùng', 'Lê Văn Khoa', 'Vai trò: User');
 }
 function umSeed() {
   const d = DB.d; if (!d) return false; let ch = false;
-  if (!Array.isArray(d.roles) || !d.roles.length) { d.roles = umSeedRoles(); d.umV = 2; ch = true; }
+  if (!Array.isArray(d.roles) || !d.roles.length) { d.roles = umSeedRoles(); d.umV = UM_V; ch = true; }
   const U = d.users || (d.users = []);
   if (!d.umSeeded) {
     const info = { u_qtv: ['Trung tâm Dữ liệu khách hàng', 'huy.pq@mobifone.vn', ['r_admin']], u_nv: ['Phòng Marketing', 'anh.nm@mobifone.vn', ['r_biz']], u_qtv2: ['Trung tâm Dữ liệu khách hàng', 'nam.lh@mobifone.vn', ['r_admin']] };
     U.forEach(u => { const x = info[u.id]; if (x) { u.unit = u.unit || x[0]; u.email = u.email || x[1]; if (!Array.isArray(u.roleIds)) u.roleIds = x[2]; } u.src = u.src || 'sso'; u.status = u.status || 'active'; u.createdAt = u.createdAt || minsAgo(60 * 24 * 60); u.lastLogin = u.lastLogin || minsAgo(60 * (u.role === 'qtv' ? 2 : 20)); });
     const add = o => { if (!U.some(u => u.id === o.id || u.username === o.username)) U.push(Object.assign({ src: 'sso', perms: [], createdBy: 'Phạm Quốc Huy' }, o)); };
     add({ id: 'u_um_binh', username: 'binh.tt', name: 'Trần Thu Bình', title: 'Trưởng nhóm Truyền thông', unit: 'Phòng Truyền thông Marketing', email: 'binh.tt@mobifone.vn', roleIds: ['r_admin'], role: 'qtv', roleLabel: 'Admin', status: 'active', createdAt: minsAgo(60 * 24 * 9), lastLogin: minsAgo(60 * 5) });
-    add({ id: 'u_um_khoa', username: 'khoa.lv', name: 'Lê Văn Khoa', title: 'Chuyên viên kiểm soát', unit: 'Ban Kiểm soát nội bộ', email: 'khoa.lv@mobifone.vn', roleIds: ['r_biz'], role: 'nv', roleLabel: 'Nghiệp vụ', status: 'active', createdAt: minsAgo(60 * 24 * 20), lastLogin: minsAgo(60 * 50) });
-    add({ id: 'u_um_thao', username: 'thao.hp', name: 'Hoàng Phương Thảo', title: 'Chuyên viên Marketing', unit: 'Phòng Marketing', email: 'thao.hp@mobifone.vn', roleIds: ['r_biz'], role: 'nv', roleLabel: 'Nghiệp vụ', status: 'locked', lockReason: 'Chuyển công tác từ 01/12/2026', lockedAt: minsAgo(60 * 24 * 16), lockedBy: 'Phạm Quốc Huy', createdAt: minsAgo(60 * 24 * 120), lastLogin: minsAgo(60 * 24 * 17) });
+    add({ id: 'u_um_khoa', username: 'khoa.lv', name: 'Lê Văn Khoa', title: 'Chuyên viên kiểm soát', unit: 'Ban Kiểm soát nội bộ', email: 'khoa.lv@mobifone.vn', roleIds: ['r_biz'], role: 'nv', roleLabel: 'User', status: 'active', createdAt: minsAgo(60 * 24 * 20), lastLogin: minsAgo(60 * 50) });
+    add({ id: 'u_um_thao', username: 'thao.hp', name: 'Hoàng Phương Thảo', title: 'Chuyên viên Marketing', unit: 'Phòng Marketing', email: 'thao.hp@mobifone.vn', roleIds: ['r_biz'], role: 'nv', roleLabel: 'User', status: 'locked', lockReason: 'Chuyển công tác từ 01/12/2026', lockedAt: minsAgo(60 * 24 * 16), lockedBy: 'Phạm Quốc Huy', createdAt: minsAgo(60 * 24 * 120), lastLogin: minsAgo(60 * 24 * 17) });
     add({ id: 'u_um_duc', username: 'duc.nv', name: 'Nguyễn Văn Đức', title: 'Kỹ sư dữ liệu', unit: 'Trung tâm Công nghệ thông tin', email: 'duc.nv@mobifone.vn', roleIds: [], role: 'nv', roleLabel: 'Chưa gán vai trò', status: 'pending', createdAt: minsAgo(180), createdBy: 'Đồng bộ SSO', lastLogin: null });
     umSeedAudit(d);
-    d.umSeeded = 1; d.umV = 2; ch = true;
+    d.umSeeded = 1; d.umV = UM_V; ch = true;
   }
-  /* dữ liệu lưu từ bản trước (5 vai trò): gộp về Admin, Nghiệp vụ */
-  if (d.umV !== 2) {
+  /* dữ liệu lưu từ bản trước (5 vai trò): gộp về Admin, User */
+  if (d.umV !== 2 && d.umV !== UM_V) {
     const old = Array.isArray(d.roles) ? d.roles : [];
     const adm = id => ['r_sys', 'r_data', 'r_appr', 'r_admin'].includes(id) || (old.find(r => r.id === id) || {}).kind === 'admin';
     d.roles = umSeedRoles();
     U.forEach(u => { if (Array.isArray(u.roleIds) && u.roleIds.length) { u.roleIds = [u.roleIds.some(adm) ? 'r_admin' : 'r_biz']; if (/^u_um_/.test(u.id) || !['u_qtv', 'u_nv', 'u_qtv2'].includes(u.id)) umApply(u); } });
     d.audit = (d.audit || []).filter(a => a.kind !== 'um'); umSeedAudit(d);
-    d.umV = 2; ch = true;
+    d.umV = UM_V; ch = true;
   }
-  U.forEach(u => { if (!Array.isArray(u.roleIds)) { u.roleIds = [u.role === 'qtv' ? 'r_admin' : 'r_biz']; ch = true; } if (!u.status) { u.status = 'active'; ch = true; } });
+  /* bản 2 → 3: vai trò Nghiệp vụ đổi tên User; quyền 2 vai trò theo ma trận mới (chiến dịch, hành trình: dừng, kích hoạt lại; dashboard: tạo, xuất) */
+  if (d.umV === 2) {
+    const S = umSeedRoles();
+    d.roles = (d.roles || []).map(r => { const n = S.find(x => x.id === r.id); return n ? Object.assign({}, r, { code: n.code, name: n.name, desc: n.desc, perms: n.perms, updatedAt: nowISO(), updatedBy: 'Hệ thống CDP' }) : r; });
+    S.forEach(n => { if (!d.roles.some(r => r.id === n.id)) d.roles.push(n); });
+    U.forEach(u => { if (u.roleLabel === 'Nghiệp vụ') u.roleLabel = 'User'; });
+    (d.audit || []).filter(a => a.kind === 'um').forEach(a => { if (a.target === 'Nghiệp vụ') a.target = 'User'; if (typeof a.detail === 'string') a.detail = a.detail.replace(/Vai trò: Nghiệp vụ/g, 'Vai trò: User').replace(/NGHIEP_VU/g, 'USER'); });
+    d.umV = UM_V; ch = true;
+  }
+  (d.roles || []).forEach(r => { const P = {}; Object.entries(r.perms || {}).forEach(([f, L]) => { if (UM_FNO[f]) umSetFn(P, f, L); }); if (JSON.stringify(P) !== JSON.stringify(r.perms || {})) { r.perms = P; ch = true; } });
+  U.forEach(u => { if (!Array.isArray(u.roleIds)) { u.roleIds = [u.role === 'qtv' ? 'r_admin' : 'r_biz']; ch = true; } if (!u.status) { u.status = 'active'; ch = true; } if (u.roleLabel === 'Nghiệp vụ') { u.roleLabel = 'User'; ch = true; } });
   (d.sources || []).forEach(s => { if (!s.labels) { s.labels = sdSeedLabel(s); ch = true; } });
   return ch;
 }
@@ -13916,53 +13930,80 @@ const umDiff = (A, B) => { const ch = []; UM_FN.forEach(f => { const a = (A[f.k]
 
 /* ---------- đăng nhập: chặn tài khoản khóa, chờ gán vai trò; ghi lần đăng nhập ---------- */
 let umLoginMsg = null;
+const UM_QUICK = ['anh.nm', 'admin']; /* tài khoản dùng thử ở màn đăng nhập: User, Admin */
+let umPick = false;
 const _login = Auth.login.bind(Auth);
 Auth.login = function (u, p) {
   const x = DB.all('users').find(z => z.username === String(u || '').trim().toLowerCase());
   if (x && x.status === 'locked') { umLoginMsg = `Tài khoản “${x.username}” đã bị khóa${x.lockReason ? ' (' + x.lockReason + ')' : ''}. Liên hệ Quản trị hệ thống CDP.`; return false; }
   if (x && x.status === 'pending') { umLoginMsg = `Tài khoản “${x.username}” chưa được gán vai trò trên CDP. Liên hệ Quản trị hệ thống CDP.`; return false; }
+  if (umPick && x && x.role === 'qtv' && UM_QUICK.includes(x.username)) p = '1234'; /* tài khoản Admin dùng thử: đăng nhập không cần gõ mật khẩu */
   const ok = _login(u, p); if (ok && Auth.user) { Auth.user.lastLogin = nowISO(); DB.save(); } return ok;
 };
 const _loginR = Login.render;
 Login.render = function () {
   if (umLoginMsg) { UI.errs.login = umLoginMsg; umLoginMsg = null; }
   const all0 = DB.all;
-  DB.all = function (c) { const a = all0.call(DB, c); return c === 'users' ? a.filter(u => !u.status || u.status === 'active') : a; };
-  try { return _loginR.apply(this, arguments); } finally { DB.all = all0; }
+  DB.all = function (c) { return c === 'users' ? [] : all0.call(DB, c); };
+  let h; try { h = _loginR.apply(this, arguments); } finally { DB.all = all0; }
+  const U = UM_QUICK.map(n => DB.all('users').find(u => u.username === n)).filter(u => u && (!u.status || u.status === 'active'));
+  const acc = U.map(u => `<div class="acc" role="button" tabindex="0" data-act="auth.pick" data-u="${esc(u.username)}"><div class="av">${esc(u.name.split(' ').slice(-1)[0][0])}</div><div style="flex:1;min-width:0"><div class="b">${esc(u.name)}</div><div class="small muted">${esc(u.title || '')} · ${esc(u.username)}</div></div>${ic('right', 16)}</div>`).join('');
+  const mk = 'Tài khoản dùng thử</div>'; const i = typeof h === 'string' ? h.indexOf(mk) : -1;
+  return i < 0 ? h : h.slice(0, i + mk.length) + acc + h.slice(i + mk.length);
 };
+const _pick = A['auth.pick'];
+act('auth.pick', el => { umPick = true; try { _pick(el); } finally { umPick = false; } });
 
 /* ---------- chặn theo ma trận: menu, đường dẫn, nút thao tác ---------- */
 const UM_NAVF = { dash: 'dash', profiles: 'profiles', segments: 'segments', consent: 'consent', sources: 'sources', attrs: 'attrs', events: 'events', journey: 'journey', campaigns: 'campaigns', templates: 'templates', um_users: 'users', um_roles: 'roles', um_log: 'audit' };
 const _side = Shell.side.bind(Shell);
 Shell.side = function (active) {
   if (!umManaged(Auth.user)) return _side(active);
-  const saved = []; const hide = it => { saved.push([it, Object.prototype.hasOwnProperty.call(it, 'roles'), it.roles]); it.roles = ['__none__']; };
+  const saved = []; const keep = it => saved.push([it, Object.prototype.hasOwnProperty.call(it, 'roles'), it.roles]);
+  const hide = it => { keep(it); it.roles = ['__none__']; };
+  const grant = it => { keep(it); it.roles = it.roles.concat(Auth.user.role); }; /* có quyền Xem theo ma trận thì mở mục menu dù bản gốc chỉ dành cho một loại tài khoản */
   const walk = L => L.forEach(it => {
     if (it.items) { walk(it.items); if (it.sub && it.items.every(x => x.dis || (x.roles && !x.roles.includes(Auth.user.role)))) hide(it); }
-    else { const f = UM_NAVF[it.k]; if (f && !umCan(f, 'view')) hide(it); }
+    else { const f = UM_NAVF[it.k]; if (f && !umCan(f, 'view')) hide(it); else if (f && it.roles && !it.roles.includes(Auth.user.role)) grant(it); }
   });
   walk(NAV);
   try { return _side(active); } finally { saved.reverse().forEach(([it, had, r]) => { if (had) it.roles = r; else delete it.roles; }); }
 };
+/* menu Hành trình bản giai đoạn 1 vốn chỉ dành cho Quản trị viên: User thấy số hành trình bị từ chối (như Chiến dịch) */
+{ const nj = NAV.flatMap(g => g.items || []).find(i => i.k === 'journey'); if (nj && typeof nj.badge === 'function' && !(window.X12 && window.X12.J)) { const _b = nj.badge; nj.badge = () => Auth.isAdmin() ? _b() : DB.all('journeys').filter(j => j.status === 'rejected').length; } }
 const UM_ROUTE = [['/dashboard', 'dash'], ['/profiles', 'profiles'], ['/identity', 'profiles'], ['/segments', 'segments'], ['/consent', 'consent'], ['/sources', 'sources'], ['/realtime', 'sources'], ['/imports', 'sources'], ['/attributes', 'attrs'], ['/events', 'events'], ['/journeys', 'journey'], ['/campaigns', 'campaigns'], ['/templates', 'templates'], ['/links', 'links'], ['/admin/users', 'users'], ['/admin/roles', 'roles'], ['/admin/log', 'audit']];
 const umFnOfPath = p => { const r = UM_ROUTE.find(([pre]) => p === pre || p.startsWith(pre + '/')); return r ? r[1] : null; };
 const UM_HOME = ['/dashboard', '/profiles', '/segments', '/campaigns', '/templates', '/sources', '/attributes', '/events', '/consent', '/links', '/admin/users', '/admin/roles', '/admin/log'];
 const UM_DENY = { nav: '', render: () => Forbidden.render({}, {}, 'Vai trò của bạn chưa được cấp quyền Xem chức năng này. Liên hệ Quản trị hệ thống CDP để được cấp quyền.') };
 const _match = Router.match.bind(Router);
+/* trang tạo, sửa: cần quyền Tạo, Sửa của chức năng */
+const UM_ROUTE_ACT = [[/^\/campaigns\/new/, 'campaigns', 'create'], [/^\/campaigns\/edit\//, 'campaigns', 'edit'], [/^\/journeys\/edit\//, 'journey', 'edit'],
+  [/^\/segments\/new/, 'segments', 'create'], [/^\/segments\/edit\//, 'segments', 'edit'], [/^\/templates\/new/, 'templates', 'create'], [/^\/templates\/[^/]+\/edit/, 'templates', 'edit']];
 Router.match = function (path) {
   const m = _match(path);
   if (!m || !umManaged(Auth.user)) return m;
-  const f = umFnOfPath(path); if (!f || umCan(f, 'view')) return m;
+  const f = umFnOfPath(path);
+  if (!f || umCan(f, 'view')) {
+    const ra = UM_ROUTE_ACT.find(([re, fn, ac]) => re.test(path) && !umCan(fn, ac));
+    if (ra) return { page: { nav: '', render: () => Forbidden.render({}, {}, `Vai trò của bạn chưa có quyền ${UM_ACT_L[ra[2]]} ở ${UM_FNO[ra[1]].l}. Liên hệ Quản trị hệ thống CDP để được cấp quyền.`) }, params: {} };
+    /* trang bản gốc chỉ dành cho Quản trị viên (vd. CDP Dashboard): có quyền Xem theo ma trận thì mở */
+    if (f && m.page && m.page.roles && !m.page.roles.includes(Auth.user.role)) return { page: Object.assign(Object.create(m.page), { roles: null }), params: m.params };
+    return m;
+  }
   if (path === '/dashboard' || path === '/profiles') { const h = UM_HOME.find(p => umCan(umFnOfPath(p), 'view')); if (h) return { page: { redirect: () => h, render: () => '' }, params: {} }; }
   return { page: UM_DENY, params: {} };
 };
 const UM_GATE = [
   [el => /^\/segments\/new/.test(el.dataset.go || ''), 'segments', 'create'],
   [/^(attr\.toSeg|attr\.toSegList|try\.toSeg|seg\.imp)$/, 'segments', 'create'], [/^x12\.exp$/, 'segments', 'export'],
-  [/^(cmp\.new|x12\.ai\.cmp)$/, 'campaigns', 'create'], [/^cmp\.(approve|reject)$/, 'campaigns', 'approve'], [/^cmp\.export$/, 'campaigns', 'export'],
-  [/^tpl\.(pick|new)$/, 'templates', 'create'], [/^tpl\.(approve|reject)$/, 'templates', 'approve'],
-  [/^(jr|j)\.new$/, 'journey', 'create'], [/^(jr|j)\.(approve|reject)$/, 'journey', 'approve'],
-  [/^lk\.new$/, 'links', 'create'], [/^attr\.new$/, 'attrs', 'create'], [/^req\.(approve|reject)$/, 'attrs', 'approve'],
+  [/^(cmp\.new|cmp\.copy|x12\.ai\.cmp)$/, 'campaigns', 'create'], [el => /^\/campaigns\/new/.test(el.dataset.go || ''), 'campaigns', 'create'],
+  [el => /^\/campaigns\/edit\//.test(el.dataset.go || ''), 'campaigns', 'edit'],
+  [/^cmp\.(approve|reject)$/, 'campaigns', 'approve'], [/^cmp\.(stop|stopRej|resume)$/, 'campaigns', 'pause'], [/^cmp\.export$/, 'campaigns', 'export'],
+  [/^tpl\.(pick|new|copy)$/, 'templates', 'create'], [/^tpl\.edit$/, 'templates', 'edit'], [/^tpl\.(approve|reject)$/, 'templates', 'approve'],
+  [/^(jr|j)\.(new|dup)$/, 'journey', 'create'], [/^(j\.edit|jr\.newver)$/, 'journey', 'edit'], [el => /^\/journeys\/edit\//.test(el.dataset.go || ''), 'journey', 'edit'],
+  [/^(jr|j)\.(approve|reject)$/, 'journey', 'approve'], [/^(j|jr)\.(stop|stopRej|resume)$/, 'journey', 'pause'], [/^um\.jrExp$/, 'journey', 'export'],
+  [/^um\.dashExp$/, 'dash', 'export'],
+  [/^lk\.new$/, 'links', 'create'], [/^attr\.new$/, 'attrs', 'create'],
   [/^sd\.new$/, 'sources', 'create'], [/^(sd\.edit|src\.activate|src\.pause)$/, 'sources', 'edit'],
   [/^um\.userNew$/, 'users', 'create'], [/^um\.userEdit$/, 'users', 'edit'], [/^um\.(userLock|userUnlock)$/, 'users', 'delete'],
   [/^um\.(roleNew|roleCopy)$/, 'roles', 'create'], [/^um\.roleDel$/, 'roles', 'delete'], [/^um\.logx$/, 'audit', 'export']
@@ -13987,9 +14028,10 @@ DRW_LIST['/admin/users'] = 'Người dùng';
 const UM_HELP = {
   users: { title: 'Người dùng', intro: 'Danh sách tài khoản dùng CDP. Người dùng đăng nhập bằng tài khoản CMS My MobiFone (SSO); quyền trên CDP do vai trò được gán quyết định.', items: [
     ['Danh sách', ['Lọc theo vai trò, trạng thái bằng biểu tượng lọc ở đầu cột.', 'Tài khoản mới đồng bộ từ SSO ở trạng thái <b>Chờ gán vai trò</b> và chưa đăng nhập được cho tới khi được gán vai trò.', 'Bấm một dòng để xem chi tiết: thông tin, quyền hiệu lực (hợp của các vai trò), lịch sử thay đổi.']],
-    ['Thêm, sửa, khóa', ['Mỗi người dùng có một vai trò: <b>Admin</b> (quản trị, duyệt, cấu hình) hoặc <b>Nghiệp vụ</b> (tạo, gửi duyệt).', 'Khóa tài khoản cần nhập lý do; tài khoản bị khóa không đăng nhập được, dữ liệu đã tạo giữ nguyên.', 'Hệ thống luôn giữ ít nhất một tài khoản có quyền quản trị người dùng, vai trò; không tự khóa hoặc tự bỏ quyền quản trị của chính mình.', 'Demo: tài khoản loại Quản trị đăng nhập bằng mật khẩu 1234; tài khoản Nghiệp vụ hiện ở danh sách dùng thử của màn đăng nhập.']]] },
-  roles: { title: 'Vai trò & quyền', intro: 'CDP có 2 vai trò cố định: Admin và Nghiệp vụ. Chọn vai trò ở cột trái để xem, điều chỉnh quyền ở cột phải.', items: [
-    ['Hai vai trò', ['<b>Admin</b>: tài khoản quản trị; duyệt, cấu hình; vào CDP Dashboard sau khi đăng nhập. Luôn đủ quyền quản trị người dùng, vai trò.', '<b>Nghiệp vụ</b>: tạo phân khúc, chiến dịch, mẫu nội dung và gửi duyệt; vào Hồ sơ khách hàng sau khi đăng nhập.', 'Không thêm, không xóa, không ngừng được vai trò; chỉ điều chỉnh quyền, cấp, mô tả.']],
+    ['Thêm, sửa, khóa', ['Mỗi người dùng có một vai trò: <b>Admin</b> (quản trị, duyệt, cấu hình) hoặc <b>User</b> (tạo, gửi duyệt).', 'Khóa tài khoản cần nhập lý do; tài khoản bị khóa không đăng nhập được, dữ liệu đã tạo giữ nguyên.', 'Hệ thống luôn giữ ít nhất một tài khoản có quyền quản trị người dùng, vai trò; không tự khóa hoặc tự bỏ quyền quản trị của chính mình.', 'Demo: màn đăng nhập có 2 tài khoản dùng thử là Nguyễn Minh Anh (User) và Phạm Quốc Huy (Admin). Tài khoản khác gõ tên đăng nhập; tài khoản Admin dùng mật khẩu 1234.']]] },
+  roles: { title: 'Vai trò & quyền', intro: 'CDP có 2 vai trò cố định: Admin và User. Chọn vai trò ở cột trái để xem, điều chỉnh quyền ở cột phải.', items: [
+    ['Hai vai trò', ['<b>Admin</b>: tài khoản quản trị; duyệt, cấu hình; vào CDP Dashboard sau khi đăng nhập. Luôn đủ quyền quản trị người dùng, vai trò.', '<b>User</b>: tạo phân khúc, chiến dịch, hành trình, mẫu nội dung và gửi duyệt; tự dừng, kích hoạt lại chiến dịch và hành trình; vào Hồ sơ khách hàng sau khi đăng nhập.', 'Không thêm, không xóa, không ngừng được vai trò; chỉ điều chỉnh quyền, cấp, mô tả.']],
+    ['Dừng, kích hoạt lại', ['Có quyền <b>Dừng, kích hoạt lại</b> ở Chiến dịch hoặc Hành trình: tự dừng và cho chạy lại.', 'Không có quyền này: chỉ gửi được yêu cầu dừng; người có quyền xử lý yêu cầu (dừng theo yêu cầu hoặc từ chối).']],
     ['Chọn quyền', ['Mỗi khung là một chức năng; tích chọn từng quyền thao tác. Chọn quyền bất kỳ sẽ tự chọn quyền Xem; bỏ quyền Xem sẽ bỏ mọi quyền của chức năng.', 'Ô <b>Chọn tất cả</b> ở đầu danh sách và ô <b>Tất cả</b> ở từng khung: tích để chọn hết, bỏ tích để bỏ chọn.', 'Bấm <b>Lưu</b> để áp dụng; thay đổi có hiệu lực ngay với mọi người dùng có vai trò. Rời trang khi chưa lưu, hệ thống hỏi lại. <b>Tải lại</b> bỏ thay đổi chưa lưu.']]] },
   log: { title: 'Nhật ký phân quyền', intro: 'Mọi thay đổi về tài khoản, vai trò và quyền: ai thay đổi, lúc nào, thay đổi gì. Nhật ký không sửa, không xóa được.', items: [] }
 };
@@ -14070,7 +14112,7 @@ function umUserCheck(d) {
   if (!d.email.trim()) add('email', 'Bắt buộc nhập email'); else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) add('email', 'Email không đúng định dạng'); else if (U.some(x => (x.email || '').toLowerCase() === d.email.trim().toLowerCase())) add('email', 'Email đã dùng cho tài khoản khác');
   if (d.phone.trim() && !/^0\d{9}$/.test(d.phone.trim())) add('phone', 'Số điện thoại 10 chữ số, bắt đầu bằng 0');
   if (!d.unit.trim()) add('unit', 'Bắt buộc nhập đơn vị');
-  if (!d.roleIds.length) add('roles', UM_FIXED ? 'Chọn vai trò Admin hoặc Nghiệp vụ' : 'Chọn ít nhất một vai trò');
+  if (!d.roleIds.length) add('roles', UM_FIXED ? 'Chọn vai trò Admin hoặc User' : 'Chọn ít nhất một vai trò');
   return E;
 }
 function umUserForm() {
@@ -14200,7 +14242,7 @@ const PgUmRoles = {
       + (canE ? btn('Lưu', { kind: 'pri', icon: 'save', act: 'um.roleSave' }) : '');
     const dirty = umRoleDirty();
     const right = `<div class="umrep"><div class="hd"><b>${esc(isNew ? (d.name.trim() || 'Vai trò mới') : r.name)}</b>${r && r.system ? tag('Hệ thống') : ''}${ro ? tag('Chỉ xem') : ''}<span id="umDirty" class="tag orange" ${dirty ? '' : 'style="display:none"'}>Có thay đổi chưa lưu</span><span class="grow"></span>${acts}</div><div class="bd">${E.length ? note('err', `<b>Chưa lưu được</b>: ${E.map(e => esc(e.msg)).join('; ')}.`) : ''}${form}${info}${ph}${EM.perms ? note('err', esc(EM.perms)) : ''}<div class="umpcs">${cards}</div></div></div>`;
-    const head = pageHead('Vai trò & quyền', UM_FIXED ? 'CDP có 2 vai trò: Admin và Nghiệp vụ. Chọn quyền thao tác cho từng vai trò.' : 'Chọn quyền thao tác cho từng vai trò.', btn('Tải lại', { icon: 'refresh', act: 'um.roleReload' }) + (!UM_FIXED && umCan('roles', 'create') ? btn('Thêm vai trò', { kind: 'pri', icon: 'plus', act: 'um.roleNew' }) : ''));
+    const head = pageHead('Vai trò & quyền', UM_FIXED ? 'CDP có 2 vai trò: Admin và User. Chọn quyền thao tác cho từng vai trò.' : 'Chọn quyền thao tác cho từng vai trò.', btn('Tải lại', { icon: 'refresh', act: 'um.roleReload' }) + (!UM_FIXED && umCan('roles', 'create') ? btn('Thêm vai trò', { kind: 'pri', icon: 'plus', act: 'um.roleNew' }) : ''));
     return head + `<div class="umrw">${left}${right}</div>`;
   },
   mount() { document.querySelectorAll('.umrep input[data-ind="1"]').forEach(x => { x.indeterminate = true; }); }
@@ -14279,6 +14321,166 @@ act('um.logx', () => {
   const wb = XLSX.utils.book_new(); const s = XLSX.utils.aoa_to_sheet(a); s['!cols'] = [{ wch: 18 }, { wch: 22 }, { wch: 26 }, { wch: 28 }, { wch: 70 }];
   XLSX.utils.book_append_sheet(wb, s, 'Nhật ký phân quyền'); XLSX.writeFile(wb, 'Nhat_ky_phan_quyen_CDP.xlsx'); toast('Đã xuất tệp Nhat_ky_phan_quyen_CDP.xlsx.');
 });
+
+/* =========================================================
+   Ma trận 18/12/2026: dừng, kích hoạt lại chiến dịch và hành trình theo quyền;
+   xuất báo cáo hành trình; xuất báo cáo CDP Dashboard
+   ========================================================= */
+const UM_STOPF = { cmp: 'campaigns', j: 'journey' };
+const UM_STOPW = { cmp: ['chiến dịch', 'Dừng chiến dịch'], j: ['hành trình', 'Dừng hành trình'] };
+const umStopCan = k => umCan(UM_STOPF[k], 'pause');
+/* tài khoản không phải Quản trị viên nhưng vai trò có quyền Dừng, kích hoạt lại: dùng luồng dừng trực tiếp của bản gốc */
+const umStopAs = k => !!Auth.user && umManaged(Auth.user) && !Auth.isAdmin() && umStopCan(k);
+const umMineReq = p => !!(p && p.stopReq && Auth.user && p.stopReq.uid === Auth.user.id);
+function umAsAdmin(fn) {
+  const ia = Auth.isAdmin, ren = App.render;
+  Auth.isAdmin = function () { return true; };
+  App.render = function () { Auth.isAdmin = ia; return ren.apply(App, arguments); };
+  try { return fn(); } finally { Auth.isAdmin = ia; App.render = ren; }
+}
+function umModalTx(fn, pairs) {
+  const mo = Modal.open;
+  Modal.open = function (o) {
+    if (o && typeof o.render === 'function') { const r = o.render; o.render = function () { const x = r.apply(this, arguments); if (x && typeof x.body === 'string') pairs.forEach(([a, b]) => { x.body = x.body.split(a).join(b); }); return x; }; }
+    return mo.apply(Modal, arguments);
+  };
+  try { return fn(); } finally { Modal.open = mo; }
+}
+const UM_RERUN_TX = 'Chỉ Quản trị viên mới cho chạy lại được.';
+if (typeof stopBtns === 'function') {
+  const _sb = stopBtns;
+  stopBtns = function (k, p) {
+    if (!p || !umStopAs(k)) return _sb(k, p);
+    if (umMineReq(p) && stopable(k, p)) return btn('Rút yêu cầu dừng', { icon: 'undo', act: k + '.stopReqWd', data: { id: p.id } }) + umAsAdmin(() => _sb(k, Object.assign({}, p, { stopReq: null })));
+    return umAsAdmin(() => _sb(k, p));
+  };
+}
+if (typeof stopBanner === 'function') {
+  const _bn = stopBanner;
+  stopBanner = function (k, p) {
+    if (!p) return _bn(k, p);
+    const own = umMineReq(p); let h = umStopAs(k) && !own ? umAsAdmin(() => _bn(k, p)) : _bn(k, p);
+    if (typeof h !== 'string' || !Auth.user || !umManaged(Auth.user)) return h;
+    h = h.split(UM_RERUN_TX).join(umStopCan(k) ? 'Bấm <b>Tiếp tục chạy</b> để chạy lại.' : 'Cần quyền <b>Dừng, kích hoạt lại</b> mới cho chạy lại được.');
+    if (umStopAs(k) && own) h = h.replace('Đang chờ Quản trị viên xử lý.', `Vai trò của bạn có quyền dừng nên có thể bấm <b>${UM_STOPW[k][1]}</b> để dừng ngay.`);
+    return h;
+  };
+}
+['cmp', 'j'].forEach(k => [k + '.stop', k + '.stopOk', k + '.stopRej', k + '.stopRejOk', k + '.resume'].forEach(n => {
+  const o = A[n]; if (typeof o !== 'function') return;
+  const run = el => umStopAs(k) ? umAsAdmin(() => o(el)) : o(el);
+  act(n, n === k + '.stop' ? el => umModalTx(() => run(el), [['Quản trị viên có thể cho chạy lại.', 'Cho chạy lại bằng nút <b>Tiếp tục chạy</b>.']]) : run);
+}));
+
+/* ---------- xuất bảng tính ---------- */
+const umTx = e => (e ? e.textContent : '').replace(/\s+/g, ' ').trim();
+/* ô bảng: tên và dòng phụ (div) ngăn bằng dấu chấm giữa */
+const umCellTx = td => Array.from(td.childNodes).map(n => n.nodeType === 3 ? n.textContent.replace(/\s+/g, ' ').trim() : n.matches && n.matches('button,svg,.btn') ? '' : umTx(n)).filter(Boolean).join(' · ');
+const UM_BLK = 'table,.stat,.x12kp,h1,h2,h3,h4,.dxb,.dxlg,.mstats,.card,.dxk,.dxk3';
+function umScrape(root) {
+  const out = [];
+  const walk = el => {
+    Array.from(el.children).forEach(c => {
+      if (c.matches('script,style,button,select,input,textarea,svg,.btn,.dxseg,.tabs,.ptabs,.acts,.help,.hq,.hd > a,.hd .ex,.bar,.pager')) return;
+      if (c.matches('h1,h2,h3,h4')) { const t = umTx(c); if (t) { if (out.length) out.push([]); out.push([t]); } return; }
+      if (c.matches('.stat')) { out.push([umTx(c.querySelector('.l')), umTx(c.querySelector('.v')), umTx(c.querySelector('.hint'))]); return; }
+      if (c.matches('.x12kp')) { out.push([umTx(c.querySelector('.l')), umTx(c.querySelector('.v')), umTx(c.querySelector('.hn'))]); return; }
+      if (c.matches('.mstats')) { Array.from(c.children).forEach(x => out.push([umTx(x.querySelector('span')), umTx(x.querySelector('b'))])); return; }
+      if (c.matches('.dxb')) { Array.from(c.children).forEach(r => out.push([r.querySelector('.n') ? umCellTx(r.querySelector('.n')) : '', umTx(r.querySelector('.v'))])); return; }
+      if (c.matches('.dxlg')) { Array.from(c.children).forEach(x => { const t = umTx(x); if (t) out.push([t]); }); return; }
+      if (c.matches('table')) { Array.from(c.querySelectorAll('tr')).forEach(tr => out.push(Array.from(tr.children).map(umCellTx))); return; }
+      if (!c.querySelector(UM_BLK) && !c.querySelector('.dxseg,select,button,.btn')) { const t = umTx(c); if (t) out.push([t]); return; }
+      walk(c);
+    });
+  };
+  walk(root); return out.filter((r, i, L) => r.some(Boolean) || (i > 0 && L[i - 1].some(Boolean)));
+}
+function umXlsx(rows, sheet, file) {
+  if (typeof XLSX === 'undefined') { toast('Không tạo được tệp Excel.', 'err'); return false; }
+  const wb = XLSX.utils.book_new(); const ws = XLSX.utils.aoa_to_sheet(rows);
+  const w = []; rows.forEach(r => r.forEach((v, i) => { w[i] = Math.min(60, Math.max(w[i] || 10, String(v == null ? '' : v).length + 2)); }));
+  ws['!cols'] = w.map(x => ({ wch: x })); XLSX.utils.book_append_sheet(wb, ws, sheet.slice(0, 31)); XLSX.writeFile(wb, file); return true;
+}
+const umStamp = () => [['Xuất lúc', `${fmtDT(nowISO())} · ${Auth.name()}`]];
+const umFileDate = () => todayISO().replace(/-/g, '');
+
+/* ---------- CDP Dashboard: Xuất báo cáo ---------- */
+if (typeof PgDash !== 'undefined' && PgDash.render) {
+  const _dr = PgDash.render;
+  PgDash.render = function (p, q) {
+    let h = _dr.call(this, p, q);
+    if (typeof h === 'string' && umCan('dash', 'export')) {
+      const i = h.indexOf('data-act="dx.refresh"'); const b = i < 0 ? -1 : h.lastIndexOf('<button', i);
+      if (b >= 0) h = h.slice(0, b) + btn('Xuất báo cáo', { icon: 'download', act: 'um.dashExp', data: { v: (p && p.v) || 'overview' }, title: 'Xuất số liệu của tab đang xem ra tệp Excel' }) + h.slice(b);
+    }
+    return h;
+  };
+}
+act('um.dashExp', el => {
+  const v = el.dataset.v || 'overview'; const V = (typeof DX_VIEWS !== 'undefined' && DX_VIEWS.find(x => x[0] === v)) || [v, 'Tổng quan'];
+  const c = document.querySelector('#content'); if (!c) return;
+  const box = c.cloneNode(true); box.querySelectorAll('.ph,.crumbs,.crumb,.ptabs,.dxfoot').forEach(e => e.remove());
+  box.querySelectorAll('.tile.dis').forEach(e => { const cd = e.closest('.card'); if (cd) cd.remove(); }); /* khối giới thiệu dashboard giai đoạn sau */
+  const sel = c.querySelector('select[data-change="dx.range"]'); const rg = sel && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : '';
+  const rows = [['CDP Dashboard · ' + V[1]], ...(rg ? [['Khoảng thời gian', rg]] : []), ...umStamp(), []].concat(umScrape(box));
+  const f = `CDP_Dashboard_${String(V[1]).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^A-Za-z0-9]+/g, '_')}_${umFileDate()}.xlsx`;
+  if (umXlsx(rows, V[1], f)) { Audit.log('Xuất báo cáo dashboard', V[1], rg); toast(`Đã xuất tệp ${esc(f)}.`); }
+});
+
+/* ---------- Hành trình: Xuất báo cáo ---------- */
+const X12J = window.X12 && window.X12.J;
+const umJrExpBtn = id => btn('Xuất báo cáo', { icon: 'download', act: 'um.jrExp', data: { id } });
+if (typeof PgJourneys !== 'undefined' && typeof PgJourneys.view === 'function') {
+  const _pv = PgJourneys.view;
+  PgJourneys.view = function (id, q) {
+    let h = _pv.call(this, id, q); const j = DB.get('journeys', id);
+    if (typeof h === 'string' && j && j.run && umCan('journey', 'export')) { const sv = btn('Lưu thành mẫu', { icon: 'save', act: 'j.savet', data: { id: j.id } }); h = h.replace(sv, umJrExpBtn(j.id) + sv); }
+    return h;
+  };
+}
+if (X12J && typeof X12J.view === 'function') {
+  const _xv = X12J.view;
+  X12J.view = (id, q) => {
+    let h = _xv(id, q); const j = DB.get('journeys', id);
+    if (typeof h !== 'string' || !j || !j.v2) return h;
+    const d = { id: j.id };
+    if (umCan('journey', 'export') && X12J.stats && X12J.stats(j)) { const dup = btn('', { icon: 'copy', act: 'jr.dup', data: d, title: 'Nhân bản hành trình' }); h = h.replace(dup, umJrExpBtn(j.id) + dup); }
+    /* vai trò có quyền dừng: thay "Gửi yêu cầu dừng" bằng các nút dừng trực tiếp */
+    if (umStopAs('j') && ['live', 'paused', 'closed'].includes(j.status)) {
+      const own = umMineReq(j);
+      const req = j.stopReq ? btn('Rút yêu cầu dừng', { icon: 'undo', act: 'jr.stopReqWd', data: d }) : btn('Gửi yêu cầu dừng', { kind: 'danger', icon: 'pause', act: 'jr.stopReq', data: d });
+      let x = '';
+      if (j.stopReq) x += own ? btn('Rút yêu cầu dừng', { icon: 'undo', act: 'jr.stopReqWd', data: d }) : btn('Từ chối yêu cầu dừng', { icon: 'close', act: 'jr.stopRej', data: d });
+      if (j.status === 'live') x += btn('Tạm dừng', { kind: 'danger', icon: 'pause', act: 'jr.stop', data: { id: j.id, k: 'paused' } }) + btn('Ngừng nhận khách', { icon: 'stop', act: 'jr.stop', data: { id: j.id, k: 'closed' } });
+      if (j.status === 'paused') x += btn('Tiếp tục chạy', { kind: 'pri', icon: 'play', act: 'jr.resume', data: d });
+      x += btn('Kết thúc', { icon: 'stop', act: 'jr.stop', data: { id: j.id, k: 'ended' } });
+      h = h.replace(req, x);
+      h = h.replace('Đang chờ quản trị viên xử lý.', own ? 'Vai trò của bạn có quyền dừng nên có thể tự chọn Tạm dừng, Ngừng nhận khách hoặc Kết thúc.' : 'Chọn Tạm dừng, Ngừng nhận khách hoặc Kết thúc để xử lý, hoặc Từ chối yêu cầu dừng.');
+    }
+    return h;
+  };
+}
+act('um.jrExp', el => {
+  const j = DB.get('journeys', el.dataset.id); if (!j) return;
+  let body = [];
+  if (j.v2 && X12J) {
+    const S = X12J.stats(j); if (!S) { toast('Hành trình chưa chạy nên chưa có báo cáo.', 'warn'); return; }
+    const box = document.createElement('div'); box.innerHTML = X12J.perf(j, S); body = umScrape(box);
+  } else {
+    const R = j.run; if (!R) { toast('Hành trình chưa chạy nên chưa có báo cáo.', 'warn'); return; }
+    const pc = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
+    body = [['Đã vào', R.entered], ['Đang trong hành trình', R.inprog], ['Rơi khỏi', R.dropped], ['Hoàn thành', R.done], ['Thoát sớm', R.exited]].concat(R.dry ? [] : [['Đạt mục tiêu', R.goal, pc(R.goal, R.entered)]]);
+    try {
+      const nums = jNums(j); const M = []; jEach(j.steps, n => { if (JN_MSG.includes(n.t)) M.push(n); });
+      body = body.concat([[], ['Theo bước gửi tin'], ['Bước', 'Kênh', 'Mẫu nội dung', 'Đã đến', R.dry ? 'Sẽ gửi' : 'Đã gửi', 'Không nhận được', 'Đã mở, bấm', 'Tỷ lệ']])
+        .concat(M.map(n => { const s = (R.nodes || {})[n.id] || { arr: 0, sent: 0, open: 0, drop: 0 }; return ['#' + nums[n.id], JN[n.t][0], tplName(n.cfg.tplId) || '—', s.arr, s.sent, s.drop, R.dry ? '—' : s.open, R.dry ? '—' : pc(s.open, s.sent)]; }));
+    } catch (e) { console.warn(e); }
+  }
+  const rows = [['Báo cáo hành trình', j.name], ['Mã', j.code], ...umStamp(), []].concat(body);
+  const f = `${j.code}_bao_cao_${umFileDate()}.xlsx`;
+  if (umXlsx(rows, 'Báo cáo hành trình', f)) { Audit.log('Xuất báo cáo hành trình', j.code, j.name); toast(`Đã xuất tệp ${esc(f)}.`); }
+});
+
 
 registerModule({ key: 'um', routes: { '/admin/users': PgUmUsers, '/admin/users/:id': PgUmUsers, '/admin/roles': PgUmRolesHome, '/admin/roles/:id': PgUmRoles, '/admin/matrix': { redirect: () => '/admin/roles', render: () => '' }, '/admin/log': PgUmLog } });
 window.UMX = { umCan, umEff, umApply, sdOpen };
