@@ -1686,6 +1686,20 @@ table.ummx tr.tot td{background:#fafafa;font-weight:600;font-size:13px}
 .umall input:disabled{cursor:not-allowed}
 .umall.sm{font-size:13px}
 .t12pill{display:none !important} /* bỏ nhãn "Đầy đủ T+12" ở thanh trên */
+/* Hồ sơ khách hàng · Lịch sử mua gói */
+.pkhj{margin-right:18px}
+.pkhs{padding:14px 16px 4px}
+.pkhs .mstats b{font-size:18px;line-height:26px}
+.pkhs .mstats b small{font-size:13px}
+table.pkh td.right,table.pkh th.right{text-align:right}
+table.pkh tr.pkh-fail td{background:#fff8f7}
+#pkhlog{scroll-margin-top:76px}
+.pkhs .mstats{grid-template-columns:1fr 1fr}
+.pkhs .mstats>div:nth-child(2n){border-right:0}
+.pkhs .mstats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.pkhg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+table.pkh .s a.mono{font-size:12px}
+table.pkh .s.pkhr{color:var(--red-ink)}
 
 </style></head>
 <body><div id="root"></div>
@@ -13761,9 +13775,20 @@ dtable = function (key, o) {
     const lb = s => s.labels || {};
     const cols = o.cols.slice(); const c0 = cols[0];
     if (c0 && typeof c0.r === 'function') cols[0] = Object.assign({}, c0, { r: s => { const h = c0.r(s); const L = lb(s); const x = [L.domain, L.region && L.region !== 'Toàn quốc' ? L.region : ''].filter(Boolean); return x.length ? h.replace('</b>', `</b><div class="s">${x.map(esc).join(' · ')}</div>`) : h; } });
-    o = Object.assign({}, o, { _sd: 1, cols, filters: [...(o.filters || []),
-      { k: 'dom', label: 'Miền dữ liệu', opts: SD_DOMAIN.filter(x => rows.some(s => lb(s).domain === x)).map(x => [x, x]), fn: (s, v) => lb(s).domain === v },
-      { k: 'reg', label: 'Vùng', opts: SD_REGION.map(x => [x, x]), fn: (s, v) => lb(s).region === v }] });
+    /* bỏ bộ lọc cột Lịch giao / SLA và Dữ liệu mới nhất; không thêm bộ lọc Miền dữ liệu, Vùng */
+    const noF = ['sch', 'last'];
+    o = Object.assign({}, o, { _sd: 1, cols: cols.map(c => noF.includes(c.f) ? Object.assign({}, c, { f: undefined }) : c), filters: (o.filters || []).filter(f => !noF.includes(f.k)) });
+  }
+  /* Mẫu nội dung: bộ lọc "Yêu cầu dừng" trên thanh công cụ đổi thành "Trạng thái"; "Có yêu cầu dừng" là một lựa chọn của Trạng thái */
+  if (key === 'tpls' && o && Array.isArray(o.filters) && !o._st) {
+    const TS = typeof TPL_ST !== 'undefined' ? TPL_ST : {};
+    const ord = ['on', 'sr', 'pending', 'rejected', 'off'].filter(k => k === 'sr' || TS[k]).concat(Object.keys(TS).filter(k => !['on', 'pending', 'rejected', 'off'].includes(k)));
+    const stF = { k: 'st', label: 'Trạng thái', opts: ord.map(k => [k, k === 'sr' ? 'Có yêu cầu dừng' : TS[k][0]]), fn: (x, v) => v === 'sr' ? !!x.stopReq : x.status === v };
+    o = Object.assign({}, o, { _st: 1, filters: o.filters.filter(f => f.k !== 'sr' && f.k !== 'st').concat(stF), cols: o.cols.map(c => c.f === 'st' ? Object.assign({}, c, { f: undefined }) : c) });
+  }
+  /* Phân khúc: bỏ bộ lọc Loại điều kiện ở cột Điều kiện */
+  if (key === 'segs' && o && Array.isArray(o.filters) && !o._nk) {
+    o = Object.assign({}, o, { _nk: 1, filters: o.filters.filter(f => f.k !== 'kind'), cols: (o.cols || []).map(c => c.f === 'kind' ? Object.assign({}, c, { f: undefined }) : c) });
   }
   return _dtable(key, o);
 };
@@ -13888,7 +13913,7 @@ function umSeed() {
   return ch;
 }
 const _fixUsers = DB.fixUsers.bind(DB);
-DB.fixUsers = function () { _fixUsers(); try { if (umSeed()) this.save(); } catch (e) { console.warn(e); } };
+DB.fixUsers = function () { _fixUsers(); let ch = false; try { ch = umSeed(); } catch (e) { console.warn(e); } try { if (pkgFix(this.d)) ch = true; } catch (e) { console.warn(e); } if (ch) this.save(); };
 
 /* ---------- quyền hiệu lực ---------- */
 const umRoles = () => DB.all('roles');
@@ -14481,6 +14506,122 @@ act('um.jrExp', el => {
   if (umXlsx(rows, 'Báo cáo hành trình', f)) { Audit.log('Xuất báo cáo hành trình', j.code, j.name); toast(`Đã xuất tệp ${esc(f)}.`); }
 });
 
+
+/* =========================================================
+   Hồ sơ khách hàng · Lịch sử mua gói (18/12/2026)
+   Giao dịch gói của thuê bao từ sự kiện mua_goi (FlowOne – giao dịch gói): đăng ký, gia hạn, mua thêm, hủy; mới nhất trước
+   ========================================================= */
+/* danh mục gói dùng để hiện tên, loại, chu kỳ; giá theo bảng giá gói */
+const PKG_CAT = {
+  M90: ['Gói M90', 'Data', 30, 90000], D15: ['Gói D15', 'Data', 1, 15000], MAX90: ['Gói MAX90', 'Data', 30, 90000], C120: ['Gói C120', 'Combo', 30, 120000],
+  KC90: ['Gói KC90', 'Data', 30, 90000], MXH120: ['Gói MXH120', 'Data', 30, 120000], '12MAX90': ['Gói 12MAX90 (12 kỳ)', 'Data', 30, null],
+  TV1: ['MobiTV cơ bản', 'Truyền hình', 30, null], TK50: ['Gói thoại TK50', 'Thoại', 30, null]
+};
+const PKG_LOAI = { 'Đăng ký': 'blue', 'Gia hạn': 'purple', 'Mua thêm': 'cyan', 'Hủy': 'orange' };
+const PKG_FAIL = ['Tài khoản chính không đủ tiền', 'Thuê bao đang dùng gói cùng nhóm', 'FlowOne không phản hồi, khách thử lại sau'];
+/* dữ liệu minh họa: giá giao dịch theo bảng giá gói; giao dịch thất bại có lý do */
+function pkgFix(d) {
+  if (!d || d.pkgFixV === 1) return false;
+  (d.events || []).forEach(e => {
+    if (e.type !== 'mua_goi' || !e.props) return;
+    const c = PKG_CAT[e.props.ma_goi]; if (c && c[3] != null) e.props.gia = e.props.loai === 'Hủy' ? 0 : c[3];
+    if (e.props.ket_qua === 'Thất bại' && !e.props.ly_do) { let h = 0; for (const ch of String(e.id)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; e.props.ly_do = PKG_FAIL[h % PKG_FAIL.length]; }
+  });
+  d.pkgFixV = 1; return true;
+}
+const PKH = {
+  rows(x) { return DB.all('events').filter(e => e.pid === x.id && e.type === 'mua_goi' && !e.compatOf).sort((a, b) => b.at.localeCompare(a.at)); },
+  hid(k) { const et = DB.all('eventTypes').find(t => t.key === 'mua_goi') || {}; const f = (et.fields || []).find(z => z.k === k); return !!(f && f.sens && !Auth.can('view_sensitive')); },
+  money(v) { return v == null || v === '' ? '<span class="muted">—</span>' : this.hid('gia') ? '<span class="muted">***</span>' : fmtNum(v) + ' đ'; },
+  card(x) {
+    const L = this.rows(x); const ok = L.filter(e => e.props.ket_qua === 'Thành công'); const fail = L.length - ok.length;
+    const nm = k => (PKG_CAT[k] || [k])[0];
+    const t = dtable('pkh_' + x.id, {
+      rows: L, stt: false, pageSize: 5, tcls: 'mini p3l pkh', rowCls: e => e.props.ket_qua === 'Thành công' ? '' : 'pkh-fail',
+      cols: [
+        { h: 'Thời điểm', w: '96px', r: e => `<div class="nowrap">${fmtD(e.at)}</div><div class="s">${fmtT(e.at)}</div>` },
+        { h: 'Gói', r: e => { const c = PKG_CAT[e.props.ma_goi]; return `<div class="pkhg"><b>${esc(nm(e.props.ma_goi))}</b>${e.props.loai ? tag(e.props.loai, (PKG_LOAI[e.props.loai] || '') + ' sm') : ''}</div><div class="s">${c ? esc(c[1]) + ' · ' : ''}${e.props.kenh ? 'qua ' + esc(e.props.kenh) + ' · ' : ''}<a class="mono" data-act="p3ev.view" data-id="${esc(e.id)}" title="Xem đầy đủ tham số của giao dịch">${esc(e.props.ma_giao_dich || e.id)}</a></div>${e.props.ly_do && e.props.ket_qua !== 'Thành công' ? `<div class="s pkhr">Lý do: ${esc(e.props.ly_do)}</div>` : ''}`; } },
+        { h: 'Giá', w: '92px', cls: 'nowrap right', r: e => this.money(e.props.gia) },
+        { h: 'Kết quả', w: '118px', cls: 'nowrap', r: e => e.props.ket_qua === 'Thành công' ? st('Thành công', 'ok') : st(e.props.ket_qua || 'Không rõ', 'err') }
+      ], empty: 'Không có giao dịch gói', emptyIcon: 'box'
+    });
+    const ex = `<span class="muted" title="Nguồn: ${esc(srcName('s_flow_gd') || 'FlowOne – giao dịch gói')}">${fmtNum(L.length)} giao dịch${fail ? ` · ${fmtNum(fail)} thất bại` : ''} · FlowOne</span>`;
+    return `<div id="pkhlog">${card('Lịch sử mua gói', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Thuê bao chưa có giao dịch gói nào', 'box'), { np: true, ex })}</div>`;
+  }
+};
+act('pkh.jump', () => { const el = document.getElementById('pkhlog'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+if (typeof PgProfile !== 'undefined' && typeof PgProfile.render === 'function') {
+  const _pr = PgProfile.render;
+  PgProfile.render = function (p, q) {
+    let h = _pr.call(this, p, q); const x = p && prof(p.id);
+    if (typeof h !== 'string' || !x) return h;
+    const n = PKH.rows(x).length;
+    /* đặt ở cột trái, ngay dưới khối Thông tin chính (khoảng trống cạnh Phân khúc và App push đã nhận) */
+    const rb = h.indexOf('<div class="card" ><div class="hd"><h3>Dữ liệu đặc thù trên App</h3>');
+    if (rb > 11 && h.slice(rb - 11, rb) === '</div><div>') h = h.slice(0, rb - 11) + PKH.card(x) + h.slice(rb - 11);
+    else { const i = h.indexOf('<div id="p3evlog">'); if (i >= 0) h = h.slice(0, i) + PKH.card(x) + h.slice(i); }
+    const j = h.indexOf('<a class="p3evj" data-act="p3ev.jump">');
+    if (j >= 0) h = h.slice(0, j) + `<a class="p3evj pkhj" data-act="pkh.jump">${ic('box', 14)}Lịch sử mua gói <b>${fmtNum(n)}</b></a>` + h.slice(j);
+    return h;
+  };
+}
+if (typeof PROF_HELP !== 'undefined' && Array.isArray(PROF_HELP.items) && !PROF_HELP.items.some(it => it[0] === 'Lịch sử mua gói')) {
+  const k = PROF_HELP.items.findIndex(it => it[0] === 'Sự kiện gần đây');
+  PROF_HELP.items.splice(k < 0 ? PROF_HELP.items.length : k, 0, ['Lịch sử mua gói', [
+    'Khối nằm dưới Thông tin chính. Giao dịch gói của thuê bao nhận từ <b>FlowOne – giao dịch gói</b>: đăng ký, gia hạn, mua thêm, hủy gói; mới nhất trước, 5 giao dịch mỗi trang.',
+    'Mỗi dòng có thời điểm, gói và loại giao dịch, kênh mua, mã giao dịch, giá, kết quả (kèm lý do nếu thất bại); bấm mã giao dịch để xem đầy đủ tham số.',
+    'Bấm <b>Lịch sử mua gói</b> ở dòng Liên hệ được qua kênh để chuyển nhanh tới bảng.'
+  ]]);
+}
+
+
+/* =========================================================
+   Mẫu nội dung, Liên kết rút gọn & QR (18/12/2026)
+   - danh sách Mẫu nội dung: bỏ thông báo "yêu cầu dừng mẫu nội dung từ người dùng nghiệp vụ"
+   - Liên kết rút gọn & QR tách khỏi Mẫu nội dung thành mục menu riêng (trước là tab chung trang)
+   ========================================================= */
+{
+  const g = NAV.find(x => x.gk === 'kt'); const it = g && g.items;
+  if (it && !it.some(i => i.k === 'links')) { const k = it.findIndex(i => i.k === 'templates'); it.splice(k < 0 ? it.length : k + 1, 0, { k: 'links', l: 'Liên kết rút gọn & QR', i: 'link', go: '/links' }); }
+}
+UM_NAVF.links = 'links';
+const umTplTabs = () => typeof TPL_SEC === 'function' ? [secTabs(TPL_SEC(), 'tpl'), secTabs(TPL_SEC(), 'links')].filter(Boolean) : [];
+const umNoTabs = h => { umTplTabs().forEach(t => { h = h.split(t).join(''); }); return h; };
+if (typeof PgTemplates !== 'undefined') {
+  const _tr = PgTemplates.render;
+  PgTemplates.render = function (p, q) {
+    let h = _tr.call(this, p, q); if (typeof h !== 'string') return h;
+    h = umNoTabs(h);
+    const i = h.indexOf('yêu cầu dừng mẫu nội dung từ người dùng nghiệp vụ');
+    if (i >= 0) { const a = h.lastIndexOf('<div class="mb16">', i); const e = h.indexOf('</div></div></div>', i); if (a >= 0 && e > i) h = h.slice(0, a) + h.slice(e + 18); }
+    return h;
+  };
+}
+if (typeof PgLinks !== 'undefined') {
+  PgLinks.nav = 'links';
+  const _lr = PgLinks.render;
+  PgLinks.render = function (p, q) {
+    let h = _lr.call(this, p, q); if (typeof h !== 'string') return h;
+    return umNoTabs(h).replace('<div class="ph"><div class="t"><h1>Mẫu nội dung</h1>', '<div class="ph"><div class="t"><h1>Liên kết rút gọn &amp; QR</h1>');
+  };
+}
+if (typeof TPL_HELP !== 'undefined' && Array.isArray(TPL_HELP.items)) TPL_HELP.items = TPL_HELP.items.filter(it => it[0] !== 'Liên kết rút gọn & QR');
+
+
+/* Nạp dữ liệu lịch sử (Giai đoạn 2): nút Tạo lần nạp đưa lên đầu trang, cùng vị trí nút Thêm nguồn */
+if (typeof PgImports !== 'undefined' && typeof PgImports.render === 'function') {
+  const _ir = PgImports.render;
+  PgImports.render = function (p, q) {
+    let h = _ir.call(this, p, q); if (typeof h !== 'string') return h;
+    const old = btn('Tạo lần nạp', { kind: 'pri', icon: 'upload', sm: true, act: 'x12.nl.pick' });
+    const head = '<div class="ph"><div class="t"><h1>Nguồn dữ liệu</h1></div>';
+    if (h.includes(old) && h.indexOf(head) >= 0 && h.indexOf(head) < h.indexOf(old)) {
+      h = h.split(old).join('');
+      h = h.replace(head, head + `<div class="acts">${btn('Tạo lần nạp', { kind: 'pri', icon: 'upload', act: 'x12.nl.pick' })}</div>`);
+    }
+    return h;
+  };
+}
 
 registerModule({ key: 'um', routes: { '/admin/users': PgUmUsers, '/admin/users/:id': PgUmUsers, '/admin/roles': PgUmRolesHome, '/admin/roles/:id': PgUmRoles, '/admin/matrix': { redirect: () => '/admin/roles', render: () => '' }, '/admin/log': PgUmLog } });
 window.UMX = { umCan, umEff, umApply, sdOpen };
