@@ -1700,6 +1700,15 @@ table.pkh tr.pkh-fail td{background:#fff8f7}
 .pkhg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 table.pkh .s a.mono{font-size:12px}
 table.pkh .s.pkhr{color:var(--red-ink)}
+/* Ghi chú dài → biểu tượng i */
+.ihint{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-left:6px;color:var(--ink-3);cursor:help;border-radius:50%;outline:none;flex:none}
+.ihint svg{width:15px;height:15px}
+.ihint:hover,.ihint.on,.ihint:focus-visible{color:var(--pri)}
+.ihint:focus-visible{box-shadow:0 0 0 3px rgba(37,99,235,.25)}
+.ihint-pop{position:fixed;z-index:9999;display:none;max-width:380px;background:#fff;color:var(--ink);border:1px solid var(--bd);border-radius:10px;box-shadow:0 10px 28px rgba(15,23,42,.16);padding:10px 12px;font-size:13px;line-height:1.55;font-weight:400;text-transform:none;letter-spacing:0;white-space:normal;text-align:left}
+.ihint-pop > *{margin:0 !important;color:inherit !important;font-size:13px !important}
+.ihint-pop b{font-weight:600}
+.ihint-pop > * + *{margin-top:8px !important;padding-top:8px;border-top:1px dashed var(--line)}
 
 </style></head>
 <body><div id="root"></div>
@@ -17633,6 +17642,84 @@ if (typeof PgImports !== 'undefined' && typeof PgImports.render === 'function') 
     return h;
   };
 }
+
+/* =========================================================
+   19/12/2026
+   1) Toán tử so sánh trong ô chọn chỉ hiện dấu (≥ > = ≤ < ≠), bỏ chữ; lựa chọn không có dấu (chưa thực hiện, có giá trị…) giữ nguyên
+   2) Ghi chú dài → biểu tượng "i": câu hướng dẫn đầu khối (dưới tiêu đề) và ghi chú dưới ô nhập
+      chuyển vào biểu tượng i cạnh tiêu đề, nhãn; rê chuột (hoặc bấm) để xem
+   ========================================================= */
+const UM_OPSYM = /^([≥≤<>=≠])\s+\S/;
+if (F && typeof F.select === 'function') {
+  const _fs = F.select;
+  F.select = function (dk, path, val, opts, o) {
+    if (Array.isArray(opts) && opts.some(x => Array.isArray(x) && typeof x[1] === 'string' && UM_OPSYM.test(x[1])))
+      opts = opts.map(x => Array.isArray(x) && typeof x[1] === 'string' && UM_OPSYM.test(x[1]) ? [x[0], x[1].charAt(0)].concat(x.slice(2)) : x);
+    return _fs.call(this, dk, path, val, opts, o);
+  };
+}
+
+const IH_MIN = 60; /* từ 60 ký tự trở lên là ghi chú dài */
+const IH_ACT = 'a,[data-act],[data-go]'; /* liên kết, nút thao tác trong ghi chú: giữ lại tại chỗ, không đưa vào biểu tượng i */
+const ihTx = e => e.textContent.replace(/\s+/g, ' ').trim();
+const ihPlain = e => { const c = e.cloneNode(true); c.querySelectorAll(IH_ACT).forEach(x => x.remove()); c.removeAttribute('data-ih'); return c; };
+const ihOk = e => !!e && !e.dataset.ih && !e.id && !e.querySelector('input,select,textarea,button,[id]') && !e.closest('table,.ihint,.ihint-pop,.note') && ihTx(ihPlain(e)).length >= IH_MIN;
+function ihIcon() {
+  const s = document.createElement('span'); s.className = 'ihint'; s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Hướng dẫn');
+  s.innerHTML = ic('info', 15); const c = document.createElement('span'); c.className = 'ihint-c'; c.hidden = true; s.appendChild(c); return s;
+}
+/* đưa ghi chú vào biểu tượng i của tiêu đề (tạo mới nếu chưa có; tiêu đề đã có thì nối thêm) */
+function ihPut(head, e) {
+  let tip = e; const acts = [...e.querySelectorAll(IH_ACT)].filter(x => !(x.parentElement && x.parentElement.closest(IH_ACT)));
+  if (acts.length) { tip = ihPlain(e); e.textContent = ''; acts.forEach((a, i) => { if (i) e.appendChild(document.createTextNode(' · ')); e.appendChild(a); }); e.dataset.ih = '1'; }
+  tip.dataset.ih = '1';
+  let ico = head.querySelector(':scope > .ihint');
+  if (!ico) { ico = ihIcon(); const ex = head.querySelector(':scope > .ex, :scope > .hint'); if (ex) head.insertBefore(ico, ex); else head.appendChild(ico); }
+  ico.querySelector('.ihint-c').appendChild(tip);
+}
+function ihHead(e) {
+  const p = e.parentElement; if (!p) return null;
+  if (p.classList.contains('bd') && p.firstElementChild === e) { const hd = p.previousElementSibling; const h = hd && hd.matches('.hd') && hd.querySelector('h2,h3,h4'); if (h) return h; }
+  const pv = e.previousElementSibling;
+  if (pv && pv.matches('h2,h3,h4')) return pv;
+  if (pv && pv.matches('.hd') && pv.querySelector('h2,h3,h4')) return pv.querySelector('h2,h3,h4');
+  /* ghi chú cuối khối có tiêu đề đậm ở đầu (vd. Số khách ước tính) */
+  if (p.classList.contains('bd') && p.lastElementChild === e && p.firstElementChild && p.firstElementChild !== e && p.firstElementChild.matches('b,h3,h4')) return p.firstElementChild;
+  /* ghi chú cuối khối (dưới số liệu) */
+  if (p.classList.contains('bd') && p.lastElementChild === e && p.parentElement && p.parentElement.classList.contains('card')) { const hd = p.previousElementSibling; const h = hd && hd.matches('.hd') && hd.querySelector('h2,h3,h4'); if (h) return h; }
+  return null;
+}
+function ihScan(root) {
+  root.querySelectorAll('.small.muted, p.muted, .muted.lead').forEach(e => { if (!ihOk(e)) return; let h = ihHead(e);
+    if (!h && e.parentElement && e.parentElement.matches('.modal > .mb')) h = e.parentElement.parentElement.querySelector(':scope > .mh h2'); /* ghi chú nằm thẳng trong hộp thoại */
+    if (h) ihPut(h, e); });
+  root.querySelectorAll('.fl > .help').forEach(e => { if (!ihOk(e)) return; const lb = e.parentElement.querySelector(':scope > label'); if (lb) ihPut(lb, e); });
+  root.querySelectorAll('.sdsec > .sdnote').forEach(e => { if (!ihOk(e)) return; const h = e.parentElement.querySelector(':scope > .sdh h3'); if (h) ihPut(h, e); });
+}
+let ihPop = null, ihT = 0, ihCur = null;
+function ihHide() { clearTimeout(ihT); if (ihPop) ihPop.style.display = 'none'; if (ihCur) ihCur.classList.remove('on'); ihCur = null; }
+function ihHideSoon() { clearTimeout(ihT); ihT = setTimeout(ihHide, 180); }
+function ihShow(el) {
+  clearTimeout(ihT); const c = el.querySelector('.ihint-c'); if (!c) return;
+  if (!ihPop) { ihPop = document.createElement('div'); ihPop.className = 'ihint-pop'; ihPop.setAttribute('role', 'tooltip'); document.body.appendChild(ihPop); ihPop.addEventListener('mouseenter', () => clearTimeout(ihT)); ihPop.addEventListener('mouseleave', ihHideSoon); }
+  if (ihCur && ihCur !== el) ihCur.classList.remove('on');
+  ihCur = el; el.classList.add('on'); ihPop.innerHTML = c.innerHTML; ihPop.style.display = 'block'; ihPop.style.left = '0px'; ihPop.style.top = '0px';
+  const r = el.getBoundingClientRect(); const W = window.innerWidth, H = window.innerHeight;
+  let x = r.left - 14; x = Math.max(12, Math.min(x, W - ihPop.offsetWidth - 12));
+  let y = r.bottom + 8; if (y + ihPop.offsetHeight > H - 8 && r.top - ihPop.offsetHeight - 8 > 8) y = r.top - ihPop.offsetHeight - 8;
+  ihPop.style.left = x + 'px'; ihPop.style.top = y + 'px';
+}
+document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('.ihint'); if (el) ihShow(el); }, true);
+document.addEventListener('mouseout', e => { const el = e.target.closest && e.target.closest('.ihint'); if (el && !(e.relatedTarget && el.contains(e.relatedTarget))) ihHideSoon(); }, true);
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('ihint')) ihShow(e.target); });
+document.addEventListener('focusout', e => { if (e.target.classList && e.target.classList.contains('ihint')) ihHideSoon(); });
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('.ihint'); if (!el) return; e.preventDefault(); e.stopPropagation(); if (ihCur === el && ihPop && ihPop.style.display === 'block') ihHide(); else ihShow(el); }, true);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ihCur) ihHide(); });
+window.addEventListener('scroll', e => { if (ihPop && e.target !== ihPop && !(ihPop.contains && ihPop.contains(e.target))) ihHide(); }, true);
+let ihQ = 0;
+const ihRun = () => { ihQ = 0; try { ihScan(document.body); if (ihCur && !document.body.contains(ihCur)) ihHide(); } catch (err) { console.warn(err); } };
+new MutationObserver(() => { if (!ihQ) ihQ = requestAnimationFrame(ihRun); }).observe(document.body, { childList: true, subtree: true });
+ihRun();
 
 registerModule({ key: 'um', routes: { '/admin/users': PgUmUsers, '/admin/users/:id': PgUmUsers, '/admin/roles': PgUmRolesHome, '/admin/roles/:id': PgUmRoles, '/admin/matrix': { redirect: () => '/admin/roles', render: () => '' }, '/admin/log': PgUmLog } });
 window.UMX = { umCan, umEff, umApply, sdOpen };
