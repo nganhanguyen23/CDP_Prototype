@@ -1709,6 +1709,43 @@ table.pkh .s.pkhr{color:var(--red-ink)}
 .ihint-pop > *{margin:0 !important;color:inherit !important;font-size:13px !important}
 .ihint-pop b{font-weight:600}
 .ihint-pop > * + *{margin-top:8px !important;padding-top:8px;border-top:1px dashed var(--line)}
+/* Phân khúc theo phễu: biểu đồ số khách qua từng bước */
+.sgfun{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe;padding:10px 12px}
+.sgfh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);margin-bottom:6px}
+.sgfh b{color:var(--ink)}
+.sgfr{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 86px;grid-template-areas:"l b v" "l k k";column-gap:12px;align-items:center;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;cursor:pointer;border:1px solid transparent}
+.sgfr:hover{background:var(--pri-50)}
+.sgfr.on{background:#fff4e6;border-color:#ffd8a8}
+.sgfl{grid-area:l;font-size:13px;line-height:1.35}
+.sgfl b{font-weight:600;color:var(--ink-3);margin-right:4px}
+.sgfb{grid-area:b;height:10px;border-radius:6px;background:#eef1f6;overflow:hidden}
+.sgfb i{display:block;height:100%;background:var(--pri);border-radius:6px}
+.sgfr.on .sgfb i{background:#f08c00}
+.sgfv{grid-area:v;font-size:13px;text-align:right;white-space:nowrap}
+.sgfk{grid-area:k;font-size:12px;color:var(--ink-3)}
+.sgfk b{color:var(--ink-2)}
+.sgfn{font-size:12.5px;color:var(--ink-2);padding:6px 8px 2px}
+a.sgfr:hover,a.sgfr:hover *{text-decoration:none !important}
+.prodb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Phân khúc · Gói đã chọn (thủ công) */
+.pkman{margin-bottom:22px}
+.pkai{border-top:1px dashed var(--bd);padding-top:18px}
+.pkempty{display:flex;align-items:center;gap:10px;color:var(--ink-3);border:1px dashed var(--bd);border-radius:12px;padding:14px 16px;font-size:13.5px}
+table.pksel td{vertical-align:middle}
+table.pksel td .btn + .btn{margin-left:6px}
+.pksg{margin-bottom:12px}
+.pksh{font-size:12px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;margin:4px 0 6px}
+.pksr{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;cursor:pointer}
+.pksr:hover{background:var(--pri-50)}
+.pksr.on{border-color:var(--pri-100);background:#f5f9ff}
+.pksr input{width:16px;height:16px;margin:0}
+.pksr .n .s{display:block;font-size:12.5px;color:var(--ink-3);margin-top:2px}
+.pksr .p{text-align:right;font-weight:600;white-space:nowrap}
+.pksr .p small{display:block;font-weight:400;color:var(--ink-3);font-size:12px}
+.pkacts{display:flex;gap:8px;flex-wrap:wrap}
+.pkst{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
+.pkst.ok{color:#2f7d32}
+.pkst.warn{color:#b25e09}
 
 </style></head>
 <body><div id="root"></div>
@@ -4526,7 +4563,7 @@ act('auth.logout', () => { UI.open = null; Auth.logout(); DB.save(); Mask.reveal
 /* ---------- trợ giúp từng màn ---------- */
 act('help.open', () => {
   const h = App.page && App.page.help; if (!h) return; let H = typeof h === 'function' ? h(App.params, App.q) : h;
-  if (!Auth.t12() && H.items) { const isAI = t => /(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)|Gói gợi ý/.test(t); H = Object.assign({}, H, { items: H.items.filter(([t]) => !isAI(t)).map(([t, L]) => [t, L.filter(x => !isAI(x))]).filter(([, L]) => L.length) }); }
+  if (!Auth.t12() && H.items) { const isAI = t => /(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)/.test(t); H = Object.assign({}, H, { items: H.items.filter(([t]) => !isAI(t)).map(([t, L]) => [t, t === 'Gói gợi ý' ? L : L.filter(x => !isAI(x))]).filter(([, L]) => L.length) }); }
   Modal.open({ size: '', render: () => ({ title: 'Hướng dẫn · ' + esc(H.title), icon: 'help', body: `<div class="helpbody">${H.intro ? `<div>${H.intro}</div>` : ''}${(H.items || []).map(([t, list]) => `<div><h4>${esc(t)}</h4><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, foot: btn('Đã hiểu', { kind: 'pri', act: 'modal.close' }) }) });
 });
 
@@ -13445,10 +13482,10 @@ X.plain = plain; X.ymd = ymd; X.dlCsv = dlCsv; X.vnd = vnd; X.xnotif = xnotif; X
 
 /* thông báo NL- của lần nạp T+12 mới: hiện cho cả tài khoản chuẩn */
 const _all = DB.all.bind(DB);
+/* 21/12/2026: gợi ý gói cước mở cho tất cả tài khoản; thông báo GY- chỉ ẩn khi phân khúc của nó không mở cho tài khoản đang dùng */
+const gySeg = x => { const m = /^\/segments\/([^?]+)/.exec(x.link || ''); return !m || !!DB.get('segments', m[1]); };
 DB.all = function (c) {
-  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => (!/^NL-/.test(x.code || '') || x.x12) && !/^GY-/.test(x.code || ''));
-  /* gợi ý AI chỉ hiện cho tài khoản T+12: ẩn nhật ký thao tác liên quan AI với tài khoản khác */
-  if (c === 'audit' && !(Auth.user && Auth.user.t12)) return _all(c).filter(a => !/(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)/.test(a.action || '') && a.target !== 'Gợi ý gói cước');
+  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => (!/^NL-/.test(x.code || '') || x.x12) && (!/^GY-/.test(x.code || '') || gySeg(x)));
   return _all(c);
 };
 
@@ -13743,7 +13780,7 @@ act('x12.gouse', el => { Modal.close(); go('/segments/' + el.dataset.id + '?dt=u
 
 /* ===== chi tiết phân khúc ===== */
 segPage = function (s, q) {
-  const dt0 = q.dt || 'info'; const tab = (dt0 === 'pkg' && !Auth.t12()) || dt0 === 'members' || dt0 === 'flux' ? 'info' : dt0; const base = '/segments/' + s.id;
+  const dt0 = q.dt || 'info'; const tab = dt0 === 'members' || dt0 === 'flux' ? 'info' : dt0; const base = '/segments/' + s.id;
   const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
   const auto = !s.imported && !s.fixed;
   const U = X.uses(s.id); const nUse = U.cmps.length + (DB.d.segDest || []).filter(x => x.segId === s.id).length;
@@ -13755,7 +13792,7 @@ segPage = function (s, q) {
   });
   if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else if (tab === 'ana') body = X.ana(s, M);
-  else if (tab === 'pkg' && Auth.t12()) body = X.pkg(s, M);
+  else if (tab === 'pkg') body = X.pkg(s, M);
   else if (tab === 'use') body = X.use(s, U);
   else {
     const fromS = s.fixed ? DB.get('segments', s.fixed.from) : null;
@@ -13769,7 +13806,7 @@ segPage = function (s, q) {
   const acts = btn(on ? 'Dừng' : 'Kích hoạt lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
     + (auto ? btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }) + btn('Chụp bản cố định', { icon: 'copy', act: 'x12.snap', data: { id: s.id } }) : '')
     + (on ? btn('Cấp tập cho hệ thống', { kind: 'pri', icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '');
-  const T = [['info', 'Tổng quan'], ['ana', 'Phân tích'], ...(Auth.t12() ? [['pkg', 'Gói gợi ý']] : []), ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
+  const T = [['info', 'Tổng quan'], ['ana', 'Phân tích'], ['pkg', 'Gói gợi ý'], ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
   return pageHead(esc(s.name), '', acts, `<span class="mono small muted">${esc(s.code)}</span>` + segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : s.fixed ? tag('Bản cố định', 'blue') : tag('Tự cập nhật', 'blue')), { crumb: [['Phân khúc', '/segments'], s.name] })
     + tabs(T, tab, base, 'dt')
     + panel(`<div class="dpg">${body}</div>`);
@@ -16860,6 +16897,7 @@ const UM_FN = [
   ['Kích hoạt & Truyền thông', 'journey', 'Hành trình', 'cm.journey', { view: 'Xem hành trình', create: 'Tạo, sao chép hành trình', edit: 'Sửa hành trình', approve: 'Duyệt hành trình', pause: 'Dừng, kích hoạt lại hành trình', export: 'Xuất báo cáo hành trình' }],
   ['Kích hoạt & Truyền thông', 'templates', 'Mẫu nội dung', 'cm.template', { view: 'Xem mẫu nội dung', create: 'Tạo mẫu nội dung', edit: 'Sửa mẫu nội dung', approve: 'Duyệt mẫu nội dung' }],
   ['Kích hoạt & Truyền thông', 'links', 'Liên kết rút gọn & QR', 'cm.link', { view: 'Xem liên kết', create: 'Tạo liên kết, mã QR', edit: 'Sửa liên kết' }],
+  ...(window.X12 ? [['Kích hoạt & Truyền thông', 'products', 'Sản phẩm & Ưu đãi', 'cm.product', { view: 'Xem sản phẩm, gói cước' }]] : []), /* Giai đoạn 2: danh mục gói chỉ xem */
   ['Quản trị hệ thống', 'users', 'Người dùng', 'sys.user', { view: 'Xem người dùng', create: 'Thêm người dùng', edit: 'Sửa, gán vai trò', delete: 'Khóa, mở khóa tài khoản' }],
   ['Quản trị hệ thống', 'roles', 'Vai trò & quyền', 'sys.role', { view: 'Xem vai trò & quyền', create: 'Thêm, nhân bản vai trò', edit: 'Sửa vai trò, chọn quyền', delete: 'Xóa vai trò' }],
   ['Quản trị hệ thống', 'audit', 'Nhật ký phân quyền', 'sys.audit', { view: 'Xem nhật ký phân quyền', export: 'Xuất nhật ký' }]
@@ -16873,7 +16911,7 @@ const UM_FIXED = true; /* chỉ 2 vai trò cố định: Admin, User (đặt fal
 const UM_FIXED_KIND = { r_admin: 'admin', r_biz: 'biz' };
 
 const UM_BIZ_PERMS = () => ({ profiles: ['view', 'export'], segments: UM_FNO.segments.acts.slice(), consent: ['view'], sources: ['view'], attrs: ['view', 'create'], events: ['view'],
-  campaigns: ['view', 'create', 'edit', 'pause', 'export'], journey: ['view', 'create', 'edit', 'pause', 'export'], templates: ['view', 'create', 'edit'], links: ['view', 'create', 'edit'] });
+  campaigns: ['view', 'create', 'edit', 'pause', 'export'], journey: ['view', 'create', 'edit', 'pause', 'export'], templates: ['view', 'create', 'edit'], links: ['view', 'create', 'edit'], ...(window.X12 ? { products: ['view'] } : {}) });
 const UM_V = 3; /* phiên bản dữ liệu phân quyền: 3 = Admin, User theo ma trận 18/12/2026 */
 function umSeedRoles() {
   const at = minsAgo(60 * 24 * 40);
@@ -16918,6 +16956,8 @@ function umSeed() {
     d.audit = (d.audit || []).filter(a => a.kind !== 'um'); umSeedAudit(d);
     d.umV = UM_V; ch = true;
   }
+  /* Giai đoạn 2: thêm quyền Xem sản phẩm, gói cước cho Admin và User (dữ liệu lưu trước 19/12/2026) */
+  if (window.X12 && !d.umProd && Array.isArray(d.roles)) { d.roles.forEach(r => { if ((r.id === 'r_admin' || r.id === 'r_biz') && r.perms && !(r.perms.products || []).length) r.perms.products = ['view']; }); d.umProd = 1; ch = true; }
   /* bản 2 → 3: vai trò Nghiệp vụ đổi tên User; quyền 2 vai trò theo ma trận mới (chiến dịch, hành trình: dừng, kích hoạt lại; dashboard: tạo, xuất) */
   if (d.umV === 2) {
     const S = umSeedRoles();
@@ -16933,7 +16973,7 @@ function umSeed() {
   return ch;
 }
 const _fixUsers = DB.fixUsers.bind(DB);
-DB.fixUsers = function () { _fixUsers(); let ch = false; try { ch = umSeed(); } catch (e) { console.warn(e); } try { if (pkgFix(this.d)) ch = true; } catch (e) { console.warn(e); } if (ch) this.save(); };
+DB.fixUsers = function () { _fixUsers(); let ch = false; try { ch = umSeed(); } catch (e) { console.warn(e); } try { if (pkgFix(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (funSeed(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (umNotifSync(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (aiRestore(this.d)) ch = true; } catch (e) { console.warn(e); } if (ch) this.save(); };
 
 /* ---------- quyền hiệu lực ---------- */
 const umRoles = () => DB.all('roles');
@@ -17016,7 +17056,7 @@ Shell.side = function (active) {
 };
 /* menu Hành trình bản giai đoạn 1 vốn chỉ dành cho Quản trị viên: User thấy số hành trình bị từ chối (như Chiến dịch) */
 { const nj = NAV.flatMap(g => g.items || []).find(i => i.k === 'journey'); if (nj && typeof nj.badge === 'function' && !(window.X12 && window.X12.J)) { const _b = nj.badge; nj.badge = () => Auth.isAdmin() ? _b() : DB.all('journeys').filter(j => j.status === 'rejected').length; } }
-const UM_ROUTE = [['/dashboard', 'dash'], ['/profiles', 'profiles'], ['/identity', 'profiles'], ['/segments', 'segments'], ['/consent', 'consent'], ['/sources', 'sources'], ['/realtime', 'sources'], ['/imports', 'sources'], ['/attributes', 'attrs'], ['/events', 'events'], ['/journeys', 'journey'], ['/campaigns', 'campaigns'], ['/templates', 'templates'], ['/links', 'links'], ['/admin/users', 'users'], ['/admin/roles', 'roles'], ['/admin/log', 'audit']];
+const UM_ROUTE = [['/products', 'products'], ['/dashboard', 'dash'], ['/profiles', 'profiles'], ['/identity', 'profiles'], ['/segments', 'segments'], ['/consent', 'consent'], ['/sources', 'sources'], ['/realtime', 'sources'], ['/imports', 'sources'], ['/attributes', 'attrs'], ['/events', 'events'], ['/journeys', 'journey'], ['/campaigns', 'campaigns'], ['/templates', 'templates'], ['/links', 'links'], ['/admin/users', 'users'], ['/admin/roles', 'roles'], ['/admin/log', 'audit']];
 const umFnOfPath = p => { const r = UM_ROUTE.find(([pre]) => p === pre || p.startsWith(pre + '/')); return r ? r[1] : null; };
 const UM_HOME = ['/dashboard', '/profiles', '/segments', '/campaigns', '/templates', '/sources', '/attributes', '/events', '/consent', '/links', '/admin/users', '/admin/roles', '/admin/log'];
 const UM_DENY = { nav: '', render: () => Forbidden.render({}, {}, 'Vai trò của bạn chưa được cấp quyền Xem chức năng này. Liên hệ Quản trị hệ thống CDP để được cấp quyền.') };
@@ -17025,6 +17065,7 @@ const _match = Router.match.bind(Router);
 const UM_ROUTE_ACT = [[/^\/campaigns\/new/, 'campaigns', 'create'], [/^\/campaigns\/edit\//, 'campaigns', 'edit'], [/^\/journeys\/edit\//, 'journey', 'edit'],
   [/^\/segments\/new/, 'segments', 'create'], [/^\/segments\/edit\//, 'segments', 'edit'], [/^\/templates\/new/, 'templates', 'create'], [/^\/templates\/[^/]+\/edit/, 'templates', 'edit']];
 Router.match = function (path) {
+  if (window.X12 && /^\/ai-goi/.test(path)) return { page: { redirect: () => '/segments' }, params: {} }; /* màn Gợi ý gói cước đã bỏ khỏi menu */
   const m = _match(path);
   if (!m || !umManaged(Auth.user)) return m;
   const f = umFnOfPath(path);
@@ -17039,6 +17080,7 @@ Router.match = function (path) {
   return { page: UM_DENY, params: {} };
 };
 const UM_GATE = [
+  [/^um\.pkg(Pick|Tog|Save|Del)$/, 'segments', 'edit'],
   [el => /^\/segments\/new/.test(el.dataset.go || ''), 'segments', 'create'],
   [/^(attr\.toSeg|attr\.toSegList|try\.toSeg|seg\.imp)$/, 'segments', 'create'], [/^x12\.exp$/, 'segments', 'export'],
   [/^(cmp\.new|cmp\.copy|x12\.ai\.cmp)$/, 'campaigns', 'create'], [el => /^\/campaigns\/new/.test(el.dataset.go || ''), 'campaigns', 'create'],
@@ -17611,10 +17653,7 @@ if (typeof PgTemplates !== 'undefined') {
   const _tr = PgTemplates.render;
   PgTemplates.render = function (p, q) {
     let h = _tr.call(this, p, q); if (typeof h !== 'string') return h;
-    h = umNoTabs(h);
-    const i = h.indexOf('yêu cầu dừng mẫu nội dung từ người dùng nghiệp vụ');
-    if (i >= 0) { const a = h.lastIndexOf('<div class="mb16">', i); const e = h.indexOf('</div></div></div>', i); if (a >= 0 && e > i) h = h.slice(0, a) + h.slice(e + 18); }
-    return h;
+    return umDropBan(umNoTabs(h));
   };
 }
 if (typeof PgLinks !== 'undefined') {
@@ -17720,6 +17759,264 @@ let ihQ = 0;
 const ihRun = () => { ihQ = 0; try { ihScan(document.body); if (ihCur && !document.body.contains(ihCur)) ihHide(); } catch (err) { console.warn(err); } };
 new MutationObserver(() => { if (!ihQ) ihQ = requestAnimationFrame(ihRun); }).observe(document.body, { childList: true, subtree: true });
 ihRun();
+
+/* =========================================================
+   Phân khúc theo phễu (19/12/2026)
+   - điều kiện "Phễu" chỉ dùng ở tài khoản T+12 (admin2); tài khoản khác thấy ô mờ "Giai đoạn sau"
+   ========================================================= */
+
+/* dữ liệu minh họa phễu (chỉ Giai đoạn 2): sau lần đăng nhập App gần nhất, một phần khách xem màn Gói cước rồi mua gói qua App */
+function funSeed(d) {
+  if (!window.X12 || !d || d.funV === 1) return false;
+  const E = d.events || (d.events = []); const now = Date.now(); const H = t => { let h = 0; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+  const rid = () => 'ev_fn' + Math.random().toString(36).slice(2, 9); const PK = ['MAX90', 'C120', 'D15', 'M90', 'MAX90'];
+  (d.profiles || []).filter(p => p.status === 'active').forEach(p => {
+    const L = E.filter(e => e.pid === p.id && e.type === 'dang_nhap').sort((a, b) => b.at.localeCompare(a.at))[0]; if (!L) return;
+    const t0 = new Date(L.at).getTime(); if (now - t0 < 40 * 60000) return; const h = H(p.id);
+    if (h % 10 >= 7) return; /* khoảng 70% xem màn Gói cước */
+    const t1 = t0 + (3 + h % 12) * 60000; E.push({ id: rid(), pid: p.id, type: 'xem_man_hinh', at: new Date(t1).toISOString(), src: 's_app', props: { man_hinh: 'Gói cước' } });
+    if ((h >> 4) % 20 >= 9) return; /* khoảng 45% trong số đó mua gói */
+    const code = PK[(h >> 8) % PK.length]; const c = PKG_CAT[code] || [code, '', 30, 90000]; const fail = (h >> 12) % 6 === 0;
+    const pr = { ma_giao_dich: 'GD' + String(1000000 + (h % 9000000)), ma_goi: code, loai: (h >> 3) % 3 ? 'Đăng ký' : 'Mua thêm', kenh: 'App', gia: c[3], ket_qua: fail ? 'Thất bại' : 'Thành công' };
+    if (fail) pr.ly_do = PKG_FAIL[h % PKG_FAIL.length];
+    E.push({ id: rid(), pid: p.id, type: 'mua_goi', at: new Date(t1 + (2 + (h >> 6) % 9) * 60000).toISOString(), src: 's_flow_gd', props: pr });
+  });
+  d.funV = 1; return true;
+}
+const segSegOpen = () => !!window.X12 || Auth.t12(); /* "Phân khúc có sẵn": Giai đoạn 2 mở cho tài khoản chuẩn, Giai đoạn 1 vẫn chỉ T+12 */
+const segFunOpen = () => Auth.t12(); /* "Phễu": chỉ tài khoản T+12 (admin2); tài khoản khác thấy ô mờ "Giai đoạn sau" */
+act('seg.pick', el => {
+  const g = el.dataset.g;
+  const on = k => (k[0] !== 'seg' || segSegOpen()) && (k[0] !== 'fun' || segFunOpen()) && (k[0] !== 'list' || SEG_LISTS().length);
+  const off = SEG_KINDS_OFF.filter(k => !(k[0] === 'Phễu' && segFunOpen()) && !(k[0] === 'Phân khúc có sẵn' && segSegOpen()));
+  Modal.open({ size: 'md', render: () => ({ title: g === 'new' ? 'Thêm điều kiện (nhóm mới)' : 'Thêm điều kiện vào nhóm', icon: 'filter',
+    body: `<div class="small muted mb12">Chọn loại điều kiện.${off.length ? ' Loại gắn nhãn Giai đoạn sau hiển thị để thấy hướng phát triển.' : ''}</div><div class="tiles">${SEG_KINDS.filter(on).map(k => tile({ act: 'seg.addk', data: { k: k[0], g }, icon: k[3], cls: k[4], title: k[1], desc: k[2] })).join('')}${off.map(k => tile({ dis: true, disTitle: 'Giai đoạn sau', icon: k[2], title: esc(k[0]) + ' ' + PHASE2, desc: k[1] })).join('')}</div>` }) });
+});
+SEG_KINDS.forEach(k => { if (k[0] === 'fun') k[2] = 'Khách đi qua các hành vi theo đúng thứ tự trong N ngày: dừng ở bước nào, chưa hoàn thành, hoàn thành hoặc chưa vào phễu'; });
+/* phễu mới: mặc định Đăng nhập App → Xem màn hình → Giao dịch gói, lấy khách dừng ở bước 2 (xem nhưng chưa mua) */
+{ const _addk = A['seg.addk']; if (typeof _addk === 'function') act('seg.addk', el => { _addk(el); if (el.dataset.k !== 'fun' || !window.X12) return;
+  const d = UI.drafts.seg; const c = d && d.conds[d.conds.length - 1]; const EV = SEG_EVS().map(e => e.key); const W = ['dang_nhap', 'xem_man_hinh', 'mua_goi'];
+  if (c && c.k === 'fun' && W.every(k => EV.includes(k))) { c.steps = W.slice(); c.op = 'stop'; c.at = '2'; App.render(); } }); }
+/* biểu đồ số khách qua từng bước: không hiện khi tạo phân khúc; phân tích phễu để ở phần phân tích tập khách (làm sau) */
+if (window.X12 && typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) {
+  const FUN_TX = 'Loại <b>Phễu</b> (chỉ tài khoản T+12): chọn 2–5 hành vi theo đúng thứ tự (ví dụ Đăng nhập → Nạp tiền → Mua gói) trong N ngày gần nhất, rồi chọn khách dừng ở một bước, đã vào phễu nhưng chưa hoàn thành, hoàn thành cả phễu hoặc chưa vào phễu.';
+  SEG_HELP.items.forEach(it => { it[1] = it[1].map(t => t
+    .replace('Loại <b>Phân khúc có sẵn</b> và <b>Phễu</b> chỉ chọn được ở bản T+12; ở giai đoạn 1 chúng hiển thị mờ.', 'Loại <b>Phân khúc có sẵn</b> chỉ chọn được ở bản T+12; ở giai đoạn 1 hiển thị mờ. ' + FUN_TX)
+    .replace('Loại <b>Phễu</b> thuộc giai đoạn sau.', FUN_TX)); });
+  if (!SEG_HELP.items.some(it => it[0] === 'Phân khúc theo phễu')) {
+    const k = SEG_HELP.items.findIndex(it => it[0] === 'Số khách ước tính');
+    SEG_HELP.items.splice(k < 0 ? SEG_HELP.items.length : k, 0, ['Phân khúc theo phễu', [
+      'Chỉ tài khoản T+12 (admin2) dùng được; tài khoản khác thấy ô Phễu mờ, ghi Giai đoạn sau. Bấm <b>+</b> rồi chọn <b>Phễu</b>. Mỗi bước là một hành vi; các bước phải xảy ra đúng thứ tự, bước sau sau bước trước, tất cả trong số ngày đã chọn. Tối thiểu 2, tối đa 5 bước.',
+      'Chọn khách: <b>dừng ở bước</b> (làm tới bước đó nhưng chưa làm bước kế tiếp), <b>đã vào phễu nhưng chưa hoàn thành</b>, <b>hoàn thành cả phễu</b>, hoặc <b>chưa vào phễu</b> (chưa làm bước 1).',
+      'Có thể kết hợp phễu với điều kiện khác, ví dụ khách trả trước dừng ở bước Nạp tiền để gửi App push nhắc mua gói.'
+    ]]);
+  }
+}
+
+/* =========================================================
+   Sản phẩm & Ưu đãi (Giai đoạn 2, 19/12/2026)
+   - menu "Ưu đãi & Voucher" (mờ) đổi thành "Sản phẩm & Ưu đãi", mở trang danh sách gói cước
+   - danh sách chỉ để xem: dữ liệu đồng bộ từ hệ thống quản lý sản phẩm, gói cước; CDP không thêm, sửa, ngừng bán gói
+   - CDP tính thêm: số khách đang dùng (Gói đang dùng) và lượt mua thành công 30 ngày (sự kiện Giao dịch gói)
+   ========================================================= */
+/* mã, tên, loại, giá (đ), chu kỳ (ngày), ưu đãi chính, đối tượng, kênh đăng ký, cú pháp, tự gia hạn, mở bán, trạng thái, cập nhật ở nguồn */
+const PROD_SRC = 'Hệ thống quản lý sản phẩm, gói cước MobiFone';
+const PRODS = [
+  ['MAX90', 'Gói MAX90', 'Data', 90000, 30, '1,5 GB/ngày tốc độ cao, hết dung lượng dừng truy cập', 'Tất cả', ['App', 'USSD', 'SMS'], 'DK MAX90 gửi 999', true, '2024-03-01', 'on', '2026-11-28'],
+  ['M90', 'Gói M90', 'Data', 90000, 30, '30 GB/tháng tốc độ cao', 'Trả trước', ['App', 'USSD', 'SMS', 'Cửa hàng'], 'DK M90 gửi 999', true, '2023-06-15', 'on', '2026-10-02'],
+  ['D15', 'Gói D15', 'Data', 15000, 1, '1,5 GB trong ngày', 'Trả trước', ['App', 'USSD', 'SMS'], 'DK D15 gửi 999', false, '2023-01-10', 'on', '2026-09-20'],
+  ['C120', 'Gói C120', 'Combo', 120000, 30, '2 GB/ngày; miễn phí gọi nội mạng dưới 20 phút; 50 phút ngoại mạng', 'Tất cả', ['App', 'USSD', 'SMS', 'Cửa hàng'], 'DK C120 gửi 999', true, '2024-01-05', 'on', '2026-12-01'],
+  ['12MAX90', 'Gói 12MAX90 (12 kỳ)', 'Data', 1080000, 360, '1,5 GB/ngày trong 12 kỳ; trả trước một lần', 'Trả trước', ['App', 'Cửa hàng'], 'DK 12MAX90 gửi 999', false, '2024-05-20', 'on', '2026-08-14'],
+  ['MXH120', 'Gói MXH120', 'Data', 120000, 30, '1 GB/ngày tốc độ cao; miễn phí data Facebook, TikTok, YouTube', 'Tất cả', ['App', 'USSD', 'SMS'], 'DK MXH120 gửi 999', true, '2025-02-10', 'on', '2026-11-10'],
+  ['KC90', 'Gói KC90', 'Combo', 90000, 30, '1 GB/ngày; miễn phí gọi nội mạng dưới 10 phút', 'Trả trước', ['App', 'USSD', 'SMS'], 'DK KC90 gửi 999', true, '2024-09-01', 'on', '2026-07-30'],
+  ['C129', 'Gói C129', 'Combo', 129000, 30, '4 GB/ngày; 1.500 phút nội mạng; 50 phút ngoại mạng; 30 SMS', 'Tất cả', ['App', 'USSD', 'SMS', 'Cửa hàng'], 'DK C129 gửi 999', true, '2025-04-01', 'on', '2026-12-05'],
+  ['FD60', 'Gói FD60', 'Data', 60000, 30, '1 GB/ngày tốc độ cao', 'Trả trước', ['App', 'USSD'], 'DK FD60 gửi 999', true, '2024-11-11', 'on', '2026-06-18'],
+  ['MBF30', 'Gói MBF30', 'Data', 30000, 7, '1 GB/ngày trong 7 ngày', 'Trả trước', ['App', 'USSD', 'SMS'], 'DK MBF30 gửi 999', false, '2025-01-15', 'on', '2026-10-21'],
+  ['TK135', 'Gói TK135', 'Data', 135000, 30, '6 GB/ngày tốc độ cao', 'Tất cả', ['App', 'USSD', 'Cửa hàng'], 'DK TK135 gửi 999', true, '2025-06-01', 'on', '2026-11-30'],
+  ['5G150', 'Gói 5G150', 'Data', 150000, 30, '5 GB/ngày tốc độ 5G; dùng ở vùng phủ 5G', 'Tất cả', ['App', 'USSD'], 'DK 5G150 gửi 999', true, '2026-03-15', 'on', '2026-12-10'],
+  ['TK50', 'Gói thoại TK50', 'Thoại', 50000, 30, '100 phút gọi nội mạng', 'Trả trước', ['App', 'USSD', 'SMS'], 'DK TK50 gửi 999', true, '2022-08-01', 'on', '2026-05-09'],
+  ['PT90', 'Gói PT90', 'Thoại', 90000, 30, '120 phút gọi ngoại mạng', 'Tất cả', ['App', 'USSD', 'SMS'], 'DK PT90 gửi 999', true, '2024-07-07', 'on', '2026-09-03'],
+  ['C99N', 'Gói C99N', 'Combo', 99000, 30, '1,5 GB/ngày; 30 phút ngoại mạng', 'Trả sau', ['App', 'Cửa hàng'], 'DK C99N gửi 999', true, '2025-08-20', 'on', '2026-11-02'],
+  ['TV1', 'MobiTV cơ bản', 'Truyền hình', 30000, 30, 'Hơn 120 kênh truyền hình trên ứng dụng MobiTV; miễn phí data xem MobiTV', 'Tất cả', ['App', 'SMS'], 'DK TV1 gửi 9119', true, '2023-03-01', 'on', '2026-04-25'],
+  ['RM199', 'Gói roaming RM199', 'Roaming', 199000, 7, '7 GB data chuyển vùng tại 50 quốc gia', 'Tất cả', ['App', 'Cửa hàng'], 'DK RM199 gửi 999', false, '2025-12-01', 'on', '2026-12-12'],
+  ['MAX70', 'Gói MAX70', 'Data', 70000, 30, '1 GB/ngày tốc độ cao', 'Trả trước', ['App', 'USSD', 'SMS'], 'DK MAX70 gửi 999', true, '2021-05-01', 'off', '2026-10-01'],
+  ['MIU', 'Gói MIU', 'Data', 70000, 30, '3,8 GB tốc độ cao, hết dung lượng truy cập tốc độ thường', 'Trả trước', ['USSD', 'SMS'], 'DK MIU gửi 999', true, '2016-01-01', 'off', '2026-07-01']
+].map(r => ({ code: r[0], name: r[1], type: r[2], price: r[3], cycle: r[4], benefit: r[5], aud: r[6], ch: r[7], syn: r[8], renew: r[9], from: r[10], st: r[11], upd: r[12] }));
+const PROD_TYPE_CLS = { Data: 'blue', Combo: 'purple', 'Thoại': 'cyan', 'Truyền hình': 'orange', Roaming: 'green' };
+const prodSync = () => { const t = new Date(); t.setHours(2, 0, 0, 0); if (t.getTime() > Date.now()) t.setDate(t.getDate() - 1); return t.toISOString(); };
+const prodStats = () => {
+  const using = {}, buy = {}; const D30 = Date.now() - 30 * 86400000;
+  DB.all('profiles').filter(p => p.status === 'active').forEach(p => { const L = (p.arr && p.arr.goi_dang_dung) || []; new Set(L.map(g => g.ma_goi)).forEach(k => { using[k] = (using[k] || 0) + 1; }); });
+  DB.all('events').forEach(e => { if (e.type === 'mua_goi' && e.props && e.props.ket_qua === 'Thành công' && new Date(e.at).getTime() >= D30) buy[e.props.ma_goi] = (buy[e.props.ma_goi] || 0) + 1; });
+  return { using, buy };
+};
+const prodCycle = p => p.cycle === 360 ? '12 kỳ (360 ngày)' : p.cycle + ' ngày';
+const prodSt = p => p.st === 'on' ? st('Đang bán', 'ok') : st('Ngừng bán', '');
+const PROD_HELP = { title: 'Sản phẩm & Ưu đãi', intro: 'Danh mục gói cước MobiFone để người dùng CDP tra cứu khi tạo phân khúc, chiến dịch. Danh sách chỉ để xem.', items: [
+  ['Nguồn dữ liệu', [`Thông tin gói (tên, loại, giá, chu kỳ, ưu đãi, đối tượng, kênh đăng ký, trạng thái bán) đồng bộ từ <b>${PROD_SRC}</b> hằng ngày lúc 02:00.`, 'Thêm gói, sửa giá, ưu đãi hoặc ngừng bán làm ở hệ thống quản lý sản phẩm; CDP nhận thay đổi ở lần đồng bộ kế tiếp.']],
+  ['Số liệu CDP', ['<b>Khách đang dùng</b>: số hồ sơ đang hoạt động có gói trong thuộc tính Gói đang dùng.', '<b>Mua 30 ngày</b>: số giao dịch gói thành công trong 30 ngày gần nhất (sự kiện Giao dịch gói từ FlowOne).']],
+  ['Tra cứu', ['Tìm theo mã, tên hoặc ưu đãi; lọc theo loại gói, đối tượng, trạng thái bán. Bấm một dòng để xem đầy đủ thông tin gói.']]
+] };
+const PgProducts = {
+  nav: 'products', help: PROD_HELP,
+  render(p, q) { return p && p.id ? this.view(p.id) : this.list(); },
+  list() {
+    const S = prodStats(); const on = PRODS.filter(x => x.st === 'on').length;
+    const types = [...new Set(PRODS.map(x => x.type))];
+    const t = dtable('prods', {
+      rows: PRODS, rowGo: x => '/products/' + encodeURIComponent(x.code), chev: true,
+      search: { ph: 'Tìm theo mã, tên gói, ưu đãi', fn: (x, qq) => (x.code + ' ' + x.name + ' ' + x.benefit).toLowerCase().includes(qq) },
+      filters: [
+        { k: 'type', label: 'Loại gói', opts: types.map(v => [v, v]), fn: (x, v) => x.type === v },
+        { k: 'aud', label: 'Đối tượng', opts: [['Trả trước', 'Trả trước'], ['Trả sau', 'Trả sau']], fn: (x, v) => x.aud === v || x.aud === 'Tất cả' },
+        { k: 'st', label: 'Trạng thái', opts: [['on', 'Đang bán'], ['off', 'Ngừng bán']], fn: (x, v) => x.st === v }
+      ],
+      cols: [
+        { h: 'Gói', w: '34%', r: x => `<b>${esc(x.name)}</b><div class="s prodb" title="${esc(x.benefit)}"><span class="mono">${esc(x.code)}</span> · ${esc(x.benefit)}</div>` },
+        { h: 'Loại', cls: 'nowrap', r: x => tag(x.type, PROD_TYPE_CLS[x.type] || '') },
+        { h: 'Giá', cls: 'nowrap right', r: x => fmtNum(x.price) + ' đ' },
+        { h: 'Chu kỳ', cls: 'nowrap', r: x => prodCycle(x) },
+        { h: 'Đối tượng', cls: 'nowrap', r: x => esc(x.aud) },
+        { h: 'Khách đang dùng', cls: 'nowrap right', r: x => S.using[x.code] ? fmtNum(S.using[x.code]) : '<span class="muted">0</span>' },
+        { h: 'Mua 30 ngày', cls: 'nowrap right', r: x => S.buy[x.code] ? fmtNum(S.buy[x.code]) : '<span class="muted">0</span>' },
+        { h: 'Trạng thái', cls: 'nowrap', r: x => prodSt(x) }
+      ], empty: 'Không có gói nào khớp', emptyIcon: 'box'
+    });
+    return pageHead('Sản phẩm & Ưu đãi', '', '', `<span class="small muted">${fmtNum(PRODS.length)} gói · ${fmtNum(on)} đang bán · đồng bộ lúc ${fmtDT(prodSync())}</span>`)
+      + card('Gói cước', `<div class="small muted">Danh sách chỉ để xem. Gói cước, giá và ưu đãi đồng bộ từ ${esc(PROD_SRC)} hằng ngày lúc 02:00; thêm, sửa hoặc ngừng bán gói làm ở hệ thống đó.</div><div class="prodt">${t}</div>`, { np: true });
+  },
+  view(id) {
+    const x = PRODS.find(p => p.code === decodeURIComponent(id)); if (!x) return NotFound.render();
+    const S = prodStats(); const D30 = Date.now() - 30 * 86400000;
+    const ev = DB.all('events').filter(e => e.type === 'mua_goi' && e.props && e.props.ma_goi === x.code && new Date(e.at).getTime() >= D30);
+    const ok = ev.filter(e => e.props.ket_qua === 'Thành công'); const byCh = {}; ok.forEach(e => { byCh[e.props.kenh || '—'] = (byCh[e.props.kenh || '—'] || 0) + 1; });
+    const body = `<div class="small muted mb12">Đồng bộ từ hệ thống quản lý sản phẩm; CDP chỉ hiển thị.</div>`
+      + sec('Thông tin gói', kv([
+        ['Mã gói', `<span class="mono">${esc(x.code)}</span>`], ['Tên gói', esc(x.name)], ['Loại', tag(x.type, PROD_TYPE_CLS[x.type] || '')],
+        ['Giá', fmtNum(x.price) + ' đ'], ['Chu kỳ', prodCycle(x)], ['Ưu đãi', esc(x.benefit)], ['Đối tượng', esc(x.aud)],
+        ['Kênh đăng ký', x.ch.map(c => tag(c, '')).join(' ')], ['Cú pháp đăng ký', `<span class="mono">${esc(x.syn)}</span>`], ['Tự gia hạn', x.renew ? 'Có' : 'Không'],
+        ['Mở bán từ', fmtD(x.from)], ['Trạng thái bán', prodSt(x)], ['Cập nhật ở nguồn', fmtD(x.upd)], ['Đồng bộ vào CDP', fmtDT(prodSync())]
+      ]))
+      + sec('Số liệu trên CDP', kv([
+        ['Khách đang dùng', `${fmtNum(S.using[x.code] || 0)} hồ sơ đang hoạt động`],
+        ['Mua thành công 30 ngày', `${fmtNum(ok.length)} giao dịch${ev.length > ok.length ? ` · ${fmtNum(ev.length - ok.length)} thất bại` : ''}`],
+        ['Theo kênh (30 ngày)', Object.keys(byCh).length ? Object.entries(byCh).sort((a, b) => b[1] - a[1]).map(([c, n]) => `${esc(c)} <b>${fmtNum(n)}</b>`).join(' · ') : '<span class="muted">Chưa có giao dịch</span>']
+      ]));
+    return drawer({ closeTo: '/products', base: '/products/' + encodeURIComponent(x.code), icon: 'box', iconCls: PROD_TYPE_CLS[x.type] || '', title: esc(x.name), sub: `<span class="mono">${esc(x.code)}</span> · ${esc(x.type)} · ${fmtNum(x.price)} đ / ${prodCycle(x)}`, badge: `<div class="tags" style="margin-top:3px">${prodSt(x)}</div>`, body });
+  }
+};
+if (window.X12) {
+  const it = NAV.flatMap(g => g.items || []).find(i => i.k === 'offers');
+  if (it) Object.assign(it, { k: 'products', l: 'Sản phẩm & Ưu đãi', i: 'box', go: '/products', dis: false });
+  UM_NAVF.products = 'products';
+  if (typeof DRW_LIST !== 'undefined') DRW_LIST['/products'] = 'Sản phẩm & Ưu đãi';
+  registerModule({ key: 'products', routes: { '/products': PgProducts, '/products/:id': PgProducts } });
+}
+
+/* =========================================================
+   19/12/2026: việc cần xử lý (chờ duyệt, yêu cầu dừng, bị từ chối duyệt) chỉ báo ở chuông thông báo,
+   không gắn khung thông báo cố định trên màn danh sách
+   ========================================================= */
+const UM_BAN_RE = /<div class="note (?:warn|err|info)">(?:(?!<div class="note )[\s\S])*?<div>Có <b>\d+<\/b> (?:mẫu nội dung chờ duyệt|yêu cầu dừng [^<]*|hành trình hoặc phiên bản mới chờ duyệt|hành trình của bạn bị từ chối duyệt)[\s\S]*?<\/div><\/div>/g;
+function umDropBan(h) { return typeof h === 'string' ? h.replace(UM_BAN_RE, '').replace(/<div class="mb16"><\/div>/g, '') : h; }
+if (typeof PgJourneys !== 'undefined' && typeof PgJourneys.render === 'function') { const _jr = PgJourneys.render; PgJourneys.render = function (p, q) { return umDropBan(_jr.call(this, p, q)); }; }
+/* bảo đảm chuông có thông báo cho các việc đang chờ (kể cả dữ liệu mẫu có sẵn) */
+function umNotifSync(d) {
+  if (!d) return false; const N = d.notifs || (d.notifs = []); let ch = false;
+  const has = (code, link) => N.some(n => n.code === code && String(n.link || '').split('?')[0] === link);
+  const add = (code, title, body, link, at, roles, uidTo) => { if (has(code, link)) return; N.push({ id: 'nt_s' + Math.random().toString(36).slice(2, 9), at: at || new Date().toISOString(), code, title, body, link, roles: roles || ['qtv'], uid: uidTo || null, read: false }); ch = true; };
+  const sub = x => (x.hist || []).find(h => /gửi duyệt/i.test(h.what || '')) || (x.hist || [])[0] || {};
+  (d.templates || []).forEach(t => {
+    const L = '/templates/' + t.id;
+    if (t.status === 'pending') { const h = sub(t); add('MN-07', 'Mẫu nội dung chờ duyệt', `${h.by || t.createdBy || 'Người dùng'} gửi duyệt mẫu “${t.name}” (${t.code}).`, L, h.at); }
+    if (t.stopReq) add('MN-17', 'Yêu cầu dừng mẫu nội dung', `${t.stopReq.by} đề nghị dừng “${t.name}” (${t.code})${t.stopReq.reason ? ': ' + t.stopReq.reason : ''}`, L, t.stopReq.at);
+  });
+  (d.journeys || []).forEach(j => {
+    const L = '/journeys/' + j.id;
+    if (j.status === 'pending' || (j.next && j.next.status === 'pending')) { const h = sub(j); add(j.v2 ? 'JN-13' : 'HT-04', 'Hành trình chờ duyệt', `${h.by || j.createdBy || 'Người dùng'} gửi duyệt hành trình “${j.name}”.`, L, h.at); }
+    if (j.stopReq) add(j.v2 ? 'JN-15' : 'AP-28', 'Yêu cầu dừng hành trình', `${j.stopReq.by} đề nghị dừng “${j.name}”${j.stopReq.reason ? ': ' + j.stopReq.reason : ''}`, L, j.stopReq.at);
+    if (j.v2 && (j.status === 'rejected' || (j.next && j.next.status === 'rejected'))) {
+      const r = (j.next && j.next.status === 'rejected' ? j.next.reject : j.reject) || {};
+      const uidTo = (j.next && j.next.byId) || (j.submit && j.submit.uid) || ((d.users || []).find(u => u.name === j.createdBy) || {}).id; const u = (d.users || []).find(x => x.id === uidTo);
+      if (u && u.role !== 'qtv') add('JN-14', 'Hành trình bị từ chối duyệt', `“${j.name}” bị từ chối duyệt${r.reason ? '. Lý do: ' + r.reason : ''}.`, L, r.at, [u.role], u.id);
+    }
+  });
+  return ch;
+}
+/* hành trình bản mới (Giai đoạn 2) được tạo sau lúc nạp dữ liệu: đồng bộ thêm khi mở trang và khi đăng nhập */
+{ const _al = Auth.login; Auth.login = function () { const r = _al.apply(this, arguments); try { if (umNotifSync(DB.d)) DB.save(); } catch (e) { console.warn(e); } return r; }; }
+setTimeout(() => { try { if (umNotifSync(DB.d)) { DB.save(); if (Auth.user) App.render(); } } catch (e) { console.warn(e); } }, 0);
+
+/* 19/12/2026: bỏ tính năng "Chụp bản cố định" ở trang chi tiết phân khúc (Giai đoạn 2) */
+if (typeof PgSegments !== 'undefined' && typeof PgSegments.render === 'function') {
+  const _sr = PgSegments.render;
+  PgSegments.render = function (p, q) { const h = _sr.call(this, p, q); return typeof h === 'string' ? h.replace(/<button[^>]*data-act="x12\.snap"[^>]*>[\s\S]*?<\/button>/g, '') : h; };
+}
+if (window.X12 && typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) SEG_HELP.items.forEach(it => { it[1] = it[1].map(t => t.replace(/ ?<b>Chụp bản cố định<\/b> lưu danh sách hiện tại thành phân khúc không tự cập nhật\./, '')); });
+
+/* =========================================================
+   Giai đoạn 2 (19/12/2026)
+   - bỏ mục "Gợi ý gói cước" (màn cấu hình AI) khỏi menu
+   - Phân khúc → tab Gói gợi ý: chọn gói cước thủ công cho phân khúc, gói lấy từ danh sách Sản phẩm & Ưu đãi
+   - AI cũng gợi ý trong danh sách gói đang bán của Sản phẩm & Ưu đãi
+   ========================================================= */
+if (window.X12) {
+  NAV.forEach(g => { if (Array.isArray(g.items)) { const k = g.items.findIndex(i => i.k === 'aipkg'); if (k >= 0) g.items.splice(k, 1); } });
+  const X = window.X12;
+  if (Array.isArray(X.PKGS)) X.PKGS.splice(0, X.PKGS.length, ...PRODS.filter(p => p.st === 'on').map(p => [p.code, p.name, p.price, p.benefit]));
+  const pkgRows = s => (s.pkgSel || []).map(x => ({ x, p: PRODS.find(p => p.code === x.code) })).filter(r => r.p);
+  const pkgManual = s => {
+    const L = pkgRows(s); const can = umCan('segments', 'edit'); const live = s.status === 'Hoạt động';
+    const head = `<div class="pgtop"><div><b>Gói đã chọn cho phân khúc</b> <span class="muted small">chọn thủ công từ Sản phẩm &amp; Ưu đãi</span></div>${can ? btn(L.length ? 'Sửa danh sách gói' : 'Chọn gói', { icon: L.length ? 'edit' : 'plus', sm: true, act: 'um.pkgPick', data: { id: s.id } }) : ''}</div>`;
+    if (!L.length) return head + `<div class="pkempty">${ic('box', 18)}<span>Chưa chọn gói nào.${can ? ' Bấm <b>Chọn gói</b> để chọn từ danh sách Sản phẩm &amp; Ưu đãi.' : ''}</span></div>`;
+    return head + `<table class="mini pksel"><tr><th>Gói</th><th>Loại</th><th class="right">Giá</th><th>Chu kỳ</th><th>Người chọn</th><th></th></tr>${L.map(({ x, p }) => `<tr><td><a class="lnk" data-go="/products/${encodeURIComponent(p.code)}"><b>${esc(p.name)}</b></a> <span class="mono small muted">${esc(p.code)}</span>${p.st === 'on' ? '' : ' ' + st('Ngừng bán', '')}<div class="small muted">${esc(p.benefit)}</div></td><td>${tag(p.type, PROD_TYPE_CLS[p.type] || '')}</td><td class="right nowrap">${fmtNum(p.price)} đ</td><td class="nowrap">${prodCycle(p)}</td><td class="nowrap small">${esc(x.by || '—')}<div class="muted">${x.at ? fmtAgo(x.at) : ''}</div></td><td class="nowrap right">${live && p.st === 'on' ? btn('Tạo chiến dịch', { sm: true, icon: 'plus', act: 'x12.ai.cmp', data: { id: s.id, code: p.code } }) : ''}${can ? btn('', { sm: true, icon: 'close', act: 'um.pkgDel', data: { id: s.id, code: p.code }, title: 'Bỏ gói khỏi phân khúc' }) : ''}</td></tr>`).join('')}</table>`;
+  };
+  if (typeof X.pkg === 'function') { const _pk = X.pkg; X.pkg = function (s, M) { const ai = _pk.call(this, s, M); return `<div class="pkman">${pkgManual(s)}</div><div class="pkai">${typeof ai === 'string' ? ai.replace('<b>Gói gợi ý</b>', '<b>Gợi ý từ AI</b>').replace(/<button[^>]*data-act="x12\.ai\.cmp"[^>]*>[\s\S]*?<\/button>/g, '') : ai}</div>`; }; } /* bỏ nút "Tạo chiến dịch với gói này" ở khung gói nên chào */
+  /* Tạo chiến dịch từ gói (chọn thủ công hoặc AI gợi ý): giữ nguyên chữ hoa trong ưu đãi (GB, MB…) */
+  act('x12.ai.cmp', el => {
+    const s = DB.get('segments', el.dataset.id); if (!s) return; const P = X.PKGS.find(p => p[0] === el.dataset.code) || [el.dataset.code, 'Gói ' + el.dataset.code, 0, ''];
+    const d = PgCampaigns.draftOf(null); d.channel = 'Push'; d.fmt = ''; d.segId = s.id; d.goal = 'Bán gói data';
+    d.name = `Mời gói ${P[0]} · ${s.name}`.slice(0, 120); d.desc = `Chào gói ${P[0]} cho phân khúc ${s.name}.`;
+    const bn = P[3] ? P[3].charAt(0).toLowerCase() + P[3].slice(1) : '';
+    d.title = `Ưu đãi gói ${P[0]} dành cho bạn`; d.body = `${P[1]} chỉ ${X.vnd(P[2])}/chu kỳ${bn ? ': ' + bn : ''}. Đăng ký ngay trên My MobiFone.`;
+    UI.drafts.cmp = d; UI.errs.cmp = null; toast(`Đã điền sẵn phân khúc và gói ${esc(P[0])} cho chiến dịch mới.`); go('/campaigns/new');
+  });
+  act('um.pkgPick', el => {
+    const s = DB.get('segments', el.dataset.id); if (!s) return;
+    UI.drafts.pks = { id: s.id, sel: (s.pkgSel || []).map(x => x.code) };
+    Modal.open({ size: 'md', render: () => {
+      const d = UI.drafts.pks; const on = PRODS.filter(p => p.st === 'on'); const types = [...new Set(on.map(p => p.type))];
+      const body = `<div class="small muted mb12">Gói đang bán trong Sản phẩm &amp; Ưu đãi. Tick các gói muốn chào cho khách của phân khúc.</div>` + types.map(t => `<div class="pksg"><div class="pksh">${esc(t)}</div>${on.filter(p => p.type === t).map(p => { const c = d.sel.includes(p.code); return `<label class="pksr${c ? ' on' : ''}"><input type="checkbox" data-act="um.pkgTog" data-code="${esc(p.code)}"${c ? ' checked' : ''}><span class="n"><b>${esc(p.name)}</b> <span class="mono small muted">${esc(p.code)}</span><span class="s">${esc(p.benefit)}</span></span><span class="p">${fmtNum(p.price)} đ<small>${prodCycle(p)}</small></span></label>`; }).join('')}</div>`).join('');
+      return { title: 'Chọn gói cước cho phân khúc', icon: 'box', body, left: `<span class="small muted">Đã chọn <b>${d.sel.length}</b> gói</span>`, foot: btn('Hủy', { act: 'modal.close' }) + btn('Lưu', { kind: 'pri', icon: 'save', act: 'um.pkgSave' }) };
+    } });
+  });
+  act('um.pkgTog', el => { const d = UI.drafts.pks; if (!d) return; const c = el.dataset.code; d.sel = d.sel.includes(c) ? d.sel.filter(x => x !== c) : d.sel.concat(c); Modal.paint(); });
+  act('um.pkgSave', () => {
+    const d = UI.drafts.pks; const s = d && DB.get('segments', d.id); if (!s) return;
+    const old = s.pkgSel || []; const now = nowISO();
+    const next = d.sel.map(c => old.find(x => x.code === c) || { code: c, by: Auth.name(), at: now });
+    const add = next.filter(x => !old.some(o => o.code === x.code)).map(x => x.code); const del = old.filter(o => !d.sel.includes(o.code)).map(o => o.code);
+    s.pkgSel = next; UI.drafts.pks = null;
+    if (add.length || del.length) { const tx = [add.length ? 'thêm ' + add.join(', ') : '', del.length ? 'bỏ ' + del.join(', ') : ''].filter(Boolean).join('; '); s.hist = s.hist || []; s.hist.unshift({ at: now, by: Auth.name(), what: 'Chọn gói chào: ' + tx }); Audit.log('Chọn gói cước cho phân khúc', s.name, tx); }
+    DB.save(); Modal.close(); toast(next.length ? `Đã lưu ${next.length} gói cho phân khúc.` : 'Đã bỏ hết gói của phân khúc.'); App.render();
+  });
+  act('um.pkgDel', el => {
+    const s = DB.get('segments', el.dataset.id); if (!s) return; const c = el.dataset.code;
+    s.pkgSel = (s.pkgSel || []).filter(x => x.code !== c); s.hist = s.hist || []; s.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Chọn gói chào: bỏ ' + c });
+    Audit.log('Chọn gói cước cho phân khúc', s.name, 'bỏ ' + c); DB.save(); toast(`Đã bỏ gói ${esc(c)} khỏi phân khúc.`); App.render();
+  });
+  if (typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) {
+    const it = SEG_HELP.items.find(i => i[0] === 'Gói gợi ý');
+    if (it && !it[1].some(t => /thủ công/.test(t))) it[1].unshift('Khung <b>Gói đã chọn cho phân khúc</b>: bấm <b>Chọn gói</b>, tick các gói đang bán trong <b>Sản phẩm &amp; Ưu đãi</b> rồi Lưu. Mỗi gói có nút <b>Tạo chiến dịch</b> (mở chiến dịch App push điền sẵn phân khúc và gói) và nút bỏ gói. Cần quyền Sửa phân khúc.');
+    if (it) it[1] = it[1].map(t => t.replace('Bấm <b>Gửi dữ liệu cho AI</b>', 'Phần <b>Gợi ý từ AI</b>: bấm <b>Gửi dữ liệu cho AI</b>'));
+  }
+}
+
+/* 19/12/2026: khôi phục phần Gợi ý từ AI ở tab Gói gợi ý; dữ liệu đã bị dọn ở bản đơn giản (noAiV) thì nạp lại dữ liệu mẫu AI */
+function aiRestore(d) {
+  if (!window.X12 || !d || d.noAiV !== 1) return false;
+  delete d.aiReqs; delete d.noAiV; try { window.X12.seed(); } catch (e) { console.warn(e); } return true;
+}
 
 registerModule({ key: 'um', routes: { '/admin/users': PgUmUsers, '/admin/users/:id': PgUmUsers, '/admin/roles': PgUmRolesHome, '/admin/roles/:id': PgUmRoles, '/admin/matrix': { redirect: () => '/admin/roles', render: () => '' }, '/admin/log': PgUmLog } });
 window.UMX = { umCan, umEff, umApply, sdOpen };
