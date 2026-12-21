@@ -10192,7 +10192,7 @@ const PgCampaigns = {
     const estBox = `<div class="cwest2">${est ? `<div class="row" style="gap:12px">${cmpDonut(pc).replace('width="140" height="140"', 'width="76" height="76"')}<div><div class="small muted">Số khách sẽ nhận (ước tính)</div><div class="sgen">${fmtNum(est.ok)}</div><div class="small muted">trên ${fmtNum(est.total)} khách trong phân khúc</div></div></div>${Object.keys(est.why).length ? `<details class="mt8"><summary class="small">Vì sao ${fmtNum(est.total - est.ok)} khách không nhận được</summary><table class="mini mt8">${Object.entries(est.why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table></details>` : ''}` : `<div class="small muted">${ic('users', 16)} Chọn phân khúc để xem số khách sẽ nhận.</div>`}</div>`;
     const preview = `<div class="cwpv"><div class="cwpvh"><b>Xem trước</b>${hasP ? `<span class="small muted">${sx ? `Short code hiện theo khách mẫu ${Mask.msisdn(sx.msisdn)}` : 'Short code hiện theo chữ thay thế'}</span>` : ''}</div>${d.channel === 'Push' ? pvPush(pvLang({ title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), ...pushRtv(tpl, d, t => cmpPers(t, sx)), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: { screen: d.screen, param: d.param } }, tpl, 'cmp', t => cmpPers(t, sx)), d.os, 'cmp') : tplPreview(Object.assign({ channel: d.channel, title: '', body: '' }, tpl || {}, tpl ? { title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), bodyHtml: tpl.bodyHtml ? rteClean(cmpPers(tpl.bodyHtml, sx)) : '' } : {}), d.os, 'cmp')}</div>`;
     const sec = (k, title, body) => `<div class="card cwsec" id="cws${k}"${e ? ' style="scroll-margin-top:140px"' : ''}><div class="hd"><h3><span class="cwn ${secBad[k - 1] ? 'bad' : secOk[k - 1] ? 'ok' : ''}">${k}</span>${title}</h3></div><div class="bd">${body}</div></div>`;
-    const okL = Auth.isAdmin() ? (d.type !== 'broadcast' ? 'Kiểm tra & kích hoạt' : d.mode === 'later' ? 'Kiểm tra & lên lịch' : 'Kiểm tra & gửi') : 'Gửi duyệt';
+    const okL = 'Kiểm tra & gửi';
     const K = cmpKind(d.type);
     if (UI.cmpScroll) { const id = UI.cmpScroll; UI.cmpScroll = null; setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 20); }
     return pageHead(ex ? 'Sửa chiến dịch' : 'Tạo chiến dịch ' + chOf(d.channel).l, '', `<span class="cwk">${ic(K[3], 14)} ${esc(K[1])}</span>`, '', { crumb: [['Chiến dịch', '/campaigns'], ex ? ex.name : 'Tạo chiến dịch'] })
@@ -10247,7 +10247,7 @@ function cmpPage(p, q) {
   const T = [['cfg', 'Cấu hình'], ['res', 'Kết quả'], ['rcp', 'Người nhận', R.length, 'gr'], ['test', 'Chạy thử', tests.length, 'gr'], ['hist', 'Lịch sử']];
   let foot = ''; let footLeft = '';
   const adm = Auth.isAdmin(); const testB = btn('Chạy thử', { icon: 'play', act: 'cmp.test', data: { src: p.id } });
-  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data: { id: p.id } });
+  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn('Kiểm tra & gửi', { kind: 'pri', icon: 'send', act: 'cmp.submit', data: { id: p.id } });
   else if (p.status === 'pending') { if (adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data: { id: p.id } }); foot = testB + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data: { id: p.id } }); } else foot = testB + btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data: { id: p.id } }); }
   else if (p.status === 'scheduled') foot = stopBtns('cmp', p) + (adm ? btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } }) : '');
   else if (p.status === 'sending') foot = '';
@@ -10256,7 +10256,7 @@ function cmpPage(p, q) {
   else if (p.status === 'paused') foot = stopBtns('cmp', p);
   else foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } });
   if (!foot.includes('act="cmp.copy"')) foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + foot;
-  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span><span class="muted">·</span><span class="small muted">${esc(pushTarget(p))}</span>${Auth.t12() ? `<span class="muted">·</span><span class="small muted">ưu tiên ${esc(cmpPrioL(p.prio))}</span>` : ''}` + pushSt(p) + stopTag(p) + (cmpLocked(p) ? lockTag('cmp') : '') + (!p.channel || p.channel === 'Push' ? tag('Push', 'blue') : chTagH(p.channel)) + tag(p.goal), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
+  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span>` + pushSt(p) + (!p.channel || p.channel === 'Push' ? tag('App push', 'blue') : chTagH(p.channel)), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
     + (banner ? `<div class="mb16">${banner}</div>` : '') + (cmpLocked(p) ? `<div class="mb16">${lockNote('cmp')}</div>` : '')
     + tabs(T, tab, base, 'dt') + panel(`<div class="cmpd">${body}</div>`);
 }
@@ -10329,7 +10329,7 @@ function cmpSubmit(p, d, isNew) {
   const C = Push.count(Push.plan(p));
   if (!C.ok) { if (d) { UI.errs.cmp = { code: 'AP-06', msg: errMsg('AP-06'), f: [] }; cmpErrGo(d, UI.errs.cmp); App.render(); window.scrollTo(0, 0); } else Modal.open({ size: 'xs', render: () => ({ title: 'Không gửi được', icon: 'alert', body: note('err', `<span class="code">AP-06</span>${esc(errMsg('AP-06'))}`) }) }); return; }
   const intent = p.type !== 'broadcast' ? 'activate' : p.sendAt ? 'later' : 'now'; const adm = Auth.isAdmin();
-  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: adm ? (intent === 'activate' ? 'Kích hoạt' : intent === 'later' ? 'Lên lịch gửi' : 'Gửi') : 'Gửi duyệt', icon: 'send', onOk: () => {
+  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: 'Xác nhận gửi', icon: 'send', onOk: () => {
     const now = nowISO();
     if (isNew && !DB.get('campaigns', p.id)) DB.add('campaigns', p);
     if (d && d.tests && d.tests.length) { p.tests = d.tests.concat(p.tests || []); d.tests = []; }
@@ -10357,7 +10357,7 @@ act('cmp.save', el => {
   cmpSubmit(p, d, true);
 });
 act('cmp.submit', el => { const p = DB.get('campaigns', el.dataset.id); const d = PgCampaigns.draftOf(p); const e = cmpValidate(d, 'send'); if (e) { UI.drafts.cmp = d; UI.errs.cmp = e; cmpErrGo(d, e); go('/campaigns/edit/' + p.id); return; } cmpSubmit(p, null, false); });
-act('cmp.approve', el => { const p = DB.get('campaigns', el.dataset.id); cmpReview(p, { title: 'Kiểm tra và duyệt', ok: p.intent === 'activate' ? 'Duyệt và kích hoạt' : p.intent === 'later' ? 'Duyệt và lên lịch' : 'Duyệt và gửi', icon: 'tick', onOk: () => { const now = nowISO(); p.approval = { by: Auth.name(), at: now }; p.hist.unshift({ at: now, by: Auth.name(), what: 'Duyệt chiến dịch' }); Audit.log('Duyệt chiến dịch', p.code, cmpIntentL(p.intent)); Notif.push('AP-24', 'Chiến dịch đã được duyệt', `${Auth.name()} đã duyệt chiến dịch “${p.name}”.`, '/campaigns/' + p.id, ['nv']); cmpExec(p); App.render(); } }); });
+act('cmp.approve', el => { const p = DB.get('campaigns', el.dataset.id); cmpReview(p, { title: 'Kiểm tra và duyệt', ok: 'Duyệt', icon: 'tick', onOk: () => { const now = nowISO(); p.approval = { by: Auth.name(), at: now }; p.hist.unshift({ at: now, by: Auth.name(), what: 'Duyệt chiến dịch' }); Audit.log('Duyệt chiến dịch', p.code, cmpIntentL(p.intent)); Notif.push('AP-24', 'Chiến dịch đã được duyệt', `${Auth.name()} đã duyệt chiến dịch “${p.name}”.`, '/campaigns/' + p.id, ['nv']); cmpExec(p); App.render(); } }); });
 act('cmp.reject', el => { const p = DB.get('campaigns', el.dataset.id); UI.drafts.crj = { reason: '' }; UI.errs.crj = null; Modal.open({ size: 'xs', sticky: true, render: () => ({ title: 'Từ chối duyệt chiến dịch', icon: 'close', body: (UI.errs.crj ? note('err', esc(UI.errs.crj)) : '') + F.field('Lý do từ chối', F.area('crj', 'reason', UI.drafts.crj.reason, { rows: 3, ph: 'Ví dụ: tiêu đề chưa đúng chương trình, cần đổi màn mở khi bấm' }), { req: true, help: 'Người tạo nhận được lý do để sửa và gửi duyệt lại.' }), foot: btn('Hủy', { act: 'modal.close' }) + btn('Từ chối', { kind: 'danger solid', act: 'cmp.rejectOk', data: { id: p.id } }) }) }); });
 act('cmp.rejectOk', el => { const p = DB.get('campaigns', el.dataset.id); const r = (UI.drafts.crj.reason || '').trim(); if (!r) { UI.errs.crj = 'Vui lòng nhập lý do từ chối.'; Modal.paint(); return; } const now = nowISO(); p.status = 'rejected'; p.reject = { by: Auth.name(), at: now, reason: r }; p.intent = null; p.hist.unshift({ at: now, by: Auth.name(), what: 'Từ chối duyệt · ' + r }); Audit.log('Từ chối duyệt chiến dịch', p.code, r); Notif.push('AP-25', 'Chiến dịch bị từ chối duyệt', `“${p.name}”: ${r}`, '/campaigns/' + p.id, ['nv']); DB.save(); Modal.close(); toast('Đã từ chối duyệt'); App.render(); });
 act('cmp.withdraw', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'draft'; p.intent = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Rút lại yêu cầu duyệt để sửa' }); DB.save(); App.render(); });
@@ -11548,7 +11548,7 @@ function tplPage(t, q) {
   const lk = tplLocked(t); let foot = lk ? btn('Nhân bản', { icon: 'copy', act: 'tpl.copy', data: { id: t.id }, kind: 'pri' }) : btn('Sửa', { icon: 'edit', act: 'tpl.edit', data: { id: t.id }, kind: t.status === 'pending' && adm ? '' : 'pri' }); let footLeft = '';
   if (t.status === 'pending' && adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data: { id: t.id } }); foot += btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data: { id: t.id } }); }
   else footLeft = tplStopBtns(t);
-  return pageHead(esc(t.name), '', footLeft + foot, `<span class="mono small muted">${esc(t.code)}</span>` + tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue') + (lk ? lockTag('tpl') : '') + stopTag(t), { crumb: [['Mẫu nội dung', '/templates?ch=' + ch], t.name] })
+  return pageHead(esc(t.name), '', footLeft + foot, `<span class="mono small muted">${esc(t.code)}</span>` + tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue'), { crumb: [['Mẫu nội dung', '/templates?ch=' + ch], t.name] })
     + (banner ? `<div class="mb16">${banner}</div>` : '') + (lk ? `<div class="mb16">${lockNote('tpl', 'Chiến dịch đang dùng mẫu này không bị ảnh hưởng.')}</div>` : '') + panel(`<div class="dpg">${body}</div>`);
 }
 function tplDraftInit(t, ch, cp) {
@@ -11595,11 +11595,11 @@ function tplForm(t, ed, cp) {
       + imgF + `<div class="g2">${F.field('Nút hành động (CTA)', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Nhận ưu đãi', bad: bad.has('cta') }), { req: true })}${F.field('URL đích khi bấm', F.text('tpl', 'url', d.url, { mono: true, bad: bad.has('url'), ph: 'https://…' }), { req: true })}</div>`
       + `<div class="g2">${F.field('Hiện khi', F.select('tpl', 'trg', d.trg, WEB_TRG).replace('data-bind', 'data-change="tpl.repaint" data-bind'), { req: true })}${d.trg === 'exit' ? '<div></div>' : F.field(d.trg === 'scroll' ? 'Tỉ lệ cuộn trang (%)' : 'Số giây', F.text('tpl', 'trgV', d.trgV, { type: 'number', min: 1, bad: bad.has('trgV') }), { req: true })}</div>`
       + F.field('Trang áp dụng (đường dẫn chứa)', F.text('tpl', 'page', d.page, { ph: 'Ví dụ: tin-tuc · để trống nếu áp dụng mọi trang' }));
-    const appr = Auth.isAdmin() ? 'Quản trị viên lưu là duyệt luôn.' : 'Mẫu lưu ở trạng thái <b>Chờ duyệt</b>; dùng được cho chiến dịch sau khi Quản trị viên duyệt.';
+    const appr = '';
     const info = `<div class="g2">${F.field('Mã mẫu', F.text('tpl', 'code', d.code, { mono: true, bad: bad.has('code'), ph: 'TPL_…', disabled: ed }), { req: true, help: ed ? 'Không đổi được mã.' : 'Viết hoa, không dấu, bắt đầu bằng TPL_.' })}${F.field('Tên mẫu', F.text('tpl', 'name', d.name, { bad: bad.has('name'), ph: 'Ví dụ: Push gói data' }), { req: true })}</div>`
       + F.field('Kênh', `<div class="chips"><span class="chip on">${esc(tplChL(C))}</span></div>`, { req: true });
     return { e, appr, info, fields, cpn: cp && !e ? note('info', `Bản sao của <b>${esc(t.name)}</b> (${esc(t.code)}). Mẫu gốc giữ nguyên; đổi mã và nội dung rồi lưu để thành mẫu mới.`) : '', pv: tplPreview(d, d.os, 'tpl'),
-      save: btn(Auth.isAdmin() ? (ed ? 'Lưu và duyệt' : 'Tạo và duyệt') : 'Gửi duyệt', { kind: 'pri', icon: Auth.isAdmin() ? 'save' : 'send', act: 'tpl.save' }) };
+      save: btn(ed ? 'Lưu' : 'Tạo mẫu nội dung', { kind: 'pri', icon: 'save', act: 'tpl.save' }) };
   }
 }
 /* trang tạo / sửa / nhân bản mẫu nội dung: #/templates/new, #/templates/:id/edit */
@@ -11771,7 +11771,7 @@ const PgLinks = {
     return pageHead('Mẫu nội dung', 'Liên kết rút gọn trên tên miền MobiFone, mã QR cho ấn phẩm, điểm bán và số lượt nhấp, lượt quét', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'lk.new' }))
       + secTabs(TPL_SEC(), 'links')
       + panel(dtable('links', {
-        rows: L, rowGo: x => '/links/' + x.id, actions: x => rowIcons('/links/' + x.id, btn('Sửa', { icon: 'edit', act: 'lk.edit', data: { id: x.id } }) + btn(x.on ? 'Tắt liên kết' : 'Bật liên kết', { kind: x.on ? 'danger' : 'pri', icon: x.on ? 'pause' : 'play', act: 'lk.toggle', data: { id: x.id } }), 'liên kết'), pageSize: 12,
+        rows: L, rowGo: x => '/links/' + x.id, actions: x => rowIcons('/links/' + x.id, x.on ? btn('Tắt liên kết', { kind: 'danger', icon: 'pause', act: 'lk.toggle', data: { id: x.id } }) : '', 'liên kết'), pageSize: 12,
         search: { ph: 'Tìm theo tên, đường dẫn, URL đích', fn: (x, qq) => (x.name + ' ' + x.slug + ' ' + x.target).toLowerCase().includes(qq) },
         filters: [
           { k: 'kind', label: 'Loại đích', opts: LK_KINDS, fn: (x, v) => x.kind === v },
@@ -11820,7 +11820,7 @@ function lkDrawer(l, q) {
   else body = lkReport(l);
   const s = lkState(l);
   return drawer({
-    icon: 'link', iconCls: 'blue', title: esc(l.name), sub: `<span class="mono">${esc(lkShort(l))}</span>`, tags: lkSt(l) + tag(l.kind) + (l.qr.dynamic ? tag('QR động', 'blue') : tag('QR tĩnh')), closeTo: '/links', base, tab, w: 800,
+    icon: 'link', iconCls: 'blue', title: esc(l.name), sub: `<span class="mono">${esc(lkShort(l))}</span>`, tags: lkSt(l), closeTo: '/links', base, tab, w: 800,
     tabs: [['rep', 'Lượt truy cập'], ['qr', 'Mã QR'], ['cfg', 'Cấu hình & lịch sử', l.hist.length]], body,
     footLeft: `<span class="row small" style="gap:8px">${F.sw('lk_' + l.id, 'on', l.on).replace('data-bind', `data-change="lk.toggle" data-id="${l.id}" data-x`)} ${l.on ? 'Đang bật' : 'Đã tắt'}</span>`,
     foot: lkActs(l)
@@ -12998,7 +12998,7 @@ function cmpLocked(p) { return !!p && !['draft', 'rejected', 'pending'].includes
 function jLocked(j) { return !!j && ['live', 'paused', 'ended'].includes(j.status); }
 function tplLocked(t) { return !!t && (t.status === 'on' || t.status === 'off'); }
 const LOCK_TXT = { cmp: 'Chiến dịch', j: 'Hành trình', tpl: 'Mẫu nội dung' };
-function lockTag(k) { return `<span class="tag lkt" title="${LOCK_TXT[k]} đã duyệt nên không sửa được. Cần thay đổi thì nhân bản thành bản mới rồi gửi duyệt lại.">${ic('lock', 12)}Đã duyệt · khóa sửa</span>`; }
+function lockTag(k) { return '';  return `<span class="tag lkt" title="${LOCK_TXT[k]} đã duyệt nên không sửa được. Cần thay đổi thì nhân bản thành bản mới rồi gửi duyệt lại.">${ic('lock', 12)}Đã duyệt · khóa sửa</span>`; }
 function lockNote(k, extra) { return note('warn', `<b>${LOCK_TXT[k]} đã duyệt nên không sửa được.</b> Cần thay đổi thì bấm <b>Nhân bản</b> để tạo bản mới, chỉnh rồi gửi duyệt lại.${extra ? ' ' + extra : ''}`, 'lock'); }
 /* ===== Dừng và yêu cầu dừng chiến dịch, hành trình =====
    Nội dung đã duyệt không tự dừng được: người dùng nghiệp vụ gửi yêu cầu kèm lý do, Quản trị viên dừng theo yêu cầu hoặc từ chối.
@@ -13033,14 +13033,7 @@ function stopBanner(k, p) {
   }
   return '';
 }
-function cmpRowActs(p) {
-  const adm = Auth.isAdmin(); const data = { id: p.id }; let h = '';
-  if (p.status === 'draft' || p.status === 'rejected') h += btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id });
-  h += btn('Nhân bản chiến dịch', { icon: 'copy', act: 'cmp.copy', data });
-  if (p.status === 'draft' || p.status === 'rejected') h += btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data });
-  if (p.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data }) + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data });
-  return rowIcons('/campaigns/' + p.id, h + stopBtns('cmp', p), 'chiến dịch');
-}
+function cmpRowActs(p) { const data = { id: p.id }; const h = btn('Nhân bản chiến dịch', { icon: 'copy', act: 'cmp.copy', data }); const st = String(stopBtns('cmp', p) || '').replace(/<button[^>]*data-act="cmp\.(?:stopRej|stopReqWd|resume)"[^>]*>[\s\S]*?<\/button>/g, ''); return rowIcons('/campaigns/' + p.id, h + st, 'chiến dịch'); }
 function jRowActs(j) {
   const adm = Auth.isAdmin(); const data = { id: j.id }; let h = '';
   const open = ['draft', 'rejected', 'dryrun'].includes(j.status);
@@ -13050,13 +13043,7 @@ function jRowActs(j) {
   if (j.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'j.reject', data }) + btn('Duyệt và kích hoạt', { kind: 'pri', icon: 'tick', act: 'j.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'j.withdraw', data });
   return rowIcons('/journeys/' + j.id, h + stopBtns('j', j), 'hành trình');
 }
-function tplRowActs(t) {
-  const adm = Auth.isAdmin(); const data = { id: t.id }; let h = '';
-  if (!tplLocked(t)) h += btn('Sửa', { icon: 'edit', act: 'tpl.edit', data });
-  h += btn('Nhân bản mẫu nội dung', { icon: 'copy', act: 'tpl.copy', data });
-  if (t.status === 'pending' && adm) h += btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data }) + btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data });
-  else h += tplStopBtns(t);
-  return rowIcons('/templates/' + t.id + '?ch=' + t.channel, h, 'mẫu nội dung');
+function tplRowActs(t) { const adm = Auth.isAdmin(); const data = { id: t.id }; let h = btn('Nhân bản mẫu nội dung', { icon: 'copy', act: 'tpl.copy', data }); if (t.status === 'on') h += adm ? btn(t.stopReq ? 'Dừng theo yêu cầu' : 'Dừng mẫu', { kind: 'danger', icon: 'pause', act: 'tpl.stop', data }) : (t.stopReq ? '' : btn('Gửi yêu cầu dừng', { kind: 'danger', icon: 'pause', act: 'tpl.stopReq', data })); return rowIcons('/templates/' + t.id + '?ch=' + t.channel, h, 'mẫu nội dung');
 }
 ['cmp', 'j'].forEach(k => {
   const K = STOP_KIND[k]; const get = id => DB.get(K.coll, id);
