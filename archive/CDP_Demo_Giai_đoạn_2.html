@@ -1718,6 +1718,7 @@ table.pkh .s.pkhr{color:var(--red-ink)}
 .gye svg{flex:none}
 #gylog>.card>.hd .ex{flex:none}
 .gyc{padding:14px 24px;border-bottom:1px solid var(--line)}
+.gyv{display:grid;gap:6px;font-size:13px}
 .gyv>div{display:grid;grid-template-columns:104px minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:start}
 .gyv .tag{justify-self:start;margin:0}
 .gyv span:not(.tag){color:var(--ink-3)}
@@ -1725,7 +1726,6 @@ table.pkh .s.pkhr{color:var(--red-ink)}
 .gya{display:flex;gap:10px;padding:14px 24px;background:#fff8ec;border-bottom:1px solid var(--line);font-size:14px}
 .gya svg{flex:none;margin-top:3px;color:#b25e09}
 .gya b{font-weight:600}
-.gya .muted{margin-top:4px}
 @media (max-width:1400px){.reach .pkhj{margin-right:2px}}
 /* Ghi chú dài → biểu tượng i */
 .ihint{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-left:6px;color:var(--ink-3);cursor:help;border-radius:50%;outline:none;flex:none}
@@ -18191,7 +18191,7 @@ const GY = {
       else if (r && r.status === 'err') b += `<div class="gyn">${note('err', `<span class="code">GY-02</span>${esc(errMsg('GY-02', { n: 6 }))} Các gói bên dưới chưa xếp hạng theo điểm AI.`)}</div>`;
       b += `<div class="gym"><span>Đang dùng: ${R.k.U.length ? R.k.U.map(g => `<b>${esc(g.ma_goi)}</b>`).join(', ') : 'chưa có gói'}</span>${r && r.doneAt ? `<span>Điểm AI ${fmtDT(r.doneAt)}</span>` : ''}</div>`;
       if (top) b += `<div class="gyc">${this.evi(top.r.ev)}</div>`; /* tên tình huống, số ưu tiên không hiện trên giao diện */
-      if (top && top.r.act) { const a = top.r.act; b += `<div class="gya">${ic('arrow', 16)}<div><b>Việc nên làm</b><div>${esc(a.t).replace(/&lt;m&gt;(.*?)&lt;\/m&gt;/g, (m, s) => VS ? s : '***')}</div><div class="small muted">Nút trên App: ${esc(a.cta)}</div></div></div>`; }
+      if (top && top.r.act) { const a = top.r.act; b += `<div class="gya">${ic('arrow', 16)}<div><b>Việc nên làm</b><div>${esc(a.t).replace(/&lt;m&gt;(.*?)&lt;\/m&gt;/g, (m, s) => VS ? s : '***')}</div></div></div>`; }
       const link = umCan('products', 'view');
       b += R.items.map(({ p, role, s }, i) => { const V = s == null ? null : this.lvl(s);
         return `<div class="gyr${i ? '' : ' r1'}"><span class="rk">${i + 1}</span><div class="nm">${link ? `<a data-go="/products/${encodeURIComponent(p.code)}">${esc(p.name)}</a>` : `<b>${esc(p.name)}</b>`}<span>${fmtNum(p.price)} đ / ${prodCycle(p)}</span></div><div class="tg">${role ? tag(role, 'blue') : ''}${V && !role ? tag(V[0], V[1]) : ''}</div></div>`; }).join('');
