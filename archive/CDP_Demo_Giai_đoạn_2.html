@@ -4403,7 +4403,7 @@ function dtable(key, o) {
   if (o.chips) { const v = s.f[o.chips.k]; if (v) rows = rows.filter(r => o.chips.fn(r, v)); }
   if (o.search && s.q) { const q = s.q.toLowerCase().trim(); rows = rows.filter(r => o.search.fn(r, q)); }
   /* o.pager === false: danh sách trích gọn, hiện hết các dòng được truyền vào, không có thanh phân trang */
-  const total = rows.length, ps = o.pager === false ? Math.max(total, 1) : PS_OPTS.includes(s.ps) ? s.ps : psNear(o.pageSize), pages = Math.max(1, Math.ceil(total / ps));
+  const total = rows.length, ps = o.pager === false ? Math.max(total, 1) : o.psFixed ? o.pageSize : PS_OPTS.includes(s.ps) ? s.ps : psNear(o.pageSize), pages = Math.max(1, Math.ceil(total / ps));
   const stt = o.stt !== false;
   if (s.page > pages) s.page = pages;
   const view = rows.slice((s.page - 1) * ps, s.page * ps);
@@ -4423,7 +4423,7 @@ function dtable(key, o) {
   const actWidth = o.actions ? Math.max(2, ...(o.rows || []).map(r => (String(o.actions(r)).match(/class="ract/g) || []).length)) * 32 + 20 + 'px' : '';
   const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${stt ? '<th class="stt center">STT</th>' : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || actWidth}">Thao tác</th>` : ''}</tr>`;
   const body = view.map((r, i) => { const id = ids[i]; const can = selOn && (!o.select.can || o.select.can(r)); const g = o.rowGo ? o.rowGo(r) : null; const rc = o.rowCls ? o.rowCls(r) : ''; return `<tr class="${g ? 'click' : ''} ${rc || ''} ${selOn && s.sel.includes(id) ? 'sel' : ''}" ${g ? `data-go="${esc(g)}"` : ''}>${selOn ? `<td class="chk">${can ? `<input type="checkbox" class="cbx" data-change="t.sel" data-key="${key}" data-id="${esc(id)}" ${s.sel.includes(id) ? 'checked' : ''}>` : ''}</td>` : ''}${stt ? `<td class="stt center">${(s.page - 1) * ps + i + 1}</td>` : ''}${o.cols.map(c => `<td class="${c.cls || ''}">${c.r(r)}</td>`).join('')}${chev ? `<td class="chev">${ic('right', 16)}</td>` : ''}${o.actions ? `<td class="tact">${o.actions(r)}</td>` : ''}</tr>`; }).join('');
-  const psSel = `<label class="pgsize"><span>Số bản ghi/trang</span><select class="sel" data-change="t.ps" data-key="${key}" title="Chọn số bản ghi hiển thị mỗi trang">${PS_OPTS.map(n => `<option value="${n}" ${n === ps ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const psSel = o.psFixed ? '' : `<label class="pgsize"><span>Số bản ghi/trang</span><select class="sel" data-change="t.ps" data-key="${key}" title="Chọn số bản ghi hiển thị mỗi trang">${PS_OPTS.map(n => `<option value="${n}" ${n === ps ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
   const pager = o.pager === false ? '' : total > PS_OPTS[0] ? `<div class="pager"><span>Hiển thị ${(s.page - 1) * ps + 1}–${Math.min(s.page * ps, total)} trên ${fmtNum(total)}</span><div class="grow"></div>${psSel}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''}>${ic('left', 14)}</button>${pagesList(s.page, pages).map(p => p === '…' ? '<span>…</span>' : `<button class="pg ${p === s.page ? 'on' : ''}" data-act="t.page" data-key="${key}" data-p="${p}">${p}</button>`).join('')}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''}>${ic('right', 14)}</button></div>` : (total ? `<div class="pager"><span>${fmtNum(total)} bản ghi</span></div>` : '');
   return `${o.above || ''}${bar}${total || o.cols.some(c => c.f) ? `<div style="overflow-x:auto"><table class="${o.tcls || 't'}">${head}${total ? body : ''}</table></div>` : ''}${total ? '' : emptyBox(o.empty || 'Không có dữ liệu phù hợp', o.emptyIcon || 'search')}${pager}`;
 }
@@ -17533,10 +17533,10 @@ const PKH = {
   hid(k) { const et = DB.all('eventTypes').find(t => t.key === 'mua_goi') || {}; const f = (et.fields || []).find(z => z.k === k); return !!(f && f.sens && !Auth.can('view_sensitive')); },
   money(v) { return v == null || v === '' ? '<span class="muted">—</span>' : this.hid('gia') ? '<span class="muted">***</span>' : fmtNum(v) + ' đ'; },
   card(x) {
-    const L = this.rows(x); const ok = L.filter(e => e.props.ket_qua === 'Thành công'); const fail = L.length - ok.length;
+    const L = this.rows(x);
     const nm = k => (PKG_CAT[k] || [k])[0];
     const t = dtable('pkh_' + x.id, {
-      rows: L, stt: false, pageSize: 5, tcls: 'mini p3l pkh', rowCls: e => e.props.ket_qua === 'Thành công' ? '' : 'pkh-fail',
+      rows: L, stt: false, pageSize: 5, psFixed: true, tcls: 'mini p3l pkh', rowCls: e => e.props.ket_qua === 'Thành công' ? '' : 'pkh-fail',
       cols: [
         { h: 'Thời điểm', w: '96px', r: e => `<div class="nowrap">${fmtD(e.at)}</div><div class="s">${fmtT(e.at)}</div>` },
         { h: 'Gói', r: e => { const c = PKG_CAT[e.props.ma_goi]; return `<div class="pkhg"><b>${esc(nm(e.props.ma_goi))}</b>${e.props.loai ? tag(e.props.loai, (PKG_LOAI[e.props.loai] || '') + ' sm') : ''}</div><div class="s">${c ? esc(c[1]) + ' · ' : ''}${e.props.kenh ? 'qua ' + esc(e.props.kenh) + ' · ' : ''}<a class="mono" data-act="p3ev.view" data-id="${esc(e.id)}" title="Xem đầy đủ tham số của giao dịch">${esc(e.props.ma_giao_dich || e.id)}</a></div>${e.props.ly_do && e.props.ket_qua !== 'Thành công' ? `<div class="s pkhr">Lý do: ${esc(e.props.ly_do)}</div>` : ''}`; } },
@@ -17544,8 +17544,7 @@ const PKH = {
         { h: 'Kết quả', w: '118px', cls: 'nowrap', r: e => e.props.ket_qua === 'Thành công' ? st('Thành công', 'ok') : st(e.props.ket_qua || 'Không rõ', 'err') }
       ], empty: 'Không có giao dịch gói', emptyIcon: 'box'
     });
-    const ex = `<span class="muted" title="Nguồn: ${esc(srcName('s_flow_gd') || 'FlowOne – giao dịch gói')}">${fmtNum(L.length)} giao dịch${fail ? ` · ${fmtNum(fail)} thất bại` : ''} · FlowOne</span>`;
-    return `<div id="pkhlog">${card('Lịch sử mua gói', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Thuê bao chưa có giao dịch gói nào', 'box'), { np: true, ex })}</div>`;
+    return `<div id="pkhlog">${card('Lịch sử mua gói', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Thuê bao chưa có giao dịch gói nào', 'box'), { np: true })}</div>`;
   }
 };
 act('pkh.jump', () => { const el = document.getElementById('pkhlog'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -17567,7 +17566,7 @@ if (typeof PgProfile !== 'undefined' && typeof PgProfile.render === 'function') 
 if (typeof PROF_HELP !== 'undefined' && Array.isArray(PROF_HELP.items) && !PROF_HELP.items.some(it => it[0] === 'Lịch sử mua gói')) {
   const k = PROF_HELP.items.findIndex(it => it[0] === 'Sự kiện gần đây');
   PROF_HELP.items.splice(k < 0 ? PROF_HELP.items.length : k, 0, ['Lịch sử mua gói', [
-    'Khối nằm dưới Thông tin chính. Giao dịch gói của thuê bao nhận từ <b>FlowOne – giao dịch gói</b>: đăng ký, gia hạn, mua thêm, hủy gói; mới nhất trước, 5 giao dịch mỗi trang.',
+    'Khối nằm dưới Thông tin chính. Giao dịch gói của thuê bao nhận từ <b>FlowOne – giao dịch gói</b>: đăng ký, gia hạn, mua thêm, hủy gói; mới nhất trước, tối đa 5 giao dịch mỗi trang, bấm số trang để xem tiếp.',
     'Mỗi dòng có thời điểm, gói và loại giao dịch, kênh mua, mã giao dịch, giá, kết quả (kèm lý do nếu thất bại); bấm mã giao dịch để xem đầy đủ tham số.',
     'Bấm <b>Lịch sử mua gói</b> ở dòng Liên hệ được qua kênh để chuyển nhanh tới bảng.'
   ]]);
@@ -18148,7 +18147,7 @@ const GY = {
     mk('84936880601', { bal: 120000, arpu: 110000, g: [['KC90', 3.6, false, 41, 26.4]], u: [30, 750, 12, 2], ev: id => { buy(id, 'KC90', 'Đăng ký', 26.4); } });
     mk('84937880602', { bal: 260000, arpu: 210000, g: [['C120', 1.7, true, 38, 28.3]], u: [30, 1200, 16, 2], ev: id => { buy(id, 'C120', 'Gia hạn', 28.3); nap(id, 200000, 5); } });
     mk('84938880904', { bal: 45000, arpu: 130000, g: [['D15', .6, false, 62, .4]], u: [30, 1100, 3, 1], ev: id => { [.4, 2.3, 4.2, 6.1, 11, 15, 20, 26].forEach(t => buy(id, 'D15', 'Đăng ký', t)); nap(id, 50000, 6.5); } });
-    mk('84939880905', { bal: 150000, arpu: 100000, g: [['MAX90', 24, true, 70, 6]], u: [30, 1250, 2, 1], ev: id => { [6, 36, 66, 96].forEach(t => buy(id, 'MAX90', 'Gia hạn', t)); buy(id, 'MAX90', 'Đăng ký', 126); nap(id, 100000, 8); } });
+    mk('84939880905', { bal: 150000, arpu: 100000, g: [['MAX90', 24, true, 70, 6]], u: [30, 1250, 2, 1], ev: id => { [6, 36, 66, 96, 126, 156].forEach(t => buy(id, 'MAX90', 'Gia hạn', t)); buy(id, 'MAX90', 'Đăng ký', 186); nap(id, 100000, 8); } });
     mk('84896880906', { bal: 90000, arpu: 150000, g: [['TK135', 14, true, 88, 16]], u: [30, 600, 2, 0], ev: id => { buy(id, 'TK135', 'Đăng ký', 16); } });
     mk('84899881001', { age: 5, bal: 50000, arpu: null, g: [], u: [5, 420, 3, 1], fresh: true, ev: id => { evt(id, 'xem_man_hinh', h(8), 's_app', { man_hinh: 'Gói cước' }); } });
     mk('84765881002', { bal: 70000, arpu: 80000, g: [], u: [14, 180, 5, 1], ev: id => { buy(id, 'M90', 'Gia hạn', 98); buy(id, 'M90', 'Đăng ký', 128); nap(id, 50000, 12); } });
@@ -18167,7 +18166,7 @@ const GY = {
   },
   seed(d) {
     if (!window.X12 || !d || !Array.isArray(d.profiles) || !Array.isArray(d.events)) return false;
-    const V = 2; if (d.aiSubV === V && Date.now() - (d.gyAt || 0) < 12 * 3600000) return false; const first = d.aiSubV !== V;
+    const V = 3; if (d.aiSubV === V && Date.now() - (d.gyAt || 0) < 12 * 3600000) return false; const first = d.aiSubV !== V;
     if (first) { /* giao dịch minh họa cũ thiếu mã gói: điền theo giá */
       d.events.forEach(e => { if (e.type === 'mua_goi' && e.props && !e.props.ma_goi) { const c = Object.keys(PKG_CAT).find(z => PKG_CAT[z][3] === e.props.gia); e.props.ma_goi = c === 'M90' ? 'MAX90' : c || 'MAX90'; } });
       d.aiSub = {}; d.aiReqs = []; delete d.noAiV; d.notifs = (d.notifs || []).filter(n => !/^GY-/.test(n.code || ''));
