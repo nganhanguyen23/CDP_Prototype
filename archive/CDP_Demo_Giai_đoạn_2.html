@@ -1700,33 +1700,6 @@ table.pkh tr.pkh-fail td{background:#fff8f7}
 .pkhg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 table.pkh .s a.mono{font-size:12px}
 table.pkh .s.pkhr{color:var(--red-ink)}
-/* Hồ sơ khách hàng · Gói gợi ý theo thuê bao */
-.gym{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;font-size:12.5px;color:var(--ink-3);border-bottom:1px solid var(--line)}
-.gym b{font-weight:600;color:var(--ink-2)}
-.gyn{padding:14px 24px 2px}
-.gyr{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 24px;border-bottom:1px solid var(--line)}
-.gyr:last-child{border-bottom:0}
-.gyr.r1{background:#f5f9ff}
-.gyr .tg{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
-.gyr .rk{width:24px;height:24px;border-radius:50%;background:#eef2f9;color:var(--ink-2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.gyr.r1 .rk{background:var(--pri);color:#fff}
-.gyr .nm{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap;font-size:14px}
-.gyr .nm a,.gyr .nm b{font-weight:600}
-.gyr .nm a{cursor:pointer}
-.gyr .nm span{font-size:13px;color:var(--ink-2)}
-.gye{display:flex;align-items:center;gap:10px;padding:18px 24px;color:var(--ink-3);font-size:13.5px}
-.gye svg{flex:none}
-#gylog>.card>.hd .ex{flex:none}
-.gyc{padding:14px 24px;border-bottom:1px solid var(--line)}
-.gyv{display:grid;gap:6px;font-size:13px}
-.gyv>div{display:grid;grid-template-columns:104px minmax(0,.8fr) minmax(0,1.2fr);gap:10px;align-items:start}
-.gyv .tag{justify-self:start;margin:0}
-.gyv span:not(.tag){color:var(--ink-3)}
-.gyv b{font-weight:500;color:var(--ink)}
-.gya{display:flex;gap:10px;padding:14px 24px;background:#fff8ec;border-bottom:1px solid var(--line);font-size:14px}
-.gya svg{flex:none;margin-top:3px;color:#b25e09}
-.gya b{font-weight:600}
-@media (max-width:1400px){.reach .pkhj{margin-right:2px}}
 /* Ghi chú dài → biểu tượng i */
 .ihint{display:inline-flex;align-items:center;justify-content:center;vertical-align:-2px;margin-left:6px;color:var(--ink-3);cursor:help;border-radius:50%;outline:none;flex:none}
 .ihint svg{width:15px;height:15px}
@@ -1755,6 +1728,8 @@ table.pkh .s.pkhr{color:var(--red-ink)}
 a.sgfr:hover,a.sgfr:hover *{text-decoration:none !important}
 .prodb{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 /* Phân khúc · Gói đã chọn (thủ công) */
+.pkman{margin-bottom:22px}
+.pkai{border-top:1px dashed var(--bd);padding-top:18px}
 .pkempty{display:flex;align-items:center;gap:10px;color:var(--ink-3);border:1px dashed var(--bd);border-radius:12px;padding:14px 16px;font-size:13.5px}
 table.pksel td{vertical-align:middle}
 table.pksel td .btn + .btn{margin-left:6px}
@@ -1771,6 +1746,11 @@ table.pksel td .btn + .btn{margin-left:6px}
 .pkst{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-3)}
 .pkst.ok{color:#2f7d32}
 .pkst.warn{color:#b25e09}
+
+.fl>label .mlc{float:right;margin-left:8px;font-size:12px;color:var(--ink-3);font-weight:400;font-variant-numeric:tabular-nums}
+.fl>label .mlc.full{color:#d4380d}
+
+b.ihblk,strong.ihblk{display:block}
 
 </style></head>
 <body><div id="root"></div>
@@ -4403,7 +4383,7 @@ function dtable(key, o) {
   if (o.chips) { const v = s.f[o.chips.k]; if (v) rows = rows.filter(r => o.chips.fn(r, v)); }
   if (o.search && s.q) { const q = s.q.toLowerCase().trim(); rows = rows.filter(r => o.search.fn(r, q)); }
   /* o.pager === false: danh sách trích gọn, hiện hết các dòng được truyền vào, không có thanh phân trang */
-  const total = rows.length, ps = o.pager === false ? Math.max(total, 1) : o.psFixed ? o.pageSize : PS_OPTS.includes(s.ps) ? s.ps : psNear(o.pageSize), pages = Math.max(1, Math.ceil(total / ps));
+  const total = rows.length, ps = o.pager === false ? Math.max(total, 1) : PS_OPTS.includes(s.ps) ? s.ps : psNear(o.pageSize), pages = Math.max(1, Math.ceil(total / ps));
   const stt = o.stt !== false;
   if (s.page > pages) s.page = pages;
   const view = rows.slice((s.page - 1) * ps, s.page * ps);
@@ -4423,7 +4403,7 @@ function dtable(key, o) {
   const actWidth = o.actions ? Math.max(2, ...(o.rows || []).map(r => (String(o.actions(r)).match(/class="ract/g) || []).length)) * 32 + 20 + 'px' : '';
   const head = `<tr>${selOn ? `<th class="chk"><input type="checkbox" class="cbx" data-change="t.selall" data-key="${key}" data-ids="${esc(selectable.join(','))}" ${allSel ? 'checked' : ''} ${selectable.length ? '' : 'disabled'}></th>` : ''}${stt ? '<th class="stt center">STT</th>' : ''}${o.cols.map(c => `<th style="${c.w ? 'width:' + c.w : ''}" class="${c.cls || ''}">${c.f ? thf(c) : c.h}</th>`).join('')}${chev ? '<th class="chev"></th>' : ''}${o.actions ? `<th class="tact" style="width:${o.actW || actWidth}">Thao tác</th>` : ''}</tr>`;
   const body = view.map((r, i) => { const id = ids[i]; const can = selOn && (!o.select.can || o.select.can(r)); const g = o.rowGo ? o.rowGo(r) : null; const rc = o.rowCls ? o.rowCls(r) : ''; return `<tr class="${g ? 'click' : ''} ${rc || ''} ${selOn && s.sel.includes(id) ? 'sel' : ''}" ${g ? `data-go="${esc(g)}"` : ''}>${selOn ? `<td class="chk">${can ? `<input type="checkbox" class="cbx" data-change="t.sel" data-key="${key}" data-id="${esc(id)}" ${s.sel.includes(id) ? 'checked' : ''}>` : ''}</td>` : ''}${stt ? `<td class="stt center">${(s.page - 1) * ps + i + 1}</td>` : ''}${o.cols.map(c => `<td class="${c.cls || ''}">${c.r(r)}</td>`).join('')}${chev ? `<td class="chev">${ic('right', 16)}</td>` : ''}${o.actions ? `<td class="tact">${o.actions(r)}</td>` : ''}</tr>`; }).join('');
-  const psSel = o.psFixed ? '' : `<label class="pgsize"><span>Số bản ghi/trang</span><select class="sel" data-change="t.ps" data-key="${key}" title="Chọn số bản ghi hiển thị mỗi trang">${PS_OPTS.map(n => `<option value="${n}" ${n === ps ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
+  const psSel = `<label class="pgsize"><span>Số bản ghi/trang</span><select class="sel" data-change="t.ps" data-key="${key}" title="Chọn số bản ghi hiển thị mỗi trang">${PS_OPTS.map(n => `<option value="${n}" ${n === ps ? 'selected' : ''}>${n}</option>`).join('')}</select></label>`;
   const pager = o.pager === false ? '' : total > PS_OPTS[0] ? `<div class="pager"><span>Hiển thị ${(s.page - 1) * ps + 1}–${Math.min(s.page * ps, total)} trên ${fmtNum(total)}</span><div class="grow"></div>${psSel}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page - 1}" ${s.page <= 1 ? 'disabled' : ''}>${ic('left', 14)}</button>${pagesList(s.page, pages).map(p => p === '…' ? '<span>…</span>' : `<button class="pg ${p === s.page ? 'on' : ''}" data-act="t.page" data-key="${key}" data-p="${p}">${p}</button>`).join('')}<button class="pg" data-act="t.page" data-key="${key}" data-p="${s.page + 1}" ${s.page >= pages ? 'disabled' : ''}>${ic('right', 14)}</button></div>` : (total ? `<div class="pager"><span>${fmtNum(total)} bản ghi</span></div>` : '');
   return `${o.above || ''}${bar}${total || o.cols.some(c => c.f) ? `<div style="overflow-x:auto"><table class="${o.tcls || 't'}">${head}${total ? body : ''}</table></div>` : ''}${total ? '' : emptyBox(o.empty || 'Không có dữ liệu phù hợp', o.emptyIcon || 'search')}${pager}`;
 }
@@ -4588,7 +4568,7 @@ act('auth.logout', () => { UI.open = null; Auth.logout(); DB.save(); Mask.reveal
 /* ---------- trợ giúp từng màn ---------- */
 act('help.open', () => {
   const h = App.page && App.page.help; if (!h) return; let H = typeof h === 'function' ? h(App.params, App.q) : h;
-  if (!Auth.t12() && H.items) { const isAI = t => /(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)/.test(t); H = Object.assign({}, H, { items: H.items.filter(([t]) => !isAI(t)).map(([t, L]) => [t, t === 'Gói gợi ý' ? L : L.filter(x => !isAI(x))]).filter(([, L]) => L.length) }); }
+  if (!Auth.t12() && H.items) { const isAI = t => /(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)|Gói gợi ý/.test(t); H = Object.assign({}, H, { items: H.items.filter(([t]) => !isAI(t)).map(([t, L]) => [t, L.filter(x => !isAI(x))]).filter(([, L]) => L.length) }); }
   Modal.open({ size: '', render: () => ({ title: 'Hướng dẫn · ' + esc(H.title), icon: 'help', body: `<div class="helpbody">${H.intro ? `<div>${H.intro}</div>` : ''}${(H.items || []).map(([t, list]) => `<div><h4>${esc(t)}</h4><ul>${list.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`, foot: btn('Đã hiểu', { kind: 'pri', act: 'modal.close' }) }) });
 });
 
@@ -10257,7 +10237,7 @@ const PgCampaigns = {
     const estBox = `<div class="cwest2">${est ? `<div class="row" style="gap:12px">${cmpDonut(pc).replace('width="140" height="140"', 'width="76" height="76"')}<div><div class="small muted">Số khách sẽ nhận (ước tính)</div><div class="sgen">${fmtNum(est.ok)}</div><div class="small muted">trên ${fmtNum(est.total)} khách trong phân khúc</div></div></div>${Object.keys(est.why).length ? `<details class="mt8"><summary class="small">Vì sao ${fmtNum(est.total - est.ok)} khách không nhận được</summary><table class="mini mt8">${Object.entries(est.why).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<tr><td>${esc(k)}</td><td class="right">${fmtNum(n)}</td></tr>`).join('')}</table></details>` : ''}` : `<div class="small muted">${ic('users', 16)} Chọn phân khúc để xem số khách sẽ nhận.</div>`}</div>`;
     const preview = `<div class="cwpv"><div class="cwpvh"><b>Xem trước</b>${hasP ? `<span class="small muted">${sx ? `Short code hiện theo khách mẫu ${Mask.msisdn(sx.msisdn)}` : 'Short code hiện theo chữ thay thế'}</span>` : ''}</div>${d.channel === 'Push' ? pvPush(pvLang({ title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), ...pushRtv(tpl, d, t => cmpPers(t, sx)), img: tpl && tpl.img, cta: tpl && tpl.cta, slides: tpl && tpl.slides, link: { screen: d.screen, param: d.param } }, tpl, 'cmp', t => cmpPers(t, sx)), d.os, 'cmp') : tplPreview(Object.assign({ channel: d.channel, title: '', body: '' }, tpl || {}, tpl ? { title: cmpPers(d.title, sx), body: cmpPers(d.body, sx), bodyHtml: tpl.bodyHtml ? rteClean(cmpPers(tpl.bodyHtml, sx)) : '' } : {}), d.os, 'cmp')}</div>`;
     const sec = (k, title, body) => `<div class="card cwsec" id="cws${k}"${e ? ' style="scroll-margin-top:140px"' : ''}><div class="hd"><h3><span class="cwn ${secBad[k - 1] ? 'bad' : secOk[k - 1] ? 'ok' : ''}">${k}</span>${title}</h3></div><div class="bd">${body}</div></div>`;
-    const okL = 'Kiểm tra & gửi';
+    const okL = Auth.isAdmin() ? (d.type !== 'broadcast' ? 'Kiểm tra & kích hoạt' : d.mode === 'later' ? 'Kiểm tra & lên lịch' : 'Kiểm tra & gửi') : 'Gửi duyệt';
     const K = cmpKind(d.type);
     if (UI.cmpScroll) { const id = UI.cmpScroll; UI.cmpScroll = null; setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start' }); }, 20); }
     return pageHead(ex ? 'Sửa chiến dịch' : 'Tạo chiến dịch ' + chOf(d.channel).l, '', `<span class="cwk">${ic(K[3], 14)} ${esc(K[1])}</span>`, '', { crumb: [['Chiến dịch', '/campaigns'], ex ? ex.name : 'Tạo chiến dịch'] })
@@ -10312,7 +10292,7 @@ function cmpPage(p, q) {
   const T = [['cfg', 'Cấu hình'], ['res', 'Kết quả'], ['rcp', 'Người nhận', R.length, 'gr'], ['test', 'Chạy thử', tests.length, 'gr'], ['hist', 'Lịch sử']];
   let foot = ''; let footLeft = '';
   const adm = Auth.isAdmin(); const testB = btn('Chạy thử', { icon: 'play', act: 'cmp.test', data: { src: p.id } });
-  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn('Kiểm tra & gửi', { kind: 'pri', icon: 'send', act: 'cmp.submit', data: { id: p.id } });
+  if (p.status === 'draft' || p.status === 'rejected') foot = btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id }) + testB + btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data: { id: p.id } });
   else if (p.status === 'pending') { if (adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data: { id: p.id } }); foot = testB + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data: { id: p.id } }); } else foot = testB + btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data: { id: p.id } }); }
   else if (p.status === 'scheduled') foot = stopBtns('cmp', p) + (adm ? btn('Gửi ngay', { kind: 'pri', icon: 'send', act: 'cmp.now', data: { id: p.id } }) : '');
   else if (p.status === 'sending') foot = '';
@@ -10321,7 +10301,7 @@ function cmpPage(p, q) {
   else if (p.status === 'paused') foot = stopBtns('cmp', p);
   else foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } });
   if (!foot.includes('act="cmp.copy"')) foot = btn('Nhân bản', { icon: 'copy', act: 'cmp.copy', data: { id: p.id } }) + foot;
-  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span>` + pushSt(p) + (!p.channel || p.channel === 'Push' ? tag('App push', 'blue') : chTagH(p.channel)), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
+  return pageHead(esc(p.name), '', footLeft + foot, `<span class="mono small muted">${esc(p.code)}</span><span class="muted">·</span><span class="small muted">${esc(pushTarget(p))}</span>${Auth.t12() ? `<span class="muted">·</span><span class="small muted">ưu tiên ${esc(cmpPrioL(p.prio))}</span>` : ''}` + pushSt(p) + stopTag(p) + (cmpLocked(p) ? lockTag('cmp') : '') + (!p.channel || p.channel === 'Push' ? tag('Push', 'blue') : chTagH(p.channel)) + tag(p.goal), { crumb: [['Chiến dịch', '/campaigns'], p.name] })
     + (banner ? `<div class="mb16">${banner}</div>` : '') + (cmpLocked(p) ? `<div class="mb16">${lockNote('cmp')}</div>` : '')
     + tabs(T, tab, base, 'dt') + panel(`<div class="cmpd">${body}</div>`);
 }
@@ -10394,7 +10374,7 @@ function cmpSubmit(p, d, isNew) {
   const C = Push.count(Push.plan(p));
   if (!C.ok) { if (d) { UI.errs.cmp = { code: 'AP-06', msg: errMsg('AP-06'), f: [] }; cmpErrGo(d, UI.errs.cmp); App.render(); window.scrollTo(0, 0); } else Modal.open({ size: 'xs', render: () => ({ title: 'Không gửi được', icon: 'alert', body: note('err', `<span class="code">AP-06</span>${esc(errMsg('AP-06'))}`) }) }); return; }
   const intent = p.type !== 'broadcast' ? 'activate' : p.sendAt ? 'later' : 'now'; const adm = Auth.isAdmin();
-  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: 'Xác nhận gửi', icon: 'send', onOk: () => {
+  cmpReview(p, { title: 'Kiểm tra trước khi gửi', tests: d ? d.tests : [], ok: adm ? (intent === 'activate' ? 'Kích hoạt' : intent === 'later' ? 'Lên lịch gửi' : 'Gửi') : 'Gửi duyệt', icon: 'send', onOk: () => {
     const now = nowISO();
     if (isNew && !DB.get('campaigns', p.id)) DB.add('campaigns', p);
     if (d && d.tests && d.tests.length) { p.tests = d.tests.concat(p.tests || []); d.tests = []; }
@@ -10422,7 +10402,7 @@ act('cmp.save', el => {
   cmpSubmit(p, d, true);
 });
 act('cmp.submit', el => { const p = DB.get('campaigns', el.dataset.id); const d = PgCampaigns.draftOf(p); const e = cmpValidate(d, 'send'); if (e) { UI.drafts.cmp = d; UI.errs.cmp = e; cmpErrGo(d, e); go('/campaigns/edit/' + p.id); return; } cmpSubmit(p, null, false); });
-act('cmp.approve', el => { const p = DB.get('campaigns', el.dataset.id); cmpReview(p, { title: 'Kiểm tra và duyệt', ok: 'Duyệt', icon: 'tick', onOk: () => { const now = nowISO(); p.approval = { by: Auth.name(), at: now }; p.hist.unshift({ at: now, by: Auth.name(), what: 'Duyệt chiến dịch' }); Audit.log('Duyệt chiến dịch', p.code, cmpIntentL(p.intent)); Notif.push('AP-24', 'Chiến dịch đã được duyệt', `${Auth.name()} đã duyệt chiến dịch “${p.name}”.`, '/campaigns/' + p.id, ['nv']); cmpExec(p); App.render(); } }); });
+act('cmp.approve', el => { const p = DB.get('campaigns', el.dataset.id); cmpReview(p, { title: 'Kiểm tra và duyệt', ok: p.intent === 'activate' ? 'Duyệt và kích hoạt' : p.intent === 'later' ? 'Duyệt và lên lịch' : 'Duyệt và gửi', icon: 'tick', onOk: () => { const now = nowISO(); p.approval = { by: Auth.name(), at: now }; p.hist.unshift({ at: now, by: Auth.name(), what: 'Duyệt chiến dịch' }); Audit.log('Duyệt chiến dịch', p.code, cmpIntentL(p.intent)); Notif.push('AP-24', 'Chiến dịch đã được duyệt', `${Auth.name()} đã duyệt chiến dịch “${p.name}”.`, '/campaigns/' + p.id, ['nv']); cmpExec(p); App.render(); } }); });
 act('cmp.reject', el => { const p = DB.get('campaigns', el.dataset.id); UI.drafts.crj = { reason: '' }; UI.errs.crj = null; Modal.open({ size: 'xs', sticky: true, render: () => ({ title: 'Từ chối duyệt chiến dịch', icon: 'close', body: (UI.errs.crj ? note('err', esc(UI.errs.crj)) : '') + F.field('Lý do từ chối', F.area('crj', 'reason', UI.drafts.crj.reason, { rows: 3, ph: 'Ví dụ: tiêu đề chưa đúng chương trình, cần đổi màn mở khi bấm' }), { req: true, help: 'Người tạo nhận được lý do để sửa và gửi duyệt lại.' }), foot: btn('Hủy', { act: 'modal.close' }) + btn('Từ chối', { kind: 'danger solid', act: 'cmp.rejectOk', data: { id: p.id } }) }) }); });
 act('cmp.rejectOk', el => { const p = DB.get('campaigns', el.dataset.id); const r = (UI.drafts.crj.reason || '').trim(); if (!r) { UI.errs.crj = 'Vui lòng nhập lý do từ chối.'; Modal.paint(); return; } const now = nowISO(); p.status = 'rejected'; p.reject = { by: Auth.name(), at: now, reason: r }; p.intent = null; p.hist.unshift({ at: now, by: Auth.name(), what: 'Từ chối duyệt · ' + r }); Audit.log('Từ chối duyệt chiến dịch', p.code, r); Notif.push('AP-25', 'Chiến dịch bị từ chối duyệt', `“${p.name}”: ${r}`, '/campaigns/' + p.id, ['nv']); DB.save(); Modal.close(); toast('Đã từ chối duyệt'); App.render(); });
 act('cmp.withdraw', el => { const p = DB.get('campaigns', el.dataset.id); p.status = 'draft'; p.intent = null; p.hist.unshift({ at: nowISO(), by: Auth.name(), what: 'Rút lại yêu cầu duyệt để sửa' }); DB.save(); App.render(); });
@@ -11613,7 +11593,7 @@ function tplPage(t, q) {
   const lk = tplLocked(t); let foot = lk ? btn('Nhân bản', { icon: 'copy', act: 'tpl.copy', data: { id: t.id }, kind: 'pri' }) : btn('Sửa', { icon: 'edit', act: 'tpl.edit', data: { id: t.id }, kind: t.status === 'pending' && adm ? '' : 'pri' }); let footLeft = '';
   if (t.status === 'pending' && adm) { footLeft = btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data: { id: t.id } }); foot += btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data: { id: t.id } }); }
   else footLeft = tplStopBtns(t);
-  return pageHead(esc(t.name), '', footLeft + foot, `<span class="mono small muted">${esc(t.code)}</span>` + tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue'), { crumb: [['Mẫu nội dung', '/templates?ch=' + ch], t.name] })
+  return pageHead(esc(t.name), '', footLeft + foot, `<span class="mono small muted">${esc(t.code)}</span>` + tplSt(t) + tag(tplChL(ch).split(' (')[0], 'blue') + (lk ? lockTag('tpl') : '') + stopTag(t), { crumb: [['Mẫu nội dung', '/templates?ch=' + ch], t.name] })
     + (banner ? `<div class="mb16">${banner}</div>` : '') + (lk ? `<div class="mb16">${lockNote('tpl', 'Chiến dịch đang dùng mẫu này không bị ảnh hưởng.')}</div>` : '') + panel(`<div class="dpg">${body}</div>`);
 }
 function tplDraftInit(t, ch, cp) {
@@ -11660,11 +11640,11 @@ function tplForm(t, ed, cp) {
       + imgF + `<div class="g2">${F.field('Nút hành động (CTA)', F.text('tpl', 'cta', d.cta, { ph: 'Ví dụ: Nhận ưu đãi', bad: bad.has('cta') }), { req: true })}${F.field('URL đích khi bấm', F.text('tpl', 'url', d.url, { mono: true, bad: bad.has('url'), ph: 'https://…' }), { req: true })}</div>`
       + `<div class="g2">${F.field('Hiện khi', F.select('tpl', 'trg', d.trg, WEB_TRG).replace('data-bind', 'data-change="tpl.repaint" data-bind'), { req: true })}${d.trg === 'exit' ? '<div></div>' : F.field(d.trg === 'scroll' ? 'Tỉ lệ cuộn trang (%)' : 'Số giây', F.text('tpl', 'trgV', d.trgV, { type: 'number', min: 1, bad: bad.has('trgV') }), { req: true })}</div>`
       + F.field('Trang áp dụng (đường dẫn chứa)', F.text('tpl', 'page', d.page, { ph: 'Ví dụ: tin-tuc · để trống nếu áp dụng mọi trang' }));
-    const appr = '';
+    const appr = Auth.isAdmin() ? 'Quản trị viên lưu là duyệt luôn.' : 'Mẫu lưu ở trạng thái <b>Chờ duyệt</b>; dùng được cho chiến dịch sau khi Quản trị viên duyệt.';
     const info = `<div class="g2">${F.field('Mã mẫu', F.text('tpl', 'code', d.code, { mono: true, bad: bad.has('code'), ph: 'TPL_…', disabled: ed }), { req: true, help: ed ? 'Không đổi được mã.' : 'Viết hoa, không dấu, bắt đầu bằng TPL_.' })}${F.field('Tên mẫu', F.text('tpl', 'name', d.name, { bad: bad.has('name'), ph: 'Ví dụ: Push gói data' }), { req: true })}</div>`
       + F.field('Kênh', `<div class="chips"><span class="chip on">${esc(tplChL(C))}</span></div>`, { req: true });
     return { e, appr, info, fields, cpn: cp && !e ? note('info', `Bản sao của <b>${esc(t.name)}</b> (${esc(t.code)}). Mẫu gốc giữ nguyên; đổi mã và nội dung rồi lưu để thành mẫu mới.`) : '', pv: tplPreview(d, d.os, 'tpl'),
-      save: btn(ed ? 'Lưu' : 'Tạo mẫu nội dung', { kind: 'pri', icon: 'save', act: 'tpl.save' }) };
+      save: btn(Auth.isAdmin() ? (ed ? 'Lưu và duyệt' : 'Tạo và duyệt') : 'Gửi duyệt', { kind: 'pri', icon: Auth.isAdmin() ? 'save' : 'send', act: 'tpl.save' }) };
   }
 }
 /* trang tạo / sửa / nhân bản mẫu nội dung: #/templates/new, #/templates/:id/edit */
@@ -11836,7 +11816,7 @@ const PgLinks = {
     return pageHead('Mẫu nội dung', 'Liên kết rút gọn trên tên miền MobiFone, mã QR cho ấn phẩm, điểm bán và số lượt nhấp, lượt quét', btn('Tạo mới', { kind: 'pri', icon: 'plus', act: 'lk.new' }))
       + secTabs(TPL_SEC(), 'links')
       + panel(dtable('links', {
-        rows: L, rowGo: x => '/links/' + x.id, actions: x => rowIcons('/links/' + x.id, x.on ? btn('Tắt liên kết', { kind: 'danger', icon: 'pause', act: 'lk.toggle', data: { id: x.id } }) : '', 'liên kết'), pageSize: 12,
+        rows: L, rowGo: x => '/links/' + x.id, actions: x => rowIcons('/links/' + x.id, btn('Sửa', { icon: 'edit', act: 'lk.edit', data: { id: x.id } }) + btn(x.on ? 'Tắt liên kết' : 'Bật liên kết', { kind: x.on ? 'danger' : 'pri', icon: x.on ? 'pause' : 'play', act: 'lk.toggle', data: { id: x.id } }), 'liên kết'), pageSize: 12,
         search: { ph: 'Tìm theo tên, đường dẫn, URL đích', fn: (x, qq) => (x.name + ' ' + x.slug + ' ' + x.target).toLowerCase().includes(qq) },
         filters: [
           { k: 'kind', label: 'Loại đích', opts: LK_KINDS, fn: (x, v) => x.kind === v },
@@ -11885,7 +11865,7 @@ function lkDrawer(l, q) {
   else body = lkReport(l);
   const s = lkState(l);
   return drawer({
-    icon: 'link', iconCls: 'blue', title: esc(l.name), sub: `<span class="mono">${esc(lkShort(l))}</span>`, tags: lkSt(l), closeTo: '/links', base, tab, w: 800,
+    icon: 'link', iconCls: 'blue', title: esc(l.name), sub: `<span class="mono">${esc(lkShort(l))}</span>`, tags: lkSt(l) + tag(l.kind) + (l.qr.dynamic ? tag('QR động', 'blue') : tag('QR tĩnh')), closeTo: '/links', base, tab, w: 800,
     tabs: [['rep', 'Lượt truy cập'], ['qr', 'Mã QR'], ['cfg', 'Cấu hình & lịch sử', l.hist.length]], body,
     footLeft: `<span class="row small" style="gap:8px">${F.sw('lk_' + l.id, 'on', l.on).replace('data-bind', `data-change="lk.toggle" data-id="${l.id}" data-x`)} ${l.on ? 'Đang bật' : 'Đã tắt'}</span>`,
     foot: lkActs(l)
@@ -13063,7 +13043,7 @@ function cmpLocked(p) { return !!p && !['draft', 'rejected', 'pending'].includes
 function jLocked(j) { return !!j && ['live', 'paused', 'ended'].includes(j.status); }
 function tplLocked(t) { return !!t && (t.status === 'on' || t.status === 'off'); }
 const LOCK_TXT = { cmp: 'Chiến dịch', j: 'Hành trình', tpl: 'Mẫu nội dung' };
-function lockTag(k) { return '';  return `<span class="tag lkt" title="${LOCK_TXT[k]} đã duyệt nên không sửa được. Cần thay đổi thì nhân bản thành bản mới rồi gửi duyệt lại.">${ic('lock', 12)}Đã duyệt · khóa sửa</span>`; }
+function lockTag(k) { return `<span class="tag lkt" title="${LOCK_TXT[k]} đã duyệt nên không sửa được. Cần thay đổi thì nhân bản thành bản mới rồi gửi duyệt lại.">${ic('lock', 12)}Đã duyệt · khóa sửa</span>`; }
 function lockNote(k, extra) { return note('warn', `<b>${LOCK_TXT[k]} đã duyệt nên không sửa được.</b> Cần thay đổi thì bấm <b>Nhân bản</b> để tạo bản mới, chỉnh rồi gửi duyệt lại.${extra ? ' ' + extra : ''}`, 'lock'); }
 /* ===== Dừng và yêu cầu dừng chiến dịch, hành trình =====
    Nội dung đã duyệt không tự dừng được: người dùng nghiệp vụ gửi yêu cầu kèm lý do, Quản trị viên dừng theo yêu cầu hoặc từ chối.
@@ -13098,7 +13078,14 @@ function stopBanner(k, p) {
   }
   return '';
 }
-function cmpRowActs(p) { const data = { id: p.id }; const h = btn('Nhân bản chiến dịch', { icon: 'copy', act: 'cmp.copy', data }); const st = String(stopBtns('cmp', p) || '').replace(/<button[^>]*data-act="cmp\.(?:stopRej|stopReqWd|resume)"[^>]*>[\s\S]*?<\/button>/g, ''); return rowIcons('/campaigns/' + p.id, h + st, 'chiến dịch'); }
+function cmpRowActs(p) {
+  const adm = Auth.isAdmin(); const data = { id: p.id }; let h = '';
+  if (p.status === 'draft' || p.status === 'rejected') h += btn('Sửa', { icon: 'edit', go: '/campaigns/edit/' + p.id });
+  h += btn('Nhân bản chiến dịch', { icon: 'copy', act: 'cmp.copy', data });
+  if (p.status === 'draft' || p.status === 'rejected') h += btn(adm ? 'Kiểm tra & gửi' : 'Gửi duyệt', { kind: 'pri', icon: adm ? 'shield' : 'send', act: 'cmp.submit', data });
+  if (p.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'cmp.reject', data }) + btn('Kiểm tra & duyệt', { kind: 'pri', icon: 'tick', act: 'cmp.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'cmp.withdraw', data });
+  return rowIcons('/campaigns/' + p.id, h + stopBtns('cmp', p), 'chiến dịch');
+}
 function jRowActs(j) {
   const adm = Auth.isAdmin(); const data = { id: j.id }; let h = '';
   const open = ['draft', 'rejected', 'dryrun'].includes(j.status);
@@ -13108,7 +13095,13 @@ function jRowActs(j) {
   if (j.status === 'pending') h += adm ? btn('Từ chối', { icon: 'close', kind: 'danger', act: 'j.reject', data }) + btn('Duyệt và kích hoạt', { kind: 'pri', icon: 'tick', act: 'j.approve', data }) : btn('Rút lại để sửa', { icon: 'undo', act: 'j.withdraw', data });
   return rowIcons('/journeys/' + j.id, h + stopBtns('j', j), 'hành trình');
 }
-function tplRowActs(t) { const adm = Auth.isAdmin(); const data = { id: t.id }; let h = btn('Nhân bản mẫu nội dung', { icon: 'copy', act: 'tpl.copy', data }); if (t.status === 'on') h += adm ? btn(t.stopReq ? 'Dừng theo yêu cầu' : 'Dừng mẫu', { kind: 'danger', icon: 'pause', act: 'tpl.stop', data }) : (t.stopReq ? '' : btn('Gửi yêu cầu dừng', { kind: 'danger', icon: 'pause', act: 'tpl.stopReq', data })); return rowIcons('/templates/' + t.id + '?ch=' + t.channel, h, 'mẫu nội dung');
+function tplRowActs(t) {
+  const adm = Auth.isAdmin(); const data = { id: t.id }; let h = '';
+  if (!tplLocked(t)) h += btn('Sửa', { icon: 'edit', act: 'tpl.edit', data });
+  h += btn('Nhân bản mẫu nội dung', { icon: 'copy', act: 'tpl.copy', data });
+  if (t.status === 'pending' && adm) h += btn('Từ chối', { icon: 'close', kind: 'danger', act: 'tpl.reject', data }) + btn('Duyệt mẫu', { kind: 'pri', icon: 'tick', act: 'tpl.approve', data });
+  else h += tplStopBtns(t);
+  return rowIcons('/templates/' + t.id + '?ch=' + t.channel, h, 'mẫu nội dung');
 }
 ['cmp', 'j'].forEach(k => {
   const K = STOP_KIND[k]; const get = id => DB.get(K.coll, id);
@@ -13443,7 +13436,6 @@ function simExtraFix() {
   DB.fixUsers = function () { _fix(); if (ensureSheetEvents()) this.save(); };
 })();
 </script>
-
 <script id="x12_core">
 /* =========================================================
    Sprint T+12 đợt 1: CDP_007 Nạp dữ liệu lịch sử · CDP_008 Phân khúc nâng cao
@@ -13465,9 +13457,9 @@ Object.assign(ERRS, {
   'PK-14': { case: 'Sửa phân khúc đang được dùng (cảnh báo, không chặn)', msg: 'Phân khúc đang được dùng tại: <danh sách nơi dùng>. Sau khi lưu, số thuê bao đổi từ <a> thành <b>; các nơi này dùng danh sách mới từ lần chạy tiếp theo.' },
   'PK-15': { case: 'Cấp tập cho hệ thống đã được cấp theo chu kỳ', msg: 'Phân khúc đang được cấp cho <hệ thống> theo chu kỳ. Vui lòng ngừng cấp trước khi cấp lại.' },
   'PK-16': { case: 'Cấp tập khi phân khúc dừng hoặc chưa có thuê bao', msg: 'Phân khúc đang dừng hoặc chưa có thuê bao nào, chưa cấp được cho hệ thống.' },
-  'GY-01': { case: 'AI trả kết quả gợi ý gói (thông báo tới người gửi)', msg: 'Đã nhận gợi ý gói cho thuê bao <số đã che> từ AI.' },
-  'GY-02': { case: 'AI không trả kết quả trong thời hạn hoặc trả lỗi', msg: 'AI chưa trả kết quả cho thuê bao này sau <n> giờ. Vui lòng gửi lại.' },
-  'GY-03': { case: 'Gửi dữ liệu khi thuê bao bị chặn hoặc hồ sơ đã đóng', msg: 'Thuê bao đang bị chặn hoặc hồ sơ đã đóng, chưa gửi dữ liệu cho AI được.' },
+  'GY-01': { case: 'AI trả kết quả gợi ý gói (thông báo tới người gửi và quản trị viên CDP)', msg: 'Đã nhận gợi ý gói cho phân khúc <tên phân khúc> từ AI.' },
+  'GY-02': { case: 'AI không trả kết quả trong thời hạn hoặc trả lỗi', msg: 'AI chưa trả kết quả cho phân khúc <tên phân khúc> sau <n> giờ. Vui lòng gửi lại dữ liệu.' },
+  'GY-03': { case: 'Gửi dữ liệu khi phân khúc dừng hoặc chưa có thuê bao', msg: 'Phân khúc đang dừng hoặc chưa có thuê bao, chưa gửi dữ liệu cho AI được.' },
   'GY-04': { case: 'Cấu hình chưa chọn dữ liệu gửi AI', msg: 'Vui lòng chọn ít nhất một thuộc tính hoặc sự kiện gửi cho AI.' },
   'NL-13': { case: 'Khoảng thời gian nạp vượt số tháng lịch sử tối đa của nguồn', msg: 'Nguồn <tên nguồn> chỉ nạp tối đa <n> tháng lịch sử (từ ngày <ngày>). Vui lòng chọn lại khoảng thời gian.' },
   'NL-14': { case: 'Nguồn không nạp dữ liệu lịch sử theo kế hoạch', msg: 'Nguồn <tên nguồn> không nạp dữ liệu lịch sử theo kế hoạch.' },
@@ -13496,7 +13488,9 @@ X.plain = plain; X.ymd = ymd; X.dlCsv = dlCsv; X.vnd = vnd; X.xnotif = xnotif; X
 /* thông báo NL- của lần nạp T+12 mới: hiện cho cả tài khoản chuẩn */
 const _all = DB.all.bind(DB);
 DB.all = function (c) {
-  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => !/^NL-/.test(x.code || '') || x.x12);
+  if (c === 'notifs' && !(Auth.user && Auth.user.t12)) return (this.d.notifs || (this.d.notifs = [])).filter(x => (!/^NL-/.test(x.code || '') || x.x12) && !/^GY-/.test(x.code || ''));
+  /* gợi ý AI chỉ hiện cho tài khoản T+12: ẩn nhật ký thao tác liên quan AI với tài khoản khác */
+  if (c === 'audit' && !(Auth.user && Auth.user.t12)) return _all(c).filter(a => !/(^|[^A-Za-zÀ-ỹ])AI([^A-Za-zÀ-ỹ]|$)/.test(a.action || '') && a.target !== 'Gợi ý gói cước');
   return _all(c);
 };
 
@@ -13520,6 +13514,13 @@ X.PKGS = [
   ['PT90', 'Gói PT90', 90000, 'Thoại ngoại mạng'],
   ['C99N', 'Gói C99N', 99000, 'Combo tiết kiệm']
 ];
+X.WHY = ['Dùng mạng xã hội nhiều, trung bình trên 3 GB mỗi tuần', 'Nạp tiền đều khoảng 2 tuần một lần, mỗi lần 50.000–100.000 đ', 'Dùng data chủ yếu buổi tối (18h–24h)', 'Gọi nội mạng trên 200 phút mỗi tháng', 'ARPU 3 tháng 90.000–130.000 đ, hợp gói giá tầm trung', 'Hay mua gói data ngày lẻ, gói tháng tiết kiệm hơn', 'Gói đang dùng sắp hết hạn, chưa bật tự gia hạn', 'Dùng data ít, ưu tiên thoại'];
+X.aiResult = (s, n) => {
+  const r = rng(hashN(s.id + 'ai')); const P = X.PKGS.slice().sort(() => r() - .5).slice(0, 5);
+  let sc = .9 - r() * .06;
+  return P.map((p, i) => { const it = { code: p[0], name: p[1], price: p[2], desc: p[3], score: Math.round(sc * 100) / 100, n: Math.max(n ? 1 : 0, Math.round(n * (sc - .12 * (i ? 1 : 0)) * (0.55 + r() * .25))), why: X.WHY[(hashN(s.id + p[0]) % X.WHY.length)] }; sc -= .07 + r() * .05; return it; });
+};
+
 /* ---------- vòng tham chiếu, số cấp lồng ---------- */
 const segRefs = s => (s && s.conds || []).filter(c => c.k === 'seg' && c.seg).map(c => c.seg);
 X.level = (id, seen = new Set()) => { if (seen.has(id)) return 99; seen.add(id); const s = DB.get('segments', id); const R = segRefs(s); if (!R.length) return 0; return 1 + Math.max(...R.map(x => X.level(x, new Set(seen)))); };
@@ -13589,8 +13590,12 @@ X.seed = function () {
       { id: 'sd3', segId: 'sg3', sys: 'jrn', mode: 'cycle', status: 'on', createdAt: minsAgo(60 * 24 * 9), by: 'Phạm Quốc Huy', runs: [run('sg3', 'jrn', 0), run('sg3', 'jrn', 1)] }
     ];
   }
-  /* 4. cấu hình dữ liệu gửi AI để gợi ý gói (gợi ý theo từng thuê bao: xem GY) */
+  /* 4. gợi ý gói từ AI */
   if (!d.aiCfg) d.aiCfg = { attrs: ['loai_thue_bao', 'tinh_thanh', 'nhom_tuoi', 'arpu_3t', 'so_du_tk_chinh', 'goi_nen', 'so_lan_nap_30_ngay', 'tong_tien_nap_30_ngay', 'su_dung_data_30_ngay', 'so_goi_data_dang_dung'], evs: ['nap_tien', 'mua_goi', 'su_dung_ngay'], every: 'week', day: 'Thứ 2', time: '02:00', updatedAt: minsAgo(60 * 24 * 12), updatedBy: 'Phạm Quốc Huy' };
+  if (!d.aiReqs) {
+    const mk = (sid, st, ago, by) => { const s = S.find(x => x.id === sid); if (!s) return null; const n = s.members.length; const at = minsAgo(60 * 24 * ago + 40); const q = { id: uid('ai'), segId: sid, at, by, n, status: st, auto: by === 'Hệ thống CDP' }; if (st === 'done') { q.doneAt = addMin(at, 130); q.acc = 22 + (hashN(sid) % 15); q.items = X.aiResult(s, n); } if (st === 'err') { q.errAt = addMin(at, 60 * 6); } return q; };
+    d.aiReqs = [mk('sg1', 'done', 2, 'Hệ thống CDP'), mk('sg3', 'done', 2, 'Hệ thống CDP'), mk('sg_x1', 'done', 1, 'Nguyễn Minh Anh'), mk('sg7', 'done', 9, 'Nguyễn Minh Anh'), mk('sg2', 'err', 1, 'Nguyễn Minh Anh'), mk('sg1', 'done', 9, 'Hệ thống CDP')].filter(Boolean);
+  }
   /* 5. nạp dữ liệu lịch sử */
   (d.sources || []).forEach(s => X.plan(s));
   if (!d.histLoads) {
@@ -13780,7 +13785,7 @@ act('x12.gouse', el => { Modal.close(); go('/segments/' + el.dataset.id + '?dt=u
 
 /* ===== chi tiết phân khúc ===== */
 segPage = function (s, q) {
-  const dt0 = q.dt || 'info'; const tab = dt0 === 'members' || dt0 === 'flux' ? 'info' : dt0; const base = '/segments/' + s.id;
+  const dt0 = q.dt || 'info'; const tab = (dt0 === 'pkg' && !Auth.t12()) || dt0 === 'members' || dt0 === 'flux' ? 'info' : dt0; const base = '/segments/' + s.id;
   const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
   const auto = !s.imported && !s.fixed;
   const U = X.uses(s.id); const nUse = U.cmps.length + (DB.d.segDest || []).filter(x => x.segId === s.id).length;
@@ -13792,7 +13797,7 @@ segPage = function (s, q) {
   });
   if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
   else if (tab === 'ana') body = X.ana(s, M);
-  else if (tab === 'pkg') body = X.pkg(s, M);
+  else if (tab === 'pkg' && Auth.t12()) body = X.pkg(s, M);
   else if (tab === 'use') body = X.use(s, U);
   else {
     const fromS = s.fixed ? DB.get('segments', s.fixed.from) : null;
@@ -13806,7 +13811,7 @@ segPage = function (s, q) {
   const acts = btn(on ? 'Dừng' : 'Kích hoạt lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
     + (auto ? btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }) + btn('Chụp bản cố định', { icon: 'copy', act: 'x12.snap', data: { id: s.id } }) : '')
     + (on ? btn('Cấp tập cho hệ thống', { kind: 'pri', icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '');
-  const T = [['info', 'Tổng quan'], ['ana', 'Phân tích'], ['pkg', 'Gói đã chọn', (s.pkgSel || []).length, 'gr'], ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
+  const T = [['info', 'Tổng quan'], ['ana', 'Phân tích'], ...(Auth.t12() ? [['pkg', 'Gói gợi ý']] : []), ['use', 'Nơi sử dụng', nUse, 'gr'], ['hist', 'Lịch sử', s.hist.length, 'gr']];
   return pageHead(esc(s.name), '', acts, `<span class="mono small muted">${esc(s.code)}</span>` + segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : s.fixed ? tag('Bản cố định', 'blue') : tag('Tự cập nhật', 'blue')), { crumb: [['Phân khúc', '/segments'], s.name] })
     + tabs(T, tab, base, 'dt')
     + panel(`<div class="dpg">${body}</div>`);
@@ -13944,9 +13949,40 @@ act('x12.snapOk', el => {
   UI.drafts.snap = null; DB.save(); Modal.close(); toast('Đã tạo bản cố định.'); go('/segments/' + n.id);
 });
 
-/* ===== CDP_009 · lịch gửi AI, tạo chiến dịch từ gói ===== */
+/* ===== CDP_009 · Gói gợi ý ===== */
 X.EVERY = { day: 'Hằng ngày', week: 'Hằng tuần', month: 'Hằng tháng' };
 X.schedTxt = c => `${X.EVERY[c.every] || ''}${c.every === 'week' ? ', ' + c.day : c.every === 'month' ? ', ngày ' + c.day : ''} lúc ${c.time}`;
+X.reqsOf = id => (DB.d.aiReqs || []).filter(x => x.segId === id).sort((a, b) => b.at.localeCompare(a.at));
+X.pkg = function (s, M) {
+  const R = X.reqsOf(s.id); const last = R[0]; const done = R.find(x => x.status === 'done'); const cfg = DB.d.aiCfg;
+  const sendB = (lb, k) => btn(lb, { kind: k || '', icon: 'send', sm: !k, act: 'x12.ai.send', data: { id: s.id } });
+  let top = '';
+  if (last && last.status === 'wait') top = note('info', `<b>Đang chờ AI trả kết quả</b> · gửi dữ liệu ${fmtNum(last.n)} thuê bao lúc ${fmtDT(last.at)} (${esc(last.by)}). Kết quả về sẽ hiển thị ở đây và gửi thông báo cho người gửi.`);
+  else if (last && last.status === 'err') top = note('err', `<span class="code">GY-02</span>${esc(errMsg('GY-02', { 'tên phân khúc': s.name, n: 6 }))}<div class="mt8">${sendB('Gửi lại dữ liệu')}</div>`);
+  if (!done) {
+    const what = `<div class="small muted mt8">Dữ liệu sẽ gửi: ${(cfg.attrs || []).map(k => esc((attrByKey(k) || { label: k }).label)).join(', ')}; sự kiện ${(cfg.evs || []).map(k => esc(evL(k))).join(', ')}.</div>`;
+    return top + (last && last.status === 'wait' ? '' : `<div class="empty">${ic('gift', 22)}<div><b>Chưa có gợi ý gói cho phân khúc này</b></div><div class="small muted">CDP gửi dữ liệu của ${fmtNum(M.length)} thuê bao cho AI phân tích; AI trả về danh sách gói phù hợp nhất.</div>${what}<div class="mt12">${last && last.status === 'err' ? '' : sendB('Gửi dữ liệu cho AI', 'pri')}</div></div>`);
+  }
+  const old = last && last.status !== 'done' ? `<div class="small muted mb12">Kết quả đang hiển thị là của lần gửi ${fmtDT(done.at)}.</div>` : '';
+  const head = `<div class="x12money" style="margin:0 0 12px">${ic('clock', 15)}<span>Gửi dữ liệu ${fmtDT(done.at)} · ${fmtNum(done.n)} thuê bao</span><span>Nhận kết quả ${fmtDT(done.doneAt)}</span><span>Độ chính xác kỳ trước (AI báo): <b>${fmtNum(done.acc)}%</b></span><span class="muted">Tự gửi lại: ${esc(X.schedTxt(cfg))}</span></div>`;
+  const tb = `<table class="mini"><tr><th style="width:52px">Hạng</th><th>Gói</th><th class="right">Giá</th><th>Điểm phù hợp</th><th class="right">Thuê bao phù hợp</th><th>Lý do</th><th></th></tr>${done.items.map((it, i) => `<tr><td><span class="x12rank ${i ? '' : 'r1'}">${i + 1}</span></td><td><b>${esc(it.code)}</b><div class="small muted">${esc(it.desc)}</div></td><td class="right nowrap">${X.vnd(it.price)}</td><td><div class="x12score"><div class="lkb"><span style="width:${Math.round(it.score * 100)}%"></span></div><b>${it.score.toFixed(2).replace('.', ',')}</b></div></td><td class="right">${fmtNum(it.n)}</td><td class="small">${esc(it.why)}</td><td class="nowrap">${s.status === 'Hoạt động' ? btn('Tạo chiến dịch', { sm: true, icon: 'plus', act: 'x12.ai.cmp', data: { id: s.id, code: it.code } }) : ''}</td></tr>`).join('')}</table>`;
+  return top + old + sec('Gói phù hợp nhất với phân khúc', head + tb + `<div class="small muted mt8">AI chỉ gợi ý gói đang bán, gói thuê bao được phép đăng ký và bỏ gói thuê bao đang dùng. Độ chính xác: tỷ lệ thuê bao mua một trong 3 gói đầu trong 30 ngày sau lần gợi ý trước.</div>`, last && last.status === 'wait' ? '' : sendB('Gửi lại dữ liệu'));
+};
+act('x12.ai.send', el => {
+  const s = DB.get('segments', el.dataset.id); const cfg = DB.d.aiCfg;
+  if (s.status !== 'Hoạt động' || !s.members.length) { Modal.open({ size: 'xs', render: () => ({ title: 'Chưa gửi được', icon: 'alert', body: note('err', `<span class="code">GY-03</span>${esc(errMsg('GY-03'))}`) }) }); return; }
+  if (!(cfg.attrs || []).length && !(cfg.evs || []).length) { Modal.open({ size: 'xs', render: () => ({ title: 'Chưa gửi được', icon: 'alert', body: note('err', `<span class="code">GY-04</span>${esc(errMsg('GY-04'))}`) }) }); return; }
+  const q = { id: uid('ai'), segId: s.id, at: nowISO(), by: Auth.name(), uid: Auth.user.id, n: s.members.length, status: 'wait', dueAt: new Date(Date.now() + 7000).toISOString() };
+  DB.d.aiReqs.unshift(q); Audit.log('Gửi dữ liệu phân khúc cho AI', s.name, `${q.n} thuê bao`); DB.save(); toast('Đã gửi dữ liệu cho AI. Kết quả về sẽ có thông báo.'); if (/^#\/ai-goi/.test(location.hash)) App.render(); else go('/segments/' + s.id + '?dt=pkg');
+});
+X.tickers.push(() => {
+  let ch = false;
+  (DB.d.aiReqs || []).filter(q => q.status === 'wait' && q.dueAt && new Date(q.dueAt) <= new Date()).forEach(q => {
+    const s = DB.get('segments', q.segId); q.status = 'done'; q.doneAt = nowISO(); q.acc = 22 + (X.hashN(q.segId) % 15); q.items = X.aiResult(s || { id: q.segId }, q.n); ch = true;
+    X.xnotif('GY-01', 'Đã có gợi ý gói từ AI', errMsg('GY-01', { 'tên phân khúc': s ? s.name : '' }), `/segments/${q.segId}?dt=pkg`, ['qtv', 'nv']);
+  });
+  return ch ? 'render' : false;
+});
 act('x12.ai.cmp', el => {
   const s = DB.get('segments', el.dataset.id); const P = X.PKGS.find(p => p[0] === el.dataset.code) || [el.dataset.code, 'Gói ' + el.dataset.code, 0, ''];
   const d = PgCampaigns.draftOf(null); d.channel = 'Push'; d.fmt = ''; d.segId = s.id; d.goal = 'Bán gói data';
@@ -13960,6 +13996,7 @@ try {
   SEG_HELP.items.forEach(it => { it[1] = it[1].map(t => t.replace(/Loại <b>Phân khúc có sẵn<\/b> và <b>Phễu<\/b> chỉ chọn được ở bản T\+12; ở giai đoạn 1 chúng hiển thị mờ\./, 'Loại <b>Phân khúc có sẵn</b> dùng lại phân khúc khác: chọn <b>Thuộc</b> hoặc <b>Không thuộc</b> (loại trừ); lồng tối đa 3 cấp và không được tạo vòng. Loại <b>Phễu</b> thuộc giai đoạn sau.')); });
   SEG_HELP.items.push(
     ['Phân tích', ['Tab <b>Phân tích</b>: số thuê bao, tỷ lệ trên tổng, ARPU 3 tháng trung bình, thời điểm tính; số thuê bao liên hệ được theo từng kênh và lý do bị loại; cơ cấu theo loại thuê bao, hệ điều hành, gói, tỉnh/thành (vạch đậm là tỷ lệ trên toàn bộ); biến động 30 ngày.', 'Quản trị viên có quyền xuất danh sách thì thấy nút <b>Xuất danh sách</b>; mỗi lần xuất được ghi nhật ký.', 'Ở danh sách phân khúc, tick 2–3 phân khúc rồi bấm <b>So sánh</b> để xem chỉ số cạnh nhau và số thuê bao trùng.']],
+    ['Gói gợi ý', ['Bấm <b>Gửi dữ liệu cho AI</b>: CDP gửi dữ liệu của phân khúc theo cấu hình của quản trị viên; AI trả về các gói phù hợp kèm điểm, số thuê bao phù hợp và lý do. Bấm <b>Tạo chiến dịch</b> ở một gói để mở chiến dịch App push đã điền sẵn phân khúc và gói.']],
     ['Danh sách khách', ['Tab <b>Tổng quan</b> có điều kiện, thông tin và <b>danh sách khách</b> của phân khúc (lọc theo loại thuê bao, khả năng nhận App push; bấm một dòng để mở hồ sơ khách hàng).']],
     ['Nơi sử dụng', ['Tab <b>Nơi sử dụng</b> liệt kê hệ thống nhận tập và chiến dịch đang dùng phân khúc. Sửa phân khúc đang dùng có cảnh báo; dừng phân khúc bị chặn khi còn nơi dùng.', '<b>Cấp tập cho hệ thống</b> gửi danh sách cho Journey, Loyalty, Gamification hoặc Quà tặng tập trung, theo chu kỳ hoặc một lần. <b>Chụp bản cố định</b> lưu danh sách hiện tại thành phân khúc không tự cập nhật.']]
   );
@@ -15782,6 +15819,24 @@ X.mig5 = function () {
 const cmpCfgD = d => { try { return (d.cfg && d.cfg.cmp && d.cfg.cmp.testList) || []; } catch (e) { return []; } };
 ['load', 'reset'].forEach(k => { const _f = DB[k].bind(DB); DB[k] = function () { const r = _f.apply(this, arguments); try { X.mig5(); DB.save(); } catch (e) { console.error(e); } return r; }; });
 
+/* ===== #119 tab Gói gợi ý gọn hơn ===== */
+const lvl = s => s >= 0.8 ? ['Rất phù hợp', 'green'] : s >= 0.65 ? ['Phù hợp', 'blue'] : ['Khá phù hợp', ''];
+X.pkg = function (s, M) {
+  const R = X.reqsOf(s.id); const last = R[0]; const done = R.find(x => x.status === 'done'); const cfg = DB.d.aiCfg; const N0 = M.length;
+  const sendB = (lb, k) => btn(lb, { kind: k || '', icon: 'send', sm: !k, act: 'x12.ai.send', data: { id: s.id } });
+  let top = '';
+  if (last && last.status === 'wait') top = note('info', `<b>Đang chờ AI trả kết quả</b> · gửi ${fmtNum(last.n)} thuê bao lúc ${fmtDT(last.at)}. Kết quả về sẽ có thông báo.`);
+  else if (last && last.status === 'err') top = note('err', `<span class="code">GY-02</span>${esc(errMsg('GY-02', { 'tên phân khúc': s.name, n: 6 }))}<div class="mt8">${sendB('Gửi lại dữ liệu')}</div>`);
+  if (!done) return top + (last && last.status === 'wait' ? '' : `<div class="empty">${ic('gift', 22)}<div><b>Chưa có gợi ý gói cho phân khúc này</b></div><div class="small muted">CDP gửi dữ liệu của ${fmtNum(N0)} thuê bao cho AI; AI trả về các gói phù hợp nhất kèm lý do.</div><div class="mt12">${last && last.status === 'err' ? '' : sendB('Gửi dữ liệu cho AI', 'pri')}</div></div>`);
+  const tip = `Gửi dữ liệu lúc ${fmtDT(done.at)}. Tự gửi lại: ${X.schedTxt(cfg)}. Độ chính xác: tỷ lệ thuê bao mua một trong 3 gói đầu trong 30 ngày sau lần gợi ý trước (AI báo). AI chỉ gợi ý gói đang bán, thuê bao được phép đăng ký và bỏ gói thuê bao đang dùng.`;
+  const I = done.items; const h = I[0]; const n = done.n || N0 || 1;
+  const bar = (x, big) => `<div class="pgb${big ? ' big' : ''}"><div class="t"><span style="width:${Math.round(x / n * 100)}%"></span></div><span><b>${fmtNum(x)}</b>/${fmtNum(n)} thuê bao · ${Math.round(x / n * 100)}%</span></div>`;
+  const L1 = lvl(h.score);
+  const hero = `<div class="pgh"><div class="l"><span class="rk">Gói nên chào</span><div class="nm">${esc(h.code)} <small>${X.vnd(h.price)}</small></div><div class="ds">${esc(h.desc)}</div>${tag(L1[0], L1[1])}</div><div class="m">${bar(h.n, true)}<div class="why">${ic('info', 13)} ${esc(h.why)}</div></div><div class="r">${s.status === 'Hoạt động' ? btn('Tạo chiến dịch với gói này', { kind: 'pri', icon: 'plus', act: 'x12.ai.cmp', data: { id: s.id, code: h.code } }) : ''}</div></div>`;
+  const rest = I.slice(1).map((it, i) => { const L = lvl(it.score); return `<div class="pgr"><span class="rk">${i + 2}</span><div class="nm" title="${esc(it.desc)}"><b>${esc(it.code)}</b><small>${X.vnd(it.price)}</small></div>${bar(it.n)}<span title="Điểm phù hợp ${it.score.toFixed(2).replace('.', ',')}">${tag(L[0], L[1])}</span><div class="why" title="${esc(it.why)}">${esc(it.why)}</div>${s.status === 'Hoạt động' ? `<a class="ac" data-act="x12.ai.cmp" data-id="${s.id}" data-code="${esc(it.code)}" title="Tạo chiến dịch với gói này">${ic('plus', 14)}</a>` : ''}</div>`; }).join('');
+  return top + `<div class="pgtop"><div><b>Gói gợi ý</b> <span class="muted small">Kết quả AI lúc ${fmtDT(done.doneAt)} · ${fmtNum(done.n)} thuê bao · Độ chính xác kỳ trước ${fmtNum(done.acc)}%</span> <span class="pgi" title="${esc(tip)}">${ic('info', 14)}</span></div>${last && last.status === 'wait' ? '' : sendB('Gửi lại')}</div>`
+    + (last && last.status !== 'done' ? `<div class="small muted mb8">Đang hiển thị kết quả lần trước.</div>` : '') + hero + `<div class="pgl"><div class="pglh">Gói khác</div>${rest}</div>`;
+};
 const css = `
 .jlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 .jlc{background:#fff;border:1px solid #e7ebf3;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -15791,6 +15846,19 @@ const css = `
 .jlc .rq{margin-top:10px;font-size:12px;line-height:1.6}.jlc .rq .ok{color:#16794c}.jlc .rq .no{color:#b25e09}
 .jlc .ft{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px;border-top:1px solid #f0f2f6}
 .pgtop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.pgi{color:#98a2b3;cursor:help;vertical-align:middle}
+.pgh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) auto;gap:20px;align-items:center;background:linear-gradient(135deg,#f3f7ff,#fff);border:1px solid #d6e2fb;border-radius:16px;padding:18px 20px}
+.pgh .rk{font-size:11.5px;font-weight:700;color:#2357c6;text-transform:uppercase;letter-spacing:.04em}
+.pgh .nm{font-size:24px;font-weight:700;margin:4px 0 2px;color:#101828}.pgh .nm small{font-size:14px;font-weight:600;color:#475467;margin-left:6px}
+.pgh .ds{font-size:12.5px;color:#667085;margin-bottom:8px}
+.pgh .why,.pgr .why{font-size:12.5px;color:#475467}
+.pgh .why{margin-top:10px;background:#fff;border:1px solid #e4e8ef;border-radius:10px;padding:6px 10px;display:inline-flex;gap:6px;align-items:center}
+.pgb{display:flex;flex-direction:column;gap:5px}.pgb .t{height:8px;background:#e9eef6;border-radius:99px;overflow:hidden}.pgb .t span{display:block;height:100%;background:#2f6fed;border-radius:99px}.pgb.big .t{height:10px}.pgb>span{font-size:12px;color:#667085}.pgb.big>span{font-size:13px}
+.pgl{margin-top:14px;border:1px solid #e7ebf3;border-radius:14px;overflow:hidden}.pglh{font-size:12px;font-weight:700;color:#98a2b3;text-transform:uppercase;letter-spacing:.04em;padding:10px 16px;border-bottom:1px solid #f0f2f6}
+.pgr{display:grid;grid-template-columns:28px 150px minmax(150px,220px) 120px minmax(0,1fr) 32px;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid #f2f4f7}.pgr:last-child{border-bottom:0}.pgr:hover{background:#fafbfd}
+.pgr .rk{width:24px;height:24px;border-radius:50%;background:#eef2f9;color:#475467;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pgr .nm{display:flex;flex-direction:column}.pgr .nm small{color:#667085;font-size:12px}
+.pgr .why{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pgr .ac{width:28px;height:28px;border-radius:8px;border:1px solid #d0d7e2;display:flex;align-items:center;justify-content:center;color:#2357c6;opacity:0;transition:opacity .12s;cursor:pointer}.pgr:hover .ac{opacity:1}
 `;
 const sEl = document.createElement('style'); sEl.textContent = css; document.head.appendChild(sEl);
 })();
@@ -16825,7 +16893,7 @@ const UM_FN = [
   ['Khách hàng & Dữ liệu', 'profiles', 'Hồ sơ khách hàng', 'cdp.profile', { view: 'Xem hồ sơ khách hàng', export: 'Xuất danh sách hồ sơ' }],
   ['Khách hàng & Dữ liệu', 'msisdn', 'Số thuê bao đầy đủ', 'cdp.profile.msisdn', { view: 'Xem số thuê bao không che' }],
   ['Khách hàng & Dữ liệu', 'sens', 'Dữ liệu nhạy cảm', 'cdp.sensitive', { view: 'Xem dữ liệu nhạy cảm', export: 'Xuất dữ liệu nhạy cảm' }],
-  ['Khách hàng & Dữ liệu', 'segments', 'Phân khúc', 'cdp.segment', { view: 'Xem phân khúc', create: 'Tạo, nhập phân khúc từ Excel', edit: 'Sửa phân khúc', delete: 'Dừng, xóa phân khúc', export: 'Xuất danh sách khách' }],
+  ['Khách hàng & Dữ liệu', 'segments', 'Phân khúc', 'cdp.segment', { view: 'Xem phân khúc', create: 'Tạo, nhập phân khúc từ Excel', edit: 'Sửa phân khúc', delete: 'Dừng, xóa phân khúc', export: 'Xuất danh sách thuê bao' }],
   ['Khách hàng & Dữ liệu', 'consent', 'Consent & Quyền riêng tư', 'cdp.consent', { view: 'Xem thông tin consent' }],
   ['Dữ liệu', 'sources', 'Nguồn dữ liệu', 'cdp.source', { view: 'Xem nguồn dữ liệu', create: 'Thêm nguồn', edit: 'Sửa khai báo, dừng nguồn, kích hoạt lại' }],
   ['Dữ liệu', 'attrs', 'Thuộc tính', 'cdp.attribute', { view: 'Xem thuộc tính', create: 'Thêm thuộc tính', edit: 'Sửa thuộc tính' }],
@@ -16910,7 +16978,7 @@ function umSeed() {
   return ch;
 }
 const _fixUsers = DB.fixUsers.bind(DB);
-DB.fixUsers = function () { _fixUsers(); let ch = false; try { ch = umSeed(); } catch (e) { console.warn(e); } try { if (pkgFix(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (funSeed(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (umNotifSync(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (GY.seed(this.d)) ch = true; } catch (e) { console.warn(e); } if (ch) this.save(); };
+DB.fixUsers = function () { _fixUsers(); let ch = false; try { ch = umSeed(); } catch (e) { console.warn(e); } try { if (pkgFix(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (funSeed(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (umNotifSync(this.d)) ch = true; } catch (e) { console.warn(e); } try { if (aiRestore(this.d)) ch = true; } catch (e) { console.warn(e); } if (ch) this.save(); };
 
 /* ---------- quyền hiệu lực ---------- */
 const umRoles = () => DB.all('roles');
@@ -17533,10 +17601,10 @@ const PKH = {
   hid(k) { const et = DB.all('eventTypes').find(t => t.key === 'mua_goi') || {}; const f = (et.fields || []).find(z => z.k === k); return !!(f && f.sens && !Auth.can('view_sensitive')); },
   money(v) { return v == null || v === '' ? '<span class="muted">—</span>' : this.hid('gia') ? '<span class="muted">***</span>' : fmtNum(v) + ' đ'; },
   card(x) {
-    const L = this.rows(x);
+    const L = this.rows(x); const ok = L.filter(e => e.props.ket_qua === 'Thành công'); const fail = L.length - ok.length;
     const nm = k => (PKG_CAT[k] || [k])[0];
     const t = dtable('pkh_' + x.id, {
-      rows: L, stt: false, pageSize: 5, psFixed: true, tcls: 'mini p3l pkh', rowCls: e => e.props.ket_qua === 'Thành công' ? '' : 'pkh-fail',
+      rows: L, stt: false, pageSize: 5, tcls: 'mini p3l pkh', rowCls: e => e.props.ket_qua === 'Thành công' ? '' : 'pkh-fail',
       cols: [
         { h: 'Thời điểm', w: '96px', r: e => `<div class="nowrap">${fmtD(e.at)}</div><div class="s">${fmtT(e.at)}</div>` },
         { h: 'Gói', r: e => { const c = PKG_CAT[e.props.ma_goi]; return `<div class="pkhg"><b>${esc(nm(e.props.ma_goi))}</b>${e.props.loai ? tag(e.props.loai, (PKG_LOAI[e.props.loai] || '') + ' sm') : ''}</div><div class="s">${c ? esc(c[1]) + ' · ' : ''}${e.props.kenh ? 'qua ' + esc(e.props.kenh) + ' · ' : ''}<a class="mono" data-act="p3ev.view" data-id="${esc(e.id)}" title="Xem đầy đủ tham số của giao dịch">${esc(e.props.ma_giao_dich || e.id)}</a></div>${e.props.ly_do && e.props.ket_qua !== 'Thành công' ? `<div class="s pkhr">Lý do: ${esc(e.props.ly_do)}</div>` : ''}`; } },
@@ -17544,7 +17612,8 @@ const PKH = {
         { h: 'Kết quả', w: '118px', cls: 'nowrap', r: e => e.props.ket_qua === 'Thành công' ? st('Thành công', 'ok') : st(e.props.ket_qua || 'Không rõ', 'err') }
       ], empty: 'Không có giao dịch gói', emptyIcon: 'box'
     });
-    return `<div id="pkhlog">${card('Lịch sử mua gói', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Thuê bao chưa có giao dịch gói nào', 'box'), { np: true })}</div>`;
+    const ex = `<span class="muted" title="Nguồn: ${esc(srcName('s_flow_gd') || 'FlowOne – giao dịch gói')}">${fmtNum(L.length)} giao dịch${fail ? ` · ${fmtNum(fail)} thất bại` : ''} · FlowOne</span>`;
+    return `<div id="pkhlog">${card('Lịch sử mua gói', L.length ? `<div class="p3evw">${t}</div>` : emptyBox('Thuê bao chưa có giao dịch gói nào', 'box'), { np: true, ex })}</div>`;
   }
 };
 act('pkh.jump', () => { const el = document.getElementById('pkhlog'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
@@ -17566,7 +17635,7 @@ if (typeof PgProfile !== 'undefined' && typeof PgProfile.render === 'function') 
 if (typeof PROF_HELP !== 'undefined' && Array.isArray(PROF_HELP.items) && !PROF_HELP.items.some(it => it[0] === 'Lịch sử mua gói')) {
   const k = PROF_HELP.items.findIndex(it => it[0] === 'Sự kiện gần đây');
   PROF_HELP.items.splice(k < 0 ? PROF_HELP.items.length : k, 0, ['Lịch sử mua gói', [
-    'Khối nằm dưới Thông tin chính. Giao dịch gói của thuê bao nhận từ <b>FlowOne – giao dịch gói</b>: đăng ký, gia hạn, mua thêm, hủy gói; mới nhất trước, tối đa 5 giao dịch mỗi trang, bấm số trang để xem tiếp.',
+    'Khối nằm dưới Thông tin chính. Giao dịch gói của thuê bao nhận từ <b>FlowOne – giao dịch gói</b>: đăng ký, gia hạn, mua thêm, hủy gói; mới nhất trước, 5 giao dịch mỗi trang.',
     'Mỗi dòng có thời điểm, gói và loại giao dịch, kênh mua, mã giao dịch, giá, kết quả (kèm lý do nếu thất bại); bấm mã giao dịch để xem đầy đủ tham số.',
     'Bấm <b>Lịch sử mua gói</b> ở dòng Liên hệ được qua kênh để chuyển nhanh tới bảng.'
   ]]);
@@ -17658,6 +17727,10 @@ function ihHead(e) {
   const pv = e.previousElementSibling;
   if (pv && pv.matches('h2,h3,h4')) return pv;
   if (pv && pv.matches('.hd') && pv.querySelector('h2,h3,h4')) return pv.querySelector('h2,h3,h4');
+  /* tiêu đề đậm ở đầu khối, ghi chú ngay dưới (vd. Chọn file Excel đã điền) */
+  if (pv && pv.matches('b,strong') && p.firstElementChild === pv && !pv.querySelector('input,select,textarea,button')) { pv.classList.add('ihblk'); return pv; }
+  /* nhãn đậm cạnh công tắc (vd. Thử nghiệm A/B và nhóm đối chứng) */
+  if (pv && pv.matches('.row') && pv.querySelector(':scope > b')) return pv.querySelector(':scope > b');
   /* ghi chú cuối khối có tiêu đề đậm ở đầu (vd. Số khách ước tính) */
   if (p.classList.contains('bd') && p.lastElementChild === e && p.firstElementChild && p.firstElementChild !== e && p.firstElementChild.matches('b,h3,h4')) return p.firstElementChild;
   /* ghi chú cuối khối (dưới số liệu) */
@@ -17712,7 +17785,7 @@ function funSeed(d) {
     if (h % 10 >= 7) return; /* khoảng 70% xem màn Gói cước */
     const t1 = t0 + (3 + h % 12) * 60000; E.push({ id: rid(), pid: p.id, type: 'xem_man_hinh', at: new Date(t1).toISOString(), src: 's_app', props: { man_hinh: 'Gói cước' } });
     if ((h >> 4) % 20 >= 9) return; /* khoảng 45% trong số đó mua gói */
-    const code = PK[(h >>> 8) % PK.length]; const c = PKG_CAT[code] || [code, '', 30, 90000]; const fail = (h >> 12) % 6 === 0;
+    const code = PK[(h >> 8) % PK.length]; const c = PKG_CAT[code] || [code, '', 30, 90000]; const fail = (h >> 12) % 6 === 0;
     const pr = { ma_giao_dich: 'GD' + String(1000000 + (h % 9000000)), ma_goi: code, loai: (h >> 3) % 3 ? 'Đăng ký' : 'Mua thêm', kenh: 'App', gia: c[3], ket_qua: fail ? 'Thất bại' : 'Thành công' };
     if (fail) pr.ly_do = PKG_FAIL[h % PKG_FAIL.length];
     E.push({ id: rid(), pid: p.id, type: 'mua_goi', at: new Date(t1 + (2 + (h >> 6) % 9) * 60000).toISOString(), src: 's_flow_gd', props: pr });
@@ -17893,7 +17966,8 @@ if (window.X12 && typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.item
 /* =========================================================
    Giai đoạn 2 (19/12/2026)
    - bỏ mục "Gợi ý gói cước" (màn cấu hình AI) khỏi menu
-   - Phân khúc → tab Gói đã chọn: chọn gói cước thủ công cho phân khúc, gói lấy từ danh sách Sản phẩm & Ưu đãi
+   - Phân khúc → tab Gói gợi ý: chọn gói cước thủ công cho phân khúc, gói lấy từ danh sách Sản phẩm & Ưu đãi
+   - AI cũng gợi ý trong danh sách gói đang bán của Sản phẩm & Ưu đãi
    ========================================================= */
 if (window.X12) {
   NAV.forEach(g => { if (Array.isArray(g.items)) { const k = g.items.findIndex(i => i.k === 'aipkg'); if (k >= 0) g.items.splice(k, 1); } });
@@ -17906,8 +17980,8 @@ if (window.X12) {
     if (!L.length) return head + `<div class="pkempty">${ic('box', 18)}<span>Chưa chọn gói nào.${can ? ' Bấm <b>Chọn gói</b> để chọn từ danh sách Sản phẩm &amp; Ưu đãi.' : ''}</span></div>`;
     return head + `<table class="mini pksel"><tr><th>Gói</th><th>Loại</th><th class="right">Giá</th><th>Chu kỳ</th><th>Người chọn</th><th></th></tr>${L.map(({ x, p }) => `<tr><td><a class="lnk" data-go="/products/${encodeURIComponent(p.code)}"><b>${esc(p.name)}</b></a> <span class="mono small muted">${esc(p.code)}</span>${p.st === 'on' ? '' : ' ' + st('Ngừng bán', '')}<div class="small muted">${esc(p.benefit)}</div></td><td>${tag(p.type, PROD_TYPE_CLS[p.type] || '')}</td><td class="right nowrap">${fmtNum(p.price)} đ</td><td class="nowrap">${prodCycle(p)}</td><td class="nowrap small">${esc(x.by || '—')}<div class="muted">${x.at ? fmtAgo(x.at) : ''}</div></td><td class="nowrap right">${live && p.st === 'on' ? btn('Tạo chiến dịch', { sm: true, icon: 'plus', act: 'x12.ai.cmp', data: { id: s.id, code: p.code } }) : ''}${can ? btn('', { sm: true, icon: 'close', act: 'um.pkgDel', data: { id: s.id, code: p.code }, title: 'Bỏ gói khỏi phân khúc' }) : ''}</td></tr>`).join('')}</table>`;
   };
-  X.pkg = s => pkgManual(s);
-  /* Tạo chiến dịch từ gói đã chọn: giữ nguyên chữ hoa trong ưu đãi (GB, MB…) */
+  if (typeof X.pkg === 'function') { const _pk = X.pkg; X.pkg = function (s, M) { const ai = _pk.call(this, s, M); return `<div class="pkman">${pkgManual(s)}</div><div class="pkai">${typeof ai === 'string' ? ai.replace('<b>Gói gợi ý</b>', '<b>Gợi ý từ AI</b>').replace(/<button[^>]*data-act="x12\.ai\.cmp"[^>]*>[\s\S]*?<\/button>/g, '') : ai}</div>`; }; } /* bỏ nút "Tạo chiến dịch với gói này" ở khung gói nên chào */
+  /* Tạo chiến dịch từ gói (chọn thủ công hoặc AI gợi ý): giữ nguyên chữ hoa trong ưu đãi (GB, MB…) */
   act('x12.ai.cmp', el => {
     const s = DB.get('segments', el.dataset.id); if (!s) return; const P = X.PKGS.find(p => p[0] === el.dataset.code) || [el.dataset.code, 'Gói ' + el.dataset.code, 0, ''];
     const d = PgCampaigns.draftOf(null); d.channel = 'Push'; d.fmt = ''; d.segId = s.id; d.goal = 'Bán gói data';
@@ -17941,307 +18015,146 @@ if (window.X12) {
     Audit.log('Chọn gói cước cho phân khúc', s.name, 'bỏ ' + c); DB.save(); toast(`Đã bỏ gói ${esc(c)} khỏi phân khúc.`); App.render();
   });
   if (typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) {
-    const k = SEG_HELP.items.findIndex(i => i[0] === 'Danh sách khách');
-    SEG_HELP.items.splice(k < 0 ? SEG_HELP.items.length : k, 0, ['Gói đã chọn', ['Bấm <b>Chọn gói</b>, tick các gói đang bán trong <b>Sản phẩm &amp; Ưu đãi</b> rồi Lưu. Mỗi gói có nút <b>Tạo chiến dịch</b> (mở chiến dịch App push điền sẵn phân khúc và gói) và nút bỏ gói. Cần quyền Sửa phân khúc.', 'Gói gợi ý cho từng thuê bao xem ở <b>Hồ sơ khách hàng</b>, khối <b>Gói gợi ý</b>.']]);
+    const it = SEG_HELP.items.find(i => i[0] === 'Gói gợi ý');
+    if (it && !it[1].some(t => /thủ công/.test(t))) it[1].unshift('Khung <b>Gói đã chọn cho phân khúc</b>: bấm <b>Chọn gói</b>, tick các gói đang bán trong <b>Sản phẩm &amp; Ưu đãi</b> rồi Lưu. Mỗi gói có nút <b>Tạo chiến dịch</b> (mở chiến dịch App push điền sẵn phân khúc và gói) và nút bỏ gói. Cần quyền Sửa phân khúc.');
+    if (it) it[1] = it[1].map(t => t.replace('Bấm <b>Gửi dữ liệu cho AI</b>', 'Phần <b>Gợi ý từ AI</b>: bấm <b>Gửi dữ liệu cho AI</b>'));
   }
 }
 
-/* =========================================================
-   22/12/2026: gợi ý gói cước theo từng thuê bao, 2 lớp
-   Lớp 1 – xác định tình huống: xét 26 case theo thứ tự ưu tiên của tài liệu "Kịch bản gợi ý cá nhân hóa – My MobiFone",
-           dựa trên thuộc tính, hành vi trên App, mức sử dụng, giao dịch; lấy case thỏa có ưu tiên cao nhất.
-           18 case xét trên dữ liệu đang có; 8 case chờ nguồn dữ liệu (không bao giờ khớp).
-   Lớp 2 – chọn gói theo tình huống: gia hạn, mua thêm, gói ngắn ngày, nâng gói, gói rẻ hơn, gói dài kỳ…; điểm AI chỉ dùng để xếp hạng
-           trong nhóm gói của tình huống. Case khóa, nợ cước, thiếu tiền: hiện việc cần làm, không chào gói mới.
-   - Phân khúc: bỏ khung Gợi ý từ AI, chỉ còn danh sách gói chọn thủ công (tab "Gói đã chọn")
-   - số liệu nhạy cảm (số dư, nợ cước, nạp tiền, ARPU) chỉ hiện với tài khoản được xem dữ liệu nhạy cảm
-   - danh sách case, ngưỡng tạm và nguồn còn thiếu chỉ khai báo ở GY_CASES, không hiện trên giao diện
-   Lớp 1 xét lại mỗi lần mở hồ sơ. Điểm AI lưu ở DB.d.aiSub[mã hồ sơ] = { at, doneAt, by, status: done | wait | err, scores: { mã gói: { s, w } } }
-   ========================================================= */
-/* ngưỡng; các mục tạm chờ MobiFone chốt */
-const GY_T = { low: 20, expDays: 5, shortDays: 3, autoDays: 3, debtDays: 5, failDays: 7, cartH: 2, cartDays: 3, viewN: 3, viewDays: 7, topupH: 24, voice: 200, sms: 100, day7: 3, renewN: 3, newDays: 30, backDays: 30, rareDays: 5 };
-const gyD = 86400000;
-const gyMon = (n, nc = true) => ({ t: fmtNum(Math.round(n)) + ' đ', nc });
-const gyDays = t => Math.max(0, Math.ceil((new Date(t) - Date.now()) / gyD));
-const gyP = c => PRODS.find(p => p.code === c);
-const gyNm = c => (gyP(c) || {}).name || (PKG_CAT[c] || [])[0] || 'Gói ' + c;
-/* mỗi case: id, p ưu tiên, n tên, c điều kiện, tmp ngưỡng tạm, s cách gợi ý, wait nguồn còn thiếu, test(k) → null | { ev: [[loại, nhãn, giá trị, nhạy cảm]], … } */
-const GY_CASES = [
-  { id: 'lock', p: 1, n: 'Thuê bao bị khóa một chiều hoặc hai chiều', c: 'Trạng thái thuê bao là Chặn 1 chiều hoặc Chặn 2 chiều', s: 'Hướng dẫn mở khóa theo lý do chặn',
-    test: k => { const tt = k.v('trang_thai_tb'); if (!/^Chặn/.test(tt || '')) return null; const r = k.v('ly_do_chan');
-      const a = /Nợ cước/.test(r || '') ? ['Thanh toán cước', 'Thanh toán cước còn nợ để mở khóa.'] : /Hết hạn sử dụng/.test(r || '') ? ['Nạp tiền', 'Nạp tiền để mở khóa thuê bao.'] : /chuẩn hóa/.test(r || '') ? ['Chuẩn hóa thông tin', 'Cập nhật thông tin chính chủ để mở khóa.'] : /sinh trắc/.test(r || '') ? ['Xác thực khuôn mặt', 'Xác thực sinh trắc học trên máy đang dùng để mở khóa.'] : ['Gọi CSKH', 'Liên hệ tổng đài để được hướng dẫn mở khóa.'];
-      return { ev: [['attr', 'Trạng thái thuê bao', tt], ['attr', 'Lý do chặn', r || 'Hệ thống lõi chưa gửi lý do']], act: { cta: a[0], t: a[1] } }; } },
-  { id: 'debt', p: 2, n: 'Đến hạn thanh toán cước (trả sau)', c: `Trả sau, còn nợ cước, còn ${GY_T.debtDays} ngày trở xuống đến hạn thanh toán hoặc đã quá hạn`, tmp: true, s: 'Nhắc thanh toán cước',
-    test: k => { const no = +k.v('no_cuoc') || 0, h = k.v('han_thanh_toan'); if (k.v('loai_thue_bao') !== 'Trả sau' || no <= 0 || !h || new Date(h) - k.now > GY_T.debtDays * gyD) return null; const over = new Date(h) < k.now;
-      return { ev: [['attr', 'Nợ cước', fmtNum(no) + ' đ', true], ['attr', 'Hạn thanh toán', fmtD(h) + (over ? ' (đã quá hạn)' : ''), true]], act: { cta: 'Thanh toán ngay', t: `Thanh toán cước ${over ? 'đã quá hạn' : 'trước hạn'} để tránh bị chặn một chiều.` } }; } },
-  { id: 'fail', p: 3, n: 'Gia hạn thất bại do không đủ tiền', c: `Có giao dịch gia hạn thất bại do thiếu tiền trong ${GY_T.failDays} ngày, chưa mua lại gói nào`, tmp: true, s: 'Nhắc nạp đủ tiền để đăng ký lại gói',
-    test: k => { const e = k.buys.find(z => z.props.loai === 'Gia hạn' && z.props.ket_qua !== 'Thành công' && /không đủ tiền/.test(z.props.ly_do || '')); if (!e || k.now - new Date(e.at) > GY_T.failDays * gyD || k.ok.some(z => z.at > e.at)) return null;
-      const p = gyP(e.props.ma_goi) || {}; const du = k.v('so_du_tk_chinh'); const miss = du != null && p.price ? p.price - du : null; const nm = gyNm(e.props.ma_goi);
-      return { ev: [['buy', 'Gia hạn thất bại', `${nm} lúc ${fmtDT(e.at)}`], ...(du != null ? [['attr', 'Số dư tài khoản chính', fmtNum(du) + ' đ', true]] : [])], act: miss > 0 ? { cta: 'Nạp tiền', t: `Nạp thêm để đăng ký lại ${nm}.` } : { cta: 'Đăng ký lại', t: `Số dư đã đủ, đăng ký lại ${nm}.` } }; } },
-  { id: 'short', p: 3, n: 'Sắp gia hạn nhưng không đủ tiền', c: `Bật tự gia hạn, còn ${GY_T.shortDays} ngày trở xuống đến ngày gia hạn, số dư nhỏ hơn giá gói`, tmp: true, s: 'Nhắc nạp thêm để giữ gói',
-    test: k => { const du = k.v('so_du_tk_chinh'); if (du == null) return null; const g = k.auto.find(z => z.d <= GY_T.shortDays && du < z.p.price); if (!g) return null;
-      return { ev: [['attr', 'Gói đang dùng', `${g.p.name}, tự gia hạn ${fmtD(g.end)}`], ['attr', 'Số dư tài khoản chính', `${fmtNum(du)} đ, giá gói ${fmtNum(g.p.price)} đ`, true]], act: { cta: 'Nạp tiền', t: `Nạp thêm để giữ ${g.p.name}.` } }; } },
-  { id: 'burn', p: 4, n: 'Gói vừa hết hạn, đang phát sinh cước', c: 'Gói hết hạn gần đây và có cước data ngoài gói sau thời điểm đó', s: 'Mời đăng ký lại gói vừa hết hạn', wait: 'Cước data ngoài gói theo ngày (hệ thống tính cước)' },
-  { id: 'payg', p: 4, n: 'Đang dùng data tính cước theo lưu lượng', c: 'Không có gói data và cước data ngoài gói vượt ngưỡng', s: 'Gói rẻ nhất đủ mức dùng', wait: 'Cước data ngoài gói theo ngày (hệ thống tính cước)' },
-  { id: 'low', p: 5, n: 'Sắp hết data trong gói', c: `Tổng dung lượng còn lại của các gói data dưới ${GY_T.low}%`, s: 'Gói dùng thêm trước, sau đó là gói cao hơn', /* danh mục chưa có gói mua thêm: tạm dùng gói ngày và gói 7 ngày */
-    test: k => { const L = k.data.filter(g => g.dl_tong && g.dl_con != null); if (!L.length) return null; const pct = L.reduce((a, g) => a + g.dl_con, 0) / L.reduce((a, g) => a + g.dl_tong, 0) * 100; if (pct >= GY_T.low) return null;
-      return { ev: [['attr', 'Dung lượng còn lại', `${fmtNum(Math.round(pct))}% (${L.map(g => g.ma_goi).join(', ')})`], ...(k.gb ? [['use', 'Data dùng 30 ngày', k.gb + ' GB']] : [])],
-        pick: () => { const add = ['MBF30', 'D15'].filter(c => k.can(c)).map(c => ({ code: c, role: 'Dùng thêm', why: [[(c === 'D15' ? 'Thêm 1,5 GB dùng trong ngày' : 'Thêm 1 GB/ngày trong 7 ngày') + (k.cap ? ', giữ nguyên gói chính' : '')]] }));
-          const up = k.rank(p => k.month(p) && GY.CAP[p.code][0] > k.cap && !k.mine.has(p.code)).slice(0, 1).map(o => ({ code: o.code, role: k.cap ? 'Gói cao hơn' : 'Gói tháng', why: [[k.cap ? `Khoảng ${fmtNum(GY.CAP[o.code][0])} GB mỗi kỳ, gói hiện tại khoảng ${fmtNum(k.cap)} GB` : `Khoảng ${fmtNum(GY.CAP[o.code][0])} GB mỗi kỳ, thay cho mua gói ngày`]] })); return add.concat(up); } }; } },
-  { id: 'lowday', p: 5, n: 'Sắp hết data trong ngày', c: 'Gói có hạn mức ngày, dung lượng tốc độ cao còn lại trong ngày dưới ngưỡng', s: 'Gói dùng thêm trong ngày', wait: 'Dung lượng tốc độ cao còn lại trong ngày' },
-  { id: 'slow', p: 5, n: 'Bị giảm tốc độ do hết data tốc độ cao', c: 'Thuê bao đang ở trạng thái giảm tốc độ', s: 'Gói dùng thêm', wait: 'Trạng thái giảm tốc độ (hệ thống mạng)' },
-  { id: 'exp', p: 6, n: 'Gói sắp hết hạn, chưa bật tự gia hạn', c: `Gói còn ${GY_T.expDays} ngày trở xuống, tự gia hạn đang tắt; gói dài kỳ tính theo kỳ cuối`, s: 'Gia hạn đúng gói đang dùng; gói đã ngừng bán thì gợi ý gói thay thế',
-    test: k => { const g = k.manual.find(z => z.d <= GY_T.expDays); if (!g) return null;
-      return { ev: [['attr', 'Gói đang dùng', `${g.p.name}, hết hạn ${fmtD(g.end)} (còn ${g.d} ngày)`], ['attr', 'Tự gia hạn', 'Đang tắt']],
-        pick: () => g.p.st === 'on' ? [{ code: g.p.code, role: 'Gia hạn', why: [['Gói đang dùng, gia hạn để không gián đoạn']] }] : k.rank(p => p.type === g.p.type && !k.mine.has(p.code)).slice(0, 3).map(o => ({ code: o.code, role: 'Thay thế', ai: true, why: [[`Thay cho ${g.p.name} đã ngừng bán`]] })) }; } },
-  { id: 'auto', p: 6, n: 'Sắp tự gia hạn, tài khoản đủ tiền', c: `Bật tự gia hạn, còn 1–${GY_T.autoDays} ngày đến ngày gia hạn, số dư từ giá gói trở lên`, s: 'Báo lịch gia hạn, không chào gói mới',
-    test: k => { const du = k.v('so_du_tk_chinh'); if (du == null) return null; const g = k.auto.find(z => z.d <= GY_T.autoDays && du >= z.p.price); if (!g) return null;
-      return { ev: [['attr', 'Gói đang dùng', `${g.p.name}, tự gia hạn ${fmtD(g.end)}`], ['attr', 'Số dư tài khoản chính', `${fmtNum(du)} đ, giá gói ${fmtNum(g.p.price)} đ`, true]], act: { cta: 'Xem gói đang dùng', t: `Báo khách ${g.p.name} tự gia hạn ngày ${fmtD(g.end)}, tài khoản đủ tiền. Khách không cần làm gì.` } }; } },
-  { id: 'cart', p: 7, n: 'Bỏ dở ở bước thanh toán', c: `Vào màn thanh toán gói nhưng chưa mua sau ${GY_T.cartH} giờ, trong ${GY_T.cartDays} ngày gần nhất`, tmp: true, s: 'Đúng gói đang mua dở, kèm gói tương tự',
-    test: k => { const e = k.of('package_checkout_view')[0]; if (!e) return null; const age = k.now - new Date(e.at); const c = e.props.package_code; if (age < GY_T.cartH * 3600000 || age > GY_T.cartDays * gyD || !k.can(c) || k.ok.some(z => z.at > e.at) || k.of('package_purchase_success').some(z => z.at > e.at)) return null;
-      return { ev: [['act', 'Vào màn thanh toán', `${gyNm(c)} lúc ${fmtDT(e.at)}`], ['act', 'Mua gói sau đó', 'Chưa có']], pick: () => [{ code: c, role: 'Đang mua dở', why: [['Khách đã tới bước thanh toán gói này']] }].concat(k.near(c)) }; } },
-  { id: 'view', p: 7, n: 'Xem gói nhưng chưa mua', c: `Xem chi tiết cùng một gói từ ${GY_T.viewN} lần trong ${GY_T.viewDays} ngày, chưa mua, chưa vào thanh toán`, tmp: true, s: 'Đúng gói đã xem, kèm gói tương tự',
-    test: k => { const V = k.of('package_detail_view').filter(e => k.now - new Date(e.at) <= GY_T.viewDays * gyD); const n = {}; V.forEach(e => { const c = e.props.package_code; (n[c] = n[c] || []).push(e); });
-      const c = Object.keys(n).filter(z => n[z].length >= GY_T.viewN && k.can(z) && !k.mine.has(z) && !k.ok.some(b => b.props.ma_goi === z && b.at > n[z][n[z].length - 1].at) && !k.of('package_checkout_view').some(b => b.props.package_code === z && k.now - new Date(b.at) <= GY_T.viewDays * gyD)).sort((a, b) => n[b].length - n[a].length)[0]; if (!c) return null;
-      return { ev: [['act', 'Xem chi tiết gói', `${gyNm(c)} ${n[c].length} lần trong ${GY_T.viewDays} ngày, gần nhất ${fmtDT(n[c][0].at)}`], ['act', 'Vào màn thanh toán', 'Chưa có']], pick: () => [{ code: c, role: 'Đã xem', why: [[`Khách xem gói này ${n[c].length} lần nhưng chưa mua`]] }].concat(k.near(c)) }; } },
-  { id: 'topup', p: 7, n: 'Vừa nạp tiền', c: `Nạp tiền thành công trong ${GY_T.topupH} giờ, chưa mua gói sau khi nạp, số dư đủ mua gói gợi ý`, tmp: true, s: 'Gói phù hợp nhất trong tầm số dư',
-    test: k => { const e = k.ev.find(z => z.type === 'nap_tien' && z.props.ket_qua === 'Thành công'); const du = k.v('so_du_tk_chinh'); if (!e || du == null || k.now - new Date(e.at) > GY_T.topupH * 3600000 || k.ok.some(z => z.at > e.at)) return null;
-      const L = k.rank(p => k.fit(p) && p.price <= du); if (!L.length) return null;
-      return { ev: [['act', 'Nạp tiền', `${fmtNum(e.props.so_tien)} đ lúc ${fmtDT(e.at)}`, true], ['attr', 'Số dư tài khoản chính', fmtNum(du) + ' đ', true]], pick: () => L.slice(0, 3).map(o => ({ code: o.code, ai: true, why: [['Số dư đủ mua gói', true]] })) }; } },
-  { id: 'point', p: 8, n: 'Điểm sắp hết hạn hoặc đủ điểm đổi gói', c: 'Điểm sắp hết hạn, hoặc số điểm đủ đổi một gói', s: 'Gói đổi được bằng điểm', wait: 'Ngày hết hạn điểm; danh mục gói đổi điểm' },
-  { id: 'pdata', p: 8, n: 'Data còn ít và đủ điểm đổi data', c: `Dung lượng còn lại dưới ${GY_T.low}% và đủ điểm đổi quà data`, s: 'Quà data đổi bằng điểm', wait: 'Danh mục quà data và số điểm cần đổi' },
-  { id: 'often', p: 9, n: 'Thường xuyên hết data', c: 'Số ngày hết data trong chu kỳ đạt ngưỡng', s: 'Gói có hạn mức cao hơn', wait: 'Số ngày hết data trong chu kỳ' },
-  { id: 'wday', p: 9, n: 'Thiếu data vào ngày cố định', c: 'Hết data lặp lại vào cùng một ngày trong tuần', s: 'Gói dùng thêm trước ngày hay thiếu', wait: 'Ngày hết data theo từng tuần' },
-  { id: 'voice', p: 9, n: 'Dùng nhiều thoại hoặc SMS ngoài gói', c: `Gọi từ ${GY_T.voice} phút hoặc nhắn từ ${GY_T.sms} SMS trong 30 ngày, gói đang dùng không có thoại, SMS`, tmp: true, s: 'Gói gộp data và thoại, gói thoại',
-    test: k => { if (!k.data.length || k.vcap > 0 || (k.voice < GY_T.voice && k.sms < GY_T.sms)) return null; const L = k.rank(p => k.can(p.code) && !k.mine.has(p.code) && (GY.CAP[p.code] || [0, 0])[1] > 0 && (p.type === 'Thoại' || GY.CAP[p.code][0] >= Math.min(k.cap, k.gb || k.cap))); if (!L.length) return null;
-      return { ev: [['use', 'Thoại 30 ngày', fmtNum(k.voice) + ' phút'], ['use', 'SMS 30 ngày', fmtNum(k.sms) + ' tin'], ['attr', 'Gói đang dùng', k.data.map(g => g.ma_goi).join(', ') + ', không có thoại']], pick: () => L.slice(0, 3).map(o => ({ code: o.code, ai: true, why: [[gyP(o.code).type === 'Thoại' ? 'Thêm phút gọi, giữ nguyên gói data' : 'Gộp data và thoại trong một gói']] })) }; } },
-  { id: 'daily', p: 9, n: 'Mua gói ngày lặp lại', c: `Mua gói ngày từ ${GY_T.day7} lần trong 7 ngày, hoặc tổng chi gói ngày 30 ngày cao hơn giá gói tháng`, tmp: true, s: 'Gói 7 ngày, gói tháng',
-    test: k => { const B = k.ok.filter(e => (gyP(e.props.ma_goi) || {}).cycle === 1 && k.now - new Date(e.at) <= 30 * gyD); const n7 = B.filter(e => k.now - new Date(e.at) <= 7 * gyD).length; const sum = B.reduce((a, e) => a + (+e.props.gia || gyP(e.props.ma_goi).price), 0);
-      const M = k.rank(p => k.month(p) && k.can(p.code) && !k.mine.has(p.code) && p.price < sum && GY.CAP[p.code][0] >= 30); if (n7 < GY_T.day7 && !M.length) return null;
-      return { ev: [['buy', 'Mua gói ngày trong 7 ngày', n7 + ' lần'], ['buy', 'Mua gói ngày trong 30 ngày', `${B.length} lần, tổng ${fmtNum(sum)} đ`]],
-        pick: () => M.slice(0, 2).map(o => ({ code: o.code, ai: true, role: 'Gói tháng', why: [[`Rẻ hơn ${fmtNum(sum - gyP(o.code).price)} đ so với tiền mua gói ngày 30 ngày qua`]] })).concat(n7 >= GY_T.day7 && k.can('MBF30') ? [{ code: 'MBF30', role: 'Gói 7 ngày', why: [[`30.000 đ dùng 7 ngày, bằng tiền 2 lần mua gói ngày`]] }] : []) }; } },
-  { id: 'steady', p: 9, n: 'Gia hạn đều đặn', c: `Gia hạn cùng một gói từ ${GY_T.renewN} kỳ liên tiếp và gói có bản dài kỳ`, s: 'Gói dài kỳ tương ứng',
-    test: k => { for (const g of k.data) { const long = GY.LONG[g.ma_goi]; if (!long || !k.can(long) || k.mine.has(long)) continue; const R = k.ok.filter(e => e.props.ma_goi === g.ma_goi && e.props.loai === 'Gia hạn'); let n = R.length ? 1 : 0; for (let i = 1; i < R.length && new Date(R[i - 1].at) - new Date(R[i].at) <= 40 * gyD; i++) n++; if (n < GY_T.renewN) continue;
-        return { ev: [['buy', 'Gia hạn liên tiếp', `${gyNm(g.ma_goi)} ${n} kỳ, gần nhất ${fmtD(R[0].at)}`]], pick: () => [{ code: long, role: 'Dài kỳ', why: [['Trả trước 12 kỳ, không lo quên gia hạn; giá bằng 12 lần mua lẻ']] }] }; } return null; } },
-  { id: 'cheap', p: 9, n: 'Gói phù hợp hơn và rẻ hơn', c: 'Có gói giá thấp hơn gói đang dùng mà vẫn đủ data và thoại đã dùng trong 30 ngày', s: 'Gói rẻ hơn, vẫn đủ mức dùng',
-    test: k => { const g = k.data.map(z => gyP(z.ma_goi)).filter(p => p && p.cycle === 30).sort((a, b) => b.price - a.price)[0]; if (!g || k.nUse < 20) return null; const needV = (GY.CAP[g.code] || [0, 0])[1] > 0 ? k.voice : 0;
-      const L = k.rank(p => k.month(p) && p.cycle === 30 && k.can(p.code) && !k.mine.has(p.code) && p.price < g.price && GY.CAP[p.code][0] >= k.gb * 1.1 && GY.CAP[p.code][1] >= needV).sort((a, b) => gyP(a.code).price - gyP(b.code).price); if (!L.length) return null;
-      return { ev: [['use', 'Data dùng 30 ngày', `${k.gb} GB, gói ${g.code} có khoảng ${fmtNum(GY.CAP[g.code][0])} GB`], ['attr', 'Giá gói đang dùng', fmtNum(g.price) + ' đ']], pick: () => L.slice(0, 2).map(o => ({ code: o.code, role: 'Rẻ hơn', why: [[`Rẻ hơn ${fmtNum(g.price - gyP(o.code).price)} đ mỗi kỳ, vẫn đủ ${k.gb} GB đã dùng`]] })) }; } },
-  { id: 'new', p: 10, n: 'Thuê bao mới chưa đăng ký gói', c: `Kích hoạt trong ${GY_T.newDays} ngày, chưa từng đăng ký gói`, tmp: true, s: 'Gói khởi đầu từ 90.000 đ trở xuống',
-    test: k => { const a = k.v('ngay_kich_hoat'); if (!a || k.now - new Date(a) > GY_T.newDays * gyD || k.U.length || k.ok.length) return null;
-      return { ev: [['attr', 'Ngày kích hoạt', `${fmtD(a)} (${Math.floor((k.now - new Date(a)) / gyD)} ngày trước)`], ['buy', 'Đăng ký gói', 'Chưa từng'], ...(k.nUse ? [['use', 'Data từ khi kích hoạt', `${k.gbs} GB trong ${k.nUse} ngày`]] : [])], pick: () => k.rank(p => k.fit(p) && p.price <= 90000).slice(0, 3).map(o => ({ code: o.code, ai: true, role: 'Khởi đầu', why: [['Giá thấp, dễ dùng thử tháng đầu']] })) }; } },
-  { id: 'back', p: 10, n: 'Khách hàng cũ quay lại', c: `Từng có gói, đã không có gói data từ ${GY_T.backDays} ngày trở lên`, tmp: true, s: 'Gói từng dùng, kèm gói phù hợp khác',
-    test: k => { const e = k.ok.find(z => /Data|Combo/.test((gyP(z.props.ma_goi) || {}).type || '')); if (k.data.length || !e) return null; const p = gyP(e.props.ma_goi); const end = new Date(e.at).getTime() + p.cycle * gyD; const off = Math.floor((k.now - end) / gyD); if (off < GY_T.backDays) return null;
-      return { ev: [['buy', 'Gói data gần nhất', `${p.name}, mua ${fmtD(e.at)}`], ['buy', 'Không có gói data', off + ' ngày']], pick: () => (p.st === 'on' ? [{ code: p.code, role: 'Từng dùng', why: [['Gói quen thuộc của khách']] }] : []).concat(k.rank(z => k.fit(z) && z.code !== p.code).slice(0, 2).map(o => ({ code: o.code, ai: true, why: [] }))) }; } },
-  { id: 'rare', p: 10, n: 'Thỉnh thoảng mới dùng data', c: `Không có gói data, số ngày có dùng data trong 30 ngày từ ${GY_T.rareDays} trở xuống`, tmp: true, s: 'Gói ngày, gói 7 ngày',
-    test: k => { if (k.data.length || !k.nUse || k.nUse > GY_T.rareDays) return null;
-      return { ev: [['use', 'Số ngày dùng data', `${k.nUse} ngày trong 30 ngày, tổng ${k.gbs} GB`], ['attr', 'Gói data', 'Không có']], pick: () => ['D15', 'MBF30'].filter(c => k.can(c)).map(c => ({ code: c, role: c === 'D15' ? 'Gói ngày' : 'Gói 7 ngày', why: [[c === 'D15' ? 'Mua khi cần dùng, không phải trả tiền cả tháng' : 'Hợp khi dùng liền vài ngày']] })) }; } },
-  { id: 'none', p: 10, n: 'Chưa có gói data', c: 'Không có gói data đang hoạt động', s: 'Gói phù hợp nhất theo hồ sơ',
-    test: k => { if (k.data.length || pval(k.x, 'trang_thai_tb') == null) return null; const L = k.rank(p => k.fit(p)); if (!L.length) return null;
-      return { ev: [['attr', 'Gói data', 'Không có'], ...(k.nUse ? [['use', 'Data dùng 30 ngày', k.gb + ' GB']] : [])], pick: () => L.slice(0, 3).map(o => ({ code: o.code, ai: true, why: [] })) }; } }
-];
-const GY_SRC = { attr: ['Thuộc tính', 'blue'], act: ['Hành vi', 'orange'], use: ['Mức sử dụng', 'cyan'], buy: ['Giao dịch gói', 'purple'] };
-const GY = {
-  MAX: 3,
-  /* dung lượng data (GB) và phút thoại quy đổi mỗi kỳ; dùng cho dữ liệu minh họa */
-  CAP: { MAX90: [45, 0], M90: [30, 0], C120: [60, 1000], '12MAX90': [45, 0], MXH120: [30, 0], KC90: [30, 700], C129: [120, 1550], FD60: [30, 0], TK135: [180, 0], '5G150': [150, 0], TK50: [0, 100], PT90: [0, 120], C99N: [45, 30] },
-  LONG: { MAX90: '12MAX90' }, /* gói tháng → gói dài kỳ tương ứng */
-  cfg() { return (DB.d && DB.d.aiCfg) || { every: 'week', day: 'Thứ 2', time: '02:00' }; },
-  /* lần chạy theo lịch gần nhất */
-  lastRun() {
-    const c = this.cfg(); const [h, m] = String(c.time || '02:00').split(':'); const t = new Date(); t.setHours(+h || 0, +m || 0, 0, 0);
-    const wd = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'].indexOf(c.day);
-    const ok = d => c.every === 'week' && wd >= 0 ? d.getDay() === wd : c.every === 'month' ? d.getDate() === (+c.day || 1) : true;
-    for (let i = 0; i < 32 && (t.getTime() > Date.now() || !ok(t)); i++) t.setDate(t.getDate() - 1);
-    return t.toISOString();
-  },
-  closed(x) { return x.status !== 'active' ? 'Hồ sơ đã đóng nên không gợi ý.' : pval(x, 'trang_thai_tb') === 'Đã hủy' ? 'Thuê bao đã hủy nên không gợi ý.' : ''; },
-  /* bối cảnh của một thuê bao: thuộc tính, gói, sự kiện, mức dùng; EV: sự kiện đã nhóm theo hồ sơ (nếu có) */
-  ctx(x, EV) {
-    const now = Date.now(); const ev = (EV ? EV[x.id] || [] : DB.all('events').filter(e => e.pid === x.id)).filter(e => !e.compatOf && e.props).sort((a, b) => b.at.localeCompare(a.at));
-    const v = k => pval(x, k); const type = v('loai_thue_bao'); const r = this.of(x);
-    const U = ((x.arr && x.arr.goi_dang_dung) || []).filter(g => !g.ngay_het_han || new Date(g.ngay_het_han) > now);
-    const data = U.filter(g => /Data|Combo/.test(g.loai_goi || '')); const mine = new Set(U.map(g => g.ma_goi));
-    const buys = ev.filter(e => e.type === 'mua_goi' && e.props.loai !== 'Hủy'); const ok = buys.filter(e => e.props.ket_qua === 'Thành công');
-    const use = ev.filter(e => e.type === 'su_dung_ngay' && now - new Date(e.at) <= 31 * gyD); const s = k => use.reduce((a, e) => a + (+e.props[k] || 0), 0); const mb = s('data_mb');
-    /* ngày hết hạn: gói 12 kỳ tính theo kỳ cuối; bỏ gói ngày, gói 7 ngày vì hết hạn liên tục */
-    const T = U.map(g => { const p = gyP(g.ma_goi); if (!p || p.cycle < 30) return null; const end = p.cycle > 30 ? new Date(new Date(g.ngay_dang_ky).getTime() + p.cycle * gyD).toISOString() : g.ngay_het_han; return end && { g, p, end, d: gyDays(end), auto: !!g.tu_gia_han && p.renew }; }).filter(Boolean).sort((a, b) => (/Data|Combo/.test(b.p.type) - /Data|Combo/.test(a.p.type)) || a.d - b.d); /* xét gói data trước, rồi tới gói hết hạn sớm hơn */
-    const k = { x, now, ev, v, U, data, mine, buys, ok, voice: Math.round(s('thoai_phut')), sms: s('sms'), gb: Math.round(mb / 1024), gbs: (mb / 1024).toFixed(1).replace('.', ','), nUse: use.filter(e => +e.props.data_mb > 0).length,
-      cap: data.reduce((a, g) => Math.max(a, (this.CAP[g.ma_goi] || [0])[0]), 0), vcap: U.reduce((a, g) => Math.max(a, (this.CAP[g.ma_goi] || [0, 0])[1]), 0), combo: data.some(g => g.loai_goi === 'Combo'),
-      auto: T.filter(z => z.auto), manual: T.filter(z => !z.auto), scores: r && r.scores || null, of: t => ev.filter(e => e.type === t) };
-    k.can = c => { const p = gyP(c); return !!p && p.st === 'on' && (p.aud === 'Tất cả' || !type || p.aud === type); };
-    k.month = p => p.cycle >= 30 && !!(this.CAP[p.code] || [0])[0];
-    /* gói tháng mới hợp để chào: chưa dùng, không nhỏ hơn gói data đang có (trừ khi thêm thoại) */
-    k.fit = p => k.can(p.code) && !k.mine.has(p.code) && p.cycle === 30 && !!this.CAP[p.code] && (p.code !== '5G150' || !!v('ho_tro_5g')) && !(this.CAP[p.code][0] && k.cap && this.CAP[p.code][0] <= k.cap && !(p.type === 'Combo' && k.voice >= 200 && !k.combo));
-    k.sc = c => k.scores && k.scores[c] ? k.scores[c].s : null;
-    k.rank = f => PRODS.filter(p => k.can(p.code) && f(p)).map(p => ({ code: p.code, s: k.sc(p.code) })).sort((a, b) => (b.s || 0) - (a.s || 0));
-    k.near = c => { const p = gyP(c); return k.rank(z => k.fit(z) && z.code !== c && z.type === p.type && Math.abs(z.price - p.price) <= p.price * .35).slice(0, 2).map(o => ({ code: o.code, ai: true, role: 'Tương tự', why: [] })); };
-    return k;
-  },
-  /* LỚP 1: các case đang thỏa, xếp theo ưu tiên */
-  match(k) { return GY_CASES.filter(c => c.test).map(c => { const r = c.test(k); return r && { c, r }; }).filter(Boolean).sort((a, b) => a.c.p - b.c.p); },
-  /* LỚP 2: gói của tình huống; không có tình huống nào thì dùng danh sách chung */
-  pick(k, top) {
-    if (top && top.r.act) return [];
-    let L = top ? top.r.pick() : k.rank(p => k.fit(p) || (p.type === 'Roaming' && k.v('dang_roaming') && !k.mine.has(p.code))).filter(o => o.s == null || o.s >= .5).map(o => ({ code: o.code, ai: true, why: [] }));
-    const seen = new Set(); L = L.filter(o => gyP(o.code) && !seen.has(o.code) && seen.add(o.code)).slice(0, this.MAX); const used = new Set();
-    return L.map(o => { const a = k.scores && k.scores[o.code]; let why = (o.why || []).slice(); if (o.ai && a) { const w = a.w.find(z => !used.has(z[0])) || (why.length ? null : a.w[0]); if (w) { why.push(w); used.add(w[0]); } } return Object.assign({}, o, { p: gyP(o.code), why, s: o.ai ? k.sc(o.code) : null }); });
-  },
-  run(x, EV) { const k = this.ctx(x, EV); const M = this.closed(x) ? [] : this.match(k); return { k, M, top: M[0] || null, items: this.closed(x) ? [] : this.pick(k, M[0]) }; },
-  /* mô phỏng AI: chấm điểm mọi gói thuê bao được phép đăng ký theo thuộc tính, mức dùng, hành vi trên App, giao dịch; w: [lý do, nhạy cảm?] */
-  score(x, EV) {
-    const k = this.ctx(x, EV); const arpu = +k.v('arpu_3t') || 0; const aim = Math.max(60000, Math.min(150000, arpu * .45)); const S = {};
-    const n60 = c => k.ok.filter(e => e.props.ma_goi === c && k.now - new Date(e.at) <= 60 * gyD).length; const seen = c => k.of('package_detail_view').filter(e => e.props.package_code === c && k.now - new Date(e.at) <= 14 * gyD).length;
-    PRODS.forEach(p => {
-      if (!k.can(p.code)) return; const C = this.CAP[p.code] || [0, 0]; let s = .42; const w = []; const mon = p.price / (p.cycle / 30);
-      if (p.type === 'Roaming') { if (k.v('dang_roaming')) { s = .9; w.push(['Thuê bao đang chuyển vùng quốc tế', true]); } else s = .1; }
-      else if (p.cycle < 30) s = .4;
-      else {
-        if (k.nUse) {
-          if (C[0]) s += C[0] >= k.gb ? (C[0] <= Math.max(k.gb, 9) * 3.6 ? .2 : .1) : -.12;
-          const vf = k.voice >= 200 && C[1] >= k.voice * .5; if (vf) s += k.voice >= 650 ? .12 : .05; if (p.type === 'Thoại' && k.voice >= 200 && !vf) s -= .1;
-          if (p.type === 'Combo' && vf && C[0] >= k.gb) w.push([`Dùng ${k.gb} GB và gọi ${fmtNum(k.voice)} phút trong 30 ngày`]);
-          else if (p.type === 'Thoại' && k.voice >= 60) w.push([`Gọi ${fmtNum(k.voice)} phút trong 30 ngày`]);
-          else if (C[0] >= k.gb && k.gb > 0) w.push([`Dùng ${k.gb} GB trong 30 ngày, gói có khoảng ${fmtNum(C[0])} GB mỗi kỳ`]);
-        }
-        const v = seen(p.code); if (v) { s += .08; w.unshift([`Xem gói này ${v} lần trong 14 ngày`]); }
-        if (p.code === '5G150' && k.v('ho_tro_5g')) { s += .08; w.push(['Máy hỗ trợ 5G']); }
-        if (n60(p.code)) { s += .05; w.push(['Từng mua gói này trong 60 ngày qua']); }
-        if (arpu) { const gap = Math.abs(mon - aim); if (mon > arpu * 1.15) s -= .22; else { s += Math.max(-.12, .2 - gap / 90000 * .3); if (gap <= 25000) w.push([`ARPU 3 tháng ${fmtNum(arpu)} đ, hợp mức giá gói`, true]); } }
-      }
-      s += (window.X12.hashN(x.id + p.code) % 30) / 1000; S[p.code] = { s: Math.round(Math.max(0, Math.min(.95, s)) * 100) / 100, w };
-    });
-    return S;
-  },
-  of(x) { return ((DB.d.aiSub || {})[x.id]) || null; },
-  byPid(E) { const o = {}; (E || DB.all('events')).forEach(e => { (o[e.pid] = o[e.pid] || []).push(e); }); return o; },
-  /* ---------- dữ liệu minh họa ----------
-     12 thuê bao mẫu (mỗi thuê bao một case) và hành vi trên App của 3 thuê bao có sẵn; mốc thời gian làm mới khi mở lại bản demo sau 12 giờ */
-  samples(d) {
-    const now = Date.now(); const iso = days => new Date(now - days * gyD).toISOString(); const h = n => n / 24; const P = [], E = []; let q = 0;
-    const eid = () => 'ev_gy' + (++q); const evt = (pid, type, days, src, props) => E.push({ id: eid(), pid, type, at: iso(days), src, props, gy: 1 });
-    const buy = (pid, c, loai, days, bad) => evt(pid, 'mua_goi', days, 's_flow_gd', Object.assign({ ma_giao_dich: 'GD88' + String(10000 + q), ma_goi: c, loai, kenh: 'App', gia: gyP(c).price, ket_qua: bad ? 'Thất bại' : 'Thành công' }, bad ? { ly_do: 'Tài khoản chính không đủ tiền' } : {}));
-    const nap = (pid, amt, days) => evt(pid, 'nap_tien', days, 's_pay', { ma_giao_dich: 'NT88' + String(10000 + q), so_tien: amt, kenh: 'App', ket_qua: 'Thành công' });
-    const view = (pid, c, days) => { const p = gyP(c); evt(pid, 'package_detail_view', days, 's_app', { package_code: c, package_name: p.name, package_type: p.type, package_price: p.price, duration_days: p.cycle, screen_name: 'package_detail' }); };
-    const cart = (pid, c, days) => { evt(pid, 'package_checkout_view', days, 's_app', { package_code: c, amount: gyP(c).price, payment_method: 'Tài khoản chính', screen_name: 'package_checkout' }); };
-    /* g: [mã, còn bao nhiêu ngày, tự gia hạn, % còn lại, đăng ký cách đây] ; u: [số ngày có dùng, MB/ngày, phút/ngày, SMS/ngày] */
-    const mk = (m, o) => {
-      const id = 'tb_' + m.slice(-6); const act = iso(o.age || 500); const at = iso(h(5));
-      const x = { id, gy: 1, msisdn: m, subId: 'SUB88' + m.slice(-6), status: 'active', personId: null, cccd: null, createdAt: act, closedAt: null, hold: false, unreachable: false, giftHoldUntil: null, vals: {}, arr: {}, hist: [{ at: act, by: 'Hệ thống CDP', action: 'Tạo hồ sơ thuê bao', detail: 'Từ dữ liệu đăng nhập App (Core My MobiFone)' }] };
-      const v = (k, val, src) => { if (val != null) x.vals[k] = { v: val, src, at }; }; const i = P.length;
-      v('loai_thue_bao', o.post ? 'Trả sau' : 'Trả trước', 's_core'); v('trang_thai_tb', 'Hoạt động', 's_core'); v('trang_thai_chuan_hoa', 'Đã chuẩn hóa', 's_core'); v('ngay_kich_hoat', act, 's_core');
-      v('tinh_thanh', ENUMS.tinh[i % ENUMS.tinh.length], 's_core'); v('nhom_tuoi', ENUMS.tuoi[i % ENUMS.tuoi.length], 's_core'); v('gioi_tinh', i % 2 ? 'Nam' : 'Nữ', 's_core'); v('so_du_tk_chinh', o.bal, 's_core');
-      v('he_dieu_hanh', i % 3 ? 'Android' : 'iOS', 's_app'); v('phien_ban_app', '5.3.0', 's_app'); v('loai_may', 'Smartphone', 's_app'); v('ho_tro_5g', i % 2 === 0, 's_app'); v('ho_tro_esim', false, 's_app'); v('cho_phep_thong_bao', true, 's_app'); v('push_token', 'fcm_gy' + m.slice(-6), 's_app');
-      v('dang_nhap_lan_dau', iso(Math.max(.5, (o.age || 500) - 1)), 's_app'); v('da_dung_app', true, 's_app'); v('hang_hoi_vien', ['Thành viên', 'Bạc', 'Vàng'][i % 3], 's_loy'); v('diem_hien_co', 300 + i * 170, 's_loy');
-      v('loai_tb_dac_biet', 'Thường', 's_tc_db'); v('danh_sach', 'Không', 'cdp'); v('dang_roaming', false, 's_hlr'); v('arpu_3t', o.arpu, 's_bd');
-      if (o.post) { v('no_cuoc', o.debt || 0, 's_pne'); v('han_thanh_toan', iso(-(o.due || 15)), 's_pne'); }
-      x.arr.goi_dang_dung = (o.g || []).map(([c, left, auto, pct, reg]) => { const p = gyP(c); const tot = p.type === 'Thoại' || p.type === 'Truyền hình' ? null : c === 'D15' ? 1536 : (this.CAP[c] || [30])[0] * 1024; return { ma_goi: c, ten_goi: p.name, loai_goi: p.type, trang_thai_goi: 'Đang dùng', ngay_dang_ky: iso(reg), ngay_het_han: iso(-left), chu_ky: p.cycle, dl_tong: tot, dl_con: tot && pct != null ? Math.round(tot * pct / 100) : null, dl_con_pct: tot ? pct : null, tu_gia_han: auto }; });
-      v('goi_nen', o.g && o.g[0] ? o.g[0][0] : null, 's_flow_goi');
-      const [nd, mb, mn, sm] = o.u || [30, 900, 2, 1]; for (let j = 0; j < nd; j++) { const day = iso((nd < 10 && !o.fresh ? j * 8 : j) + 1); evt(id, 'su_dung_ngay', (nd < 10 && !o.fresh ? j * 8 : j) + 1, 's_ic', { ngay: day, data_mb: Math.round(mb * (.8 + (j * 7 % 5) / 10)), thoai_phut: mn, sms: sm }); }
-      evt(id, 'dang_nhap', h(20 + i), 's_app', { phuong_thuc: 'OTP' }); P.push(x); if (o.ev) o.ev(id);
-    };
-    mk('84931880201', { post: true, bal: 0, arpu: 250000, debt: 280000, due: 3, g: [['C129', 12, true, 60, 18]], u: [30, 1500, 14, 2] });
-    mk('84932880302', { bal: 35000, arpu: 120000, g: [], u: [30, 1100, 4, 1], ev: id => { buy(id, 'MAX90', 'Gia hạn', h(6), true); buy(id, 'MAX90', 'Đăng ký', 30.2); nap(id, 50000, 22); } });
-    mk('84933880303', { bal: 40000, arpu: 150000, g: [['MXH120', 2.6, true, 45, 27.4]], u: [30, 700, 3, 1], ev: id => { buy(id, 'MXH120', 'Đăng ký', 27.4); nap(id, 50000, 9); } });
-    mk('84935880501', { bal: 60000, arpu: 160000, g: [['MAX90', 13, true, 8, 17]], u: [30, 1450, 3, 1], ev: id => { buy(id, 'MAX90', 'Đăng ký', 17); } });
-    mk('84936880601', { bal: 120000, arpu: 110000, g: [['KC90', 3.6, false, 41, 26.4]], u: [30, 750, 12, 2], ev: id => { buy(id, 'KC90', 'Đăng ký', 26.4); } });
-    mk('84937880602', { bal: 260000, arpu: 210000, g: [['C120', 1.7, true, 38, 28.3]], u: [30, 1200, 16, 2], ev: id => { buy(id, 'C120', 'Gia hạn', 28.3); nap(id, 200000, 5); } });
-    mk('84938880904', { bal: 45000, arpu: 130000, g: [['D15', .6, false, 62, .4]], u: [30, 1100, 3, 1], ev: id => { [.4, 2.3, 4.2, 6.1, 11, 15, 20, 26].forEach(t => buy(id, 'D15', 'Đăng ký', t)); nap(id, 50000, 6.5); } });
-    mk('84939880905', { bal: 150000, arpu: 100000, g: [['MAX90', 24, true, 70, 6]], u: [30, 1250, 2, 1], ev: id => { [6, 36, 66, 96, 126, 156].forEach(t => buy(id, 'MAX90', 'Gia hạn', t)); buy(id, 'MAX90', 'Đăng ký', 186); nap(id, 100000, 8); } });
-    mk('84896880906', { bal: 90000, arpu: 150000, g: [['TK135', 14, true, 88, 16]], u: [30, 600, 2, 0], ev: id => { buy(id, 'TK135', 'Đăng ký', 16); } });
-    mk('84899881001', { age: 5, bal: 50000, arpu: null, g: [], u: [5, 420, 3, 1], fresh: true, ev: id => { evt(id, 'xem_man_hinh', h(8), 's_app', { man_hinh: 'Gói cước' }); } });
-    mk('84765881002', { bal: 70000, arpu: 80000, g: [], u: [14, 180, 5, 1], ev: id => { buy(id, 'M90', 'Gia hạn', 98); buy(id, 'M90', 'Đăng ký', 128); nap(id, 50000, 12); } });
-    mk('84769881003', { bal: 40000, arpu: 45000, g: [], u: [3, 350, 6, 1], ev: id => { nap(id, 20000, 15); } });
-    const has = id => (d.profiles || []).some(x => x.id === id && x.status === 'active');
-    if (has('tb_543210')) { view('tb_543210', 'C129', h(6)); cart('tb_543210', 'C129', h(5.9)); }
-    if (has('tb_406691')) [.3, 1.2, 2.6, 2.7].forEach(t => view('tb_406691', 'TK135', t));
-    if (has('tb_764729')) nap('tb_764729', 100000, h(3));
-    return { P, E };
-  },
-  setCalc(x, L) { /* thuộc tính tính toán của thuê bao mẫu, cùng công thức với thuộc tính trên CDP */
-    const now = Date.now(); const at = new Date(new Date().setHours(1, 0, 0, 0)).toISOString(); const set = (k, v) => { if (v != null) x.vals[k] = { v, src: 'calc', at, ver: 1 }; }; const day = e => Math.floor((now - new Date(e.at)) / gyD);
-    const N = L.filter(e => e.type === 'nap_tien').sort((a, b) => b.at.localeCompare(a.at)), B = L.filter(e => e.type === 'mua_goi' && e.props.ket_qua === 'Thành công').sort((a, b) => b.at.localeCompare(a.at)), N30 = N.filter(e => day(e) <= 30); const sum = N30.reduce((a, e) => a + e.props.so_tien, 0);
-    set('so_lan_nap_30_ngay', N30.length); set('tong_tien_nap_30_ngay', sum); set('nhom_gia_tri_nap', sum >= 500000 ? 'Cao' : sum >= 100000 ? 'Trung bình' : 'Thấp'); set('so_ngay_tu_lan_mua_goi', B[0] ? day(B[0]) : null); set('so_ngay_tu_lan_nap', N[0] ? day(N[0]) : null);
-    set('su_dung_data_30_ngay', L.filter(e => e.type === 'su_dung_ngay').reduce((a, e) => a + e.props.data_mb, 0)); set('so_goi_data_dang_dung', x.arr.goi_dang_dung.filter(g => g.loai_goi === 'Data').length); set('diem_rui_ro_roi_mang', B[0] && day(B[0]) > 60 ? 'Cao' : N30.length ? 'Thấp' : 'Trung bình');
-  },
-  seed(d) {
-    if (!window.X12 || !d || !Array.isArray(d.profiles) || !Array.isArray(d.events)) return false;
-    const V = 3; if (d.aiSubV === V && Date.now() - (d.gyAt || 0) < 12 * 3600000) return false; const first = d.aiSubV !== V;
-    if (first) { /* giao dịch minh họa cũ thiếu mã gói: điền theo giá */
-      d.events.forEach(e => { if (e.type === 'mua_goi' && e.props && !e.props.ma_goi) { const c = Object.keys(PKG_CAT).find(z => PKG_CAT[z][3] === e.props.gia); e.props.ma_goi = c === 'M90' ? 'MAX90' : c || 'MAX90'; } });
-      d.aiSub = {}; d.aiReqs = []; delete d.noAiV; d.notifs = (d.notifs || []).filter(n => !/^GY-/.test(n.code || ''));
-    }
-    const S = this.samples(d); const ids = new Set(S.P.map(x => x.id)); d.events = d.events.filter(e => !e.gy).concat(S.E); d.profiles = d.profiles.filter(x => !x.gy && !ids.has(x.id)).concat(S.P);
-    const by = this.byPid(d.events); S.P.forEach(x => this.setCalc(x, by[x.id] || []));
-    d.sessions = (d.sessions || []).filter(z => !z.gy).concat(S.P.map(x => { const e = (by[x.id] || []).find(z => z.type === 'dang_nhap'); return { id: 'ss_gy' + x.id.slice(3), gy: 1, pid: x.id, anon: 'anon_gy' + x.id.slice(3), device: 'dev_gy' + x.id.slice(3), start: e.at, end: addMin(e.at, 9), msisdn: x.msisdn, events: 8, merged: true }; }));
-    d.consents = (d.consents || []).filter(z => !z.gy); const C = d.consents.filter(c => c.pid === 'tb_406691'); S.P.forEach(x => C.forEach((c, i) => d.consents.push(Object.assign(clone(c), { id: 'cs_gy' + x.id.slice(3) + i, gy: 1, pid: x.id }))));
-    const at = this.lastRun(); const L = d.profiles.filter(x => !this.closed(x)); const bad = first ? 'tb_808081' : ''; /* một thuê bao minh họa AI chưa trả kết quả */
-    L.forEach(x => { if (first || x.gy) d.aiSub[x.id] = x.id === bad ? { at, by: 'Hệ thống CDP', status: 'err', scores: null } : { at, doneAt: addMin(at, 130), by: 'Hệ thống CDP', status: 'done', scores: this.score(x, by) }; });
-    d.aiSubV = V; d.gyAt = Date.now(); return true;
-  },
-  lvl(s) { return s >= .8 ? ['Rất phù hợp', 'green'] : s >= .65 ? ['Phù hợp', 'blue'] : ['Khá phù hợp', '']; },
-  evi(L) { const VS = Auth.can('view_sensitive'); return `<div class="gyv">${L.map(([t, l, v, nc]) => `<div>${tag(GY_SRC[t][0], GY_SRC[t][1] + ' sm')}<span>${esc(l)}</span><b>${nc && !VS ? '<i class="muted">***</i>' : esc(v)}</b></div>`).join('')}</div>`; },
-  card(x) {
-    const X = window.X12; const no = this.closed(x); const VS = Auth.can('view_sensitive'); const r = this.of(x); const wait = r && r.status === 'wait'; const R = no ? null : this.run(x); const top = R && R.top;
-    const tip = `Lớp 1: CDP xét tình huống của thuê bao theo thuộc tính, hành vi trên App, mức sử dụng và giao dịch, lấy tình huống ưu tiên cao nhất. Lớp 2: chọn gói trong nhóm gói hợp với tình huống đó, xếp hạng bằng điểm AI. Điểm AI tự cập nhật ${X.schedTxt(this.cfg()).toLowerCase()}.`;
-    let b = '';
-    if (no) b = `<div class="gye">${ic('gift', 18)}<span>${esc(no)}</span></div>`;
-    else {
-      if (wait) b += `<div class="gyn">${note('info', 'Đang chờ AI chấm lại điểm cho thuê bao này.')}</div>`;
-      else if (r && r.status === 'err') b += `<div class="gyn">${note('err', `<span class="code">GY-02</span>${esc(errMsg('GY-02', { n: 6 }))} Các gói bên dưới chưa xếp hạng theo điểm AI.`)}</div>`;
-      b += `<div class="gym"><span>Đang dùng: ${R.k.U.length ? R.k.U.map(g => `<b>${esc(g.ma_goi)}</b>`).join(', ') : 'chưa có gói'}</span>${r && r.doneAt ? `<span>Điểm AI ${fmtDT(r.doneAt)}</span>` : ''}</div>`;
-      if (top) b += `<div class="gyc">${this.evi(top.r.ev)}</div>`; /* tên tình huống, số ưu tiên không hiện trên giao diện */
-      if (top && top.r.act) { const a = top.r.act; b += `<div class="gya">${ic('arrow', 16)}<div><b>Việc nên làm</b><div>${esc(a.t)}</div></div></div>`; }
-      const link = umCan('products', 'view');
-      b += R.items.map(({ p, role, s }, i) => { const V = s == null ? null : this.lvl(s);
-        return `<div class="gyr${i ? '' : ' r1'}"><span class="rk">${i + 1}</span><div class="nm">${link ? `<a data-go="/products/${encodeURIComponent(p.code)}">${esc(p.name)}</a>` : `<b>${esc(p.name)}</b>`}<span>${fmtNum(p.price)} đ / ${prodCycle(p)}</span></div><div class="tg">${role ? tag(role, 'blue') : ''}${V && !role ? tag(V[0], V[1]) : ''}</div></div>`; }).join('');
-      if (!R.items.length && !(top && top.r.act)) b += `<div class="gye">${ic('gift', 18)}<span>Chưa có gói nào phù hợp hơn gói đang dùng, hoặc thuê bao chưa đủ dữ liệu.</span></div>`;
-    }
-    return `<div id="gylog">${card(`Gói gợi ý ${X.info(esc(tip))}`, b, { np: true, ex: no || wait || /^Chặn/.test(pval(x, 'trang_thai_tb') || '') ? '' : btn(r && r.status === 'err' ? 'Gửi lại' : 'Cập nhật gợi ý', { sm: true, icon: 'refresh', act: 'gy.send', data: { id: x.id } }) })}</div>`;
-  }
-};
-if (window.X12) {
-  const X = window.X12;
-  act('gy.jump', () => { const el = document.getElementById('gylog'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  act('gy.send', el => {
-    const x = prof(el.dataset.id); if (!x) return; const c = GY.cfg(); const old = GY.of(x);
-    const bad = GY.closed(x) || /^Chặn/.test(pval(x, 'trang_thai_tb') || '') ? 'GY-03' : c.attrs && c.evs && !c.attrs.length && !c.evs.length ? 'GY-04' : '';
-    if (bad) { Modal.open({ size: 'xs', render: () => ({ title: 'Chưa gửi được', icon: 'alert', body: note('err', `<span class="code">${bad}</span>${esc(errMsg(bad))}`) }) }); return; }
-    if (old && old.status === 'wait') return;
-    (DB.d.aiSub || (DB.d.aiSub = {}))[x.id] = { at: nowISO(), doneAt: old && old.doneAt, by: Auth.name(), uid: Auth.user.id, role: Auth.user.role, status: 'wait', scores: old && old.scores, dueAt: new Date(Date.now() + 5000).toISOString() };
-    Audit.log('Gửi dữ liệu thuê bao cho AI', Mask.msisdn(x.msisdn), 'Gợi ý gói cước'); DB.save(); toast('Đã gửi dữ liệu thuê bao cho AI. Kết quả về sẽ có thông báo.'); App.render();
-  });
-  X.tickers.push(() => {
-    let ch = false; const S = DB.d.aiSub || {};
-    Object.keys(S).forEach(id => {
-      const r = S[id]; if (r.status !== 'wait' || !r.dueAt || new Date(r.dueAt) > new Date()) return;
-      const x = prof(id); if (!x) { delete S[id]; ch = true; return; }
-      S[id] = { at: r.at, doneAt: nowISO(), by: r.by, status: 'done', scores: GY.score(x) }; ch = true;
-      DB.add('notifs', { id: uid('nt'), at: nowISO(), code: 'GY-01', title: 'Đã có gợi ý gói từ AI', body: errMsg('GY-01', { 'số đã che': Mask.msisdn(x.msisdn) }), link: '/profiles/' + id, roles: [r.role || 'qtv'], uid: r.uid || null, read: false, x12: true });
-    });
-    return ch ? 'render' : false;
-  });
-  /* đặt ở cột trái hồ sơ, giữa Thông tin chính và Lịch sử mua gói */
-  if (typeof PgProfile !== 'undefined' && typeof PgProfile.render === 'function') {
-    const _gr = PgProfile.render;
-    PgProfile.render = function (p, q) {
-      let h = _gr.call(this, p, q); const x = p && prof(p.id); if (typeof h !== 'string' || !x) return h;
-      const i = h.indexOf('<div id="pkhlog">'); if (i >= 0) h = h.slice(0, i) + GY.card(x) + h.slice(i);
-      const j = h.indexOf('<a class="p3evj pkhj"'); if (j >= 0) h = h.slice(0, j) + `<a class="p3evj pkhj" data-act="gy.jump">${ic('gift', 14)}Gói gợi ý</a>` + h.slice(j);
-      return h;
-    };
-  }
-  if (typeof PROF_HELP !== 'undefined' && Array.isArray(PROF_HELP.items) && !PROF_HELP.items.some(it => it[0] === 'Gói gợi ý')) {
-    const k = PROF_HELP.items.findIndex(it => it[0] === 'Lịch sử mua gói');
-    PROF_HELP.items.splice(k < 0 ? PROF_HELP.items.length : k, 0, ['Gói gợi ý', [
-      '<b>Lớp 1, tình huống:</b> CDP xét thuộc tính, hành vi trên App, mức sử dụng và giao dịch của thuê bao, rồi lấy tình huống có ưu tiên cao nhất. Khối ghi rõ dữ liệu làm căn cứ.',
-      '<b>Lớp 2, gói:</b> tối đa 3 gói trong nhóm gói hợp với tình huống, ví dụ gia hạn, dùng thêm, gói tháng thay gói ngày. Điểm AI dùng để xếp hạng. Bấm tên gói để xem ưu đãi trong <b>Sản phẩm &amp; Ưu đãi</b>. Thuê bao bị khóa, nợ cước hoặc thiếu tiền gia hạn thì hiện việc nên làm, không chào gói mới.',
-      'Tình huống xét lại mỗi lần mở hồ sơ. Điểm AI cập nhật theo lịch hoặc khi bấm <b>Cập nhật gợi ý</b>. Số liệu nhạy cảm hiện *** với tài khoản không được xem.'
-    ]]);
-  }
+/* 19/12/2026: khôi phục phần Gợi ý từ AI ở tab Gói gợi ý; dữ liệu đã bị dọn ở bản đơn giản (noAiV) thì nạp lại dữ liệu mẫu AI */
+function aiRestore(d) {
+  if (!window.X12 || !d || d.noAiV !== 1) return false;
+  delete d.aiReqs; delete d.noAiV; try { window.X12.seed(); } catch (e) { console.warn(e); } return true;
 }
 
 registerModule({ key: 'um', routes: { '/admin/users': PgUmUsers, '/admin/users/:id': PgUmUsers, '/admin/roles': PgUmRolesHome, '/admin/roles/:id': PgUmRoles, '/admin/matrix': { redirect: () => '/admin/roles', render: () => '' }, '/admin/log': PgUmLog } });
+/* ---------- giới hạn ký tự khi tạo phân khúc: tên 100, mã 64 (tính cả SEG_), mô tả 500 ---------- */
+const SEG_ML = { 'seg:name': 100, 'seg:code': 64, 'seg:desc': 500 };
+const segMl = (h, dk, path) => { const n = SEG_ML[dk + ':' + path]; return n && typeof h === 'string' ? h.replace(/^<(input|textarea)\b/, `<$1 maxlength="${n}"`) : h; };
+const _ftx = F.text; F.text = function (dk, path) { return segMl(_ftx.apply(this, arguments), dk, path); };
+const _far = F.area; F.area = function (dk, path) { return segMl(_far.apply(this, arguments), dk, path); };
+const _ffl = F.field;
+F.field = function (label, ctrl, o) {
+  const m = typeof ctrl === 'string' && ctrl.match(/data-bind="(seg:(name|code|desc))"/);
+  if (m) {
+    const d = (UI.drafts && UI.drafts.seg) || {}; const n = String(d[m[2]] || '').length, max = SEG_ML[m[1]];
+    o = Object.assign({}, o, { hint: (o && o.hint || '') + `<span class="mlc${n >= max ? ' full' : ''}" data-mlc="${m[1]}">${n}/${max}</span>` });
+  }
+  return _ffl.call(this, label, ctrl, o);
+};
+document.addEventListener('input', ev => {
+  const el = ev.target, k = el && el.dataset && el.dataset.bind; if (!SEG_ML[k]) return;
+  const c = document.querySelector(`[data-mlc="${k}"]`); if (!c) return;
+  c.textContent = el.value.length + '/' + SEG_ML[k]; c.classList.toggle('full', el.value.length >= SEG_ML[k]);
+});
+
+/* ---------- bỏ hẳn kiểu tạo phân khúc bằng danh sách số thuê bao; giữ nhập Excel theo điều kiện ---------- */
+const segNoList = h => typeof h !== 'string' ? h : h
+  .replace(/Không nhập số thuê bao: hệ thống tự xác định/g, 'Hệ thống tự xác định')
+  .replace(/ \(file theo mẫu cũ, nhập danh sách số thuê bao, không còn được hỗ trợ; phân khúc được tạo theo điều kiện\)/g, '');
+if (typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) SEG_HELP.items.forEach(it => { if (Array.isArray(it[1])) it[1] = it[1].map(segNoList); });
+if (typeof openSegImport === 'function') {
+  const _osi = openSegImport;
+  openSegImport = function () {
+    const mo = Modal.open;
+    Modal.open = function (o) {
+      if (o && typeof o.render === 'function') { const r0 = o.render; o.render = function () { const r = r0.apply(this, arguments); if (r && typeof r.body === 'string') r.body = segNoList(r.body); return r; }; }
+      return mo.apply(this, arguments);
+    };
+    try { return _osi.apply(this, arguments); } finally { Modal.open = mo; }
+  };
+}
+
+/* ---------- chi tiết phân khúc: "Danh sách khách" → "Danh sách thuê bao"; GĐ2 bỏ tab Nơi sử dụng, chiến dịch/hành trình đưa vào Tổng quan,
+   tab Phân tích đổi thành Danh sách thuê bao (có bảng thuê bao) cho khớp GĐ1 ---------- */
+{
+  const _ffd = F.field;
+  F.field = function (label, ctrl, o) {
+    if (o && typeof o.help === 'string' && o.help.indexOf('Danh sách khách chốt lúc gửi') === 0) o = Object.assign({}, o, { help: o.help.replace('Danh sách khách chốt', 'Danh sách thuê bao chốt') });
+    return _ffd.call(this, label, ctrl, o);
+  };
+}
+if (!window.X12 && typeof segPage === 'function') {
+  const _sp1 = segPage;
+  segPage = function (s, q) { const h = _sp1.apply(this, arguments); return typeof h === 'string' ? h.replace(/>Danh sách khách</g, '>Danh sách thuê bao<').replace(/Danh sách khách(?=<span)/g, 'Danh sách thuê bao') : h; };
+}
+if (window.X12 && typeof segPage === 'function') {
+  const X = window.X12;
+  /* hành trình dùng phân khúc: bước vào (khi vào phân khúc, theo lịch cho phân khúc) hoặc điều kiện rẽ nhánh theo phân khúc */
+  const segJrs = id => (DB.d.journeys || []).filter(j => j.status !== 'deleted' && JSON.stringify(j.graph || j.steps || j.start || {}).includes(`"segId":"${id}"`));
+  const jrStTag = j => { const S = (X.J && X.J.ST) || {}; const v = S[j.status]; return v ? st(v[0], v[1]) : st(esc(j.status || '—'), 'off'); };
+  const segUseSec = (s, U) => {
+    const J = segJrs(s.id);
+    const rows = [
+      ...U.cmps.map(p => `<tr class="click" data-go="/campaigns/${p.id}"><td>${tag('Chiến dịch', 'blue')}</td><td><b>${esc(p.name)}</b><div class="small muted mono">${esc(p.code || '')}</div></td><td>${pushSt(p)}</td><td>${esc(p.createdBy || '—')}</td></tr>`),
+      ...J.map(j => `<tr class="click" data-go="/journeys/${j.id}"><td>${tag('Hành trình', 'purple')}</td><td><b>${esc(j.name)}</b><div class="small muted mono">${esc(j.code || '')}</div></td><td>${jrStTag(j)}</td><td>${esc(j.createdBy || '—')}</td></tr>`)
+    ];
+    const tb = rows.length ? `<table class="mini"><tr><th style="width:120px">Loại</th><th>Tên</th><th>Trạng thái</th><th>Người tạo</th></tr>${rows.join('')}</table>` : emptyBox('Chưa có chiến dịch, hành trình dùng phân khúc này', 'send');
+    return sec('Chiến dịch, hành trình đang dùng', `<div class="small muted">Khi sửa điều kiện, chiến dịch, hành trình và hệ thống nhận tập dùng danh sách mới từ lần chạy tiếp theo. Không dừng được phân khúc khi còn chiến dịch đang chạy, phân khúc khác hoặc hệ thống đang dùng.</div>` + tb, `${fmtNum(U.cmps.length)} chiến dịch · ${fmtNum(J.length)} hành trình`);
+  };
+  const segDestSec = s => {
+    const D = (DB.d.segDest || []).filter(x => x.segId === s.id); const on = s.status === 'Hoạt động';
+    const dT = D.length ? `<table class="mini"><tr><th>Hệ thống nhận</th><th>Cách cấp</th><th>Lần gửi gần nhất</th><th class="right">Gửi</th><th class="right">Nhận</th><th class="right">Từ chối</th><th>Lý do từ chối chính</th><th>Trạng thái</th><th></th></tr>${D.map(x => { const r = (x.runs || [])[0] || {}; const w = (r.why || [])[0]; return `<tr><td>${nameCell(X.SYS[x.sys][1], esc(X.SYS[x.sys][0]), `Cấp lúc ${fmtD(x.createdAt)} · ${esc(x.by)}`, 'blue')}</td><td>${x.mode === 'cycle' ? 'Theo chu kỳ cập nhật' : 'Một lần'}</td><td class="nowrap">${fmtDT(r.at)}</td><td class="right">${fmtNum(r.sent)}</td><td class="right">${fmtNum(r.recv)}</td><td class="right">${r.rej ? `<b style="color:#c43a3a">${fmtNum(r.rej)}</b>` : '0'}</td><td>${w ? `${esc(w[0])} <span class="muted">· ${fmtNum(w[1])}</span>` : '<span class="muted">—</span>'}</td><td>${x.status === 'on' ? st('Đang cấp', 'ok') : x.status === 'done' ? st('Đã gửi', 'info') : st('Đã ngừng', 'off')}</td><td>${x.status === 'on' && x.mode === 'cycle' ? btn('Ngừng cấp', { sm: true, act: 'x12.dstop', data: { id: x.id } }) : ''}</td></tr>`; }).join('')}</table>` : emptyBox('Chưa cấp phân khúc cho hệ thống nào', 'send');
+    return sec('Hệ thống nhận tập', `<div class="small muted">CDP chỉ xác định tập thuê bao. Hệ thống nhận tự kiểm tra điều kiện, hạn mức rồi thực hiện (đưa vào hành trình, cộng điểm, cấp quà) và trả lại số nhận, số từ chối.</div>` + dT, on ? btn('Cấp tập cho hệ thống', { sm: true, icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '');
+  };
+  segPage = function (s, q) {
+    const dt0 = q.dt || 'info';
+    const tab = dt0 === 'members' ? 'ana' : ['ana', 'hist'].includes(dt0) || (dt0 === 'pkg' && Auth.t12()) ? dt0 : 'info';
+    const base = '/segments/' + s.id;
+    const M = s.members.map(id => DB.get('profiles', id)).filter(Boolean);
+    const auto = !s.imported && !s.fixed;
+    const U = X.uses(s.id);
+    const memT = () => dtable('segm_' + s.id, {
+      rows: M, pageSize: 10, rowGo: x => '/profiles/' + x.id, chev: false,
+      filters: [{ k: 'lt', label: 'Loại thuê bao', opts: ENUMS.loai_tb, fn: (x, v) => pval(x, 'loai_thue_bao') === v }, { k: 'rc', label: 'App push', opts: [['y', 'Nhận được'], ['n', 'Không nhận được']], fn: (x, v) => P3.reach(x, 'Quảng cáo', 'App push').ok === (v === 'y') }],
+      cols: [{ h: 'Số thuê bao', r: x => `<span class="mono">${Mask.msisdn(x.msisdn)}</span>` }, { h: 'Loại thuê bao', f: 'lt', r: x => esc(pval(x, 'loai_thue_bao') || '—') }, { h: 'App push', f: 'rc', r: x => { const r = P3.reach(x, 'Quảng cáo', 'App push'); return r.ok ? '<span class="rc ok">✓ Nhận được</span>' : '<span class="rc no">✗ Không nhận được</span>'; } }]
+    });
+    let body;
+    if (tab === 'hist') body = `<div class="tl">${s.hist.map(h => `<div class="e"><i></i><div class="c"><b>${esc(h.what)}</b><div class="w">${fmtDT(h.at)} · ${esc(h.by)}</div></div></div>`).join('')}</div>`;
+    else if (tab === 'pkg') body = X.pkg(s, M);
+    else if (tab === 'ana') {
+      let a = X.ana(s, M).replace(/ ?Chi tiết vào\/ra xem tab <a[^>]*>Vào\/ra<\/a>\./g, '');
+      const lst = sec('Danh sách thuê bao', `<div class="small muted mb12">Cập nhật lúc ${fmtDT(s.refreshedAt)}. Số thuê bao hiển thị dạng che; bấm một dòng để mở hồ sơ khách hàng.</div>` + memT(), `${fmtNum(M.length)} thuê bao`);
+      const k = a.indexOf('<div class="sec"><h4>Liên hệ được theo kênh');
+      body = k >= 0 ? a.slice(0, k) + lst + a.slice(k) : a + lst;
+    } else {
+      const fromS = s.fixed ? DB.get('segments', s.fixed.from) : null;
+      body = (s.imported ? segImpSec(s) : s.fixed
+        ? sec('Điều kiện', `<div class="small mb12">Danh sách chụp lúc <b>${fmtDT(s.fixed.at)}</b> từ phân khúc ${fromS ? `<a data-go="/segments/${fromS.id}">${esc(fromS.name)}</a>` : '(đã xóa)'}; không tự cập nhật. Điều kiện tại thời điểm chụp:</div><div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`)
+        : sec('Điều kiện', `<div class="sgrd mt0 mb12"><span class="h">Đọc lại điều kiện</span>Lấy khách ${segRead(s.conds, s.logic, s.glog)}.</div>${segGroupsRO(s)}`))
+        + sec('Thông tin', kv([['Mã', `<span class="mono">${esc(s.code)}</span>`], ['Loại', s.imported ? 'Danh sách cố định · nhập từ file Excel' : s.fixed ? 'Danh sách cố định · chụp từ phân khúc khác' : 'Theo điều kiện · tự cập nhật theo SLA'], ['Mô tả', esc(s.desc || '—')], ['Người tạo', `${esc(s.createdBy)} · ${fmtDT(s.createdAt)}`], [s.imported ? 'Nhập lúc' : s.fixed ? 'Chụp lúc' : 'Cập nhật danh sách', fmtDT(s.refreshedAt)], s.imported ? ['File nguồn', esc(s.src || '—')] : s.fixed ? null : ['SLA cập nhật', `${segSlaLabel()} · lần tới dự kiến ${fmtDT(addMin(s.refreshedAt, segSlaMin()))}`], auto ? ['Phiên bản điều kiện', 'v' + s.ver] : null, auto && X.level(s.id) ? ['Cấp lồng phân khúc', `${X.level(s.id)} / tối đa 3`] : null]))
+        + segUseSec(s, U) + segDestSec(s);
+    }
+    const on = s.status === 'Hoạt động';
+    const acts = btn(on ? 'Dừng' : 'Kích hoạt lại', { act: 'seg.toggle', data: { id: s.id }, icon: on ? 'pause' : 'play' })
+      + (auto ? btn('Sửa điều kiện', { icon: 'edit', go: '/segments/edit/' + s.id }) + btn('Cập nhật danh sách', { icon: 'refresh', act: 'seg.refresh', data: { id: s.id } }) : '')
+      + (on ? btn('Cấp tập cho hệ thống', { kind: 'pri', icon: 'send', act: 'x12.dest', data: { id: s.id } }) : '');
+    const T = [['info', 'Tổng quan'], ['ana', 'Danh sách thuê bao', M.length, 'gr'], ...(Auth.t12() ? [['pkg', 'Gói gợi ý']] : []), ['hist', 'Lịch sử', s.hist.length, 'gr']];
+    return pageHead(esc(s.name), '', acts, `<span class="mono small muted">${esc(s.code)}</span>` + segSt(s) + (s.imported ? tag('Nhập từ Excel', 'blue') : s.fixed ? tag('Bản cố định', 'blue') : tag('Tự cập nhật', 'blue')), { crumb: [['Phân khúc', '/segments'], s.name] })
+      + tabs(T, tab, base, 'dt')
+      + panel(`<div class="dpg">${body}</div>`);
+  };
+  /* các chỗ trỏ về tab Nơi sử dụng: chuyển về Tổng quan */
+  act('x12.gouse', el => { Modal.close(); go('/segments/' + el.dataset.id + '?dt=info'); });
+  const segUseTx = h => typeof h !== 'string' ? h : h.replace(/Xem nơi sử dụng/g, 'Xem chiến dịch, hành trình đang dùng').replace(/ở tab Nơi sử dụng/g, 'ở tab Tổng quan của phân khúc');
+  ['seg.toggle', 'x12.dest'].forEach(k => {
+    const f0 = A[k]; if (typeof f0 !== 'function') return;
+    act(k, function (el) {
+      const mo = Modal.open;
+      Modal.open = function (o) { if (o && typeof o.render === 'function') { const r0 = o.render; o.render = function () { const r = r0.apply(this, arguments); if (r) { if (typeof r.body === 'string') r.body = segUseTx(r.body); if (typeof r.foot === 'string') r.foot = segUseTx(r.foot); } return r; }; } return mo.apply(this, arguments); };
+      try { return f0.apply(this, arguments); } finally { Modal.open = mo; }
+    });
+  });
+  if (typeof SEG_HELP !== 'undefined' && Array.isArray(SEG_HELP.items)) {
+    const H = SEG_HELP.items;
+    const iA = H.findIndex(i => i[0] === 'Phân tích');
+    if (iA >= 0) { H[iA][0] = 'Danh sách thuê bao'; H[iA][1] = H[iA][1].map(t => t.replace('Tab <b>Phân tích</b>:', 'Tab <b>Danh sách thuê bao</b>:')); H[iA][1].splice(1, 0, 'Bảng <b>Danh sách thuê bao</b> lọc được theo loại thuê bao, khả năng nhận App push; bấm một dòng để mở hồ sơ khách hàng. Số thuê bao hiển thị dạng che.'); }
+    const iK = H.findIndex(i => i[0] === 'Danh sách khách'); if (iK >= 0) H.splice(iK, 1);
+    const iU = H.findIndex(i => i[0] === 'Nơi sử dụng');
+    if (iU >= 0) { H[iU][0] = 'Chiến dịch, hành trình đang dùng'; H[iU][1] = H[iU][1].map(t => t.replace('Tab <b>Nơi sử dụng</b> liệt kê hệ thống nhận tập và chiến dịch đang dùng phân khúc.', 'Tab <b>Tổng quan</b> liệt kê chiến dịch, hành trình và hệ thống nhận tập đang dùng phân khúc.')); }
+  }
+}
+
 window.UMX = { umCan, umEff, umApply, sdOpen };
 })();
 
